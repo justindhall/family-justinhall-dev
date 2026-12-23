@@ -1187,13 +1187,16 @@
     "generation": 4,
     "notes": [
       {
-        "text": "Very likely the \"Richard Syck, Jr.\" named in the 1910 court opinion Syck v. Hellier, which names his wife Maggie. The link rests on the matching name, wife, and county.",
+        "text": "The \"Richard Syck, Jr.\" of the 1910 court opinion Syck v. Hellier, which names his wife Maggie and records that Richard and Maggie Syck signed the family's December 4, 1897 deed. That fits his 1895 marriage to Maggie Ramsey and his death certificate naming his parents as Dick Syck and Sally Ann Gannon.",
         "citations": [
           {
             "sourceId": "court-syck-v-hellier-1910"
           },
           {
-            "sourceId": "fs-marriage-1929-chaney-syck"
+            "sourceId": "fs-marriage-1895-richard-syck-maggie-ramsey"
+          },
+          {
+            "sourceId": "fs-death-1961-richard-h-syck"
           }
         ]
       },
@@ -1278,7 +1281,7 @@
     "generation": 4,
     "notes": [
       {
-        "text": "Maiden name not recorded. Listed as Margrette in the 1920 census and as Maggie Syck in the 1929 marriage record and the 1910 court opinion.",
+        "text": "Listed as Margrette in the 1920 census and as Maggie Syck in the 1929 marriage record and the 1910 court opinion.",
         "citations": [
           {
             "sourceId": "fs-census-1920-syck"
@@ -1295,16 +1298,150 @@
         "text": "Her maiden name was Ramsey: records of her children Fannie May (Syck) Call and Richard Hutchcraft Syck III name their mother as Margaret or Maggie Ramsey."
       },
       {
-        "text": "The Pike County, KY marriage bond of March 5, 1895, and register record her marriage to Richard Syck on March 6, 1895, at Russ Ramseys. She is recorded as Maggie Ramsey, age 18, first marriage, born Pike Co., Ky.; the groom was 23, a coal digger and farmer, and the surety was Dan Syck. The birthplace of the bride's father is written \"unknown\".",
+        "text": "The Pike County, KY marriage bond of March 5, 1895, and register record her marriage to Richard Syck on March 6, 1895, at Wess Ramseys, her father's home. She is recorded as Maggie Ramsey, age 18, first marriage, born Pike Co., Ky.; the groom was 23, occupation saw logging and farming. The birthplace of the bride's father is written \"unknown\". The surety, Dan Syck, was probably Daniel W. Syck (1841–1907) of Pike County, a Civil War veteran whose kinship to the groom is not yet established.",
         "citations": [
           {
             "sourceId": "fs-marriage-1895-richard-syck-maggie-ramsey"
+          }
+        ]
+      },
+      {
+        "text": "Her Kentucky death certificate (October 12, 1941) names her father as Wesley Ramsey, born in North Carolina; he was James Wesley \"Wess\" Ramsey, whom the 1850 census shows was born in Kentucky.",
+        "citations": [
+          {
+            "sourceId": "fs-death-1941-margaret-ramsey-syck"
+          },
+          {
+            "sourceId": "wikitree-polly-636"
           }
         ]
       }
     ],
     "storyIds": [
       "story-syck-court"
+    ],
+    "parentIds": [
+      "james-wesley-ramsey",
+      "emeline-austin"
+    ],
+    "death": {
+      "date": "1941-10-12",
+      "placeId": "pike-county-ky",
+      "citations": [
+        {
+          "sourceId": "fs-death-1941-margaret-ramsey-syck"
+        }
+      ],
+      "confidence": "verified"
+    }
+  },
+  {
+    "id": "james-wesley-ramsey",
+    "names": {
+      "given": "James",
+      "middle": "Wesley",
+      "nickname": "Wess",
+      "surname": "Ramsey"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1836,
+        "qualifier": "about"
+      },
+      "placeId": "kentucky",
+      "citations": [
+        {
+          "sourceId": "wikitree-polly-636"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 5,
+    "notes": [
+      {
+        "text": "Father of Margaret \"Maggie\" (Ramsey) Syck: she married Richard Syck on March 6, 1895, at \"Wess Ramseys\", and her 1941 death certificate names her father as Wesley Ramsey. The certificate's North Carolina birthplace for him probably belongs to his grandfather Daniel Ramsey. His 1880 Pike County household has been collected but not yet transcribed.",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1895-richard-syck-maggie-ramsey"
+          },
+          {
+            "sourceId": "fs-death-1941-margaret-ramsey-syck"
+          },
+          {
+            "sourceId": "fs-census-1880-wesley-ramsey"
+          }
+        ]
+      },
+      {
+        "text": "Son of George Washington \"Wash\" Ramsey and Ruthy Polly, who married in Pike County, KY, on July 11, 1833. After Wash's death Ruthy married William Damron (February 17, 1847), and the 1850 Pike County census lists James W. Ramsey, 14, and George W. Ramsey, 12, both born in Kentucky, in the Damron household.",
+        "citations": [
+          {
+            "sourceId": "wikitree-polly-636"
+          }
+        ]
+      },
+      {
+        "text": "Further back, compiled research makes Wash a son of Daniel (Carl) Ramsey, who was born in North Carolina and married Lydia Menchei in Wythe County, VA, in 1805, and makes Daniel a son of Joel Ramsey (born about 1756), a private of the 4th North Carolina Continental Line who applied for a pension in Russell County, VA (S39031). Joel's pension papers name no wife or children, so these two earlier links are probable, not proved.",
+        "citations": [
+          {
+            "sourceId": "wikitree-ramsey-6383"
+          },
+          {
+            "sourceId": "revwar-s39031-joel-ramsey"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "emeline-austin",
+    "names": {
+      "given": "Emeline",
+      "surname": "Austin",
+      "marriedSurnames": [
+        "Ramsey"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1839-09-20",
+      "citations": [
+        {
+          "sourceId": "fg-emaline-ramsey"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": "1904-04-19",
+      "placeId": "pike-county-ky",
+      "citations": [
+        {
+          "sourceId": "fg-emaline-ramsey"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 5,
+    "externalIds": {
+      "findagrave": "144682136"
+    },
+    "notes": [
+      {
+        "text": "Also spelled Emaline. Her Find a Grave memorial gives her dates and her marriage to James Wesley Ramsey on September 27, 1855, in Pike County, KY. It gives her birthplace as Ashe County, NC, while another compiled source says Taylor County, KY, so the birthplace is left blank. She is the probable mother of Maggie (Ramsey) Syck; no primary record seen so far names Maggie's mother.",
+        "citations": [
+          {
+            "sourceId": "fg-emaline-ramsey"
+          }
+        ]
+      }
     ]
   },
   {
@@ -1600,8 +1737,12 @@
       "citations": [
         {
           "sourceId": "rootsweb-john-chaney"
+        },
+        {
+          "sourceId": "fs-death-1912-jonathan-h-chaney"
         }
-      ]
+      ],
+      "confidence": "verified"
     },
     "death": {
       "date": "1912-08-07",
@@ -1609,8 +1750,12 @@
       "citations": [
         {
           "sourceId": "rootsweb-john-chaney"
+        },
+        {
+          "sourceId": "fs-death-1912-jonathan-h-chaney"
         }
-      ]
+      ],
+      "confidence": "verified"
     },
     "parentIds": [
       "abel-r-chaney",
@@ -1640,6 +1785,9 @@
         "citations": [
           {
             "sourceId": "rootsweb-john-chaney"
+          },
+          {
+            "sourceId": "fs-death-1912-jonathan-h-chaney"
           }
         ]
       }
@@ -1784,6 +1932,9 @@
         "citations": [
           {
             "sourceId": "rootsweb-abelr-2003"
+          },
+          {
+            "sourceId": "fs-census-1850-abel-chaney-pike-ky"
           }
         ]
       },
@@ -1792,6 +1943,31 @@
         "citations": [
           {
             "sourceId": "va-land-grants-hezekiah-cheney"
+          }
+        ]
+      },
+      {
+        "text": "In 1860 the Pike County census lists Abel, 76, born in Virginia, with Aggy, 76, Jonethan H., 18, and Aly, 15; Abel was 50 in 1850, so the ages are probably an enumeration error. An 1870 Pike County household headed by an Abel Chaney, 70, born in Virginia, lists a Lucinda, 31, and young children but no Agnes; whether it is the same man is unresolved.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1860-abel-chaney-pike-ky"
+          },
+          {
+            "sourceId": "fs-census-1870-abel-chaney-pike-ky"
+          }
+        ]
+      },
+      {
+        "text": "He may be the Abel Chaney who, with John and Hezekiah Chaney and James Francis, was bound out as a poor child by the Russell County, VA court in 1810; the order names no parent, so this identification is possible only. Greenberry Chaney, who was taxed in Russell County from 1809 to 1813, was in Pike County by 1830 and whose son Thomas G. Chaney headed the only other Chaney household there in 1850, was not a son of Richard Chaney of Anne Arundel County, MD: Richard's 1793 estate was divided among ten heirs, and Greenberry is not one of them.",
+        "citations": [
+          {
+            "sourceId": "russell-va-order-book-4-1810-chaney-apprentices"
+          },
+          {
+            "sourceId": "md-anne-arundel-distribution-1793-richard-chaney"
+          },
+          {
+            "sourceId": "fs-census-1850-abel-chaney-pike-ky"
           }
         ]
       }
@@ -1847,6 +2023,17 @@
           },
           {
             "sourceId": "rootsweb-john-chaney"
+          }
+        ]
+      },
+      {
+        "text": "Her son Jonathan H. Chaney's 1912 death certificate names his mother as Aggie Smith. Whether she was born a Smith and first married a Slone, or the reverse, is unresolved.",
+        "citations": [
+          {
+            "sourceId": "fs-death-1912-jonathan-h-chaney"
+          },
+          {
+            "sourceId": "fs-census-1850-abel-chaney-pike-ky"
           }
         ]
       }
@@ -1935,7 +2122,8 @@
         {
           "sourceId": "court-syck-v-hellier-1910"
         }
-      ]
+      ],
+      "confidence": "verified"
     },
     "linkConfidence": "verified",
     "lineage": "chaney",
@@ -8199,6 +8387,9 @@
       "citations": [
         {
           "sourceId": "fs-profile-caroline-elswick"
+        },
+        {
+          "sourceId": "fs-census-1900-caroline-elswick-buchanan-va"
         }
       ],
       "confidence": "probable"
@@ -8221,18 +8412,133 @@
     },
     "notes": [
       {
-        "text": "Second wife of Jonathan Christopher Chaney (married July 18, 1901, per FamilySearch) and mother of Fred, Earl and Thelma. In Chaney v. Chaney (1945) the Kentucky Court of Appeals found that Earl's mother died seized of land in Virginia, survived by her husband J. C. Chaney and three infant children, Fred, Earl and Thelma, and that Earl's step-mother testified in the case.",
+        "text": "Second wife of Jonathan Christopher Chaney (married July 18, 1901, in Buchanan County, VA, recorded as Carrie Elswick, 24, and J. C. Chaney, 27) and mother of Fred, Earl and Thelma. In Chaney v. Chaney (1945) the Kentucky Court of Appeals found that Earl's mother died seized of land in Virginia, survived by her husband J. C. Chaney and three infant children, Fred, Earl and Thelma, and that Earl's step-mother testified in the case.",
         "citations": [
           {
             "sourceId": "court-chaney-v-chaney-1945"
           },
           {
             "sourceId": "fs-profile-caroline-elswick"
+          },
+          {
+            "sourceId": "fs-marriage-1901-jc-chaney-carrie-elswick"
           }
         ]
       },
       {
-        "text": "Her parents are not yet identified."
+        "text": "Daughter of Miles and Visa (Vicy) Elswick: the 1880 census of Grundy, Buchanan County, VA lists Caroline, 2, in their household; the 1900 census lists her, born June 1877, with her widowed father; and her 1901 marriage record names her parents as Miles and \"Vig\" (Vicy) Elswick.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1880-miles-elswick-buchanan-va"
+          },
+          {
+            "sourceId": "fs-census-1900-caroline-elswick-buchanan-va"
+          },
+          {
+            "sourceId": "fs-marriage-1901-jc-chaney-carrie-elswick"
+          }
+        ]
+      }
+    ],
+    "parentIds": [
+      "miles-elswick",
+      "visa-elswick"
+    ]
+  },
+  {
+    "id": "miles-elswick",
+    "names": {
+      "given": "Miles",
+      "surname": "Elswick"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1850-01",
+      "citations": [
+        {
+          "sourceId": "fs-census-1900-caroline-elswick-buchanan-va"
+        },
+        {
+          "sourceId": "fs-census-1880-miles-elswick-buchanan-va"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "linkConfidence": "verified",
+    "lineage": "chaney",
+    "generation": 5,
+    "notes": [
+      {
+        "text": "Father of Caroline (Elswick) Chaney. Listed with her in the 1880 census of Grundy, Buchanan County, VA (age 28) and the 1900 census of Rock Lick District, Buchanan County (indexed as Erlswick; born January 1850, widowed), and named as her father on her 1901 marriage record. Other children in his household were Mary J., Thompson, Lucy, Basell, Louisa, Birdie, Oliver and James.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1880-miles-elswick-buchanan-va"
+          },
+          {
+            "sourceId": "fs-census-1900-caroline-elswick-buchanan-va"
+          },
+          {
+            "sourceId": "fs-marriage-1901-jc-chaney-carrie-elswick"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "visa-elswick",
+    "names": {
+      "given": "Visa",
+      "nickname": "Vicy",
+      "surname": "",
+      "marriedSurnames": [
+        "Elswick"
+      ],
+      "display": "Visa \"Vicy\" Elswick"
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1852,
+        "qualifier": "about"
+      },
+      "citations": [
+        {
+          "sourceId": "fs-census-1880-miles-elswick-buchanan-va"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": {
+        "year": 1900,
+        "qualifier": "before"
+      },
+      "citations": [
+        {
+          "sourceId": "fs-census-1900-caroline-elswick-buchanan-va"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "linkConfidence": "verified",
+    "lineage": "chaney",
+    "generation": 5,
+    "notes": [
+      {
+        "text": "Mother of Caroline (Elswick) Chaney; her maiden name is not known. The 1880 census gives her as Visa E. Elswick, 28, and Caroline's 1901 marriage record is indexed \"Vig\" and transcribed Vicy or Viz. She died before 1900, when Miles was enumerated as widowed.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1880-miles-elswick-buchanan-va"
+          },
+          {
+            "sourceId": "fs-marriage-1901-jc-chaney-carrie-elswick"
+          },
+          {
+            "sourceId": "fs-census-1900-caroline-elswick-buchanan-va"
+          }
+        ]
       }
     ]
   },

@@ -639,10 +639,19 @@
       },
       {
         "sourceId": "fs-profile-caroline-elswick"
+      },
+      {
+        "sourceId": "fs-marriage-1901-jc-chaney-carrie-elswick"
       }
     ],
     "start": {
-      "date": "1901-07-18"
+      "date": "1901-07-18",
+      "placeId": "buchanan-county-va",
+      "citations": [
+        {
+          "sourceId": "fs-marriage-1901-jc-chaney-carrie-elswick"
+        }
+      ]
     }
   },
   {
@@ -812,7 +821,18 @@
     "children": [
       {
         "personId": "jonathan-h-chaney",
-        "confidence": "probable"
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-death-1912-jonathan-h-chaney"
+          },
+          {
+            "sourceId": "fs-census-1850-abel-chaney-pike-ky"
+          },
+          {
+            "sourceId": "fs-census-1860-abel-chaney-pike-ky"
+          }
+        ]
       }
     ],
     "order": 1,
@@ -2555,6 +2575,73 @@
     "citations": [
       {
         "sourceId": "fs-marriage-1829-william-hall-lucinda-justice"
+      }
+    ]
+  },
+  {
+    "id": "u-james-wesley-ramsey-emeline-austin",
+    "partnerIds": [
+      "james-wesley-ramsey",
+      "emeline-austin"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "1855-09-27",
+      "placeId": "pike-county-ky",
+      "citations": [
+        {
+          "sourceId": "fg-emaline-ramsey"
+        }
+      ]
+    },
+    "children": [
+      {
+        "personId": "margrette-syck",
+        "relation": "biological",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1895-richard-syck-maggie-ramsey"
+          },
+          {
+            "sourceId": "fs-death-1941-margaret-ramsey-syck"
+          }
+        ]
+      }
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "fg-emaline-ramsey"
+      }
+    ]
+  },
+  {
+    "id": "u-miles-visa-elswick",
+    "partnerIds": [
+      "miles-elswick",
+      "visa-elswick"
+    ],
+    "type": "marriage",
+    "children": [
+      {
+        "personId": "caroline-elswick",
+        "relation": "biological",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-census-1880-miles-elswick-buchanan-va"
+          },
+          {
+            "sourceId": "fs-marriage-1901-jc-chaney-carrie-elswick"
+          }
+        ]
+      }
+    ],
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fs-census-1880-miles-elswick-buchanan-va"
       }
     ]
   }
