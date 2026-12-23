@@ -214,18 +214,21 @@
     "generation": 2,
     "notes": [
       {
-        "text": "Born in Tennessee in the 1940s, per family records. No public record has been found for her yet.",
+        "text": "Born in Tennessee in the 1940s, per family records, and died in 2024. No public record has been found for her yet.",
         "citations": [
           {
             "sourceId": "family-records-justin"
+          },
+          {
+            "sourceId": "family-confirmation-2026"
           }
         ]
       },
       {
-        "text": "Family recollection: her mother left her birth father (Hatfield) and later married a man named Foster. Her mother's name and the Foster stepfather's first name are not yet known.",
+        "text": "Birth parents were Mac Hatfield and Dorothy Malicoat. Dorothy later married Fred Foster, Jean Ann's stepfather.",
         "citations": [
           {
-            "sourceId": "family-records-justin"
+            "sourceId": "family-confirmation-sherry-2026"
           }
         ]
       },
@@ -246,7 +249,11 @@
         }
       ],
       "confidence": "verified"
-    }
+    },
+    "parentIds": [
+      "mac-hatfield",
+      "dorothy-malicoat"
+    ]
   },
   {
     "id": "bobby-allen-chaney",
@@ -803,7 +810,7 @@
         ]
       },
       {
-        "text": "Birth year conflict: her headstone gives 1916, but the 1920 census lists \"Nora Cordle 9\", which points to a birth about 1910–11. Headstone: 1916. 1920 census: about 1910–11.",
+        "text": "Birth year conflict: her headstone gives 1916, but the 1920 census lists \"Nora Cordle 9\", which points to a birth about 1910\u201311. Headstone: 1916. 1920 census: about 1910\u201311.",
         "citations": [
           {
             "sourceId": "fg-nora-sparks"
@@ -3880,7 +3887,7 @@
     "lineage": "chaney",
     "notes": [
       {
-        "text": "Listed as Richard, age 17, in 1920; possibly Richard Hutchcraft \"Dick\" Syck III (1902–1979), which is inference.",
+        "text": "Listed as Richard, age 17, in 1920; possibly Richard Hutchcraft \"Dick\" Syck III (1902\u20131979), which is inference.",
         "citations": [
           {
             "sourceId": "fs-census-1920-syck"
@@ -5302,6 +5309,85 @@
     ],
     "storyIds": [
       "story-hall-twins"
+    ]
+  },
+  {
+    "id": "mac-hatfield",
+    "names": {
+      "given": "Mac",
+      "surname": "Hatfield"
+    },
+    "sex": "male",
+    "living": false,
+    "linkConfidence": "verified",
+    "lineage": "hatfield",
+    "generation": 3,
+    "notes": [
+      {
+        "text": "Birth father of Jean Ann (Hatfield) Hall, confirmed by family.",
+        "citations": [
+          {
+            "sourceId": "family-confirmation-sherry-2026"
+          }
+        ]
+      }
+    ],
+    "openQuestionIds": [
+      "oq-hatfield-parents"
+    ]
+  },
+  {
+    "id": "dorothy-malicoat",
+    "names": {
+      "given": "Dorothy",
+      "surname": "Malicoat",
+      "marriedSurnames": [
+        "Hatfield",
+        "Foster"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "linkConfidence": "verified",
+    "lineage": "hatfield",
+    "generation": 3,
+    "notes": [
+      {
+        "text": "Mother of Jean Ann (Hatfield) Hall. First married Mac Hatfield, and later married Fred Foster.",
+        "citations": [
+          {
+            "sourceId": "family-confirmation-sherry-2026"
+          }
+        ]
+      }
+    ],
+    "openQuestionIds": [
+      "oq-hatfield-parents"
+    ]
+  },
+  {
+    "id": "fred-foster",
+    "names": {
+      "given": "Fred",
+      "surname": "Foster"
+    },
+    "sex": "male",
+    "living": false,
+    "linkConfidence": "verified",
+    "lineage": "hatfield",
+    "generation": 3,
+    "notes": [
+      {
+        "text": "Stepfather of Jean Ann (Hatfield) Hall; married Dorothy Malicoat after her marriage to Mac Hatfield.",
+        "citations": [
+          {
+            "sourceId": "family-confirmation-sherry-2026"
+          }
+        ]
+      }
+    ],
+    "openQuestionIds": [
+      "oq-hatfield-parents"
     ]
   }
 ]

@@ -92,17 +92,23 @@
       "jean-ann-hatfield",
       "johnie-hall",
       "sarah-mullins",
-      "dewey-e-hall"
+      "dewey-e-hall",
+      "mac-hatfield",
+      "dorothy-malicoat",
+      "fred-foster"
     ],
     "priority": 5,
-    "status": "partly-answered",
-    "answer": "Kelley's parents were Johnie (Johnny) Hall and Sarah (Mullins) Hall, and the 1950 census shows \"Kelly M.\" Jean Ann's mother and the Foster stepfather remain open.",
+    "status": "answered",
+    "answer": "Kelley's parents were Johnie (Johnny) Hall and Sarah (Mullins) Hall, and the 1950 census shows \"Kelly M.\" Jean Ann's birth parents were Mac Hatfield and Dorothy Malicoat, and her stepfather was Fred Foster.",
     "answerCitations": [
       {
         "sourceId": "obit-dewey-hall-2016"
       },
       {
         "sourceId": "fs-census-1950-hall"
+      },
+      {
+        "sourceId": "family-confirmation-sherry-2026"
       }
     ],
     "origin": "Questions for Sherry #5"
@@ -153,11 +159,20 @@
       "sherry"
     ],
     "personIds": [
-      "jean-ann-hatfield"
+      "jean-ann-hatfield",
+      "mac-hatfield",
+      "dorothy-malicoat",
+      "fred-foster"
     ],
     "priority": 9,
-    "status": "open",
-    "origin": "Pass 1, Gaps and questions"
+    "status": "answered",
+    "origin": "Pass 1, Gaps and questions",
+    "answer": "Jean Ann's birth father was Mac Hatfield, her mother was Dorothy Malicoat, and her stepfather was Fred Foster (whom Dorothy married after Mac Hatfield). Exact dates, birthplaces, and earlier ancestry remain to be researched.",
+    "answerCitations": [
+      {
+        "sourceId": "family-confirmation-sherry-2026"
+      }
+    ]
   },
   {
     "id": "oq-edna-half-sister",
@@ -178,7 +193,7 @@
   },
   {
     "id": "oq-nora-birth-year",
-    "question": "When was Nora Cordle born? Her stone says 1916, but the 1920 census implies about 1910–11.",
+    "question": "When was Nora Cordle born? Her stone says 1916, but the 1920 census implies about 1910\u201311.",
     "askedOf": [
       "records"
     ],

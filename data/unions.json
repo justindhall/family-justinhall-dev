@@ -1709,5 +1709,46 @@
         "sourceId": "fg-rufus-john-brown"
       }
     ]
+  },
+  {
+    "id": "u-mac-dorothy-hatfield",
+    "partnerIds": [
+      "mac-hatfield",
+      "dorothy-malicoat"
+    ],
+    "type": "marriage",
+    "order": 1,
+    "children": [
+      {
+        "personId": "jean-ann-hatfield",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "family-confirmation-sherry-2026"
+          }
+        ]
+      }
+    ],
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "family-confirmation-sherry-2026"
+      }
+    ]
+  },
+  {
+    "id": "u-fred-dorothy-foster",
+    "partnerIds": [
+      "fred-foster",
+      "dorothy-malicoat"
+    ],
+    "type": "marriage",
+    "order": 2,
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "family-confirmation-sherry-2026"
+      }
+    ]
   }
 ]
