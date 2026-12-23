@@ -52,7 +52,7 @@ export function TimelineView({
   const lineages = lineageFilters ?? [];
   const types = eventTypes ?? [];
 
-  const items = useMemo(() => {
+  const allItems = useMemo(() => {
     const list: TimelineItem[] = [];
     if (mode === "key") {
       for (const e of events) {
@@ -92,21 +92,22 @@ export function TimelineView({
         }
       }
     }
+    return list.filter((item) => item.year > 0).sort((a, b) => a.year - b.year || a.title.localeCompare(b.title));
+  }, [mode]);
 
-    return list
-      .filter((item) => {
-        if (types.length && !types.includes(item.type)) return false;
-        if (lineages.length) {
-          const ok = item.personIds.some((id) => {
-            const p = personById.get(id);
-            return p && lineages.includes(p.lineage as LineageId) && p.lineage !== "root";
-          });
-          if (!ok) return false;
-        }
-        return item.year > 0;
-      })
-      .sort((a, b) => a.year - b.year || a.title.localeCompare(b.title));
-  }, [mode, lineages, types]);
+  const items = useMemo(() => {
+    return allItems.filter((item) => {
+      if (types.length && !types.includes(item.type)) return false;
+      if (lineages.length) {
+        const ok = item.personIds.some((id) => {
+          const p = personById.get(id);
+          return p && lineages.includes(p.lineage as LineageId) && p.lineage !== "root";
+        });
+        if (!ok) return false;
+      }
+      return true;
+    });
+  }, [allItems, lineages, types]);
 
   const byEra = ERAS.map((era) => ({
     era,
@@ -122,19 +123,49 @@ export function TimelineView({
     onFiltersChange(lineages, next);
   }
 
+  const keyCount = events.filter((e) => e.highlight).length;
+  const filtersOn = lineages.length > 0 || types.length > 0;
+
+  function countForLineage(id: LineageId): number {
+    return allItems.filter((item) =>
+      item.personIds.some((pid) => {
+        const p = personById.get(pid);
+        return p && p.lineage === id;
+      }),
+    ).length;
+  }
+  function countForType(id: EventType): number {
+    return allItems.filter((item) => item.type === id).length;
+  }
+
   return (
     <div className="timeline-view">
       <header className="timeline-header">
         <h1>Timeline</h1>
         <div className="mode-toggle" role="tablist">
-          <button type="button" className={mode === "key" ? "is-active" : undefined} onClick={() => setMode("key")}>
+          <button
+            type="button"
+            className={mode === "key" ? "is-active" : undefined}
+            aria-pressed={mode === "key"}
+            onClick={() => setMode("key")}
+          >
             Key Stories
           </button>
-          <button type="button" className={mode === "all" ? "is-active" : undefined} onClick={() => setMode("all")}>
+          <button
+            type="button"
+            className={mode === "all" ? "is-active" : undefined}
+            aria-pressed={mode === "all"}
+            onClick={() => setMode("all")}
+          >
             All Events
           </button>
         </div>
       </header>
+      <p className="timeline-explainer">
+        {mode === "key"
+          ? `Key Stories: the ${keyCount} events that explain this family.`
+          : "All Events includes births, deaths, and other dated records."}
+      </p>
 
       <div className="filter-chips no-print">
         {LINEAGE_FILTERS.map((id) => (
@@ -143,9 +174,10 @@ export function TimelineView({
             type="button"
             className={`chip ${lineages.includes(id) ? "is-on" : ""}`}
             style={{ ["--chip" as string]: LINEAGE_COLORS[id].fill }}
+            aria-pressed={lineages.includes(id)}
             onClick={() => toggleLineage(id)}
           >
-            {id[0]!.toUpperCase() + id.slice(1)}
+            {id[0]!.toUpperCase() + id.slice(1)} ({countForLineage(id)})
           </button>
         ))}
         {TYPE_FILTERS.map((t) => (
@@ -153,43 +185,67 @@ export function TimelineView({
             key={t.id}
             type="button"
             className={`chip ${types.includes(t.id) ? "is-on" : ""}`}
+            aria-pressed={types.includes(t.id)}
             onClick={() => toggleType(t.id)}
           >
-            {t.label}
+            {t.label} ({countForType(t.id)})
           </button>
         ))}
+        {filtersOn ? (
+          <button type="button" className="chip" onClick={() => onFiltersChange([], [])}>
+            Reset
+          </button>
+        ) : null}
       </div>
 
       <div className="timeline-list">
-        {byEra.map(({ era, items: eraItems }) => (
-          <section key={era.title} className="era-block">
-            <h2 className="era-title">{era.title}</h2>
-            {eraItems.map((item) => (
-              <article key={item.id} className="timeline-row">
-                <div className="timeline-year">
-                  <span className="year tabular">{item.year}</span>
-                  <span className="dot" />
-                </div>
-                <div className="timeline-card">
-                  <h3>{item.title}</h3>
-                  {item.description ? <p>{item.description}</p> : null}
-                  <div className="card-meta">
-                    {item.personIds.map((id) => {
-                      const p = personById.get(id);
-                      if (!p) return null;
-                      return (
-                        <button key={id} type="button" className="person-chip" onClick={() => onSelectPerson(id)}>
-                          {displayName(p)}
-                        </button>
-                      );
-                    })}
-                    <ConfidenceBadge confidence={item.confidence} />
+        {byEra.length === 0 ? (
+          <div className="timeline-empty">
+            <p>No events match — clear filters</p>
+            <button
+              type="button"
+              className="pill"
+              onClick={() => {
+                setMode("all");
+                onFiltersChange([], []);
+              }}
+            >
+              Show All Events
+            </button>
+          </div>
+        ) : (
+          byEra.map(({ era, items: eraItems }) => (
+            <section key={era.title} className="era-block">
+              <h2 className="era-title">{era.title}</h2>
+              {eraItems.map((item) => (
+                <article key={item.id} className="timeline-row">
+                  <div className="timeline-year">
+                    <span className="year tabular">
+                      {/^(about|before|after)\b/i.test(item.label) ? item.label : item.year}
+                    </span>
+                    <span className="dot" />
                   </div>
-                </div>
-              </article>
-            ))}
-          </section>
-        ))}
+                  <div className="timeline-card">
+                    <h3>{item.title}</h3>
+                    {item.description ? <p>{item.description}</p> : null}
+                    <div className="card-meta">
+                      {item.personIds.map((id) => {
+                        const p = personById.get(id);
+                        if (!p) return null;
+                        return (
+                          <button key={id} type="button" className="person-chip" onClick={() => onSelectPerson(id)}>
+                            {displayName(p)}
+                          </button>
+                        );
+                      })}
+                      <ConfidenceBadge confidence={item.confidence} />
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </section>
+          ))
+        )}
       </div>
     </div>
   );
@@ -203,7 +259,7 @@ function fromEvent(e: LifeEvent): TimelineItem {
   return {
     id: e.id,
     year: yearOf(e.date) ?? 0,
-    label: formatDate(e.date, { living: Boolean(livingPerson && e.type === "birth") }),
+    label: formatDate(e.date, { living: Boolean(livingPerson) }),
     title: e.title,
     description: e.description ?? (place ? [place.name, place.state].filter(Boolean).join(", ") : undefined),
     personIds: e.personIds,

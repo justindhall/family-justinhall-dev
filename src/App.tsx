@@ -4,6 +4,8 @@ import { useHashRoute } from "./hooks/useHashRoute";
 import { useIsMobile } from "./hooks/useMediaQuery";
 import { useToast } from "./hooks/useToast";
 import { downloadGedcom } from "./lib/gedcomDownload";
+import { displayName } from "./lib/names";
+import { nearestAncestorOnTree } from "./lib/relationships";
 import { BottomNav } from "./components/shell/BottomNav";
 import { TopBar } from "./components/shell/TopBar";
 import { SearchModal } from "./components/search/SearchModal";
@@ -19,6 +21,14 @@ import "./styles/tree.css";
 import "./styles/drawer.css";
 import "./styles/timeline.css";
 import "./styles/views.css";
+import "./styles/print.css";
+
+const VIEW_TITLES: Record<ViewId, string> = {
+  tree: "Tree · Hall Family Tree",
+  timeline: "Timeline · Hall Family Tree",
+  places: "Places · Hall Family Tree",
+  summary: "Stories · Hall Family Tree",
+};
 
 export function App() {
   const { route, setRouteState, closeDrawer } = useHashRoute();
@@ -27,9 +37,14 @@ export function App() {
   const [searchOpen, setSearchOpen] = useState(false);
 
   const chart: ChartKind = route.chart ?? (mobile ? "pedigree" : "fan");
-  // Spec: selector default is "all"; 6/4 are camera framing only (handled in TreeView).
-  const gens: GenLimit = route.gens ?? "all";
+  const gens: GenLimit = route.gens ?? (mobile ? 4 : "all");
   const drawerTab: DrawerTab = route.drawerTab ?? "story";
+  const personOpen = Boolean(route.personId && personById.has(route.personId));
+  const placeOpen = Boolean(route.view === "places" && route.placeId);
+
+  useEffect(() => {
+    document.title = VIEW_TITLES[route.view];
+  }, [route.view]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -37,19 +52,25 @@ export function App() {
         e.preventDefault();
         setSearchOpen(true);
       }
+      if (e.key !== "Escape") return;
+      if (searchOpen) {
+        e.preventDefault();
+        setSearchOpen(false);
+        return;
+      }
+      if (placeOpen) {
+        e.preventDefault();
+        setRouteState((prev) => ({ ...prev, placeId: undefined }), true);
+        return;
+      }
+      if (personOpen) {
+        e.preventDefault();
+        closeDrawer();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
-  // Browser Back closes drawer first
-  useEffect(() => {
-    const onPop = () => {
-      // hashchange handler already updates route
-    };
-    window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
-  }, []);
+  }, [searchOpen, placeOpen, personOpen, closeDrawer, setRouteState]);
 
   const openPerson = useCallback(
     (id: string, tab: DrawerTab = "story") => {
@@ -58,6 +79,8 @@ export function App() {
         ...prev,
         personId: id,
         drawerTab: tab,
+        chart: prev.view === "tree" || prev.chart ? (prev.chart ?? chart) : prev.chart,
+        gens: prev.view === "tree" || prev.gens ? (prev.gens ?? gens) : prev.gens,
       }));
     },
     [setRouteState],
@@ -92,8 +115,16 @@ export function App() {
           ? "is-summary"
           : "";
 
+  const shellClass = [
+    "app-shell",
+    personOpen ? "has-person-drawer" : "",
+    placeOpen ? "has-place-drawer" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <div className="app-shell">
+    <div className={shellClass}>
       <TopBar
         onSearch={() => setSearchOpen(true)}
         onExport={onExport}
@@ -108,8 +139,9 @@ export function App() {
             gens={gens}
             focus={route.focus}
             highlightId={route.personId}
-            onChartChange={(c) => setRouteState((prev) => ({ ...prev, view: "tree", chart: c }))}
-            onGensChange={(g) => setRouteState((prev) => ({ ...prev, view: "tree", gens: g }))}
+            drawerOpen={personOpen}
+            onChartChange={(c) => setRouteState((prev) => ({ ...prev, view: "tree", chart: c, gens }))}
+            onGensChange={(g) => setRouteState((prev) => ({ ...prev, view: "tree", gens: g, chart }))}
             onSelectPerson={(id) => openPerson(id)}
           />
         ) : null}
@@ -132,7 +164,7 @@ export function App() {
           <PlacesView
             placeId={route.placeId}
             onSelectPlace={(id) => setRouteState((prev) => ({ ...prev, view: "places", placeId: id }))}
-            onClosePlace={() => setRouteState((prev) => ({ ...prev, placeId: undefined }))}
+            onClosePlace={() => setRouteState((prev) => ({ ...prev, placeId: undefined }), true)}
             onSelectPerson={(id) => openPerson(id)}
           />
         ) : null}
@@ -145,22 +177,38 @@ export function App() {
         ) : null}
       </main>
 
-      {route.personId && personById.has(route.personId) ? (
+      {personOpen ? (
         <PersonDrawer
-          personId={route.personId}
+          personId={route.personId!}
           tab={drawerTab}
-          onTabChange={(t) => setRouteState((prev) => ({ ...prev, drawerTab: t }))}
+          onTabChange={(t) => setRouteState((prev) => ({ ...prev, drawerTab: t }), true)}
           onClose={closeDrawer}
           onSelectPerson={(id) => openPerson(id)}
-          onShowInTree={(id) =>
-            setRouteState({
-              view: "tree",
-              personId: route.personId,
-              focus: id,
-              chart,
-              gens,
-            })
-          }
+          onShowInTree={(id) => {
+            const person = personById.get(id);
+            const onTree = nearestAncestorOnTree(id) === id;
+            const focusId = onTree ? id : nearestAncestorOnTree(id);
+            if (!onTree && person) {
+              const ancestor = personById.get(focusId);
+              showToast(
+                ancestor
+                  ? `Centered on ${displayName(ancestor)}`
+                  : "Centered on the nearest ancestor on this chart",
+              );
+            }
+            setRouteState(
+              {
+                view: "tree",
+                personId: undefined,
+                drawerTab: undefined,
+                focus: focusId,
+                chart,
+                gens,
+              },
+              true,
+            );
+          }}
+          onCopyLink={() => showToast("Link copied")}
         />
       ) : null}
 
@@ -170,10 +218,17 @@ export function App() {
         open={searchOpen}
         onClose={() => setSearchOpen(false)}
         onSelectPerson={(id) => {
-          openPerson(id);
-          setRouteState((prev) => ({ ...prev, view: "tree", focus: id }));
+          setRouteState({
+            view: "tree",
+            personId: id,
+            drawerTab: "story",
+            focus: id,
+            chart,
+            gens,
+          });
         }}
         onSelectPlace={(id) => setRouteState({ view: "places", placeId: id })}
+        onSelectChapter={(id) => setRouteState({ view: "summary", chapterId: id })}
       />
 
       {toast ? (

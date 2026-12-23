@@ -56,7 +56,6 @@ export interface Person {
   media?: MediaItem[];
   externalIds?: { findagrave?: string; wikitree?: string; familysearch?: string };
   notes?: ResearchNote[];
-  openQuestionIds?: string[];
 }
 
 export interface MediaItem {

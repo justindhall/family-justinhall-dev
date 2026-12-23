@@ -105,6 +105,15 @@ function dateParts(d) {
   return null;
 }
 function yearOf(d) { const p = dateParts(d); return p ? p.year : undefined; }
+function dateHasMonthDay(d) {
+  if (d === undefined) return false;
+  if (isStr(d)) return d.length > 4;
+  if (isObj(d)) return d.month !== undefined || d.day !== undefined;
+  return false;
+}
+function livingIdsIn(ids) {
+  return (ids ?? []).filter((id) => personById.get(id)?.living === true);
+}
 function cmpDates(a, b) {
   const x = dateParts(a), y = dateParts(b);
   if (!x || !y) return 0;
@@ -283,6 +292,9 @@ for (const u of unions) {
     if (k === "start") { refPlace(u[k].placeId, w + ".start"); checkCitations(u[k].citations, w + ".start"); }
     if (k === "end" && u.end.reason !== undefined && !["death","divorce","separation","unknown"].includes(u.end.reason)) err(w, "invalid end.reason");
   }
+  if (livingIdsIn(u.partnerIds).length && dateHasMonthDay(u.start?.date)) {
+    err(w, "union involving a living person must be year only");
+  }
   if (u.order !== undefined && !(Number.isInteger(u.order) && u.order >= 1)) err(w, "order must be a positive integer");
   if (u.children !== undefined) {
     if (!Array.isArray(u.children)) err(w, "children must be an array");
@@ -348,6 +360,10 @@ for (const e of events) {
       const d = e.date;
       if ((isStr(d) && d.length > 4) || (isObj(d) && (d.month !== undefined || d.day !== undefined))) err(w, "birth event for living person " + id + " must be year only");
     }
+  }
+  const livingOnEvent = livingIdsIn(e.personIds);
+  if (livingOnEvent.length && dateHasMonthDay(e.date)) {
+    err(w, "event involving a living person must be year only");
   }
 }
 

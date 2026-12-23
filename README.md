@@ -6,7 +6,7 @@ Public static site for **family.justinhall.dev** — an interactive explorer for
 
 - Vite + React + TypeScript (strict)
 - Hash routing for GitHub Pages
-- Leaflet (CartoDB Positron) for Places
+- Leaflet (OpenStreetMap) for Places
 - Checked-in JSON under `data/`, validated by `scripts/validate-data.mjs`
 
 ## Scripts

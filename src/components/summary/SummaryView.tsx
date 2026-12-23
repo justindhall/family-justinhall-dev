@@ -1,7 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { meta, personById, sortedChapters, sourceById } from "../../data";
+import { meta, people, personById, sortedChapters, sourceById } from "../../data";
 import { parseInlineCitations } from "../../lib/citations";
 import { displayName } from "../../lib/names";
+
+function scrollBehavior(): ScrollBehavior {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+}
 
 export function SummaryView({
   chapterId,
@@ -17,7 +21,7 @@ export function SummaryView({
 
   useEffect(() => {
     if (chapterId && refs.current[chapterId]) {
-      refs.current[chapterId]?.scrollIntoView({ behavior: "smooth", block: "start" });
+      refs.current[chapterId]?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
       setActive(chapterId);
     }
   }, [chapterId]);
@@ -45,20 +49,20 @@ export function SummaryView({
   return (
     <div className="summary-page">
       <div className="gazette-masthead" hidden>
-        <div className="rules-top">
-          <div className="gazette-kicker">Family history · The Hall, Hatfield, Chaney & Sparks families</div>
-          <div className="gazette-title">The Hall Family Gazette</div>
-          <div className="gazette-dateline">
-            <span>family.justinhall.dev</span>
-            <span>Compiled {compiled}</span>
-            <span>For the family</span>
-          </div>
+        <div className="rules-top" />
+        <div className="gazette-kicker">Family history · The Hall, Hatfield, Chaney & Sparks families</div>
+        <div className="gazette-title">The Hall Family Gazette</div>
+        <div className="gazette-dateline">
+          <span>family.justinhall.dev</span>
+          <span>Compiled {compiled}</span>
+          <span>For the family</span>
         </div>
+        <div className="rules-bottom" />
       </div>
 
       <header className="summary-screen-header">
         <p className="kicker">The Hall Family</p>
-        <h1>The Hall Family Tree</h1>
+        <h1>Family Stories</h1>
         <p className="intro">
           A short, sourced account of how the Hall, Hatfield, Chaney, and Sparks families meet in this tree.
         </p>
@@ -74,7 +78,9 @@ export function SummaryView({
             type="button"
             className={active === ch.id ? "is-active" : undefined}
             title={ch.title}
-            onClick={() => refs.current[ch.id]?.scrollIntoView({ behavior: "smooth" })}
+            aria-label={ch.title}
+            aria-current={active === ch.id ? "true" : undefined}
+            onClick={() => refs.current[ch.id]?.scrollIntoView({ behavior: scrollBehavior() })}
           >
             <span />
           </button>
@@ -139,12 +145,13 @@ function ChapterBlock({
   return (
     <section id={`chapter-${id}`} className="summary-chapter" ref={setRef}>
       <p className="chapter-kicker">
-        Chapter {order} · {title}
+        Chapter {order} of {sortedChapters.length}
       </p>
       <h2>{title}</h2>
       <div className="chapter-body">
         {renderParagraphs(segments, nameIndex, onSelectPerson, id)}
       </div>
+      {id === "overview" ? <DisagreeBlock onSelectPerson={onSelectPerson} /> : null}
       {citeMap.length > 0 ? (
         <ol className="chapter-footnotes">
           {citeMap.map((sid, i) => {
@@ -259,7 +266,7 @@ function linkify(
             href={`#${fnId}`}
             onClick={(e) => {
               e.preventDefault();
-              document.getElementById(fnId)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+              document.getElementById(fnId)?.scrollIntoView({ behavior: scrollBehavior(), block: "nearest" });
             }}
           >
             {n}
@@ -278,6 +285,29 @@ function linkify(
     }
   }
   return parts;
+}
+
+function DisagreeBlock({ onSelectPerson }: { onSelectPerson: (id: string) => void }) {
+  const disputed = people.filter((p) => p.disputed);
+  if (!disputed.length) return null;
+  return (
+    <aside className="disagree-block">
+      <h3>Where records disagree</h3>
+      <ul>
+        {disputed.map((person) => (
+          <li key={person.id}>
+            <button type="button" className="person-link" onClick={() => onSelectPerson(person.id)}>
+              {displayName(person)}
+            </button>
+            <span>
+              {((person.notes ?? [])[0]?.text ?? "Sources give different accounts.").replace(/\s+/g, " ").slice(0, 140)}
+              {((person.notes ?? [])[0]?.text ?? "").length > 140 ? "…" : ""}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  );
 }
 
 function PrinterIcon() {

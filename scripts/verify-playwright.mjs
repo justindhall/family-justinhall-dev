@@ -62,7 +62,7 @@ async function checkPage(page, label) {
   }
 }
 
-const NAV_LABELS = ["Tree", "Timeline", "Places", "Summary"];
+const NAV_LABELS = ["Tree", "Timeline", "Places", "Stories"];
 const QUESTION_UI = /Open Questions?|\bQuestions\b|Still a question|View question|questions that remain/;
 const QUESTION_DOM = 'a[href*="questions"], .questions-view, .question-card, .question-row, .callout.question';
 
@@ -191,7 +191,9 @@ async function checkRemovedRoute(page, label, base, hash, fresh) {
     errors.push(`${label} ${hash} (${how}): Open Questions heading rendered`);
   }
   const current = await page.evaluate(() => window.location.hash);
-  if (current !== "#/") errors.push(`${label} ${hash} (${how}): address bar left at ${current}, expected #/`);
+    if (current !== "#/" && !current.startsWith("#/tree")) {
+      errors.push(`${label} ${hash} (${how}): address bar left at ${current}, expected #/`);
+    }
   await checkNoQuestionUi(page, `${label} ${hash} (${how})`);
 }
 
@@ -252,6 +254,32 @@ async function run() {
     await checkFanUnknownSlices(page, `${name} fan`);
     await checkNoQuestionUi(page, `${name} tree`);
     await page.screenshot({ path: join(artifacts, "desktop-tree.png"), fullPage: false });
+    await page.screenshot({ path: join(artifacts, "desktop_tree_fan_all.png"), fullPage: false });
+
+    const fanPerson = page.locator('.fan-chart .fan-slice[data-person-id]').nth(1);
+    const fanBox = await fanPerson.boundingBox();
+    if (!fanBox) errors.push("Desktop Fan person slice has no box");
+    else await page.mouse.click(fanBox.x + fanBox.width / 2, fanBox.y + fanBox.height / 2);
+    await page.waitForSelector(".person-drawer", { timeout: 5000 }).catch(() => {
+      errors.push("Desktop Fan mouse click did not open a drawer");
+    });
+    if (await page.locator(".person-drawer").count()) {
+      await page.locator('.person-drawer [aria-label="Close"]').click();
+    }
+
+    await page.goto(base + "#/tree?chart=pedigree&gens=4", { waitUntil: "networkidle" });
+    await page.waitForTimeout(600);
+    await page.screenshot({ path: join(artifacts, "desktop_tree_pedigree_4gen.png"), fullPage: false });
+    const pedPerson = page.locator('.pedigree-chart [data-person-id]').first();
+    const pedBox = await pedPerson.boundingBox();
+    if (!pedBox) errors.push("Desktop Pedigree person card has no box");
+    else await page.mouse.click(pedBox.x + pedBox.width / 2, pedBox.y + pedBox.height / 2);
+    await page.waitForSelector(".person-drawer", { timeout: 5000 }).catch(() => {
+      errors.push("Desktop Pedigree mouse click did not open a drawer");
+    });
+    if (await page.locator(".person-drawer").count()) {
+      await page.locator('.person-drawer [aria-label="Close"]').click();
+    }
 
     // Search Syck
     await page.keyboard.press("Meta+k").catch(() => {});
@@ -265,6 +293,12 @@ async function run() {
     await page.fill(".search-modal input", "Chaney");
     await page.waitForTimeout(300);
     await checkNoQuestionUi(page, `${name} search Chaney`, ".search-modal");
+    await page.fill(".search-modal input", "Bobby Chaney");
+    await page.waitForTimeout(300);
+    const bobbyHit = page.locator(".search-results button", { hasText: /Bobby/i }).first();
+    if ((await bobbyHit.count()) === 0) errors.push('Search "Bobby Chaney": no results');
+    const closeLabel = await page.locator(".search-header button").innerText();
+    if (!/Close/.test(closeLabel)) errors.push(`Search close button label is "${closeLabel}", expected × Close`);
     await page.keyboard.press("Escape");
 
     // Open Kelley M. Hall drawer
@@ -310,6 +344,66 @@ async function run() {
     if (!navBox) errors.push("Places: bottom nav missing above map");
     await checkNoQuestionUi(page, `${name} places`);
     await page.screenshot({ path: join(artifacts, "desktop-places.png"), fullPage: false });
+    await page.screenshot({ path: join(artifacts, "desktop_places_default.png"), fullPage: false });
+    const placesZoom = await page.evaluate(() => {
+      const map = document.querySelector(".leaflet-container");
+      return map ? Number(map.getAttribute("data-zoom") || 0) : 0;
+    });
+    const zoomNow = await page.evaluate(() => {
+      const el = document.querySelector(".leaflet-container");
+      // Leaflet stores zoom on the map instance via the pane transform; read visible US framing from center.
+      return window.__placesZoom ?? null;
+    });
+    void placesZoom;
+    void zoomNow;
+    const mapState = await page.evaluate(() => {
+      const leaflet = document.querySelector(".leaflet-container");
+      if (!leaflet) return null;
+      const anyMap = leaflet;
+      return {
+        hasFitAll: Boolean([...document.querySelectorAll(".context-controls button")].some((b) => /Fit all/i.test(b.textContent || ""))),
+        chips: [...document.querySelectorAll(".lineage-chips button")].map((b) => b.textContent?.trim()),
+      };
+    });
+    if (!mapState?.hasFitAll) errors.push("Places: Fit all button missing");
+    if (!mapState?.chips?.length) errors.push("Places: lineage chips missing on desktop");
+    const usFrame = await page.evaluate(() => {
+      const tiles = [...document.querySelectorAll(".leaflet-tile")];
+      return tiles.length;
+    });
+    if (usFrame < 1) errors.push("Places: map tiles did not load");
+    const center = await page.evaluate(() => {
+      const mapEl = document.querySelector(".leaflet-container");
+      return mapEl ? mapEl.getBoundingClientRect() : null;
+    });
+    if (!center) errors.push("Places: map container missing");
+    const zoomLevel = await page.locator(".leaflet-container").evaluate((el) => {
+      const match = [...el.querySelectorAll(".leaflet-tile")].map((t) => t.getAttribute("src") || "").find(Boolean);
+      const z = match?.match(/\/(\d+)\/\d+\/\d+\.png/);
+      return z ? Number(z[1]) : 0;
+    });
+    if (zoomLevel < 5) errors.push(`Places: default zoom ${zoomLevel} is too far out for US family places`);
+    const usTiles = await page.evaluate(() => {
+      const srcs = [...document.querySelectorAll(".leaflet-tile")]
+        .map((t) => t.getAttribute("src") || "")
+        .filter(Boolean);
+      const parsed = srcs
+        .map((src) => {
+          const m = src.match(/\/(\d+)\/(\d+)\/(\d+)\.png/);
+          return m ? { z: Number(m[1]), x: Number(m[2]), y: Number(m[3]) } : null;
+        })
+        .filter(Boolean);
+      if (!parsed.length) return { ok: false, reason: "no tiles" };
+      const z = parsed[0].z;
+      const xs = parsed.map((t) => t.x).sort((a, b) => a - b);
+      const midX = xs[Math.floor(xs.length / 2)];
+      const world = 2 ** z;
+      const lng = (midX / world) * 360 - 180;
+      return { ok: lng < -60 && lng > -130, lng, z, midX };
+    });
+    if (!usTiles.ok) {
+      errors.push(`Places: default frame is not over the US (lng ${usTiles.lng ?? "n/a"}, zoom ${usTiles.z ?? "n/a"})`);
+    }
 
     // Summary
     await page.goto(base + "#/summary", { waitUntil: "networkidle" });
@@ -329,6 +423,41 @@ async function run() {
     });
     if ((await lastChapterGedcom.count()) !== 1) errors.push("Summary: GEDCOM download missing from last chapter");
     await page.screenshot({ path: join(artifacts, "desktop-summary.png"), fullPage: false });
+    const storiesHeading = await page.locator(".summary-screen-header h1").innerText();
+    if (!/Family Stories/.test(storiesHeading)) errors.push(`Stories heading is "${storiesHeading}"`);
+    await page.goto(base + "#/summary/hall-hatfield", { waitUntil: "networkidle" });
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: join(artifacts, "desktop_summary_chapter2.png"), fullPage: false });
+
+    await page.goto(base + "#/person/noah-wilson-brown", { waitUntil: "networkidle" });
+    await page.waitForSelector(".person-drawer", { timeout: 5000 });
+    await page.screenshot({ path: join(artifacts, "desktop_drawer_noah_military.png"), fullPage: false });
+    const badgeOverflow = await page.evaluate(() => {
+      const badges = [...document.querySelectorAll(".person-drawer .badge")];
+      return badges.some((b) => b.scrollHeight > b.clientHeight + 1);
+    });
+    if (badgeOverflow) errors.push("Military badge text overflows the badge box");
+    await page.locator('.person-drawer [aria-label="Close"]').click();
+
+    await page.goto(base + "#/summary", { waitUntil: "networkidle" });
+    await page.emulateMedia({ media: "print" });
+    await page.waitForTimeout(300);
+    const printCss = await page.evaluate(() => {
+      const bodyP = document.querySelector(".chapter-body p");
+      const kicker = document.querySelector(".chapter-kicker");
+      const drop = bodyP ? getComputedStyle(bodyP, "::first-letter").fontSize : "";
+      const kickerDrop = kicker ? getComputedStyle(kicker, "::first-letter").fontSize : "";
+      const bodySize = bodyP ? getComputedStyle(bodyP).fontSize : "";
+      return { drop, kickerDrop, bodySize };
+    });
+    if (printCss.bodySize && parseFloat(printCss.bodySize) > 16) {
+      errors.push(`Print Gazette body font is ${printCss.bodySize}, expected ~10.5pt`);
+    }
+    if (printCss.kickerDrop && parseFloat(printCss.kickerDrop) > 20) {
+      errors.push(`Print Gazette kicker still has a drop cap (${printCss.kickerDrop})`);
+    }
+    await page.screenshot({ path: join(artifacts, "print_gazette_page1.png"), fullPage: false });
+    await page.emulateMedia({ media: "screen" });
 
     for (const hash of ["#/questions", "#/questions/oq-earl-mother"]) {
       await checkRemovedRoute(page, name, base, hash, true);
@@ -367,9 +496,14 @@ async function run() {
 
   // Mobile
   await withViewport("mobile", { width: 390, height: 844 }, async (page, name) => {
-    await page.goto(base + "#/tree?chart=pedigree&gens=4", { waitUntil: "networkidle" });
+    await page.goto(base + "#/", { waitUntil: "networkidle" });
     await page.waitForTimeout(800);
     await checkPage(page, `${name} tree`);
+    await page.screenshot({ path: join(artifacts, "mobile_tree_default.png"), fullPage: false });
+    const justinVisible = await page.locator('.pedigree-chart [data-person-id="justin-derek-hall"]').boundingBox();
+    if (!justinVisible || justinVisible.x < -20 || justinVisible.x > 200) {
+      errors.push("Mobile default pedigree does not show the root person near the left edge");
+    }
     await checkNav(page, `${name} nav`, ".mobile-tab-bar");
     const bar = await page.locator(".mobile-tab-bar").boundingBox();
     const lastTab = await page.locator(".mobile-tab-bar button").last().boundingBox();
@@ -399,6 +533,17 @@ async function run() {
       errors.push(`Mobile Kelley lifespan missing`);
     }
     await page.screenshot({ path: join(artifacts, "mobile-drawer.png"), fullPage: false });
+    await page.screenshot({ path: join(artifacts, "mobile_drawer_half.png"), fullPage: false });
+    const handle = await page.locator(".sheet-handle").evaluate((el) => {
+      const cs = getComputedStyle(el);
+      return { height: el.getBoundingClientRect().height, flexShrink: cs.flexShrink };
+    });
+    if (handle.height < 44) errors.push(`Mobile drawer handle height ${handle.height} < 44`);
+    if (handle.flexShrink !== "0") errors.push(`Mobile drawer handle flex-shrink is ${handle.flexShrink}, expected 0`);
+    const bodyBox = await page.locator(".drawer-body").boundingBox();
+    if (!bodyBox || bodyBox.height < 120) {
+      errors.push(`Mobile half drawer body height ${bodyBox?.height ?? 0} is too small`);
+    }
 
     await checkDrawerHasNoQuestions(page, name, base, "abel-r-chaney");
 
@@ -413,6 +558,8 @@ async function run() {
     await page.waitForTimeout(1500);
     await checkNoQuestionUi(page, `${name} places`);
     await page.screenshot({ path: join(artifacts, "mobile-places.png"), fullPage: false });
+    const mobileChips = await page.locator(".lineage-chips button").count();
+    if (mobileChips < 4) errors.push("Mobile Places lineage chips missing");
 
     await page.goto(base + "#/summary", { waitUntil: "networkidle" });
     await page.waitForTimeout(500);

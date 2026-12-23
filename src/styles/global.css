@@ -5,7 +5,6 @@
 @import "@fontsource/inter/500.css";
 @import "@fontsource/inter/600.css";
 @import "./tokens.css";
-@import "./print.css";
 
 *,
 *::before,
@@ -123,12 +122,26 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  height: 22px;
-  padding: 0 8px;
+  min-height: 22px;
+  height: auto;
+  padding: 3px 8px;
   border-radius: var(--r-xs);
   font-size: 12px;
   font-weight: 500;
   line-height: 16px;
+}
+
+sup {
+  line-height: 0;
+  font-size: 0.7em;
+}
+
+sup + sup::before {
+  content: ",";
+  margin-right: 1px;
+  font-weight: 400;
+  text-decoration: none;
+  display: inline-block;
 }
 
 .badge.verified {

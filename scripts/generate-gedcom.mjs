@@ -145,12 +145,10 @@ for (const u of unions) {
   if (u.start?.date || u.start?.placeId) {
     push("1 MARR");
     const livingPartners = partners.some((p) => p.living);
-    // Marriage dates can show full date even if partners living (public event) — but keep year-only if either living? Spec: living people carry birth year only. Marriage can be full.
-    const gd = formatGedcomDate(u.start?.date, false);
+    const gd = formatGedcomDate(u.start?.date, livingPartners);
     if (gd) push(`2 DATE ${gd}`);
     const pl = u.start?.placeId ? placeLabel(u.start.placeId) : undefined;
     if (pl) push(`2 PLAC ${escapeGed(pl)}`);
-    void livingPartners;
   }
 }
 

@@ -54,9 +54,8 @@ export function useHashRoute() {
 
   const closeDrawer = useCallback(() => {
     setRoute((prev) => {
-      const next = { ...prev, personId: undefined, drawerTab: undefined };
+      const next = { ...prev, personId: undefined, drawerTab: undefined, focus: undefined };
       const hash = buildHash(next);
-      // Replace the person entry so Back does not reopen the drawer.
       window.history.replaceState(
         null,
         "",

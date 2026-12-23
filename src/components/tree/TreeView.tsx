@@ -4,13 +4,17 @@ import { buildAncestorTree, maxAncestorGeneration } from "../../lib/relationship
 import { useIsMobile } from "../../hooks/useMediaQuery";
 import type { ChartKind, GenLimit } from "../../types";
 import { FanChart } from "./FanChart";
-import { PedigreeChart } from "./PedigreeChart";
+import { PEDIGREE_COL_W, PedigreeChart } from "./PedigreeChart";
+import { outerRadiusForGen } from "./treeGeometry";
+
+const DRAG_THRESHOLD = 4;
 
 export function TreeView({
   chart,
   gens,
   focus,
   highlightId,
+  drawerOpen,
   onChartChange,
   onGensChange,
   onSelectPerson,
@@ -19,45 +23,87 @@ export function TreeView({
   gens: GenLimit;
   focus?: string;
   highlightId?: string;
+  drawerOpen?: boolean;
   onChartChange: (c: ChartKind) => void;
   onGensChange: (g: GenLimit) => void;
   onSelectPerson: (id: string) => void;
 }) {
   const mobile = useIsMobile();
-  const effectiveChart: ChartKind = mobile && chart === "fan" ? chart : chart;
-  // Spec: clean Pedigree on mobile as default preference when narrow — keep user toggle
   const nodes = useMemo(() => buildAncestorTree(), []);
   const deep = maxAncestorGeneration(nodes);
   const maxGen = gens === "all" ? deep : Math.min(gens, deep);
+  const treeIds = useMemo(() => new Set(nodes.map((n) => n.person.id)), [nodes]);
+  const safeHighlight = highlightId && treeIds.has(highlightId) ? highlightId : undefined;
+  const safeFocus = focus && treeIds.has(focus) ? focus : undefined;
 
-  // Desktop fan defaults larger/higher so the chart fills the viewport generously.
-  const defaultZoom = mobile ? 0.9 : effectiveChart === "fan" ? 1.22 : 1;
-  const defaultPan = mobile ? { x: 0, y: 0 } : effectiveChart === "fan" ? { x: 0, y: -36 } : { x: 0, y: 0 };
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [stageWidth, setStageWidth] = useState(0);
+  const fanWidth = outerRadiusForGen(maxGen) * 2 + 48;
+  const fittedFanZoom = stageWidth ? Math.min(mobile ? 1 : 1.22, Math.max(0.35, (stageWidth - 32) / fanWidth)) : mobile ? 0.9 : 1.22;
+  const pedigreeCols = Math.min(maxGen + 1, mobile ? 3 : maxGen + 1);
+  const pedigreeWidth = pedigreeCols * PEDIGREE_COL_W + 40;
+  const fittedPedigreeZoom = stageWidth
+    ? Math.min(mobile ? 0.85 : 1, Math.max(0.42, (stageWidth - 24) / pedigreeWidth))
+    : mobile
+      ? 0.62
+      : 1;
+  const defaultZoom = chart === "fan" ? fittedFanZoom : fittedPedigreeZoom;
+  const defaultPan =
+    chart === "fan"
+      ? mobile
+        ? { x: 0, y: 0 }
+        : { x: 0, y: -36 }
+      : mobile
+        ? { x: 16, y: 0 }
+        : { x: 24, y: 0 };
+
   const [zoom, setZoom] = useState(defaultZoom);
   const [pan, setPan] = useState(defaultPan);
-  const drag = useRef<{ x: number; y: number; px: number; py: number } | null>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
+  const [dragging, setDragging] = useState(false);
+  const drag = useRef<{
+    x: number;
+    y: number;
+    px: number;
+    py: number;
+    pointerId: number;
+    captured: boolean;
+  } | null>(null);
   const zoomRef = useRef(zoom);
   const pinchRef = useRef<{ dist: number; zoom: number } | null>(null);
   zoomRef.current = zoom;
 
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const update = () => setStageWidth(el.clientWidth);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   const recenter = useCallback(() => {
-    setPan(mobile ? { x: 0, y: 0 } : effectiveChart === "fan" ? { x: 0, y: -36 } : { x: 0, y: 0 });
-    setZoom(mobile ? 0.9 : effectiveChart === "fan" ? 1.22 : 1);
-  }, [mobile, effectiveChart]);
+    setPan(defaultPan);
+    setZoom(defaultZoom);
+  }, [defaultPan, defaultZoom]);
 
   useEffect(() => {
-    // Initial framing: gens 0-6 desktop, 0-4 mobile implied by default gens in App
     recenter();
-  }, [chart, recenter]);
+  }, [chart, gens, recenter]);
 
   useEffect(() => {
-    if (focus) {
-      setZoom((z) => Math.max(z, 1.1));
-    }
-  }, [focus]);
+    if (!safeFocus) return;
+    const stage = stageRef.current;
+    const target = stage?.querySelector<SVGElement>(`[data-person-id="${safeFocus}"]`);
+    if (!stage || !target) return;
+    const stageBox = stage.getBoundingClientRect();
+    const box = target.getBoundingClientRect();
+    const dx = stageBox.left + stageBox.width / 2 - (box.left + box.width / 2);
+    const dy = stageBox.top + stageBox.height / 2 - (box.top + box.height / 2);
+    setPan((prev) => ({ x: prev.x + dx, y: prev.y + dy }));
+    setZoom((z) => Math.max(z, 1.1));
+  }, [safeFocus, chart, gens]);
 
-  // Pinch-zoom on touch devices (tree-stage uses touch-action: none).
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return;
@@ -93,18 +139,33 @@ export function TreeView({
   const onPointerDown = (e: React.PointerEvent) => {
     if (pinchRef.current) return;
     if ((e.target as HTMLElement).closest("button, select, a")) return;
-    drag.current = { x: e.clientX, y: e.clientY, px: pan.x, py: pan.y };
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    drag.current = {
+      x: e.clientX,
+      y: e.clientY,
+      px: pan.x,
+      py: pan.y,
+      pointerId: e.pointerId,
+      captured: false,
+    };
   };
   const onPointerMove = (e: React.PointerEvent) => {
     if (!drag.current || pinchRef.current) return;
+    const dx = e.clientX - drag.current.x;
+    const dy = e.clientY - drag.current.y;
+    if (!drag.current.captured) {
+      if (Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
+      drag.current.captured = true;
+      setDragging(true);
+      (e.currentTarget as HTMLElement).setPointerCapture(drag.current.pointerId);
+    }
     setPan({
-      x: drag.current.px + (e.clientX - drag.current.x),
-      y: drag.current.py + (e.clientY - drag.current.y),
+      x: drag.current.px + dx,
+      y: drag.current.py + dy,
     });
   };
   const onPointerUp = () => {
     drag.current = null;
+    setDragging(false);
   };
 
   const onWheel = (e: React.WheelEvent) => {
@@ -113,24 +174,26 @@ export function TreeView({
   };
 
   const zoomPct = Math.round(zoom * 100);
+  const activeHighlight = drawerOpen ? safeHighlight ?? safeFocus : safeFocus;
 
   return (
     <div className="tree-view">
+      <h1 className="sr-only">Family tree</h1>
       <div
-        className="tree-stage"
+        className={`tree-stage ${chart === "pedigree" ? "is-pedigree" : "is-fan"} ${dragging ? "is-dragging" : ""}`}
         ref={stageRef}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
         onWheel={onWheel}
       >
-        {effectiveChart === "pedigree" ? (
+        {chart === "pedigree" ? (
           <PedigreeChart
             maxGen={maxGen}
             zoom={zoom}
             pan={pan}
-            highlightId={highlightId ?? focus}
-            onHover={() => undefined}
+            highlightId={activeHighlight}
             onSelect={onSelectPerson}
           />
         ) : (
@@ -138,8 +201,7 @@ export function TreeView({
             maxGen={maxGen}
             zoom={zoom}
             pan={pan}
-            highlightId={highlightId ?? focus}
-            onHover={() => undefined}
+            highlightId={activeHighlight}
             onSelect={onSelectPerson}
           />
         )}
@@ -154,25 +216,19 @@ export function TreeView({
             </span>
           ))}
           <span>
-            <span className="swatch" style={{ background: "#E3EBDD" }} />
+            <span className="legend-glyph is-verified" aria-hidden />
             Verified
           </span>
           <span>
-            <span
-              className="swatch"
-              style={{ background: "#F3E8D2", borderStyle: "dashed" }}
-            />
+            <span className="legend-glyph is-probable" aria-hidden />
             Probable
           </span>
           <span>
-            <span className="swatch" style={{ background: "#F1DDD6" }} />
+            <span className="legend-glyph is-disputed" aria-hidden />
             Disputed
           </span>
           <span>
-            <span
-              className="swatch"
-              style={{ background: "transparent", borderStyle: "dashed" }}
-            />
+            <span className="legend-glyph is-unknown" aria-hidden />
             Unknown
           </span>
         </div>
@@ -190,13 +246,13 @@ export function TreeView({
           >
             <option value="4">4 generations</option>
             <option value="6">6 generations</option>
-            <option value="all">All generations</option>
+            <option value="all">All ({deep}) generations</option>
           </select>
         </div>
         <div className="control-pill">
           <select
             aria-label="Chart type"
-            value={effectiveChart}
+            value={chart}
             onChange={(e) => onChartChange(e.target.value as ChartKind)}
           >
             <option value="fan">Fan chart</option>
@@ -213,8 +269,8 @@ export function TreeView({
           </button>
         </div>
         <div className="control-pill">
-          <button type="button" aria-label="Re-center" onClick={recenter}>
-            ◎
+          <button type="button" aria-label="Fit" onClick={recenter}>
+            Fit
           </button>
         </div>
       </div>
