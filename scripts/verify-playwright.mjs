@@ -236,6 +236,14 @@ async function checkFanPersonLabels(page, label) {
   if (report.overlaps.length) {
     errors.push(`${label}: ${report.overlaps.length} overlapping person label pair(s) (${report.overlaps.slice(0, 4).join("; ")})`);
   }
+  const clippedTransforms = await page.evaluate(() =>
+    [...document.querySelectorAll(".fan-chart text")].filter(
+      (text) => text.hasAttribute("transform") && (text.hasAttribute("clip-path") || text.hasAttribute("clipPath")),
+    ).length,
+  );
+  if (clippedTransforms) {
+    errors.push(`${label}: ${clippedTransforms} rotated fan label(s) still clip against their own transform`);
+  }
 }
 
 async function focusOffset(page, personId) {

@@ -344,15 +344,16 @@ export function FanChart({
                 {isPerson && slice.disputed ? (
                   <path d={notchPoints(cx, cy, slice.innerR, slice.startAngle, slice.endAngle)} fill="#7A3326" />
                 ) : null}
-                <SliceLabel
-                  slice={slice}
-                  cx={cx}
-                  cy={cy}
-                  tier={zoomTier}
-                  color={labelColor}
-                  showUnknown={unknownKeys.has(key)}
-                  clipId={`fan-label-clip-${slice.generation}-${slice.slot}`}
-                />
+                <g clipPath={`url(#fan-label-clip-${slice.generation}-${slice.slot})`}>
+                  <SliceLabel
+                    slice={slice}
+                    cx={cx}
+                    cy={cy}
+                    tier={zoomTier}
+                    color={labelColor}
+                    showUnknown={unknownKeys.has(key)}
+                  />
+                </g>
                 <path
                   d={donutPath(cx, cy, slice.innerR, slice.outerR, slice.startAngle, slice.endAngle)}
                   fill="transparent"
@@ -397,7 +398,6 @@ function SliceLabel({
   tier,
   color,
   showUnknown,
-  clipId,
 }: {
   slice: FanSlice;
   cx: number;
@@ -405,7 +405,6 @@ function SliceLabel({
   tier: "overview" | "mid" | "close";
   color: string;
   showUnknown: boolean;
-  clipId: string;
 }) {
   const mid = midAngle(slice.startAngle, slice.endAngle);
   const r = (slice.innerR + slice.outerR) / 2;
@@ -428,8 +427,6 @@ function SliceLabel({
     const radialDeg = (mid * 180) / Math.PI;
     rotate = radialDeg > 90 && radialDeg < 270 ? radialDeg + 180 : radialDeg;
   }
-  const clip = `url(#${clipId})`;
-
   if (slice.kind === "unknown") {
     if (!showUnknown) return null;
     const chosen = unknownLabelRotate(slice, tier, cx, cy);
@@ -445,7 +442,6 @@ function SliceLabel({
         fontSize={10}
         fontFamily="var(--font-serif)"
         transform={rotate ? `rotate(${rotate} ${p.x} ${p.y})` : undefined}
-        clipPath={clip}
         style={{ pointerEvents: "none" }}
       >
         Unknown
@@ -466,7 +462,6 @@ function SliceLabel({
         fontSize={15}
         fontFamily="var(--font-serif)"
         fontWeight={500}
-        clipPath={clip}
         style={{ pointerEvents: "none" }}
       >
         {shortName(slice.person)}
@@ -498,7 +493,6 @@ function SliceLabel({
       fontSize={fontSize}
       fontFamily="var(--font-serif)"
       transform={rotate ? `rotate(${rotate} ${p.x} ${p.y})` : undefined}
-      clipPath={clip}
       style={{ pointerEvents: "none" }}
     >
       {lines.map((ln, i) => (
