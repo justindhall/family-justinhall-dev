@@ -83,7 +83,7 @@ export function App() {
         gens: prev.view === "tree" || prev.gens ? (prev.gens ?? gens) : prev.gens,
       }));
     },
-    [setRouteState],
+    [setRouteState, chart, gens],
   );
 
   const changeView = useCallback(
@@ -208,7 +208,7 @@ export function App() {
               true,
             );
           }}
-          onCopyLink={() => showToast("Link copied")}
+          onCopyLink={(ok = true) => showToast(ok ? "Link copied" : "Couldn't copy the link")}
         />
       ) : null}
 
@@ -227,8 +227,18 @@ export function App() {
             gens,
           });
         }}
-        onSelectPlace={(id) => setRouteState({ view: "places", placeId: id })}
-        onSelectChapter={(id) => setRouteState({ view: "summary", chapterId: id })}
+        onSelectPlace={(id) =>
+          setRouteState({ view: "places", placeId: id, personId: undefined, drawerTab: undefined })
+        }
+        onSelectChapter={(id) =>
+          setRouteState({
+            view: "summary",
+            chapterId: id,
+            personId: undefined,
+            drawerTab: undefined,
+            placeId: undefined,
+          })
+        }
       />
 
       {toast ? (

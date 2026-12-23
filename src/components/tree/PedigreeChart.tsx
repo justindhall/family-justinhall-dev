@@ -72,10 +72,11 @@ export function PedigreeChart({
   }
 
   return (
-    <div
-      className="pedigree-chart"
-      style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})` }}
-    >
+    <div className="pedigree-chart-wrap">
+      <div
+        className="pedigree-chart"
+        style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})` }}
+      >
       <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-label="Pedigree chart">
         {filtered.map((n) => {
           if (n.generation === 0) return null;
@@ -171,6 +172,7 @@ export function PedigreeChart({
           });
         })}
       </svg>
+      </div>
       {tip ? (
         <div className="fan-tooltip" style={{ left: tip.x, top: tip.y }}>
           <strong>{displayName(tip.person)}</strong>

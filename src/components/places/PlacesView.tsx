@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   MapContainer,
   TileLayer,
@@ -100,16 +100,22 @@ function arrowIcon(color: string, bearing: number) {
 function FitBounds({
   places: pls,
   fitAll,
+  enabled,
 }: {
   places: Place[];
   fitAll: boolean;
+  enabled: boolean;
 }) {
   const map = useMap();
+  const fitted = useRef("");
   useEffect(() => {
-    if (!pls.length) return;
+    if (!enabled || !pls.length) return;
+    const key = `${fitAll ? "all" : "us"}:${pls.map((p) => p.id).join(",")}`;
+    if (fitted.current === key) return;
+    fitted.current = key;
     const b = L.latLngBounds(pls.map((p) => [p.lat, p.lng] as [number, number]));
     map.fitBounds(b.pad(0.2), { maxZoom: fitAll ? 4 : 6 });
-  }, [map, pls, fitAll]);
+  }, [map, pls, fitAll, enabled]);
   return null;
 }
 
@@ -119,7 +125,7 @@ function FlyToPlace({ place, mobile }: { place?: Place; mobile: boolean }) {
     if (!place) return;
     const zoom = Math.max(map.getZoom(), 8);
     const point = map.project([place.lat, place.lng], zoom);
-    if (!mobile) point.x -= 180;
+    if (!mobile) point.x += 180;
     else point.y += 80;
     map.flyTo(map.unproject(point, zoom), zoom, { duration: 0.4 });
   }, [map, place, mobile]);
@@ -299,7 +305,7 @@ export function PlacesView({
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
             url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
-          {!selected ? <FitBounds places={fitPlaces} fitAll={fitAll} /> : null}
+          <FitBounds places={fitPlaces} fitAll={fitAll} enabled={!selected} />
           <FlyToPlace place={selected} mobile={mobile} />
           <MapBridge onReady={onMapReady} onZoom={onZoom} />
           <Pane name="arcs" style={{ zIndex: 350 }}>

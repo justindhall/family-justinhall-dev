@@ -48,17 +48,12 @@ export function TreeView({
       ? 0.62
       : 1;
   const defaultZoom = chart === "fan" ? fittedFanZoom : fittedPedigreeZoom;
-  const defaultPan =
-    chart === "fan"
-      ? mobile
-        ? { x: 0, y: 0 }
-        : { x: 0, y: -36 }
-      : mobile
-        ? { x: 16, y: 0 }
-        : { x: 24, y: 0 };
+  const defaultPanX = chart === "fan" ? 0 : mobile ? 16 : 24;
+  const defaultPanY = chart === "fan" ? (mobile ? 0 : -36) : 0;
 
   const [zoom, setZoom] = useState(defaultZoom);
-  const [pan, setPan] = useState(defaultPan);
+  const [pan, setPan] = useState({ x: defaultPanX, y: defaultPanY });
+  const [fitToken, setFitToken] = useState(0);
   const [dragging, setDragging] = useState(false);
   const drag = useRef<{
     x: number;
@@ -83,9 +78,10 @@ export function TreeView({
   }, []);
 
   const recenter = useCallback(() => {
-    setPan(defaultPan);
+    setPan({ x: defaultPanX, y: defaultPanY });
     setZoom(defaultZoom);
-  }, [defaultPan, defaultZoom]);
+    setFitToken((n) => n + 1);
+  }, [defaultPanX, defaultPanY, defaultZoom]);
 
   useEffect(() => {
     recenter();
@@ -102,7 +98,7 @@ export function TreeView({
     const dy = stageBox.top + stageBox.height / 2 - (box.top + box.height / 2);
     setPan((prev) => ({ x: prev.x + dx, y: prev.y + dy }));
     setZoom((z) => Math.max(z, 1.1));
-  }, [safeFocus, chart, gens]);
+  }, [safeFocus, chart, gens, fitToken]);
 
   useEffect(() => {
     const el = stageRef.current;

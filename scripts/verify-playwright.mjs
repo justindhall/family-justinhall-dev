@@ -255,6 +255,21 @@ async function run() {
     await checkNoQuestionUi(page, `${name} tree`);
     await page.screenshot({ path: join(artifacts, "desktop-tree.png"), fullPage: false });
     await page.screenshot({ path: join(artifacts, "desktop_tree_fan_all.png"), fullPage: false });
+    const panBefore = await page.locator(".fan-chart").evaluate((el) => el.style.transform);
+    await page.mouse.move(720, 460);
+    await page.mouse.down();
+    await page.mouse.move(790, 520, { steps: 8 });
+    await page.mouse.up();
+    await page.waitForTimeout(150);
+    const panAfter = await page.locator(".fan-chart").evaluate((el) => el.style.transform);
+    if (panBefore === panAfter) errors.push("Desktop Fan drag did not pan the chart");
+    const zoomBefore = await page.locator(".zoom-pct").innerText();
+    await page.locator('.context-controls button[aria-label="Zoom in"]').click();
+    await page.waitForTimeout(150);
+    const zoomAfter = await page.locator(".zoom-pct").innerText();
+    if (zoomBefore === zoomAfter) errors.push("Desktop Fan zoom in did not change the zoom");
+    await page.locator('.context-controls button[aria-label="Fit"]').click();
+    await page.waitForTimeout(150);
 
     const fanPerson = page.locator('.fan-chart .fan-slice[data-person-id]').nth(1);
     const fanBox = await fanPerson.boundingBox();

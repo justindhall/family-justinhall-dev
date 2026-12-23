@@ -34,7 +34,7 @@ export function PersonDrawer({
   onClose: () => void;
   onSelectPerson: (id: string) => void;
   onShowInTree: (id: string) => void;
-  onCopyLink: () => void;
+  onCopyLink: (ok?: boolean) => void;
 }) {
   const mobile = useIsMobile();
   const person = personById.get(personId);
@@ -43,6 +43,7 @@ export function PersonDrawer({
   const bodyRef = useRef<HTMLDivElement>(null);
   const restoreRef = useRef<HTMLElement | null>(null);
   const swipe = useRef<{ y: number } | null>(null);
+  const swiped = useRef(false);
 
   useEffect(() => {
     setSnap("half");
@@ -98,7 +99,7 @@ export function PersonDrawer({
       await navigator.clipboard.writeText(url);
       onCopyLink();
     } catch {
-      onCopyLink();
+      onCopyLink(false);
     }
   }
 
@@ -117,8 +118,15 @@ export function PersonDrawer({
             type="button"
             className="sheet-handle"
             aria-label="Drag sheet"
-            onClick={() => setSnap((s) => (s === "half" ? "full" : "half"))}
+            onClick={() => {
+              if (swiped.current) {
+                swiped.current = false;
+                return;
+              }
+              setSnap((s) => (s === "half" ? "full" : "half"));
+            }}
             onPointerDown={(e) => {
+              swiped.current = false;
               swipe.current = { y: e.clientY };
               (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
             }}
@@ -126,8 +134,13 @@ export function PersonDrawer({
               if (!swipe.current) return;
               const dy = e.clientY - swipe.current.y;
               swipe.current = null;
-              if (dy < -24) setSnap("full");
-              else if (dy > 24) setSnap("half");
+              if (dy < -24) {
+                swiped.current = true;
+                setSnap("full");
+              } else if (dy > 24) {
+                swiped.current = true;
+                setSnap("half");
+              }
             }}
           />
         ) : null}

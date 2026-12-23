@@ -168,8 +168,8 @@ export function searchAll(query: string, limit = 40): SearchHit[] {
   return [
     ...personHits.map((row) => row.hit),
     ...placeHits,
-    ...storyHits,
     ...chapterHits,
+    ...storyHits,
     ...sourceHits,
   ].slice(0, limit);
 }

@@ -500,13 +500,18 @@ const PII_RULES = [
   ["private video file name", /\.mp4\b/i],
   ["excluded same-name record", /chaney-2431|\b7469895\b|\b116991640\b|lake waccamaw/i],
 ];
+const DIST_JS_PII_RULES = PII_RULES.map(([name, re]) =>
+  name === "ZIP code next to street"
+    ? [name, new RegExp("\\b(?:[A-Z][A-Za-z'.-]+\\s+){1,4}" + STREET_SUFFIX + "\\b\\.?,?[^\\n]{0,40}\\b\\d{5}(?:-\\d{4})?\\b")]
+    : [name, re],
+);
 // Reviewed false positives: { file (suffix match), rule, match (substring), reason }
 const ALLOWLIST = [];
 let piiHits = 0;
-function scanText(text, label) {
+function scanText(text, label, rules = PII_RULES) {
   const lines = text.split("\n");
   lines.forEach((line, i) => {
-    for (const [name, re] of PII_RULES) {
+    for (const [name, re] of rules) {
       const flags = re.flags.includes("g") ? re.flags : re.flags + "g";
       for (const m of line.matchAll(new RegExp(re.source, flags))) {
         const allowed = ALLOWLIST.some((a) => label.endsWith(a.file) && a.rule === name && m[0].includes(a.match));
@@ -532,7 +537,7 @@ if (distDir) {
   else for (const f of walk(distDir)) {
     if (/\.(html|js|json|css|txt|xml|svg|ged|map|webmanifest)$/i.test(f)) {
       const text = readFileSync(f, "utf8");
-      scanText(text, "dist/" + relative(distDir, f));
+      scanText(text, "dist/" + relative(distDir, f), /\.js$/i.test(f) ? DIST_JS_PII_RULES : PII_RULES);
       for (const s of sources) if (s.visibility === "private" && text.includes('"' + s.id + '"')) { piiHits++; err("dist/" + relative(distDir, f), "private source " + s.id + " appears in built output"); }
     }
   }

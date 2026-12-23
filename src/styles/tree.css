@@ -31,11 +31,18 @@
   cursor: grabbing;
 }
 
-.fan-chart-wrap {
+.fan-chart-wrap,
+.pedigree-chart-wrap {
   position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: center;
+}
+
+.pedigree-chart-wrap {
+  align-items: flex-start;
+  justify-content: flex-start;
+  align-self: flex-start;
 }
 
 .fan-chart,
