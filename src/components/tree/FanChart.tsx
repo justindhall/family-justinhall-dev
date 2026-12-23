@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { formatChartYears, formatLifespan } from "../../lib/dates";
 import { generationFill, lightenTowardCanvas, LINEAGE_COLORS } from "../../lib/lineage";
 import { displayName, shortName } from "../../lib/names";
@@ -6,8 +7,8 @@ import {
   buildAncestorTree,
   maxAncestorGeneration,
   relationshipToRoot,
-  type AncestorNode,
 } from "../../lib/relationships";
+import { useIsMobile } from "../../hooks/useMediaQuery";
 import {
   arcPath,
   buildFanSlices,
@@ -61,27 +62,156 @@ function unknownLabelFitsSlice(
   return true;
 }
 
+function unknownLabelBox(
+  px: number,
+  py: number,
+  rotateDeg: number,
+): { left: number; right: number; top: number; bottom: number } {
+  const rad = (rotateDeg * Math.PI) / 180;
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+  const hw = UNKNOWN_LABEL_WIDTH / 2;
+  const hh = UNKNOWN_LABEL_HEIGHT / 2;
+  let left = Infinity;
+  let right = -Infinity;
+  let top = Infinity;
+  let bottom = -Infinity;
+  for (const [dx, dy] of [
+    [-hw, -hh],
+    [hw, -hh],
+    [hw, hh],
+    [-hw, hh],
+  ] as const) {
+    const x = px + dx * cos - dy * sin;
+    const y = py + dx * sin + dy * cos;
+    left = Math.min(left, x);
+    right = Math.max(right, x);
+    top = Math.min(top, y);
+    bottom = Math.max(bottom, y);
+  }
+  return { left, right, top, bottom };
+}
+
+function boxesOverlap(
+  a: { left: number; right: number; top: number; bottom: number },
+  b: { left: number; right: number; top: number; bottom: number },
+): boolean {
+  return a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1;
+}
+
+function unknownLabelRotate(slice: FanSlice, tier: "overview" | "mid" | "close", cx: number, cy: number): number | null {
+  if (tier === "overview" && slice.generation > 3) return null;
+  const mid = midAngle(slice.startAngle, slice.endAngle);
+  const r = (slice.innerR + slice.outerR) / 2;
+  const p = polar(cx, cy, r, mid);
+  const sweep = slice.endAngle - slice.startAngle;
+  const arcLen = sweep * r;
+  const thickness = slice.outerR - slice.innerR;
+  const radial = slice.generation > 0 && arcLen < thickness * 1.1;
+  const isTop = Math.abs(mid - (Math.PI * 3) / 2) < 0.45;
+  const angleDeg = ((mid * 180) / Math.PI + 90) % 360;
+  const tangentialRotate = isTop ? 0 : angleDeg > 90 && angleDeg < 270 ? angleDeg + 180 : angleDeg;
+  const radialDeg = (mid * 180) / Math.PI;
+  const radialRotate = radialDeg > 90 && radialDeg < 270 ? radialDeg + 180 : radialDeg;
+  const fitsAlongArc =
+    arcLen >= UNKNOWN_LABEL_WIDTH + UNKNOWN_LABEL_PAD &&
+    thickness >= UNKNOWN_LABEL_HEIGHT + UNKNOWN_LABEL_PAD;
+  const fitsRadial =
+    radial &&
+    thickness >= UNKNOWN_LABEL_WIDTH + UNKNOWN_LABEL_PAD &&
+    arcLen >= UNKNOWN_LABEL_HEIGHT + 2;
+  if (fitsAlongArc && unknownLabelFitsSlice(slice, cx, cy, p.x, p.y, tangentialRotate)) {
+    return tangentialRotate;
+  }
+  if (fitsRadial && unknownLabelFitsSlice(slice, cx, cy, p.x, p.y, radialRotate)) {
+    return radialRotate;
+  }
+  return null;
+}
+
+function visibleUnknownKeys(
+  slices: FanSlice[],
+  cx: number,
+  cy: number,
+  tier: "overview" | "mid" | "close",
+): Set<string> {
+  const accepted: { left: number; right: number; top: number; bottom: number }[] = [];
+  const keys = new Set<string>();
+  const candidates = slices
+    .filter((slice) => slice.kind === "unknown")
+    .map((slice) => {
+      const rotate = unknownLabelRotate(slice, tier, cx, cy);
+      if (rotate == null) return null;
+      const mid = midAngle(slice.startAngle, slice.endAngle);
+      const r = (slice.innerR + slice.outerR) / 2;
+      const p = polar(cx, cy, r, mid);
+      return { key: `${slice.kind}-${slice.generation}-${slice.slot}`, box: unknownLabelBox(p.x, p.y, rotate), gen: slice.generation };
+    })
+    .filter((item): item is NonNullable<typeof item> => Boolean(item))
+    .sort((a, b) => a.gen - b.gen);
+  for (const item of candidates) {
+    if (accepted.some((box) => boxesOverlap(box, item.box))) continue;
+    accepted.push(item.box);
+    keys.add(item.key);
+  }
+  return keys;
+}
+
+const LABEL_CHAR_EM = 0.62;
+
+function estimateLabelWidth(text: string, fontSize: number): number {
+  return text.length * fontSize * LABEL_CHAR_EM;
+}
+
+function fitName(person: NonNullable<FanSlice["person"]>, maxChars: number, preferFull: boolean): string {
+  const candidates = preferFull
+    ? [displayName(person), shortName(person), person.names.surname, person.names.given]
+    : [shortName(person), person.names.surname, person.names.given];
+  for (const candidate of candidates) {
+    const value = candidate?.trim();
+    if (value && value.length <= maxChars) return value;
+  }
+  const fallback = (person.names.surname || person.names.given || "").trim();
+  if (fallback && fallback.length <= maxChars) return fallback;
+  if (fallback) return `${fallback.slice(0, Math.max(1, maxChars - 1))}…`;
+  return "";
+}
+
+function fitLabelText(
+  person: NonNullable<FanSlice["person"]>,
+  along: number,
+  fontSize: number,
+  preferFull: boolean,
+): string {
+  const maxChars = Math.max(3, Math.floor(along / (fontSize * LABEL_CHAR_EM)));
+  let name = fitName(person, maxChars, preferFull);
+  while (name.length > 2 && estimateLabelWidth(name, fontSize) > along) {
+    name = `${name.replace(/…$/, "").slice(0, -1)}…`;
+  }
+  return name;
+}
+
 export function FanChart({
   maxGen,
   zoom,
   pan,
   highlightId,
-  onHover,
+  previewHost,
   onSelect,
 }: {
   maxGen: number;
   zoom: number;
   pan: { x: number; y: number };
   highlightId?: string;
-  onHover: (id: string | undefined) => void;
+  previewHost?: HTMLElement | null;
   onSelect: (id: string) => void;
 }) {
+  const mobile = useIsMobile();
   const nodes = useMemo(() => buildAncestorTree(), []);
   const deep = maxAncestorGeneration(nodes);
   const gen = Math.min(maxGen, deep);
   const slices = useMemo(() => buildFanSlices(nodes, gen), [nodes, gen]);
   const R = outerRadiusForGen(gen);
-  // Generous framing: less empty top margin, hub sits cleanly above the bottom chrome.
   const width = R * 2 + 48;
   const height = R + 56;
   const cx = width / 2;
@@ -93,6 +223,7 @@ export function FanChart({
     y: number;
     slice: FanSlice;
   } | null>(null);
+  const [preview, setPreview] = useState<FanSlice | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
 
   const activeId = hoverId ?? highlightId;
@@ -104,107 +235,158 @@ export function FanChart({
 
   const zoomTier: "overview" | "mid" | "close" =
     zoom < 0.6 ? "overview" : zoom > 1.4 ? "close" : "mid";
+  const unknownKeys = useMemo(
+    () => visibleUnknownKeys(slices, cx, cy, zoomTier),
+    [slices, cx, cy, zoomTier],
+  );
+
+  function activate(slice: FanSlice) {
+    const id = slice.person?.id;
+    if (!id) return;
+    if (mobile) {
+      if (preview?.person?.id === id) {
+        onSelect(id);
+        setPreview(null);
+        return;
+      }
+      setPreview(slice);
+      return;
+    }
+    onSelect(id);
+  }
 
   return (
     <div className="fan-chart-wrap">
       <div className="fan-chart" style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})` }}>
-      <svg
-        ref={svgRef}
-        viewBox={`0 0 ${width} ${height}`}
-        width={width}
-        height={height}
-        role="img"
-        aria-label="Family fan chart"
-      >
-        {slices.map((slice) => {
-          const key = `${slice.kind}-${slice.generation}-${slice.slot}`;
-          const isPerson = slice.kind === "person" && slice.person;
-          const id = slice.person?.id;
-          const onPath = id ? activePath.has(id) : false;
-          const dimmed = Boolean(activeId) && !onPath && slice.kind === "person";
-          const fill = isPerson
-            ? slice.person!.linkConfidence === "probable"
-              ? lightenTowardCanvas(generationFill(slice.person!.lineage, slice.generation), 0.35)
-              : generationFill(slice.person!.lineage, slice.generation)
-            : "transparent";
-          const labelColor = isPerson
-            ? LINEAGE_COLORS[slice.person!.lineage].label
-            : "var(--ink-3)";
+        <svg
+          ref={svgRef}
+          viewBox={`0 0 ${width} ${height}`}
+          width={width}
+          height={height}
+          aria-label="Family fan chart"
+        >
+          {slices.map((slice) => {
+            const key = `${slice.kind}-${slice.generation}-${slice.slot}`;
+            const isPerson = slice.kind === "person" && slice.person;
+            const id = slice.person?.id;
+            const onPath = id ? activePath.has(id) : false;
+            const dimmed = Boolean(activeId) && !onPath && slice.kind === "person";
+            const fill = isPerson
+              ? slice.person!.linkConfidence === "probable"
+                ? lightenTowardCanvas(generationFill(slice.person!.lineage, slice.generation), 0.35)
+                : generationFill(slice.person!.lineage, slice.generation)
+              : "transparent";
+            const labelColor = isPerson
+              ? LINEAGE_COLORS[slice.person!.lineage].label
+              : "var(--ink-3)";
 
-          return (
-            <g
-              key={key}
-              className={`fan-slice ${slice.kind === "unknown" ? "is-unknown" : ""} ${dimmed ? "is-dimmed" : ""} ${onPath ? "is-path" : ""}`}
-              style={{ opacity: dimmed ? 0.45 : 1 }}
-              onMouseEnter={(e) => {
-                if (id) {
-                  setHoverId(id);
-                  onHover(id);
-                }
-                setTooltip({ x: e.clientX, y: e.clientY, slice });
-              }}
-              onMouseMove={(e) => {
-                setTooltip((prev) => (prev ? { ...prev, x: e.clientX, y: e.clientY, slice } : { x: e.clientX, y: e.clientY, slice }));
-              }}
-              onMouseLeave={() => {
-                setHoverId(undefined);
-                onHover(undefined);
-                setTooltip(null);
-              }}
-              onClick={() => {
-                if (id) onSelect(id);
-              }}
-            >
-              <path
-                d={donutPath(cx, cy, slice.innerR, slice.outerR, slice.startAngle, slice.endAngle)}
-                fill={fill}
-                stroke="#fff"
-                strokeWidth={1}
-                className={slice.kind === "unknown" ? "unknown-slice" : undefined}
-                style={
-                  slice.kind === "unknown"
-                    ? { stroke: "#CFC8BA", strokeDasharray: "4 3", strokeWidth: 1, fill: "transparent" }
+            return (
+              <g
+                key={key}
+                className={`fan-slice ${slice.kind === "unknown" ? "is-unknown" : ""} ${dimmed ? "is-dimmed" : ""} ${onPath ? "is-path" : ""}`}
+                style={{ opacity: dimmed ? 0.45 : 1 }}
+                data-person-id={id}
+                role={id ? "button" : undefined}
+                tabIndex={id ? 0 : undefined}
+                aria-label={
+                  isPerson
+                    ? `${displayName(slice.person!)} · ${formatLifespan(slice.person!)}`
                     : undefined
                 }
-              />
-              {isPerson && slice.person!.linkConfidence === "probable" ? (
-                <path
-                  d={arcPath(cx, cy, slice.outerR - 0.5, slice.startAngle, slice.endAngle)}
-                  fill="none"
-                  stroke={LINEAGE_COLORS[slice.person!.lineage].label}
-                  strokeOpacity={0.35}
-                  strokeWidth={1.5}
-                  strokeDasharray="3 3"
-                />
-              ) : null}
-              {isPerson && slice.disputed ? (
-                <path d={notchPoints(cx, cy, slice.innerR, slice.startAngle, slice.endAngle)} fill="#7A3326" />
-              ) : null}
-              <SliceLabel
-                slice={slice}
-                cx={cx}
-                cy={cy}
-                tier={zoomTier}
-                color={labelColor}
-              />
-              {/* Expanded hit area */}
-              <path
-                d={donutPath(cx, cy, slice.innerR, slice.outerR, slice.startAngle, slice.endAngle)}
-                fill="transparent"
-                stroke="none"
+                onMouseEnter={(e) => {
+                  if (id) setHoverId(id);
+                  if (!mobile) setTooltip({ x: e.clientX, y: e.clientY, slice });
+                }}
+                onMouseMove={(e) => {
+                  if (mobile) return;
+                  setTooltip((prev) =>
+                    prev ? { ...prev, x: e.clientX, y: e.clientY, slice } : { x: e.clientX, y: e.clientY, slice },
+                  );
+                }}
+                onMouseLeave={() => {
+                  setHoverId(undefined);
+                  setTooltip(null);
+                }}
+                onClick={() => activate(slice)}
+                onKeyDown={(e) => {
+                  if (!id) return;
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onSelect(id);
+                  }
+                }}
               >
-                <title>
-                  {isPerson
-                    ? `${displayName(slice.person!)} · ${formatLifespan(slice.person!)}`
-                    : "Unknown"}
-                </title>
-              </path>
-            </g>
-          );
-        })}
-      </svg>
+                <clipPath id={`fan-label-clip-${slice.generation}-${slice.slot}`}>
+                  <path d={donutPath(cx, cy, slice.innerR, slice.outerR, slice.startAngle, slice.endAngle)} />
+                </clipPath>
+                <path
+                  d={donutPath(cx, cy, slice.innerR, slice.outerR, slice.startAngle, slice.endAngle)}
+                  fill={fill}
+                  stroke="#fff"
+                  strokeWidth={1}
+                  className={slice.kind === "unknown" ? "unknown-slice" : undefined}
+                  style={
+                    slice.kind === "unknown"
+                      ? { stroke: "#CFC8BA", strokeDasharray: "4 3", strokeWidth: 1, fill: "transparent" }
+                      : undefined
+                  }
+                />
+                {isPerson && slice.person!.linkConfidence === "probable" ? (
+                  <path
+                    d={arcPath(cx, cy, slice.outerR - 0.5, slice.startAngle, slice.endAngle)}
+                    fill="none"
+                    stroke={LINEAGE_COLORS[slice.person!.lineage].label}
+                    strokeOpacity={0.35}
+                    strokeWidth={1.5}
+                    strokeDasharray="3 3"
+                  />
+                ) : null}
+                {isPerson && slice.disputed ? (
+                  <path d={notchPoints(cx, cy, slice.innerR, slice.startAngle, slice.endAngle)} fill="#7A3326" />
+                ) : null}
+                <g clipPath={`url(#fan-label-clip-${slice.generation}-${slice.slot})`}>
+                  <SliceLabel
+                    slice={slice}
+                    cx={cx}
+                    cy={cy}
+                    tier={zoomTier}
+                    color={labelColor}
+                    showUnknown={unknownKeys.has(key)}
+                  />
+                </g>
+                <path
+                  d={donutPath(cx, cy, slice.innerR, slice.outerR, slice.startAngle, slice.endAngle)}
+                  fill="transparent"
+                  stroke="none"
+                >
+                  <title>
+                    {isPerson
+                      ? `${displayName(slice.person!)} · ${formatLifespan(slice.person!)}`
+                      : "Unknown"}
+                  </title>
+                </path>
+              </g>
+            );
+          })}
+        </svg>
       </div>
-      {tooltip ? <FanTooltip slice={tooltip.slice} x={tooltip.x} y={tooltip.y} nodes={nodes} /> : null}
+      {tooltip ? <FanTooltip slice={tooltip.slice} x={tooltip.x} y={tooltip.y} /> : null}
+      {mobile && preview?.person && previewHost
+        ? createPortal(
+            <div className="fan-preview no-print" role="status">
+              <div>
+                <strong>{displayName(preview.person)}</strong>
+                <span>
+                  {formatLifespan(preview.person)} · {relationshipToRoot(preview.person.id)}
+                </span>
+              </div>
+              <button type="button" className="pill is-dark" onClick={() => onSelect(preview.person!.id)}>
+                View
+              </button>
+            </div>,
+            previewHost,
+          )
+        : null}
     </div>
   );
 }
@@ -215,35 +397,48 @@ function SliceLabel({
   cy,
   tier,
   color,
+  showUnknown,
 }: {
   slice: FanSlice;
   cx: number;
   cy: number;
   tier: "overview" | "mid" | "close";
   color: string;
+  showUnknown: boolean;
 }) {
+  const mid = midAngle(slice.startAngle, slice.endAngle);
+  const r = (slice.innerR + slice.outerR) / 2;
+  const p = polar(cx, cy, r, mid);
+  const sweep = slice.endAngle - slice.startAngle;
+  const arcLen = sweep * r;
+  const thickness = slice.outerR - slice.innerR;
+  const radial = slice.generation > 0 && arcLen < thickness * 1.1;
+  const narrow = (radial ? Math.min(arcLen, sweep * Math.max(slice.innerR, 1)) : thickness) < 18;
+  const pad = narrow ? 1.5 : 3;
+  const along = Math.max(8, (radial ? thickness : arcLen) - pad * 2);
+  const across = Math.max(
+    6,
+    (radial ? Math.min(arcLen, sweep * Math.max(slice.innerR, 1)) : thickness) - pad * 2,
+  );
+  const isTop = Math.abs(mid - (Math.PI * 3) / 2) < 0.45;
+  const angleDeg = ((mid * 180) / Math.PI + 90) % 360;
+  let rotate = isTop ? 0 : angleDeg > 90 && angleDeg < 270 ? angleDeg + 180 : angleDeg;
+  if (radial) {
+    const radialDeg = (mid * 180) / Math.PI;
+    rotate = radialDeg > 90 && radialDeg < 270 ? radialDeg + 180 : radialDeg;
+  }
   if (slice.kind === "unknown") {
-    if (tier === "overview" && slice.generation > 3) return null;
-    const mid = midAngle(slice.startAngle, slice.endAngle);
-    const r = (slice.innerR + slice.outerR) / 2;
-    const p = polar(cx, cy, r, mid);
-    const sweep = slice.endAngle - slice.startAngle;
-    const arcLen = sweep * r;
-    const thickness = slice.outerR - slice.innerR;
-    const isTop = Math.abs(mid - (Math.PI * 3) / 2) < 0.45;
-    const angleDeg = ((mid * 180) / Math.PI + 90) % 360;
-    const rotate = isTop ? 0 : angleDeg > 90 && angleDeg < 270 ? angleDeg + 180 : angleDeg;
-    const fitsAlongArc =
-      arcLen >= UNKNOWN_LABEL_WIDTH + UNKNOWN_LABEL_PAD &&
-      thickness >= UNKNOWN_LABEL_HEIGHT + UNKNOWN_LABEL_PAD;
-    if (!fitsAlongArc || !unknownLabelFitsSlice(slice, cx, cy, p.x, p.y, rotate)) return null;
+    if (!showUnknown) return null;
+    const chosen = unknownLabelRotate(slice, tier, cx, cy);
+    if (chosen == null) return null;
+    rotate = chosen;
     return (
       <text
         x={p.x}
         y={p.y}
         textAnchor="middle"
         dominantBaseline="middle"
-        fill="#8A847A"
+        fill="#6f695f"
         fontSize={10}
         fontFamily="var(--font-serif)"
         transform={rotate ? `rotate(${rotate} ${p.x} ${p.y})` : undefined}
@@ -255,7 +450,6 @@ function SliceLabel({
   }
   if (!slice.person) return null;
 
-  // Generation-0 hub: name only inside the semi-circle (years live in the hover tooltip).
   if (slice.generation === 0) {
     const hubY = cy - slice.outerR * 0.38;
     return (
@@ -275,34 +469,19 @@ function SliceLabel({
     );
   }
 
-  if (tier === "overview" && slice.generation > 3) return null;
+  if (tier === "overview" && slice.generation > 3 && !radial) return null;
 
-  const mid = midAngle(slice.startAngle, slice.endAngle);
-  const r = (slice.innerR + slice.outerR) / 2;
-  const p = polar(cx, cy, r, mid);
-  const sweep = slice.endAngle - slice.startAngle;
-  const arcLen = sweep * r;
-  const isTop = Math.abs(mid - (Math.PI * 3) / 2) < 0.45;
-  const angleDeg = ((mid * 180) / Math.PI + 90) % 360;
-  const rotate = isTop ? 0 : angleDeg > 90 && angleDeg < 270 ? angleDeg + 180 : angleDeg;
-
-  let label = "";
-  if (tier === "overview") {
-    label = slice.generation <= 3 ? slice.person.names.surname || shortName(slice.person) : "";
-  } else if (tier === "mid") {
-    label = `${shortName(slice.person)}\n${formatChartYears(slice.person)}`;
-  } else {
-    label = displayName(slice.person);
-  }
-
-  if (!label) return null;
-  const lines = label.split("\n").filter(Boolean);
-  // Hide if won't fit
-  const maxChars = Math.max(3, Math.floor(arcLen / (tier === "close" ? 6 : 7)));
-  const fitted = lines.map((ln) => (ln.length > maxChars ? "" : ln)).filter(Boolean);
-  if (fitted.length === 0) return null;
-
-  const fontSize = slice.generation <= 2 ? 11 : 9;
+  let fontSize = slice.generation <= 2 ? 11 : slice.generation <= 4 ? 9 : 8;
+  while (fontSize > 6.5 && fontSize * 1.12 > across) fontSize -= 0.5;
+  const name = fitLabelText(slice.person, along, fontSize, tier === "close");
+  if (!name) return null;
+  const years = formatChartYears(slice.person);
+  const showYears =
+    Boolean(years) &&
+    tier !== "overview" &&
+    estimateLabelWidth(years, fontSize) <= along &&
+    fontSize * 2.45 <= across;
+  const lines = showYears ? [name, years] : [name];
 
   return (
     <text
@@ -316,8 +495,8 @@ function SliceLabel({
       transform={rotate ? `rotate(${rotate} ${p.x} ${p.y})` : undefined}
       style={{ pointerEvents: "none" }}
     >
-      {fitted.map((ln, i) => (
-        <tspan key={i} x={p.x} dy={i === 0 ? (fitted.length > 1 ? "-0.35em" : 0) : "1.15em"}>
+      {lines.map((ln, i) => (
+        <tspan key={i} x={p.x} dy={i === 0 ? (lines.length > 1 ? "-0.4em" : 0) : "1.2em"}>
           {ln}
         </tspan>
       ))}
@@ -325,18 +504,7 @@ function SliceLabel({
   );
 }
 
-function FanTooltip({
-  slice,
-  x,
-  y,
-  nodes,
-}: {
-  slice: FanSlice;
-  x: number;
-  y: number;
-  nodes: AncestorNode[];
-}) {
-  void nodes;
+function FanTooltip({ slice, x, y }: { slice: FanSlice; x: number; y: number }) {
   if (slice.kind === "unknown") {
     return (
       <div className="fan-tooltip" style={{ left: x, top: y }}>

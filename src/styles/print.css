@@ -68,6 +68,7 @@
   .gazette-masthead .rules-bottom {
     border-top: 2px solid #1f1d1a;
     border-bottom: 0.5px solid #1f1d1a;
+    height: 0;
     padding: 4px 0;
   }
 
@@ -83,6 +84,7 @@
     font-family: var(--font-serif);
     font-size: 40pt;
     font-weight: 400;
+    line-height: 1.1;
     margin: 8pt 0;
   }
 
@@ -115,6 +117,8 @@
 
   .summary-chapter {
     break-inside: auto;
+    max-width: none;
+    margin-bottom: 18pt;
   }
 
   .summary-chapter .chapter-kicker,
@@ -137,17 +141,67 @@
     margin: 0.1in 0 0.15in;
   }
 
-  .summary-chapter p:first-of-type::first-letter {
-    font-size: 28pt;
+  .chapter-body p {
+    font-size: 10.5pt;
+    line-height: 14.5pt;
+    margin: 0 0 8pt;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .summary-chapter .chapter-body p:first-of-type::first-letter {
+    font-size: 26pt;
     float: left;
-    line-height: 0.9;
-    padding-right: 4pt;
+    line-height: 0.85;
+    padding: 2pt 4pt 0 0;
     font-weight: 500;
   }
 
-  .summary-chapter a {
+  .summary-chapter a,
+  .summary-chapter .person-link {
     color: #000 !important;
     text-decoration: none !important;
+  }
+
+  .disagree-block {
+    break-inside: auto;
+    margin: 14pt 0 10pt;
+    padding: 12pt 11pt 11pt;
+    background: #f4f1ea !important;
+    border: 0.5pt solid #cfc8ba;
+  }
+
+  .disagree-block h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+    margin: 0 0 8pt;
+    font-size: 13pt;
+    line-height: 1.35;
+  }
+
+  .disagree-block ul {
+    margin: 0;
+    padding: 0;
+  }
+
+  .disagree-block li {
+    display: block;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    padding: 8pt 0 9pt;
+    line-height: 1.45;
+  }
+
+  .disagree-block .person-link {
+    display: block;
+    margin: 0 0 3pt;
+    line-height: 1.35;
+  }
+
+  .disagree-block span {
+    display: block;
+    font-size: 9.5pt;
+    line-height: 1.45;
   }
 
   .chapter-footnotes {
@@ -158,6 +212,7 @@
     width: 100%;
     max-width: 100%;
     border-top: none;
+    color: #000 !important;
   }
 
   .chapter-footnotes::before {
@@ -173,9 +228,6 @@
     text-transform: uppercase;
     letter-spacing: 0.06em;
   }
-
-  orphans: 3;
-  widows: 3;
 }
 
 @media print and (min-width: 10in) {

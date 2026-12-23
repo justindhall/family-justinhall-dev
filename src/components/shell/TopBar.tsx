@@ -52,12 +52,13 @@ export function TopBar({
         </button>
         <button
           type="button"
-          className="icon-btn round"
+          className="pill"
           aria-label="Export GEDCOM (.ged)"
           title="Export GEDCOM (.ged)"
           onClick={onExport}
         >
           <DownloadIcon />
+          Export GEDCOM
         </button>
       </div>
     </header>

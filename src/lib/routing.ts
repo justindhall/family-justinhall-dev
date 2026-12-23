@@ -100,8 +100,8 @@ export function parseHash(hash: string): RouteState {
 }
 
 function appendSharedQuery(q: URLSearchParams, state: RouteState): void {
-  if (state.chart && state.chart !== "fan") q.set("chart", state.chart);
-  if (state.gens && state.gens !== "all") q.set("gens", String(state.gens));
+  if (state.chart) q.set("chart", state.chart);
+  if (state.gens) q.set("gens", String(state.gens));
   if (state.focus) q.set("focus", state.focus);
   if (state.lineageFilters?.length) q.set("lineage", state.lineageFilters.join(","));
   if (state.eventTypes?.length) q.set("type", state.eventTypes.join(","));
@@ -112,7 +112,6 @@ export function buildHash(state: RouteState): string {
 
   let path = "/";
   if (state.personId) {
-    // Drawer overlays the current view — preserve view + tree/place context in the query.
     path = `/person/${state.personId}`;
     if (state.drawerTab && state.drawerTab !== "story") path += `/${state.drawerTab}`;
     if (state.view !== "tree") q.set("view", state.view);

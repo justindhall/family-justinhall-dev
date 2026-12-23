@@ -7,7 +7,7 @@ const ITEMS: { id: ViewId; label: string; short: string; icon: NavIconName }[] =
   { id: "tree", label: "Tree", short: "Tree", icon: "tree" },
   { id: "timeline", label: "Timeline", short: "Timeline", icon: "time" },
   { id: "places", label: "Places", short: "Places", icon: "place" },
-  { id: "summary", label: "Summary", short: "Summary", icon: "book" },
+  { id: "summary", label: "Stories", short: "Stories", icon: "book" },
 ];
 
 export function BottomNav({
@@ -27,6 +27,7 @@ export function BottomNav({
             key={item.id}
             type="button"
             className={active === item.id ? "is-active" : undefined}
+            aria-current={active === item.id ? "page" : undefined}
             onClick={() => onChange(item.id)}
           >
             <NavIcon name={item.icon} />
@@ -44,6 +45,7 @@ export function BottomNav({
           key={item.id}
           type="button"
           className={active === item.id ? "is-active" : undefined}
+          aria-current={active === item.id ? "page" : undefined}
           onClick={() => onChange(item.id)}
         >
           {item.label}

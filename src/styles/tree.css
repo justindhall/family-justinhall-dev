@@ -17,6 +17,12 @@
   cursor: grab;
 }
 
+.tree-stage.is-pedigree {
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 72px 16px 88px;
+}
+
 .pedigree-disputed-notch {
   pointer-events: none;
 }
@@ -25,11 +31,18 @@
   cursor: grabbing;
 }
 
-.fan-chart-wrap {
+.fan-chart-wrap,
+.pedigree-chart-wrap {
   position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: center;
+}
+
+.pedigree-chart-wrap {
+  align-items: flex-start;
+  justify-content: flex-start;
+  align-self: flex-start;
 }
 
 .fan-chart,
@@ -39,9 +52,16 @@
   will-change: transform;
 }
 
+.tree-stage.is-dragging .fan-chart,
+.tree-stage.is-dragging .pedigree-chart,
+.tree-stage.is-fitting .fan-chart,
+.tree-stage.is-fitting .pedigree-chart {
+  transition: none;
+}
+
 .pedigree-chart {
-  transform-origin: left center;
-  align-self: center;
+  transform-origin: left top;
+  align-self: flex-start;
 }
 
 .fan-slice {
@@ -60,8 +80,8 @@
   pointer-events: none;
   background: var(--tooltip-bg);
   color: #fff;
-  padding: 8px 12px;
-  border-radius: var(--r-pill);
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
   font-size: 12px;
   line-height: 16px;
   display: flex;
@@ -69,6 +89,43 @@
   gap: 2px;
   white-space: nowrap;
   box-shadow: var(--shadow-float);
+}
+
+.tree-preview-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 42;
+  pointer-events: none;
+}
+
+.fan-preview {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: calc(72px + var(--bottom-safe));
+  z-index: 42;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-float);
+  pointer-events: auto;
+}
+
+.fan-preview strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 500;
+}
+
+.fan-preview span {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-2);
 }
 
 .fan-tooltip strong {
@@ -91,5 +148,9 @@
 
   .fan-chart {
     transform-origin: center center;
+  }
+
+  .fan-preview {
+    bottom: calc(120px + var(--bottom-safe));
   }
 }

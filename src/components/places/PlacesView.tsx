@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   MapContainer,
   TileLayer,
@@ -36,6 +36,25 @@ interface MigrationArc {
   probable: boolean;
   personIds: string[];
   points: [number, number][];
+}
+
+function linkedPlaceIds(): Set<string> {
+  const ids = new Set<string>();
+  for (const p of people) {
+    if (p.birth?.placeId) ids.add(p.birth.placeId);
+    if (p.death?.placeId) ids.add(p.death.placeId);
+    if (p.burial?.placeId) ids.add(p.burial.placeId);
+  }
+  for (const e of events) {
+    if (e.placeId) ids.add(e.placeId);
+    if (e.fromPlaceId) ids.add(e.fromPlaceId);
+    if (e.toPlaceId) ids.add(e.toPlaceId);
+  }
+  return ids;
+}
+
+function isUsPlace(place: Place): boolean {
+  return place.country === "USA" || (!place.country && place.lng < -50);
 }
 
 function curvePoints(from: Place, to: Place): [number, number][] {
@@ -78,13 +97,38 @@ function arrowIcon(color: string, bearing: number) {
   });
 }
 
-function FitBounds({ places: pls }: { places: Place[] }) {
+function FitBounds({
+  places: pls,
+  fitAll,
+  enabled,
+}: {
+  places: Place[];
+  fitAll: boolean;
+  enabled: boolean;
+}) {
+  const map = useMap();
+  const fitted = useRef("");
+  useEffect(() => {
+    if (!enabled || !pls.length) return;
+    const key = `${fitAll ? "all" : "us"}:${pls.map((p) => p.id).join(",")}`;
+    if (fitted.current === key) return;
+    fitted.current = key;
+    const b = L.latLngBounds(pls.map((p) => [p.lat, p.lng] as [number, number]));
+    map.fitBounds(b.pad(0.2), { maxZoom: fitAll ? 4 : 6 });
+  }, [map, pls, fitAll, enabled]);
+  return null;
+}
+
+function FlyToPlace({ place, mobile }: { place?: Place; mobile: boolean }) {
   const map = useMap();
   useEffect(() => {
-    if (!pls.length) return;
-    const b = L.latLngBounds(pls.map((p) => [p.lat, p.lng] as [number, number]));
-    map.fitBounds(b.pad(0.2));
-  }, [map, pls]);
+    if (!place) return;
+    const zoom = Math.max(map.getZoom(), 8);
+    const point = map.project([place.lat, place.lng], zoom);
+    if (!mobile) point.x += 180;
+    else point.y += 80;
+    map.flyTo(map.unproject(point, zoom), zoom, { duration: 0.4 });
+  }, [map, place, mobile]);
   return null;
 }
 
@@ -106,7 +150,6 @@ function MapBridge({
   return null;
 }
 
-/** Cluster precision shrinks as zoom rises so nearby places split open. */
 function clusterKey(p: Place, zoom: number): string {
   if (zoom >= 9) return p.id;
   if (zoom >= 7) return `${p.lat.toFixed(2)},${p.lng.toFixed(2)}`;
@@ -148,6 +191,7 @@ export function PlacesView({
   const [hoverArc, setHoverArc] = useState<string | undefined>();
   const [zoom, setZoom] = useState(5);
   const [map, setMap] = useState<L.Map | null>(null);
+  const [fitAll, setFitAll] = useState(false);
 
   const onMapReady = useCallback((m: L.Map) => setMap(m), []);
   const onZoom = useCallback((z: number) => setZoom(z), []);
@@ -159,6 +203,13 @@ export function PlacesView({
       // ignore
     }
   }, [arcsOn]);
+
+  const linked = useMemo(() => linkedPlaceIds(), []);
+  const defaultPlaces = useMemo(
+    () => places.filter((p) => linked.has(p.id) && isUsPlace(p)),
+    [linked],
+  );
+  const fitPlaces = fitAll ? places : defaultPlaces;
 
   const arcs = useMemo(() => {
     const out: MigrationArc[] = [];
@@ -219,7 +270,9 @@ export function PlacesView({
           rows.push({
             personId: pid,
             type: e.type[0]!.toUpperCase() + e.type.slice(1),
-            date: formatDate(e.date),
+            date: formatDate(e.date, {
+              living: e.personIds.some((id) => personById.get(id)?.living),
+            }),
           });
         }
       }
@@ -238,6 +291,7 @@ export function PlacesView({
 
   return (
     <div className="places-view">
+      <h1 className="sr-only">Places</h1>
       <div className="places-map">
         <MapContainer
           center={[37.5, -82]}
@@ -251,7 +305,8 @@ export function PlacesView({
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
             url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
-          <FitBounds places={places} />
+          <FitBounds places={fitPlaces} fitAll={fitAll} enabled={!selected} />
+          <FlyToPlace place={selected} mobile={mobile} />
           <MapBridge onReady={onMapReady} onZoom={onZoom} />
           <Pane name="arcs" style={{ zIndex: 350 }}>
             {arcsOn &&
@@ -285,6 +340,7 @@ export function PlacesView({
                     <Marker
                       position={tip}
                       interactive={false}
+                      keyboard={false}
                       icon={arrowIcon(color, bearing)}
                       opacity={dim ? 0.3 : worldFade ? 0.4 : 1}
                     />
@@ -327,6 +383,8 @@ export function PlacesView({
                 key={`c-${i}-${group.map((g) => g.id).join("-")}`}
                 position={[lat, lng]}
                 icon={icon}
+                title={`${group.length} places`}
+                alt={`${group.length} places`}
                 eventHandlers={{
                   click: () => zoomIntoCluster(group),
                 }}
@@ -338,7 +396,12 @@ export function PlacesView({
 
       <div className="context-controls no-print">
         <div className="control-pill">
-          <button type="button" className={arcsOn ? "is-on" : undefined} onClick={() => setArcsOn((v) => !v)}>
+          <button
+            type="button"
+            className={arcsOn ? "is-on" : undefined}
+            aria-pressed={arcsOn}
+            onClick={() => setArcsOn((v) => !v)}
+          >
             Migration arcs
           </button>
         </div>
@@ -350,26 +413,38 @@ export function PlacesView({
             +
           </button>
         </div>
-        {!mobile ? (
-          <div className="control-pill lineage-chips">
-            {(["hall", "hatfield", "chaney", "sparks"] as LineageId[]).map((id) => (
-              <button
-                key={id}
-                type="button"
-                className={lineages.includes(id) ? "is-on" : undefined}
-                onClick={() =>
-                  setLineages((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
-                }
-              >
-                {id[0]!.toUpperCase() + id.slice(1)}
-              </button>
-            ))}
-          </div>
-        ) : null}
+        <div className="control-pill">
+          <button
+            type="button"
+            onClick={() => {
+              setFitAll(true);
+              if (!map) return;
+              const b = L.latLngBounds(places.map((p) => [p.lat, p.lng] as [number, number]));
+              map.fitBounds(b.pad(0.2));
+            }}
+          >
+            Fit all
+          </button>
+        </div>
+        <div className="control-pill lineage-chips">
+          {(["hall", "hatfield", "chaney", "sparks"] as LineageId[]).map((id) => (
+            <button
+              key={id}
+              type="button"
+              className={lineages.includes(id) ? "is-on" : undefined}
+              aria-pressed={lineages.includes(id)}
+              onClick={() =>
+                setLineages((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
+              }
+            >
+              {id[0]!.toUpperCase() + id.slice(1)}
+            </button>
+          ))}
+        </div>
       </div>
 
       {selected ? (
-        <aside className={`place-drawer ${mobile ? "is-mobile" : "is-desktop"}`}>
+        <aside className={`place-drawer ${mobile ? "is-mobile" : "is-desktop"}`} aria-label={selected.name}>
           <div className="drawer-top">
             <button type="button" className="icon-btn ghost" aria-label="Close" onClick={onClosePlace}>
               ×

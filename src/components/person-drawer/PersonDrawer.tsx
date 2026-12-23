@@ -1,14 +1,23 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { events, personById, placeById, sourceById, stories, unions } from "../../data";
 import { formatDate, formatLifespan, yearOf } from "../../lib/dates";
 import { displayName } from "../../lib/names";
 import { militaryTag } from "../../lib/military";
-import { getFamilyGroups, nearestAncestorOnTree, relationshipToRoot } from "../../lib/relationships";
+import { getFamilyGroups, relationshipToRoot } from "../../lib/relationships";
 import { parseInlineCitations, sourceTypeLabel } from "../../lib/citations";
 import { useIsMobile } from "../../hooks/useMediaQuery";
-import type { DrawerTab, Person, Story } from "../../types";
+import type { Citation, DrawerTab, Person, Story } from "../../types";
 import { Avatar } from "../ui/Avatar";
 import { ConfidenceBadge } from "../ui/ConfidenceBadge";
+
+function placeLabel(placeId?: string): string | undefined {
+  const pl = placeId ? placeById.get(placeId) : undefined;
+  if (!pl) return undefined;
+  const parts = [pl.name, pl.county !== pl.name ? pl.county : undefined, pl.state !== pl.name ? pl.state : undefined].filter(
+    Boolean,
+  );
+  return parts.join(", ");
+}
 
 export function PersonDrawer({
   personId,
@@ -17,6 +26,7 @@ export function PersonDrawer({
   onClose,
   onSelectPerson,
   onShowInTree,
+  onCopyLink,
 }: {
   personId: string;
   tab: DrawerTab;
@@ -24,22 +34,59 @@ export function PersonDrawer({
   onClose: () => void;
   onSelectPerson: (id: string) => void;
   onShowInTree: (id: string) => void;
+  onCopyLink: (ok?: boolean) => void;
 }) {
   const mobile = useIsMobile();
   const person = personById.get(personId);
   const [snap, setSnap] = useState<"half" | "full">("half");
+  const drawerRef = useRef<HTMLElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const restoreRef = useRef<HTMLElement | null>(null);
+  const swipe = useRef<{ y: number } | null>(null);
+  const swiped = useRef(false);
 
   useEffect(() => {
     setSnap("half");
   }, [personId]);
 
   useEffect(() => {
+    bodyRef.current?.scrollTo(0, 0);
+  }, [personId, tab]);
+
+  useEffect(() => {
+    restoreRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const t = window.setTimeout(() => {
+      drawerRef.current?.querySelector<HTMLElement>('[aria-label="Close"]')?.focus();
+    }, 20);
+    return () => {
+      window.clearTimeout(t);
+      restoreRef.current?.focus();
+    };
+  }, [personId]);
+
+  useEffect(() => {
+    if (!mobile) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key !== "Tab" || !drawerRef.current) return;
+      const focusable = [
+        ...drawerRef.current.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        ),
+      ].filter((el) => !el.hasAttribute("disabled"));
+      if (!focusable.length) return;
+      const first = focusable[0]!;
+      const last = focusable[focusable.length - 1]!;
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, [mobile, personId]);
 
   if (!person) return null;
 
@@ -50,8 +97,9 @@ export function PersonDrawer({
     const url = `${window.location.origin}${window.location.pathname}#/person/${person!.id}`;
     try {
       await navigator.clipboard.writeText(url);
+      onCopyLink();
     } catch {
-      // ignore
+      onCopyLink(false);
     }
   }
 
@@ -59,33 +107,58 @@ export function PersonDrawer({
     <>
       {mobile ? <div className="drawer-dim no-print" onClick={onClose} /> : null}
       <aside
+        ref={drawerRef}
         className={`person-drawer no-print ${mobile ? "is-mobile" : "is-desktop"} ${mobile ? `snap-${snap}` : ""}`}
         aria-label={displayName(person)}
+        role="dialog"
+        aria-modal={mobile}
       >
         {mobile ? (
           <button
             type="button"
             className="sheet-handle"
             aria-label="Drag sheet"
-            onClick={() => setSnap((s) => (s === "half" ? "full" : "half"))}
+            onClick={() => {
+              if (swiped.current) {
+                swiped.current = false;
+                return;
+              }
+              setSnap((s) => (s === "half" ? "full" : "half"));
+            }}
+            onPointerDown={(e) => {
+              swiped.current = false;
+              swipe.current = { y: e.clientY };
+              (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+            }}
+            onPointerUp={(e) => {
+              if (!swipe.current) return;
+              const dy = e.clientY - swipe.current.y;
+              swipe.current = null;
+              if (dy < -24) {
+                swiped.current = true;
+                setSnap("full");
+              } else if (dy > 24) {
+                swiped.current = true;
+                setSnap("half");
+              }
+            }}
           />
         ) : null}
 
         <div className="drawer-top">
-          <button type="button" className="icon-btn ghost" aria-label="Copy link" onClick={copyLink}>
-            ⋯
-          </button>
           <button type="button" className="icon-btn ghost" aria-label="Close" onClick={onClose}>
             ×
           </button>
         </div>
 
         <div className="drawer-header">
-          <Avatar person={person} size={72} />
-          <h1>{displayName(person)}</h1>
-          <p className="drawer-meta">
-            {rel} · {life}
-          </p>
+          <Avatar person={person} size={mobile ? 48 : 72} />
+          <div className="drawer-identity">
+            <h1>{displayName(person)}</h1>
+            <p className="drawer-meta">
+              {rel} · {life}
+            </p>
+          </div>
           <div className="drawer-pills">
             <ConfidenceBadge confidence={person.linkConfidence} disputed={person.disputed} />
             {(person.military ?? []).map((m, i) => (
@@ -94,20 +167,20 @@ export function PersonDrawer({
               </span>
             ))}
           </div>
-          <button
-            type="button"
-            className="pill is-dark full"
-            onClick={() => {
-              const focus = nearestAncestorOnTree(person.id);
-              onShowInTree(focus === person.id ? person.id : focus);
-              if (focus !== person.id) onSelectPerson(person.id);
-            }}
-          >
-            Show in tree
-          </button>
-          <button type="button" className="pill full" onClick={copyLink}>
-            Copy link
-          </button>
+          <div className="drawer-actions">
+            <button
+              type="button"
+              className="pill is-dark"
+              onClick={() => {
+                onShowInTree(person.id);
+              }}
+            >
+              Show in tree
+            </button>
+            <button type="button" className="pill" onClick={copyLink}>
+              Copy link
+            </button>
+          </div>
         </div>
 
         <div className="drawer-tabs" role="tablist">
@@ -125,7 +198,7 @@ export function PersonDrawer({
           ))}
         </div>
 
-        <div className="drawer-body">
+        <div className="drawer-body" ref={bodyRef}>
           {tab === "story" ? <StoryTab person={person} /> : null}
           {tab === "family" ? <FamilyTab person={person} onSelectPerson={onSelectPerson} /> : null}
           {tab === "sources" ? <SourcesTab person={person} /> : null}
@@ -153,7 +226,23 @@ function StoryBio({ story }: { story: Story }) {
       <p>
         {parts.map((part, i) => {
           if (part.type === "cite") {
-            return <sup key={i}>{part.n}</sup>;
+            const fnId = `fn-story-${story.id}-${part.n}`;
+            return (
+              <sup key={i}>
+                <a
+                  href={`#${fnId}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById(fnId)?.scrollIntoView({
+                      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                      block: "nearest",
+                    });
+                  }}
+                >
+                  {part.n}
+                </a>
+              </sup>
+            );
           }
           return <span key={i}>{part.text}</span>;
         })}
@@ -163,8 +252,7 @@ function StoryBio({ story }: { story: Story }) {
           {order.map((id, i) => {
             const src = sourceById.get(id);
             return (
-              <li key={id}>
-                <span className="cite-n">{i + 1}.</span>{" "}
+              <li key={id} id={`fn-story-${story.id}-${i + 1}`}>
                 {src ? (
                   <>
                     {sourceTypeLabel(src.type)}
@@ -247,36 +335,34 @@ function StoryTab({ person }: { person: Person }) {
 function buildLifeEvents(person: Person) {
   const items: { id: string; when: string; title: string; place?: string; sort: number }[] = [];
   if (person.birth?.date || person.birth?.placeId) {
-    const pl = person.birth.placeId ? placeById.get(person.birth.placeId) : undefined;
     items.push({
       id: `birth-${person.id}`,
       when: person.living
         ? yearOf(person.birth?.date)?.toString() ?? "Unknown"
         : formatDate(person.birth?.date),
       title: "Birth",
-      place: pl ? [pl.name, pl.county, pl.state].filter(Boolean).join(", ") : undefined,
+      place: placeLabel(person.birth.placeId),
       sort: yearOf(person.birth?.date) ?? 0,
     });
   }
   if (!person.living && (person.death?.date || person.death?.placeId)) {
-    const pl = person.death.placeId ? placeById.get(person.death.placeId) : undefined;
     items.push({
       id: `death-${person.id}`,
       when: formatDate(person.death?.date),
       title: "Death",
-      place: pl ? [pl.name, pl.county, pl.state].filter(Boolean).join(", ") : undefined,
+      place: placeLabel(person.death.placeId),
       sort: yearOf(person.death?.date) ?? 9999,
     });
   }
   for (const e of events) {
     if (!e.personIds.includes(person.id)) continue;
     if (e.type === "birth" || e.type === "death") continue;
-    const pl = e.placeId ? placeById.get(e.placeId) : undefined;
+    const livingInvolved = e.personIds.some((id) => personById.get(id)?.living);
     items.push({
       id: e.id,
-      when: formatDate(e.date),
+      when: formatDate(e.date, { living: livingInvolved }),
       title: e.title,
-      place: pl ? [pl.name, pl.county, pl.state].filter(Boolean).join(", ") : undefined,
+      place: placeLabel(e.placeId),
       sort: yearOf(e.date) ?? 0,
     });
   }
@@ -357,41 +443,61 @@ function TwinIcon() {
   );
 }
 
-function SourcesTab({ person }: { person: Person }) {
-  const sourceIds = new Set<string>();
-  for (const c of person.birth?.citations ?? []) sourceIds.add(c.sourceId);
-  for (const c of person.death?.citations ?? []) sourceIds.add(c.sourceId);
-  for (const c of person.burial?.citations ?? []) sourceIds.add(c.sourceId);
-  for (const n of person.notes ?? []) for (const c of n.citations ?? []) sourceIds.add(c.sourceId);
-  for (const m of person.military ?? []) for (const c of m.citations ?? []) sourceIds.add(c.sourceId);
+function collectCitations(person: Person): Citation[] {
+  const out: Citation[] = [];
+  const add = (cits?: Citation[]) => {
+    for (const c of cits ?? []) out.push(c);
+  };
+  add(person.birth?.citations);
+  add(person.death?.citations);
+  add(person.burial?.citations);
+  for (const n of person.notes ?? []) add(n.citations);
+  for (const m of person.military ?? []) add(m.citations);
   for (const e of events) {
     if (!e.personIds.includes(person.id)) continue;
-    for (const c of e.citations ?? []) sourceIds.add(c.sourceId);
+    add(e.citations);
   }
   for (const u of unions) {
     if (!u.partnerIds.includes(person.id) && !(u.children ?? []).some((c) => c.personId === person.id)) continue;
-    for (const c of u.citations ?? []) sourceIds.add(c.sourceId);
-    for (const c of u.start?.citations ?? []) sourceIds.add(c.sourceId);
+    add(u.citations);
+    add(u.start?.citations);
   }
+  return out;
+}
 
-  const list = [...sourceIds].map((id) => sourceById.get(id)).filter(Boolean);
+function SourcesTab({ person }: { person: Person }) {
+  const citations = collectCitations(person);
+  const bySource = new Map<string, Citation[]>();
+  for (const c of citations) {
+    const list = bySource.get(c.sourceId) ?? [];
+    list.push(c);
+    bySource.set(c.sourceId, list);
+  }
 
   return (
     <div className="sources-tab">
-      {list.map((s) => (
-        <article key={s!.id} className="source-card">
-          <span className="source-type">{sourceTypeLabel(s!.type)}</span>
-          <h3>{s!.title}</h3>
-          <p>
-            {[s!.publisher, s!.date].filter(Boolean).join(" · ") || "Family record"}
-          </p>
-          {s!.url && s!.visibility === "public" ? (
-            <a href={s!.url} target="_blank" rel="noreferrer">
-              View source ↗
-            </a>
-          ) : null}
-        </article>
-      ))}
+      {[...bySource.entries()].map(([id, cits]) => {
+        const s = sourceById.get(id);
+        if (!s) return null;
+        const details = [...new Set(cits.map((c) => [c.locator, c.note].filter(Boolean).join(" · ")).filter(Boolean))];
+        return (
+          <article key={id} className="source-card">
+            <span className="source-type">{sourceTypeLabel(s.type)}</span>
+            <h3>{s.title}</h3>
+            <p>{[s.publisher, s.date].filter(Boolean).join(" · ") || "Family record"}</p>
+            {details.map((detail) => (
+              <p key={detail} className="source-detail">
+                {detail}
+              </p>
+            ))}
+            {s.url && s.visibility === "public" ? (
+              <a href={s.url} target="_blank" rel="noreferrer">
+                View source ↗
+              </a>
+            ) : null}
+          </article>
+        );
+      })}
       <p className="sources-note">
         Verified facts cite public records or family confirmations. Probable facts rest on compiled genealogy or family
         memory until a record agrees.
@@ -407,7 +513,6 @@ function NotesTab({ person }: { person: Person }) {
 
   return (
     <div className="notes-tab">
-      <EvidenceCallouts person={person} />
       {(person.notes ?? []).map((n, i) => (
         <div key={i} className="note-block">
           <p>{n.text}</p>
@@ -434,4 +539,3 @@ function EvidenceCallouts({ person }: { person: Person }) {
     </aside>
   );
 }
-
