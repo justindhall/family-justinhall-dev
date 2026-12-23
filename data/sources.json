@@ -1858,5 +1858,476 @@
     "date": "1966-07-25",
     "visibility": "public",
     "notes": "Index record only; FamilySearch shows \"Image Unavailable\". DGS 107886077, image 162. Watie Chaney, female, age 84, died July 25, 1966, Louisville, Jefferson, Kentucky; born 1882, Buchanan, Virginia; father Dorsey McClanahan; mother Mary Louise Ratchiff (indexed spelling)."
+  },
+  {
+    "id": "fs-birth-1888-lydia-hall",
+    "title": "Buchanan County, VA birth register entry for Lydia Hall (1888), daughter of James Epson Hall",
+    "type": "vital-record",
+    "publisher": "Buchanan County, VA / FamilySearch",
+    "date": "1888",
+    "visibility": "public",
+    "notes": "Register entry for Lydia Hall, a child of James Epson Hall, collected to compare the mother's name across his children's records."
+  },
+  {
+    "id": "fs-census-1840-simeon-justice-tazewell-va",
+    "title": "1840 U.S. Census, Tazewell County, VA: Simeon Justice (image 32)",
+    "type": "census",
+    "url": "https://www.familysearch.org/ark:/61903/1:1:XHR1-H29",
+    "publisher": "NARA / FamilySearch",
+    "date": "1840",
+    "visibility": "public",
+    "notes": "Indexed household of Simeon Justice, Tazewell County, VA (FHL film 005154922, image 32, page 63). Another 1840 Simeon Justice entry is indexed in Pike County, KY."
+  },
+  {
+    "id": "fs-census-1850-abel-chaney-pike-ky",
+    "title": "1850 U.S. Census, Pike County, KY: Abel R. Chaney household",
+    "type": "census",
+    "url": "https://www.familysearch.org/ark:/61903/1:1:M65V-C61",
+    "publisher": "NARA / FamilySearch",
+    "date": "1850",
+    "visibility": "public",
+    "notes": "Abel Chaney, 50 (born VA), with Agnes, 50 (VA); Thos Sloin, 23; John, 11; Jonathan, 8; Mahala, 6; and Aly, 4. One of only two Chaney households in Pike County in 1850; the other is Thomas Greenberry and Sophia Chaney."
+  },
+  {
+    "id": "fs-census-1850-andrew-brewster-tazewell-va",
+    "title": "1850 U.S. Census, Jeffersonville, Tazewell County, VA: 'Andy Bnister' (Andrew Perry Brewster) household",
+    "type": "census",
+    "url": "https://www.familysearch.org/ark:/61903/1:1:M8DT-9G9",
+    "publisher": "NARA / FamilySearch",
+    "date": "1850",
+    "visibility": "public",
+    "notes": "Jeffersonville district, household 435, indexed as \"Andy Bnister\", 41, and \"Potly\", 42, with Benjamin P., Thomas P., Rus B., Joseph S., Betsy, Geo F., Harvey and Mary. Andrew Perry Brewster and his wife Mary (Polly) Pruett, parents of Hannah D. (Brewster) Whitt."
+  },
+  {
+    "id": "fs-census-1850-duggins-stokes-nc",
+    "title": "1850 U.S. Census, Stokes County, NC: Duggins / Lankford page",
+    "type": "census",
+    "publisher": "NARA / FamilySearch",
+    "date": "1850",
+    "visibility": "public",
+    "notes": "Stokes County, NC page with Duggins and Lankford households, collected while searching for the parents of Nancy Jane (Duggins) Brown Jewell. It proves no family link by itself."
+  },
+  {
+    "id": "fs-census-1860-abel-chaney-pike-ky",
+    "title": "1860 U.S. Census, Pike County, KY: Abel Chaney household",
+    "type": "census",
+    "url": "https://www.familysearch.org/ark:/61903/1:1:MZBJ-GYB",
+    "publisher": "NARA / FamilySearch",
+    "date": "1860",
+    "visibility": "public",
+    "notes": "District 1, household 255: Abel, 76 (born VA); Aggy, 76 (VA); Jonethan H., 18 (KY); Aly, 15 (KY). Abel was 50 in 1850, so the age 76 is probably an enumeration error."
+  },
+  {
+    "id": "fs-census-1860-andrew-brewster-mcdowell",
+    "title": "1860 U.S. Census, District 13, McDowell County, VA (now WV): Andy P. Brewster household",
+    "type": "census",
+    "url": "https://www.familysearch.org/ark:/61903/1:1:M416-Z88",
+    "publisher": "NARA / FamilySearch",
+    "date": "1860",
+    "visibility": "public",
+    "notes": "Household 234: Andy P., 51; Polly, 52; George, 16; Hervey, 13; Mary, 11; Andrew C., 9."
+  },
+  {
+    "id": "fs-census-1860-simeon-justice-buchanan-va",
+    "title": "1860 U.S. Census, Buchanan County, VA: James R. Justice household (no. 92) with Simeon Justice, 83",
+    "type": "census",
+    "url": "https://www.familysearch.org/ark:/61903/1:1:M41S-JZX",
+    "publisher": "NARA / FamilySearch",
+    "date": "1860",
+    "visibility": "public",
+    "notes": "Household 92: James R. Justice, 34 (born KY); Elizabeth, 30; children John B., Nancy, Ashville and an infant son; and Simeon Justice, 83. Simeon was alive in 1860 and born about 1777."
+  },
+  {
+    "id": "fs-census-1870-abel-chaney-pike-ky",
+    "title": "1870 U.S. Census, Pike County, KY: Abel Chaney household (image 97)",
+    "type": "census",
+    "url": "https://www.familysearch.org/ark:/61903/1:1:MXW1-G57",
+    "publisher": "NARA / FamilySearch",
+    "date": "1870",
+    "visibility": "public",
+    "notes": "Household 6: Abel, 70 (born VA), head; Lucinda, 31; Nancy, 13; Flemmings, 9; Harvey, 6; Cluke, 3; Mary Boan, 35; Guy Boan, infant. Agnes is absent and the age does not follow from 1860, so whether this is the same Abel is unresolved."
+  },
+  {
+    "id": "fs-census-1870-hiram-lane-buchanan-va",
+    "title": "1870 U.S. Census, Grundy, Buchanan County, VA: Hiram Lane household (image 36)",
+    "type": "census",
+    "url": "https://www.familysearch.org/ark:/61903/1:1:MFLV-J9P",
+    "publisher": "NARA / FamilySearch",
+    "date": "1870",
+    "visibility": "public",
+    "notes": "Grundy, page 8, dwelling 57 (film 004268490, image 36): Hiram Lane, 27 (born KY); Lorrena, 34 (VA); Mary J., 10 (VA); Jefferson, 8; Almena, 6; Cisive, 4; Isah, 3. Justice households are enumerated on the same image."
+  },
+  {
+    "id": "fs-census-1880-james-epson-hall",
+    "title": "1880 U.S. Census, Buchanan County, VA: James Epson Hall household",
+    "type": "census",
+    "publisher": "NARA / FamilySearch",
+    "date": "1880",
+    "visibility": "public",
+    "notes": "Household of James Epson Hall, collected with the 1900 and 1910 censuses to compare his household with the Mary J. Lane and Kate Mounts records."
+  },
+  {
+    "id": "fs-census-1880-wesley-ramsey",
+    "title": "1880 U.S. Census, Pike County, KY: James Wesley \"Wess\" Ramsey household",
+    "type": "census",
+    "publisher": "NARA / FamilySearch",
+    "date": "1880",
+    "visibility": "public",
+    "notes": "Census page collected for James Wesley \"Wess\" Ramsey and his wife Emeline, the probable parents of Margaret \"Maggie\" (Ramsey) Syck."
+  },
+  {
+    "id": "fs-census-1900-caroline-elswick-buchanan-va",
+    "title": "1900 U.S. Census, Rock Lick District, Buchanan County, VA: Miles Erlswick household with daughter Caroline",
+    "type": "census",
+    "url": "https://www.familysearch.org/ark:/61903/1:1:MMF2-8MR",
+    "publisher": "NARA / FamilySearch",
+    "date": "1900",
+    "visibility": "public",
+    "notes": "Rock Lick District, household 321 (indexed \"Erlswick\"): Miles Elswick, 50, born January 1850, widowed; daughter Caroline, born June 1877; and Louisa, 18; Birdie, 14; Oliver, 14; James, 12."
+  },
+  {
+    "id": "fs-census-1900-james-epson-hall",
+    "title": "1900 U.S. Census, Buchanan County, VA: James Epson Hall household",
+    "type": "census",
+    "url": "https://www.familysearch.org/ark:/61903/3:1:S3HT-DZCS-YLD",
+    "publisher": "NARA / FamilySearch",
+    "date": "1900",
+    "visibility": "public",
+    "notes": "James E. Hall household, Knox District. The index (FamilySearch record MMF2-MKB) lists Mary J. Hall, 40, with John, 8, and Perry, 4, so a Mary J. Hall was still living in the household in 1900."
+  },
+  {
+    "id": "fs-census-1910-james-epson-hall",
+    "title": "1910 U.S. Census, Buchanan County, VA: James Epson Hall household",
+    "type": "census",
+    "publisher": "NARA / FamilySearch",
+    "date": "1910",
+    "visibility": "public",
+    "notes": "Household of James Epson Hall, collected with the 1880 and 1900 censuses."
+  },
+  {
+    "id": "fs-census-1910-jonathan-christopher-chaney",
+    "title": "1910 U.S. Census: Jonathan Christopher Chaney household",
+    "type": "census",
+    "publisher": "NARA / FamilySearch",
+    "date": "1910",
+    "visibility": "public",
+    "notes": "Census pages for the household of Jonathan Christopher Chaney."
+  },
+  {
+    "id": "fs-census-1920-ernest-morse",
+    "title": "1920 U.S. Census: Ernest Morris (Morse) household, Morse-Hicks cluster",
+    "type": "census",
+    "publisher": "NARA / FamilySearch",
+    "date": "1920",
+    "visibility": "public",
+    "notes": "Ernest Morris (Morse) household, collected while testing the unproved lead that Dorothy Aleace Malicoat was born into the Morse family. Every record found names her as a Malicoat, Hatfield or Foster."
+  },
+  {
+    "id": "fs-census-1920-laban-mallicoat",
+    "title": "1920 U.S. Census, LaFollette, Campbell County, TN: Laban Mallicoat household",
+    "type": "census",
+    "url": "https://www.familysearch.org/ark:/61903/1:1:MNG7-6XB",
+    "publisher": "NARA / FamilySearch",
+    "date": "1920",
+    "visibility": "public",
+    "notes": "LaFollette, household 413, lines 28-30: Laban Malicote, 43; Rebecca, 33; Dortha, 7."
+  },
+  {
+    "id": "fs-census-1920-malachi-hall",
+    "title": "1920 U.S. Census, Buchanan County, VA: Malachi Hall household",
+    "type": "census",
+    "url": "https://www.familysearch.org/ark:/61903/3:1:33SQ-GRFH-38V",
+    "publisher": "NARA / FamilySearch",
+    "date": "1920",
+    "visibility": "public",
+    "notes": "Household of Malachi Hall, son of James Epson Hall."
+  },
+  {
+    "id": "fs-census-1930-laban-mallicote",
+    "title": "1930 U.S. Census, LaFollette, Campbell County, TN: Laban Mallicote household",
+    "type": "census",
+    "url": "https://www.familysearch.org/ark:/61903/1:1:SPWS-T89",
+    "publisher": "NARA / FamilySearch",
+    "date": "1930",
+    "visibility": "public",
+    "notes": "LaFollette, household 40, lines 69-71: Laban Mallicote, 53; Rebeca, 43; Dorothy, 17, single."
+  },
+  {
+    "id": "fs-death-1855-keziah-justice",
+    "title": "Virginia death register entry for Keziah (1855), attached to Simeon Justice",
+    "type": "vital-record",
+    "url": "https://www.familysearch.org/ark:/61903/1:1:XR7N-VXC",
+    "publisher": "Virginia / FamilySearch",
+    "date": "1855",
+    "visibility": "public",
+    "notes": "Tazewell County, VA death register, line 86: Keziah Justice, died November 23, 1855. The informant, \"Samuel M. Smyth\", son-in-law, was Samuel M. Smith, husband of her daughter Polly Justus. FamilySearch attaches the entry to Simeon Justice (1777-1860) as his wife."
+  },
+  {
+    "id": "fs-death-1912-jonathan-h-chaney",
+    "title": "Kentucky death certificate no. 21372: Jonathan H. Chaney (August 7, 1912, Millard, Pike County, KY)",
+    "type": "vital-record",
+    "url": "https://www.familysearch.org/ark:/61903/3:1:S3HY-67P1-VT",
+    "publisher": "Kentucky Office of Vital Statistics / FamilySearch",
+    "date": "1912-08-07",
+    "visibility": "public",
+    "notes": "Jonathan H. Chaney, born November 13, 1843; died August 7, 1912, Millard, Pike County, KY. The certificate names his father as Abel Chaney."
+  },
+  {
+    "id": "fs-death-1927-ernest-monroe-morse-jr",
+    "title": "Kentucky death certificate: Earnest Monroe Morse Jr. (1927, Alva, Harlan County, KY)",
+    "type": "vital-record",
+    "url": "https://www.familysearch.org/ark:/61903/1:1:NS4W-F9V",
+    "publisher": "Kentucky Office of Vital Statistics / FamilySearch",
+    "date": "1927",
+    "visibility": "public",
+    "notes": "Indexed as Earnest Monroe Morse Jr., died 1927 at Alva, Harlan County, KY; parents Earnest Monroe Morse and Emma Morse (image 1570). Find a Grave gives his dates as September 23, 1883 - August 17, 1927. Collected while testing the unproved Morse lead for Dorothy Aleace Malicoat."
+  },
+  {
+    "id": "fs-death-1941-margaret-ramsey-syck",
+    "title": "Kentucky death certificate: Margaret \"Maggie\" (Ramsey) Syck (October 12, 1941, Pike County, KY)",
+    "type": "vital-record",
+    "publisher": "Kentucky Office of Vital Statistics / FamilySearch",
+    "date": "1941-10-12",
+    "visibility": "public",
+    "notes": "Margaret Syck, died October 12, 1941, Pike County, KY. The certificate names her father as Wesley Ramsey and gives his birthplace as North Carolina; the 1850 census shows James W. Ramsey was born in Kentucky, so the North Carolina birthplace probably belongs to his grandfather Daniel Ramsey. Residence and informant address omitted for privacy."
+  },
+  {
+    "id": "fs-death-1954-giles-hall",
+    "title": "Death certificate of Giles Hall (1954), naming his father James Epson Hall",
+    "type": "vital-record",
+    "publisher": "Virginia Department of Health / FamilySearch",
+    "date": "1954",
+    "visibility": "public",
+    "notes": "Death certificate of Giles Hall (1885-1954), a son of James Epson Hall, collected to see whether his mother is named as Mary Lane or Kate Mounts."
+  },
+  {
+    "id": "fs-death-1959-rebecca-mallicote",
+    "title": "Tennessee death certificate: Rebecca (Goodman) Mallicote (May 25, 1959, LaFollette, Campbell County, TN)",
+    "type": "vital-record",
+    "url": "https://www.familysearch.org/ark:/61903/1:1:QKMS-9C97",
+    "publisher": "Tennessee Department of Public Health / FamilySearch",
+    "date": "1959-05-25",
+    "visibility": "public",
+    "notes": "Visually verified scan (image 1503). Rebecca Mallicote, died May 25, 1959, LaFollette, Campbell County, TN, age 73; father James Goodman; mother Sarah Adkins; husband Laborn Mallicote; informant her daughter, Mrs. Dorothy Foster, of LaFollette. Cause bronchopneumonia due to senile dementia. Buried May 27, 1959, Oak Grove, Lake City, TN. Residence and burial route numbers omitted for privacy."
+  },
+  {
+    "id": "fs-marriage-1868-thomas-jewell-nancy-brown",
+    "title": "Tazewell County, VA marriage register: Thomas Jewell and Nancy Brown (October 2, 1868)",
+    "type": "marriage-record",
+    "url": "https://www.familysearch.org/ark:/61903/3:1:3QHN-R3Y5-88JK",
+    "publisher": "Virginia Bureau of Vital Statistics / FamilySearch",
+    "date": "1868-10-02",
+    "visibility": "public",
+    "notes": "Register line 35: Thomas Jewell and Nancy Brown, age 48, widowed, born Stokes County, NC, daughter of \"J. & M. Dudkin\"; the groom's parents are given as \"S. & Nancy Jewell\". Her age of 48 implies a birth about 1820, against July 26, 1830 on her 1920 death certificate."
+  },
+  {
+    "id": "fs-marriage-1876-james-hall-mary-jane-lane",
+    "title": "Buchanan County, VA marriage record: James E. Hall and Mary J. Lane (May 16, 1876)",
+    "type": "marriage-record",
+    "url": "https://www.familysearch.org/ark:/61903/1:1:68N9-W4C8",
+    "publisher": "Buchanan County, VA / FamilySearch",
+    "date": "1876-05-16",
+    "visibility": "public",
+    "notes": "Register p. 57, line 20, May 16, 1876: James E. Hall, 20, single, parents \"Deceased\", married Mary J. Lane, 18, single, parent Hiram Lane; both born and living in Buchanan County. Minister Hiram Hall."
+  },
+  {
+    "id": "fs-marriage-1902-malachi-hall",
+    "title": "Buchanan County, VA marriage record of Malachi Hall (February 28, 1902)",
+    "type": "marriage-record",
+    "url": "https://www.familysearch.org/ark:/61903/3:1:3QHN-R3Y5-8ZGX",
+    "publisher": "Buchanan County, VA / FamilySearch",
+    "date": "1902-02-28",
+    "visibility": "public",
+    "notes": "Marriage of Malachi Hall and Nancy Stacy, February 28, 1902, Buchanan County, VA, collected for his age and parents."
+  },
+  {
+    "id": "lva-chancery-051-1897-009",
+    "title": "Dickenson County, VA Chancery Cause CFN 051-1897-009: A J Hall v. Malinda Hall etc. (1897)",
+    "type": "court-record",
+    "url": "https://www.lva.virginia.gov/chancery/full_case_detail.asp?CFN=051-1897-009",
+    "publisher": "Library of Virginia Chancery Records Index",
+    "date": "1897",
+    "visibility": "public",
+    "notes": "Partition suit over the lands of Henry Hall (1820-1895) of Dickenson County, filed with his 1879 will and codicil and a plat. The will names his children by his first wife (Wm. M., Henry Jr., Eliza Kelly, Rutha Mullins, Riley, David, Samuel and Emeriah Ratliff) and by his widow Malinda (Andrew J., Daniel, Nancy Baker, James, Harmon, Nathan and Alfred). Compiled trees make Henry a son of Samuel Hall, an older brother of William Hall who married Lucinda Justice, so this is a collateral branch of the Reuben Hall Sr. family, not a direct line."
+  },
+  {
+    "id": "lva-chancery-051-1898-015",
+    "title": "Dickenson County, VA Chancery Cause CFN 051-1898-015: Admr of Henry Hall v. S Hall etc. (1898)",
+    "type": "court-record",
+    "url": "https://www.lva.virginia.gov/chancery/full_case_detail.asp?CFN=051-1898-015",
+    "publisher": "Library of Virginia Chancery Records Index",
+    "date": "1898",
+    "visibility": "public",
+    "notes": "Columbus Phipps, administrator of Henry Hall, deceased, sued S. Hall, by then living outside Virginia, on a $50 note of August 8, 1888, and attached S. Hall's half interest in 6 1/4 acres on Cranes Nest and Pound River (Lot No. 4 in A. J. Hall v. Malinda Hall). It sold in May 1898 to F. P. Phipps for $6. The file does not say how S. Hall was related to Henry Hall."
+  },
+  {
+    "id": "lva-chancery-051-1907-051",
+    "title": "Dickenson County, VA Chancery Cause CFN 051-1907-051: Lawson Hall &c v. Spencer Mullins etc. (1907)",
+    "type": "court-record",
+    "url": "https://www.lva.virginia.gov/chancery/full_case_detail.asp?CFN=051-1907-051",
+    "publisher": "Library of Virginia Chancery Records Index",
+    "date": "1907",
+    "visibility": "public",
+    "notes": "Injunction suit (September 1907) by Lawson, Andrew Caudill and Alfred Hall, infant sons of Alfred Hall (died August 1903), through their uncle and next friend Nathan Hall, to stop Spencer Mullins cutting timber on their father's 109-acre Cranes Nest River share of grandfather Henry Hall's land. Their mother Violet had married T. L. Yaunce in 1904. No Hall-Mullins kinship is stated."
+  },
+  {
+    "id": "lva-chancery-051-1910-015",
+    "title": "Dickenson County, VA Chancery Cause CFN 051-1910-015: Nathan Hall v. Riley Hall etc. (1910)",
+    "type": "court-record",
+    "url": "https://www.lva.virginia.gov/chancery/full_case_detail.asp?CFN=051-1910-015",
+    "publisher": "Library of Virginia Chancery Records Index",
+    "date": "1910",
+    "visibility": "public",
+    "notes": "Creditor's suit by Nathan Hall against Riley Hall Sr. (about 59 in 1909) over the 1906 deed by Riley and his wife Sarah of 184 acres on the south side of Cumberland Mountain to their youngest sons Riley Jr. and Harlin. Riley testified that he had deeded land in Pike County, KY to his sons Dave, John and Sol, and that he had four living daughters and one deceased. Henry Hall's 1879 will (CFN 051-1897-009) makes Riley a son of Henry's first marriage and Nathan a son of his second."
+  },
+  {
+    "id": "lva-chancery-185-1860-026",
+    "title": "Tazewell County, VA Chancery Cause CFN 185-1860-026: Moses Mitchell v. Andrew Brewster (1860)",
+    "type": "court-record",
+    "url": "https://www.lva.virginia.gov/chancery/full_case_detail.asp?CFN=185-1860-026",
+    "publisher": "Library of Virginia Chancery Records Index",
+    "date": "1860",
+    "visibility": "public",
+    "notes": "Moses Mitchell sued Andrew Brewster for the $45 balance on a title bond for about 75 remote, unimproved acres in Tazewell County. The land sold September 28, 1859 to George W. Deskins for $37.50; final decree March 27, 1860. The defendant has no middle name and no family in the file, so his identity with Andrew Perry Brewster is unproved."
+  },
+  {
+    "id": "lva-chancery-185-1871-003",
+    "title": "Tazewell County, VA Chancery Cause CFN 185-1871-003: Thomas B Christian v. Anthony Christian etc. (1871)",
+    "type": "court-record",
+    "url": "https://www.lva.virginia.gov/chancery/full_case_detail.asp?CFN=185-1871-003",
+    "publisher": "Library of Virginia Chancery Records Index",
+    "date": "1871",
+    "visibility": "public",
+    "notes": "Partition, 1866-1871, of the Indian Creek lands of David Christian, deceased (wife Lydia), among his heirs and the buyers of their shares. Heirs named or implied include sons Anthony, Thomas, Israel V. and Luther (deceased, leaving heirs), Rebecca (wife of Thomas T. Brewster) and probably Nancy (wife of Thomas H. Beavers). Ebenezer Brewster and Thomas B. Christian bought shares and were allotted land; Milburn and Thomas Whitt are named as adjoining owners. Neither Elizabeth (Whitt) Christian nor Bird L. Brewster appears in the pages read."
+  },
+  {
+    "id": "lva-chancery-185-1874-047",
+    "title": "Tazewell County, VA Chancery Cause CFN 185-1874-047: Thomas Barrett v. Heirs of Thomas L Whitt etc. (1874)",
+    "type": "court-record",
+    "url": "https://www.lva.virginia.gov/chancery/full_case_detail.asp?CFN=185-1874-047",
+    "publisher": "Library of Virginia Chancery Records Index",
+    "date": "1874",
+    "visibility": "public",
+    "notes": "Administrator Thomas Barrett's suit (filed February 1868; final decree September 15, 1874) to sell the Temperance Hall house and lot in Jeffersonville owned by Thomas L. Whitt, who was killed in 1862 and died intestate. The heirs named are Hannah (Whitt) Linkous; William G. Whitt, Elizabeth (Whitt) Beavers and Montague Whitt; and the children or heirs of Milburn Whitt Sr., among them the four Brewster infants (Andrew, Mahala, Rawley W. and William) of the late Hannah (Whitt) Brewster and the children of the late Nancy (Whitt) Barrett. Under Virginia's law of descent that heirship makes Thomas L. a brother of Milburn Whitt Sr., not the Thomas L. Whitt (1817-1865) of Kanawha County. The LVA folder caption spells the administrator \"Barnett\"; the pleadings read Barrett."
+  },
+  {
+    "id": "lva-chancery-185-1878-012",
+    "title": "Tazewell County, VA Chancery Cause CFN 185-1878-012: Thomas Barrett v. Ebenezer Brewster etc. (1878)",
+    "type": "court-record",
+    "url": "https://www.lva.virginia.gov/chancery/full_case_detail.asp?CFN=185-1878-012",
+    "publisher": "Library of Virginia Chancery Records Index",
+    "date": "1878",
+    "visibility": "public",
+    "notes": "Thomas Barrett's 1877-1878 suit over the estate accounts of Milburn Whitt Sr. Widow Mahala Whitt had qualified as administratrix on a $10,000 bond (sureties E. S. Howard, James Hankins and Robert Smith). The bill shows that William H. Whitt and Milburn Whitt Jr. had died, gives Mary Jane Harrison's full name, and shows that Elizabeth (Whitt) Christian had remarried Bird L. Brewster: a third Whitt-Brewster marriage, alongside Hannah (Whitt) Brewster and Hannah D. (Brewster) Whitt."
+  },
+  {
+    "id": "lva-chancery-185-1888-075",
+    "title": "Tazewell County, VA Chancery Cause CFN 185-1888-075: Admr of M C Caudill etc. v. D W Hatfield etc. (1888)",
+    "type": "court-record",
+    "url": "https://www.lva.virginia.gov/chancery/full_case_detail.asp?CFN=185-1888-075",
+    "publisher": "Library of Virginia Chancery Records Index",
+    "date": "1888",
+    "visibility": "public",
+    "notes": "Partition of the Little Valley (Tumbling Creek) land of M. C. Caudill, deceased, among his widow Martha (later Lawson) and seven children, after D. W. and S. G. Hatfield defaulted on their 1880 purchase of part of the tract and agreed to rescind it; final decree June 1, 1888. The Hatfields were buyers only, and no tie to this tree's Hatfield or Cordle lines is shown."
+  },
+  {
+    "id": "lva-chancery-185-1890-042",
+    "title": "Tazewell County, VA Chancery Cause CFN 185-1890-042: William P Brown & wife v. Archibald Whitt etc. (1890)",
+    "type": "court-record",
+    "url": "https://www.lva.virginia.gov/chancery/full_case_detail.asp?CFN=185-1890-042",
+    "publisher": "Library of Virginia Chancery Records Index",
+    "date": "1890",
+    "visibility": "public",
+    "notes": "Sequel to the Milburn Whitt partition (CFN 185-1866-020): William P. Brown and his wife Lucinda (Whitt) sued Archibald Whitt and John A. Vernon in 1889-1890 over the boundary of Lucinda's 190-acre share, which adjoined Elias Whitt's 130 acres and William Whitt's 215 acres. Includes a plat."
+  },
+  {
+    "id": "lva-chancery-185-1896-006",
+    "title": "Tazewell County, VA Chancery Cause CFN 185-1896-006: Rachel E Stephenson v. William T Stephenson (1896)",
+    "type": "court-record",
+    "url": "https://www.lva.virginia.gov/chancery/full_case_detail.asp?CFN=185-1896-006",
+    "publisher": "Library of Virginia Chancery Records Index",
+    "date": "1896",
+    "visibility": "public",
+    "notes": "Divorce: Rachel E. Stephenson, married to Wm. F. Stephenson in 1885, sued after he left her for Nancy J. Brown of Richlands; decree August term 1896. The indexed surnames Brown and Cordell come from witnesses (Nancy Jane Brown, Minnie Omen Brown and Reaves Cordle). The suit is not about Mahala (Barrett) Stephenson."
+  },
+  {
+    "id": "lva-chancery-185-1896-013",
+    "title": "Tazewell County, VA Chancery Cause CFN 185-1896-013: J W Cordell v. Vicey Cordell (1896)",
+    "type": "court-record",
+    "url": "https://www.lva.virginia.gov/chancery/full_case_detail.asp?CFN=185-1896-013",
+    "publisher": "Library of Virginia Chancery Records Index",
+    "date": "1896",
+    "visibility": "public",
+    "notes": "Divorce: James W. Cordell, who married Vicy Davis in 1887, was granted a divorce on April 7, 1896. In March 1896 Vicy was living with her father, Wm. Davis. James W. Cordell's parents are not named, and no link to the Jeremiah, Skid or Campbell Cordle family is shown."
+  },
+  {
+    "id": "lva-chancery-185-1898-074",
+    "title": "Tazewell County, VA Chancery Cause CFN 185-1898-074: Thomas D Christian v. J S Wimmer etc. (1898)",
+    "type": "court-record",
+    "url": "https://www.lva.virginia.gov/chancery/full_case_detail.asp?CFN=185-1898-074",
+    "publisher": "Library of Virginia Chancery Records Index",
+    "date": "1898",
+    "visibility": "public",
+    "notes": "Saw-mill and deed-of-trust dispute (1898) among Thomas D. Christian, C. C. Christian, W. J. Coleman and J. S. Wimmer at Pounding Mill. Only 14 pages survive, and the Lankford and Hankins names on the folder index do not appear in them. No family information."
+  },
+  {
+    "id": "lva-chancery-185-1907-006",
+    "title": "Tazewell County, VA Chancery Cause CFN 185-1907-006: J Ed Peery etc. v. Admr of A J Whitt etc. (1907)",
+    "type": "court-record",
+    "url": "https://www.lva.virginia.gov/chancery/full_case_detail.asp?CFN=185-1907-006",
+    "publisher": "Library of Virginia Chancery Records Index",
+    "date": "1907",
+    "visibility": "public",
+    "notes": "Creditor's suit to sell the Dry Fork lands of A. J. Whitt, who died intestate before 1906, leaving widow Mary J. Whitt and eleven children: Sena Hankins, Elias H., Thomas A., Otie, Jonas, Fielding, Pattie Asbury, Mary, Robert, Nannie and Analiza. The lands sold in December 1906. A. J. Whitt's parents are not stated; his widow is probably the Mary J. (Asberry) Whitt of CFN 185-1900-069."
+  },
+  {
+    "id": "lva-chancery-185-1908-038",
+    "title": "Buchanan County, VA Circuit Court (Grundy) Chancery Cause CFN 185-1908-038: Green Charles v. Joe Hall, Jane Johnson and P. L. Johnson (1908)",
+    "type": "court-record",
+    "url": "https://www.lva.virginia.gov/chancery/full_case_detail.asp?CFN=185-1908-038",
+    "publisher": "Library of Virginia Chancery Records Index",
+    "date": "1908",
+    "visibility": "public",
+    "notes": "The Library of Virginia indexes this file under Tazewell County (CFN prefix 185), but every pleading is in the Circuit Court of Buchanan County, and counsel practiced at Grundy. Timber dispute, 1905-1908, on the head of Home Creek: Green Charles, cutting for the Yellow Poplar Lumber Co. (title from John W. Justus and wife to the Chicago Lumber Co., August 9, 1890, and on to Yellow Poplar, August 4, 1891), against Joe Hall, Jane Johnson (wife of P. L. Johnson) and P. L. Johnson, who claimed to have bought the land from the heirs of John W. Justus. No kinship among the parties is stated in the pages read, and neither Reuben Hall nor Simeon Justice is named. The depositions and final decree were not read."
+  },
+  {
+    "id": "lva-chancery-195-1906-037",
+    "title": "Wise County, VA Chancery Cause CFN 195-1906-037: G N Knight Gdn v. Speedwell Mabe etc. (1906)",
+    "type": "court-record",
+    "url": "https://www.lva.virginia.gov/chancery/full_case_detail.asp?CFN=195-1906-037",
+    "publisher": "Library of Virginia Chancery Records Index",
+    "date": "1906",
+    "visibility": "public",
+    "notes": "Partition and sale (1905-1907) of Mabe family town lots in Norton and Big Stone Gap; all the parties lived in North Carolina. The only Duggins is Ida L. Duggins, wife of Daniel Duggins and daughter of D. B. Mabe, deceased. No link to the Stokes County, NC Duggins family of Nancy Jane (Duggins) Brown Jewell is shown."
+  },
+  {
+    "id": "lva-chancery-197-1825-002",
+    "title": "Wythe County, VA Chancery Cause CFN 197-1825-002: Joseph Cowden v. Hosa Cheyne etc. (1825)",
+    "type": "court-record",
+    "url": "https://www.lva.virginia.gov/chancery/full_case_detail.asp?CFN=197-1825-002",
+    "publisher": "Library of Virginia Chancery Records Index",
+    "date": "1825",
+    "visibility": "public",
+    "notes": "Index entry only; surnames indexed: Cheyne, Cowden, Crow, Davis, Houndshall, Kitty and Williams. Not abstracted, and nothing from this file is used in the tree."
+  },
+  {
+    "id": "lva-grant-1780-simeon-justice-harping-creek",
+    "title": "Virginia Land Office grant CGB A:310 to Simeon Justice, 210 acres on Harping Creek, Halifax County (1780)",
+    "type": "reference",
+    "url": "https://image.lva.virginia.gov/LONN/LO-2/042/042_0333.tif",
+    "publisher": "Library of Virginia, Land Office Patents and Grants",
+    "date": "1780-05-04",
+    "visibility": "public",
+    "notes": "Read from the grant image (Grant Book A, pp. 310-311): to Simeon Justice, assignee of Jas Justice, who was assignee of James William, 210 acres in Halifax County on Harping Creek, by survey dated March 11, 1762; granted May 4, 1780. The grant names no wife, children or heirs, so it does not by itself connect the grantee to Simeon Justice (about 1777-after 1860)."
+  },
+  {
+    "id": "revwar-s39031-joel-ramsey",
+    "title": "Revolutionary War pension application S39031: Joel Ramsey (Russell County, VA, 1818-1820), transcription",
+    "type": "military-record",
+    "url": "https://revwarapps.org/s39031.pdf",
+    "publisher": "National Archives / revwarapps.org",
+    "date": "1818-05-05",
+    "visibility": "public",
+    "notes": "Declarations sworn in Russell County, VA, May 5, 1818 and December 5, 1820; pension certificate no. 14,662. Joel Ramsey, aged 64 in December 1820 (born about 1756), served three years as a private in the 4th North Carolina Continental Line (Col. Thomas Clark, Capt. William Goodman's company), wintered at Valley Forge, and was at Trenton, Brandywine, Germantown, Monmouth and Stony Point. Neither his wife nor any children are named."
   }
 ]
