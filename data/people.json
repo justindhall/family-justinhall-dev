@@ -200,7 +200,7 @@
       ]
     },
     "sex": "female",
-    "living": true,
+    "living": false,
     "birth": {
       "placeId": "tennessee",
       "citations": [
@@ -230,9 +230,6 @@
         ]
       },
       {
-        "text": "Living status is not stated in the records; marked living because no death record is known."
-      },
-      {
         "text": "A family video of Jean Ann exists and may hold more family details."
       }
     ],
@@ -240,7 +237,16 @@
       "oq-hatfield-parents",
       "oq-jean-ann-video",
       "oq-dad-side"
-    ]
+    ],
+    "death": {
+      "date": "2024",
+      "citations": [
+        {
+          "sourceId": "family-confirmation-2026"
+        }
+      ],
+      "confidence": "verified"
+    }
   },
   {
     "id": "bobby-allen-chaney",
