@@ -26,7 +26,6 @@ export function FanChart({
   highlightId,
   onHover,
   onSelect,
-  onSelectQuestion,
 }: {
   maxGen: number;
   zoom: number;
@@ -34,7 +33,6 @@ export function FanChart({
   highlightId?: string;
   onHover: (id: string | undefined) => void;
   onSelect: (id: string) => void;
-  onSelectQuestion: (id: string) => void;
 }) {
   const nodes = useMemo(() => buildAncestorTree(), []);
   const deep = maxAncestorGeneration(nodes);
@@ -112,10 +110,6 @@ export function FanChart({
                 setTooltip(null);
               }}
               onClick={() => {
-                if (slice.kind === "unknown") {
-                  if (slice.questionId) onSelectQuestion(slice.questionId);
-                  return;
-                }
                 if (id) onSelect(id);
               }}
             >
@@ -160,9 +154,7 @@ export function FanChart({
                 <title>
                   {isPerson
                     ? `${displayName(slice.person!)} · ${formatLifespan(slice.person!)}`
-                    : slice.questionId
-                      ? "?"
-                      : "Unknown"}
+                    : "Unknown"}
                 </title>
               </path>
             </g>
@@ -192,7 +184,6 @@ function SliceLabel({
     const mid = midAngle(slice.startAngle, slice.endAngle);
     const r = (slice.innerR + slice.outerR) / 2;
     const p = polar(cx, cy, r, mid);
-    const text = slice.questionId ? "?" : "Unknown";
     return (
       <text
         x={p.x}
@@ -200,11 +191,11 @@ function SliceLabel({
         textAnchor="middle"
         dominantBaseline="middle"
         fill="#8A847A"
-        fontSize={slice.questionId ? 14 : 10}
+        fontSize={10}
         fontFamily="var(--font-serif)"
         style={{ pointerEvents: "none" }}
       >
-        {text}
+        Unknown
       </text>
     );
   }
@@ -295,7 +286,7 @@ function FanTooltip({
   if (slice.kind === "unknown") {
     return (
       <div className="fan-tooltip" style={{ left: x, top: y }}>
-        {slice.questionId ? "Still a question" : "Unknown"}
+        Unknown
       </div>
     );
   }

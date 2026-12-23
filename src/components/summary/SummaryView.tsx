@@ -6,12 +6,10 @@ import { displayName } from "../../lib/names";
 export function SummaryView({
   chapterId,
   onSelectPerson,
-  onOpenQuestions,
   onExport,
 }: {
   chapterId?: string;
   onSelectPerson: (id: string) => void;
-  onOpenQuestions: () => void;
   onExport: () => void;
 }) {
   const [active, setActive] = useState(chapterId ?? sortedChapters[0]?.id);
@@ -62,8 +60,7 @@ export function SummaryView({
         <p className="kicker">The Hall Family</p>
         <h1>The Hall Family Tree</h1>
         <p className="intro">
-          A short, sourced account of how the Hall, Hatfield, Chaney, and Sparks families meet in this tree — and the
-          questions that remain.
+          A short, sourced account of how the Hall, Hatfield, Chaney, and Sparks families meet in this tree.
         </p>
         <button type="button" className="print-gazette-btn no-print" onClick={() => window.print()}>
           <PrinterIcon /> Print Family Gazette
@@ -93,12 +90,10 @@ export function SummaryView({
             title={ch.title}
             body={ch.body}
             personIds={ch.personIds}
-            isQuestions={ch.id === "open-questions" || /open questions/i.test(ch.title)}
             setRef={(el) => {
               refs.current[ch.id] = el;
             }}
             onSelectPerson={onSelectPerson}
-            onOpenQuestions={onOpenQuestions}
             onExport={onExport}
             isLast={idx === sortedChapters.length - 1}
           />
@@ -114,10 +109,8 @@ function ChapterBlock({
   title,
   body,
   personIds,
-  isQuestions,
   setRef,
   onSelectPerson,
-  onOpenQuestions,
   onExport,
   isLast,
 }: {
@@ -126,10 +119,8 @@ function ChapterBlock({
   title: string;
   body: string;
   personIds?: string[];
-  isQuestions: boolean;
   setRef: (el: HTMLElement | null) => void;
   onSelectPerson: (id: string) => void;
-  onOpenQuestions: () => void;
   onExport: () => void;
   isLast: boolean;
 }) {
@@ -146,11 +137,7 @@ function ChapterBlock({
   const nameIndex = buildNameIndex(personIds);
 
   return (
-    <section
-      id={`chapter-${id}`}
-      className={`summary-chapter ${isQuestions ? "is-questions" : ""}`}
-      ref={setRef}
-    >
+    <section id={`chapter-${id}`} className="summary-chapter" ref={setRef}>
       <p className="chapter-kicker">
         Chapter {order} · {title}
       </p>
@@ -176,10 +163,6 @@ function ChapterBlock({
         <p className="gedcom-link no-print">
           <button type="button" className="text-link" onClick={onExport}>
             Download the family tree (GEDCOM .ged)
-          </button>
-          {" · "}
-          <button type="button" className="text-link" onClick={onOpenQuestions}>
-            Open Questions
           </button>
         </p>
       ) : null}

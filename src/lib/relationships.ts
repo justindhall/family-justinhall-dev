@@ -1,4 +1,4 @@
-import { personById, unions, meta, openQuestions } from "../data";
+import { personById, unions, meta } from "../data";
 import type { Confidence, Person, Union } from "../types";
 import { displayName } from "./names";
 
@@ -243,7 +243,6 @@ export interface FamilyRow {
   label: string;
   confidence?: Confidence;
   twinOf?: string;
-  unknownQuestionId?: string;
 }
 
 export interface FamilyGroups {
@@ -309,34 +308,16 @@ export function getFamilyGroups(personId: string): FamilyGroups {
         confidence: person.linkConfidence,
       });
     } else if (parentIds.length < 2 || i < Math.max(2, parentIds.length)) {
-      // Unknown parent slot when we expect two parents or have open question
-      const q = openQuestions.find(
-        (oq) =>
-          oq.personIds.includes(personId) &&
-          (oq.status === "open" || oq.status === "partly-answered") &&
-          /mother|father|parent|wife|maiden/i.test(oq.question),
-      );
       if (parentIds.length === 1 && i === 1) {
-        parents.push({
-          label: "Unknown",
-          unknownQuestionId: q?.id,
-        });
+        parents.push({ label: "Unknown" });
       } else if (parentIds.length === 0 && i === 0) {
-        parents.push({
-          label: "Unknown",
-          unknownQuestionId: q?.id,
-        });
+        parents.push({ label: "Unknown" });
       }
     }
   }
   // If exactly one parent known and we didn't add unknown yet
   if (parentIds.length === 1 && parents.length === 1) {
-    const q = openQuestions.find(
-      (oq) =>
-        oq.personIds.includes(personId) &&
-        (oq.status === "open" || oq.status === "partly-answered"),
-    );
-    parents.push({ label: "Unknown", unknownQuestionId: q?.id });
+    parents.push({ label: "Unknown" });
   }
 
   const spouses: FamilyRow[] = [];
@@ -452,16 +433,6 @@ export function getFamilyGroups(personId: string): FamilyGroups {
   }
 
   return { parents, spouses, children, siblings, halfSiblings, stepSiblings };
-}
-
-/** Unknown parent slots for tree: returns question id if any. */
-export function unknownParentQuestion(childId: string): string | undefined {
-  return openQuestions.find(
-    (q) =>
-      q.personIds.includes(childId) &&
-      (q.status === "open" || q.status === "partly-answered") &&
-      (/mother|father|parent|maiden|wife of/i.test(q.question) || q.id.includes("mother") || q.id.includes("father")),
-  )?.id;
 }
 
 export function nearestAncestorOnTree(

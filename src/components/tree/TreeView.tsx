@@ -14,7 +14,6 @@ export function TreeView({
   onChartChange,
   onGensChange,
   onSelectPerson,
-  onSelectQuestion,
 }: {
   chart: ChartKind;
   gens: GenLimit;
@@ -23,7 +22,6 @@ export function TreeView({
   onChartChange: (c: ChartKind) => void;
   onGensChange: (g: GenLimit) => void;
   onSelectPerson: (id: string) => void;
-  onSelectQuestion: (id: string) => void;
 }) {
   const mobile = useIsMobile();
   const effectiveChart: ChartKind = mobile && chart === "fan" ? chart : chart;
@@ -134,7 +132,6 @@ export function TreeView({
             highlightId={highlightId ?? focus}
             onHover={() => undefined}
             onSelect={onSelectPerson}
-            onSelectQuestion={onSelectQuestion}
           />
         ) : (
           <FanChart
@@ -144,7 +141,6 @@ export function TreeView({
             highlightId={highlightId ?? focus}
             onHover={() => undefined}
             onSelect={onSelectPerson}
-            onSelectQuestion={onSelectQuestion}
           />
         )}
       </div>

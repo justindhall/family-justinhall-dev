@@ -1,5 +1,4 @@
 import type { AncestorNode } from "../../lib/relationships";
-import { unknownParentQuestion } from "../../lib/relationships";
 import type { Person } from "../../types";
 
 export interface FanSlice {
@@ -14,7 +13,6 @@ export interface FanSlice {
   innerR: number;
   outerR: number;
   path: string[];
-  questionId?: string;
   disputed?: boolean;
   childId?: string;
 }
@@ -133,7 +131,6 @@ export function buildFanSlices(nodes: AncestorNode[], maxGen: number): FanSlice[
         innerR,
         outerR,
         path: n.path,
-        questionId: unknownParentQuestion(n.person.id),
         childId: n.person.id,
       });
       occupied.add(`${nextGen}:${slot}`);

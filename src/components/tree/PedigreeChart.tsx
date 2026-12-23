@@ -6,7 +6,6 @@ import {
   buildAncestorTree,
   maxAncestorGeneration,
   relationshipToRoot,
-  unknownParentQuestion,
 } from "../../lib/relationships";
 import type { Person } from "../../types";
 
@@ -20,7 +19,6 @@ export function PedigreeChart({
   highlightId,
   onHover,
   onSelect,
-  onSelectQuestion,
 }: {
   maxGen: number;
   zoom: number;
@@ -28,7 +26,6 @@ export function PedigreeChart({
   highlightId?: string;
   onHover: (id: string | undefined) => void;
   onSelect: (id: string) => void;
-  onSelectQuestion: (id: string) => void;
 }) {
   const nodes = useMemo(() => buildAncestorTree(), []);
   const deep = maxAncestorGeneration(nodes);
@@ -116,14 +113,12 @@ export function PedigreeChart({
             if (parents === 1 && idx === 0) return null;
             const x = nextGen * COL_W + 20;
             const y = cellY(nextGen, slot);
-            const qid = unknownParentQuestion(n.person.id);
             return (
               <g
                 key={`u-${n.person.id}-${slot}`}
                 transform={`translate(${x}, ${y})`}
                 className="pedigree-unknown"
-                onClick={() => qid && onSelectQuestion(qid)}
-                style={{ cursor: qid ? "pointer" : "default" }}
+                style={{ cursor: "default" }}
               >
                 <rect
                   width={COL_W - 28}
@@ -138,10 +133,10 @@ export function PedigreeChart({
                   y={(ROW_H - 8) / 2 + 4}
                   textAnchor="middle"
                   fill="#8A847A"
-                  fontSize={qid ? 16 : 12}
+                  fontSize={12}
                   fontFamily="var(--font-serif)"
                 >
-                  {qid ? "?" : "Unknown"}
+                  Unknown
                 </text>
               </g>
             );

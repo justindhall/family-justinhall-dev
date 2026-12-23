@@ -198,25 +198,13 @@ export interface Chapter {
   personIds?: string[];
 }
 
-export interface OpenQuestion {
-  id: string;
-  question: string;
-  askedOf: ("sherry" | "justin" | "records")[];
-  personIds: string[];
-  priority?: number;
-  status: "open" | "partly-answered" | "answered";
-  answer?: string;
-  answerCitations?: Citation[];
-  origin: string;
-}
-
 export interface Meta {
   rootPersonId: string;
   lineages: { id: LineageId; label: string; side: string }[];
   lastUpdated: string;
 }
 
-export type ViewId = "tree" | "timeline" | "places" | "summary" | "questions";
+export type ViewId = "tree" | "timeline" | "places" | "summary";
 export type DrawerTab = "story" | "family" | "sources" | "notes";
 export type ChartKind = "fan" | "pedigree";
 export type GenLimit = 4 | 6 | "all";
@@ -227,7 +215,6 @@ export interface RouteState {
   drawerTab?: DrawerTab;
   placeId?: string;
   chapterId?: string;
-  questionId?: string;
   chart?: ChartKind;
   gens?: GenLimit;
   focus?: string;
