@@ -135,8 +135,14 @@
       "bobby-allen-chaney"
     ],
     "priority": 7,
-    "status": "open",
-    "origin": "Questions for Sherry #7"
+    "status": "answered",
+    "origin": "Questions for Sherry #7",
+    "answer": "Confirmed by family: Bobby Allen Chaney was born in Pikeville, Pike County, Kentucky.",
+    "answerCitations": [
+      {
+        "sourceId": "family-confirmation-2026"
+      }
+    ]
   },
   {
     "id": "oq-jean-ann-video",

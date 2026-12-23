@@ -551,5 +551,15 @@
     "kind": "state",
     "lat": 27.6648,
     "lng": -81.5158
+  },
+  {
+    "id": "lafollette-campbell-tn",
+    "name": "LaFollette",
+    "county": "Campbell County",
+    "state": "TN",
+    "country": "USA",
+    "kind": "town",
+    "lat": 36.3828,
+    "lng": -84.1202
   }
 ]

@@ -202,19 +202,23 @@
     "sex": "female",
     "living": false,
     "birth": {
-      "placeId": "tennessee",
+      "placeId": "lafollette-campbell-tn",
       "citations": [
         {
           "sourceId": "family-records-justin"
+        },
+        {
+          "sourceId": "family-confirmation-2026"
         }
-      ]
+      ],
+      "confidence": "verified"
     },
     "linkConfidence": "verified",
     "lineage": "hatfield",
     "generation": 2,
     "notes": [
       {
-        "text": "Born in Tennessee in the 1940s, per family records, and died in 2024. No public record has been found for her yet.",
+        "text": "Born in LaFollette, Campbell County, Tennessee, in the 1940s, per family records, and died in 2024. No public record has been found for her yet.",
         "citations": [
           {
             "sourceId": "family-records-justin"
@@ -267,13 +271,16 @@
     "living": false,
     "birth": {
       "date": "1932-01-30",
-      "placeId": "virginia",
+      "placeId": "pikeville-pike-ky",
       "citations": [
         {
           "sourceId": "obit-bobby-chaney-2024"
         },
         {
           "sourceId": "family-records-justin"
+        },
+        {
+          "sourceId": "family-confirmation-2026"
         }
       ],
       "confidence": "verified"
@@ -293,7 +300,6 @@
       "orpha-syck"
     ],
     "linkConfidence": "verified",
-    "disputed": true,
     "lineage": "chaney",
     "generation": 2,
     "notes": [
@@ -306,10 +312,10 @@
         ]
       },
       {
-        "text": "Birthplace conflict: family records say Virginia; a user-submitted tree lists him as born in Kentucky.",
+        "text": "Confirmed born in Pikeville, Pike County, Kentucky (resolving an earlier Virginia vs. Kentucky note).",
         "citations": [
           {
-            "sourceId": "family-records-justin"
+            "sourceId": "family-confirmation-2026"
           },
           {
             "sourceId": "usertree-earl-orpha"
