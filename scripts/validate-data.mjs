@@ -458,7 +458,7 @@ if (personById.has(meta.rootPersonId)) {
 }
 
 // ---------- privacy blocklist ----------
-const STREET_SUFFIX = "(?:Rd|Road|St|Street|Ave|Avenue|Dr|Drive|Ln|Lane|Blvd|Boulevard|Ct|Court(?!\\s+of\\b)|Pike|Hwy|Highway|Way|Cir|Circle|Pl|Place|Ter|Terrace|Pkwy|Parkway|Trl|Trail)";
+const STREET_SUFFIX = "(?:Rd|Road|St|Street|Ave|Avenue|Dr|Drive|Ln|Lane|Blvd|Boulevard|Ct|Court(?!\\s+of\\b)|Pike(?!\\s+(?:County|Co\\.?\\b))|Hwy|Highway|Way|Cir|Circle|Pl|Place|Ter|Terrace|Pkwy|Parkway|Trl|Trail)";
 const PII_RULES = [
   ["street address", new RegExp("\\b\\d{1,6}\\s+(?:[A-Z][A-Za-z'.-]*\\s+){1,4}" + STREET_SUFFIX + "\\b")],
   ["street address (suffix with period)", /\b\d{1,6}\s+(?:[A-Z][A-Za-z'.-]*\s+){1,4}(?:St|Rd|Ave|Dr|Blvd|Ln|Ct)\./],
