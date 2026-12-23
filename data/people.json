@@ -8993,10 +8993,14 @@
     },
     "death": {
       "date": {
-        "year": 1900,
-        "qualifier": "before"
+        "year": 1880,
+        "qualifier": "after",
+        "endYear": 1900
       },
       "citations": [
+        {
+          "sourceId": "fs-census-1880-miles-elswick-buchanan-va"
+        },
         {
           "sourceId": "fs-census-1900-caroline-elswick-buchanan-va"
         }
@@ -9008,7 +9012,7 @@
     "generation": 5,
     "notes": [
       {
-        "text": "Mother of Caroline (Elswick) Chaney; her maiden name is not known. The 1880 census gives her as Visa E. Elswick, 28, and Caroline's 1901 marriage record is indexed \"Vig\" and transcribed Vicy or Viz. She died before 1900, when Miles was enumerated as widowed.",
+        "text": "Mother of Caroline (Elswick) Chaney; her maiden name is not known. The 1880 census gives her as Visa E. Elswick, 28, and Caroline's 1901 marriage record is indexed \"Vig\" and transcribed Vicy or Viz. She was living in 1880 and had died by 1900, when Miles was enumerated as widowed.",
         "citations": [
           {
             "sourceId": "fs-census-1880-miles-elswick-buchanan-va"
