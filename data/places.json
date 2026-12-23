@@ -805,5 +805,27 @@
     "kind": "town",
     "lat": 37.1148,
     "lng": -81.519
+  },
+  {
+    "id": "potter-cemetery-yeager-ky",
+    "name": "Potter Cemetery",
+    "county": "Pike County",
+    "state": "KY",
+    "country": "USA",
+    "kind": "cemetery",
+    "lat": 37.4195,
+    "lng": -82.5368,
+    "historicalNote": "Cemetery at Yeager, Pike County, KY; burial place of Richard H. Syck Jr. (February 19, 1961)."
+  },
+  {
+    "id": "clinch-valley-memorial-richlands-va",
+    "name": "Clinch Valley Memorial Cemetery",
+    "county": "Tazewell County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "cemetery",
+    "lat": 37.0942,
+    "lng": -81.8058,
+    "historicalNote": "Cemetery in Richlands, Tazewell County, VA; burial place of Alexander Hamilton Sparks (June 4, 1953)."
   }
 ]

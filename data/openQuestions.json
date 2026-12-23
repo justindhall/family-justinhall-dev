@@ -10,11 +10,29 @@
       "watie-mcclanahan",
       "maggie-blackburn",
       "edna-chaney",
-      "stella-damron"
+      "stella-damron",
+      "caroline-elswick",
+      "fred-chaney",
+      "thelma-m-chaney"
     ],
     "priority": 1,
-    "status": "open",
-    "origin": "Questions for Sherry #1"
+    "status": "answered",
+    "origin": "Questions for Sherry #1",
+    "answer": "Resolved: Earl's mother was Caroline Elswick (1877–April 11, 1910), Jonathan Christopher Chaney's second wife. Chaney v. Chaney, 300 Ky. 382 (May 22, 1945), states that Earl's mother died owning land in Virginia, survived by J. C. Chaney and three infant children, Fred, Earl and Thelma, and that Earl's step-mother testified. Watie (McClanahan) Chaney was Earl's stepmother. Edna Goins, daughter of Jonathan and Watie, was Earl's half-sister, and Stella Beavins was his stepsister.",
+    "answerCitations": [
+      {
+        "sourceId": "court-chaney-v-chaney-1945"
+      },
+      {
+        "sourceId": "fs-profile-caroline-elswick"
+      },
+      {
+        "sourceId": "notice-earl-chaney-1987"
+      },
+      {
+        "sourceId": "fg-edna-goins"
+      }
+    ]
   },
   {
     "id": "oq-syck-parents",
@@ -86,8 +104,14 @@
       "watie-mcclanahan"
     ],
     "priority": 4,
-    "status": "open",
-    "origin": "Questions for Sherry #4"
+    "status": "partly-answered",
+    "origin": "Questions for Sherry #4",
+    "answer": "The Kentucky death index for Watie Chaney (certificate no. 16656, died July 25, 1966, Louisville; image unavailable) names her parents as Dorsey McClanahan and Mary Louise Ratchiff (indexed spelling of Ratcliff). Whether the family remembers the name Damron is still open.",
+    "answerCitations": [
+      {
+        "sourceId": "fs-death-1966-watie-chaney-index"
+      }
+    ]
   },
   {
     "id": "oq-dad-side",
@@ -186,7 +210,7 @@
     "priority": 9,
     "status": "partly-answered",
     "origin": "Pass 1, Gaps and questions",
-    "answer": "Jean Ann's birth father was Mac Hatfield, whom records spell James \"Mack\" Hatfield (1902–1958) (probable); her mother was Dorothy Aleace (Malicoat) Hatfield Foster (1913–2000) (verified); and her stepfather was Fred Franklin Foster Sr. (1906–1993), whom Dorothy married on April 5, 1944 (verified). Dorothy's parents were probably Laban Mallicoat and Rebecca Jan Goodman, and Laban's parents were probably John and \"Frony\" Mallicoat; Aaron and Frances Malicoat are possible parents of John. Mack's parents were probably Joseph Joshua Hatfield and Minnie Florence Butler, then Joseph Fowler Hatfield Jr. and Manerva Gibson, then Joseph Fowler Hatfield Sr. and Elizabeth Lovett; George Hatfield and Susan Ellis are possible parents of Joseph Sr. Still open: a record that directly names Jean Ann's father, Jean Ann's birth date, which sisters were Hatfields and which were Fosters, and the earlier Malicoat and Hatfield links.",
+    "answer": "Jean Ann's birth father was Mac Hatfield, whom records spell James \"Mack\" Hatfield (1903–1958, verified by 1958 TN death certificate) (probable); her mother was Dorothy Aleace (Malicoat) Hatfield Foster (1913–2000) (verified); and her stepfather was Fred Franklin Foster Sr. (1906–1993), whom Dorothy married on April 5, 1944 (verified). Dorothy's parents were probably Laban Mallicoat and Rebecca Jan Goodman, and Laban's parents were probably John and \"Frony\" Mallicoat; Aaron and Frances Malicoat are possible parents of John. Mack's parents were probably Joseph Joshua Hatfield and Minnie Florence Butler, then Joseph Fowler Hatfield Jr. and Manerva Gibson, then Joseph Fowler Hatfield Sr. and Elizabeth Lovett; George Hatfield and Susan Ellis are possible parents of Joseph Sr. The sisters are now sorted by Charles Edward Foster's 2011 obituary (see the siblings question). Still open: a record that directly names Jean Ann's father, and the earlier Malicoat and Hatfield links.",
     "answerCitations": [
       {
         "sourceId": "family-confirmation-sherry-2026"
@@ -220,6 +244,21 @@
       },
       {
         "sourceId": "wikitree-hatfield-1804"
+      },
+      {
+        "sourceId": "fs-death-1958-mack-hatfield"
+      },
+      {
+        "sourceId": "fs-marriage-1931-mack-hatfield-dorothy-malicoat"
+      },
+      {
+        "sourceId": "fs-census-1940-dorothy-hatfield-lafollette-tn"
+      },
+      {
+        "sourceId": "fs-census-1950-fred-foster-lafollette-tn"
+      },
+      {
+        "sourceId": "obit-charles-edward-foster-2011"
       }
     ]
   },
@@ -237,8 +276,23 @@
       "watie-mcclanahan"
     ],
     "priority": 10,
-    "status": "open",
-    "origin": "Pass 2, open conflict"
+    "status": "answered",
+    "origin": "Pass 2, open conflict",
+    "answer": "Resolved: both are true in the sense that Edna was a child of Jonathan and Watie, and therefore Earl's half-sister, because Earl's mother was Caroline Elswick, who died in 1910. A Virginia birth record indexed by FamilySearch names Edna's parents as Johnathan C Chaney and Wattie McClanahan; the attached profile gives 1911, while Find a Grave gives 1912.",
+    "answerCitations": [
+      {
+        "sourceId": "fs-birth-1911-edna-chaney"
+      },
+      {
+        "sourceId": "court-chaney-v-chaney-1945"
+      },
+      {
+        "sourceId": "notice-earl-chaney-1987"
+      },
+      {
+        "sourceId": "fg-edna-goins"
+      }
+    ]
   },
   {
     "id": "oq-nora-birth-year",
@@ -250,8 +304,17 @@
       "nora-elizabeth-cordle"
     ],
     "priority": 11,
-    "status": "open",
-    "origin": "Pass 2"
+    "status": "answered",
+    "origin": "Pass 2",
+    "answer": "Resolved by Nora's 1955 Virginia death certificate (State File No. 21658): born August 13, 1910, in Tazewell County, VA; died August 26, 1955; buried August 28, 1955, Cordle Cemetery, Richlands. September 12, 1955 is the local registrar's filing date. The headstone's 1916 is wrong.",
+    "answerCitations": [
+      {
+        "sourceId": "fs-death-1955-nora-sparks"
+      },
+      {
+        "sourceId": "fg-louella-cordle"
+      }
+    ]
   },
   {
     "id": "oq-abel-will",
@@ -260,14 +323,19 @@
       "records"
     ],
     "personIds": [
-      "abel-r-chaney",
-      "hezekiah-chaney-sr"
+      "abel-r-chaney"
     ],
     "priority": 12,
-    "status": "partly-answered",
+    "status": "answered",
     "origin": "Pass 5, Next checks",
-    "answer": "Disputed / likely namesake conflation. Library of Virginia Wythe County Chancery cause CFN 197-1817-015 (William Littz v. Abel R Cheyne etc., 1817), Hezekiah Chaney Sr.'s March 12, 1812 will (Wythe Co. Will Book 2, p. 88; scanned in CFN 197-1820-044), and FamilySearch L7FC-ZM7 show Hezekiah's son was Abel Robert Cheyne (~1784–1854, married Easter F. Thompson in 1816), already an adult landowner by 1812. Our Pike County, KY Abel R. Chaney (b. ~1800, married Agnes Smith Slone) would have been only 12 in 1812 and 17 in 1817. The link from Abel R. Chaney to Hezekiah Chaney Sr. and colonial Maryland is flagged Disputed pending primary evidence for our Abel's true parents.",
+    "answer": "No. Hezekiah's son Abel was Capt. Abel R. Cheyne (about 1785–September 13, 1854), who married Easter Frances Thompson, lived in Monroe County, TN, and died there of cholera, as shown by Michael A. Ports's study and the 1850 Monroe County census. Pike County Abel R. Chaney (about 1800–1875) was a different man. The parent link has been removed from the tree, and the parents of the Pike County Abel remain unknown.",
     "answerCitations": [
+      {
+        "sourceId": "mystery-solved-ports-chaney"
+      },
+      {
+        "sourceId": "fs-census-1850-abel-chaney-monroe-tn"
+      },
       {
         "sourceId": "va-will-1812-hezekiah-chaney-sr"
       },
@@ -331,28 +399,40 @@
     "priority": 14,
     "status": "partly-answered",
     "origin": "Pass 5",
-    "answer": "Mapped back four generations as probable: John 'Johnnie' Hall (1892–1940) -> James Epson Hall (~1854) & Mary Jane Johnson-Lane (~1860) -> William Riley Hall (~1810–bef. 1860) & Lucinda Justice (~1813, m. 1829 Floyd Co., KY) -> Reuben Hall Sr. (1771–1862) & Nancy Branham Smith (1779–1861, couple verified across 1820–1860 censuses). On Sarah Etta Mullins's side (1897–1995): James M. Mullins (1848–1926) & Rebecca McPeek (1858–1926, m. 1884 Pike Co., KY) -> Elijah 'Lige' Mullins & Elizabeth Mullins (verified) -> Sherwood Mullins Sr. & Mary Ann Roberts (verified), plus George Washington McPeek Sr. & Malinda Gray (verified). Primary scans of Johnnie's 1940 VA death certificate and 1915 marriage are still needed to lock the Gen 3->4 links to Verified.",
+    "answer": "Primary records now read for Gen 3: Johnnie Hall's visually verified July 21, 1940 VA death certificate (QVRC-QCGC) names parents Elphing Hall and Kathrine Mounts [indexed Maunts], creating a discrepancy with FamilySearch L2HH-2CH (Mary Jane Johnson-Lane, alt names 'Catherine or Katy' / 'Katy Hall'; the August 17, 1915 marriage index 6ZHY-N4SV names J.e. Hall & Katy Hall, with bride mis-indexed as 'Sarah Davis' and image restricted). Sarah Etta Mullins's parents James Mullins & Rebecca McPeek are backed by the 1915 marriage index, 1930 census (mother-in-law Becky Mullins, 65, KY), and 1995 OH death index (father Mullins, mother McPeak). Earlier Hall/Mullins/McPeek generations remain mapped back four generations as probable/verified. Pass 9 adds conflicting evidence: the 1933 West Virginia death record of Perry Hall names Epson Hall and Kate Mounts as Perry's parents, while the May 15, 1882 Buchanan County birth entry for John H. Hall names James E. Hall and Mary J. Hall, and FamilySearch indexes a separate John Hall born November 22, 1892, to Jas E. Hall and Kate Hall. Slice 3 adds the visually verified November 22, 1892 birth register line (DGS 107833290, image 7, line 60: John Hall, parents Jas E. Hall and Kate Hall) and Malachi Hall's February 17, 1940 Virginia death certificate (father Epson Hall, mother Kattie Mounts, informant Nancy Hall). Three brothers' death records and the 1892 birth entry name the mother as Mounts or Kate Hall; only the 1882 entry names Mary J. Still unresolved; Mary J. Lane and Kate Mounts are not merged. Buchanan County Reel 47 (birth registers 1886–1896) at the Library of Virginia is an offline lead.",
     "answerCitations": [
       {
-        "sourceId": "fs-census-1820-reuben-hall-scott-va"
+        "sourceId": "fs-death-1940-johnnie-hall"
+      },
+      {
+        "sourceId": "fs-marriage-1915-john-hall-sarah-mullins"
+      },
+      {
+        "sourceId": "fs-death-1995-sarah-etta-hall"
+      },
+      {
+        "sourceId": "fs-census-1930-johnnie-hall-buchanan-va"
       },
       {
         "sourceId": "fs-census-1850-reuben-hall-letcher-ky"
       },
       {
-        "sourceId": "fs-census-1860-reuben-hall-letcher-ky"
-      },
-      {
-        "sourceId": "fs-census-1870-george-mcpeek-pike-ky"
-      },
-      {
         "sourceId": "fs-census-1850-elijah-mullins-pike-ky"
       },
       {
-        "sourceId": "fs-marriage-1813-sherwood-mullins-roberts"
+        "sourceId": "fs-death-1933-perry-hall-wv"
       },
       {
-        "sourceId": "fs-census-1850-sherwood-mullins-russell-va"
+        "sourceId": "fs-birth-1882-john-h-hall"
+      },
+      {
+        "sourceId": "fs-birth-1892-john-hall"
+      },
+      {
+        "sourceId": "lva-buchanan-reel-47"
+      },
+      {
+        "sourceId": "fs-death-1940-malachi-hall"
       }
     ]
   },
@@ -372,8 +452,20 @@
       "fred-foster"
     ],
     "priority": 10,
-    "status": "open",
-    "origin": "Pass 6, Conflicts and open questions"
+    "status": "answered",
+    "origin": "Pass 6, Conflicts and open questions",
+    "answer": "Resolved by Charles Edward Foster's obituary (Knoxville News Sentinel, June 30–July 1, 2011), which names all twelve children of the blended household. Jane (Brown) and Ralph were Hatfield children of Mack and Dorothy, with Joe and Jean Ann. Eudena (Horton) was a daughter of Fred Foster and his first wife Birdie Ann Haggard, and so Jean Ann's step-sister. Sharon (Sharp) was a daughter of Fred and Dorothy, born after April 1950. No record directly naming Jean Ann's father has been found; the family confirmation stands.",
+    "answerCitations": [
+      {
+        "sourceId": "fs-census-1940-dorothy-hatfield-lafollette-tn"
+      },
+      {
+        "sourceId": "fs-census-1950-fred-foster-lafollette-tn"
+      },
+      {
+        "sourceId": "obit-charles-edward-foster-2011"
+      }
+    ]
   },
   {
     "id": "oq-mack-hatfield-records",
@@ -386,8 +478,17 @@
       "dorothy-malicoat"
     ],
     "priority": 11,
-    "status": "open",
-    "origin": "Pass 6, Conflicts and open questions"
+    "status": "answered",
+    "origin": "Pass 6, Conflicts and open questions",
+    "answer": "Resolved by primary records. Mack Hatfield's visually verified 1958 Tennessee death certificate (State File No. 58-09021) gives exact DOB February 13, 1903 (resolving 1902 vs. 1903), lists him as Divorced, and names informant Mary M. Hatfield — matching the August 23, 1950 Marion County, OH marriage record (K81Z-4T6) of bride Mary M. Hatfield (25) naming parents James Mack Hatfield and Marie Emory (his first wife, married February 17, 1923, Campbell Co., TN).",
+    "answerCitations": [
+      {
+        "sourceId": "fs-death-1958-mack-hatfield"
+      },
+      {
+        "sourceId": "fs-marriage-1950-mary-hatfield-goeke-oh"
+      }
+    ]
   },
   {
     "id": "oq-malicoat-ancestry",
@@ -405,14 +506,57 @@
     "priority": 12,
     "status": "partly-answered",
     "origin": "Pass 6, Conflicts and open questions",
-    "answer": "FamilySearch profile MQQS-1DL (Laban Mallicoat, 1875–1940) names his parents as John Malicoat (age 24) and Fronie Safronia Nash (age 16), upgrading Frony's maiden name Safronia Nash to probable pending primary Tennessee death certificate scans for Laban and John. Whether Aaron and Frances Malicoat were John's parents, and why one WikiTree profile gives Dorothy's maiden name as Morse, remain open.",
+    "answer": "Two parts advanced: (1) FamilySearch profile MQQS-1DL (Laban Mallicoat, 1875–1940) names his parents as John Malicoat and Fronie Safronia Nash (upgrading Safronia Nash to probable pending primary TN death certificates). (2) WikiTree's 'Morse' maiden name for Dorothy is resolved: an erroneous merge on FamilySearch profile LYDG-HZ2 set Ernest Monroe Morse Jr. and Julia Ellen Hicks as Preferred parents while Laban Mallicoat and Rebecca Jan Goodman sit as non-preferred parents. Whether Aaron and Frances Malicoat were John's parents remains open. Pass 9: Laban's 1940 Tennessee death certificate names his mother as Froda (Safronia) Nash, confirming Nash, and gives his wife Rebecca's age as 53. A May 19, 2025 FamilySearch Collaborate note claims Dorothy was born to Earnest M. Morse Jr. and Julia Ellen Hicks and later adopted by Laban and Rebecca; this is an unverified clue.",
     "answerCitations": [
       {
         "sourceId": "fg-laban-mallicoat"
       },
       {
         "sourceId": "tngenweb-campbell-1880"
+      },
+      {
+        "sourceId": "fs-death-1940-laban-mallicoat"
+      },
+      {
+        "sourceId": "fs-collaborate-dorothy-adoption-2025"
       }
     ]
+  },
+  {
+    "id": "oq-lucinda-justice-grandparents",
+    "question": "Who were the parents of Simeon Justice, the father of Lucinda (Justice) Hall?",
+    "askedOf": [
+      "records"
+    ],
+    "personIds": [
+      "simeon-justice",
+      "lucinda-justice"
+    ],
+    "priority": 15,
+    "status": "open",
+    "origin": "Slice 3, FamilySearch primary records",
+    "answer": "The August 15, 1829 Floyd County, KY clerk's certificate names Simeon Justice as Lucinda's father. The compiled claim that Jonathan Justice and Hannah (Doty) Justice were her parents is contradicted by that certificate and has been removed from the tree. Simeon's own parentage is unproved; it would need a record naming Simeon's father.",
+    "answerCitations": [
+      {
+        "sourceId": "fs-marriage-1829-william-hall-lucinda-justice"
+      }
+    ]
+  },
+  {
+    "id": "oq-slice3-unavailable-records",
+    "question": "Can the restricted or missing Slice 3 records be read: Hannah Brewster Whitt (1915), the 1901 Buchanan County marriage of J. C. Chaney and Caroline Elswick, and the 1841 Scott County marriage of George McPeek and Malinda Gray?",
+    "askedOf": [
+      "records"
+    ],
+    "personIds": [
+      "caroline-elswick",
+      "jonathan-christopher-chaney",
+      "george-washington-mcpeek-sr",
+      "malinda-gray"
+    ],
+    "priority": 16,
+    "status": "open",
+    "origin": "Slice 3, FamilySearch primary records",
+    "answer": "Not yet read. No scan of a 1915 record for Hannah Brewster Whitt was in the Slice 3 set. The 1901 Buchanan County marriage register image (1:1:686M-8DV5) was reported as restricted by the Library of Virginia; the saved image 80 of 108 is readable but a close look did not clearly show a J. C. Chaney and Carrie Elswick entry. The 1841 Scott County minister's returns image (1:1:XR9X-245, image 42 of 105) shows a FamilySearch \"Limited Access Image\" screen. Caroline's marriage date of July 18, 1901, and the McPeek-Gray marriage of September 9, 1841, still rest on the earlier sources."
   }
 ]
