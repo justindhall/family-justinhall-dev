@@ -23,6 +23,44 @@ const UNKNOWN_LABEL_WIDTH = 47;
 const UNKNOWN_LABEL_HEIGHT = 13;
 const UNKNOWN_LABEL_PAD = 4;
 
+function unknownLabelFitsSlice(
+  slice: FanSlice,
+  cx: number,
+  cy: number,
+  px: number,
+  py: number,
+  rotateDeg: number,
+): boolean {
+  const rad = (rotateDeg * Math.PI) / 180;
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+  const hw = UNKNOWN_LABEL_WIDTH / 2;
+  const hh = UNKNOWN_LABEL_HEIGHT / 2;
+  const corners: [number, number][] = [
+    [-hw, -hh],
+    [hw, -hh],
+    [hw, hh],
+    [-hw, hh],
+  ];
+  for (const [dx, dy] of corners) {
+    const x = px + dx * cos - dy * sin;
+    const y = py + dx * sin + dy * cos;
+    const rx = x - cx;
+    const ry = y - cy;
+    const radius = Math.hypot(rx, ry);
+    if (radius < slice.innerR + UNKNOWN_LABEL_PAD || radius > slice.outerR - UNKNOWN_LABEL_PAD) {
+      return false;
+    }
+    let angle = Math.atan2(ry, rx);
+    if (angle < 0) angle += Math.PI * 2;
+    const angularPad = UNKNOWN_LABEL_PAD / radius;
+    if (angle < slice.startAngle + angularPad || angle > slice.endAngle - angularPad) {
+      return false;
+    }
+  }
+  return true;
+}
+
 export function FanChart({
   maxGen,
   zoom,
@@ -198,12 +236,7 @@ function SliceLabel({
     const fitsAlongArc =
       arcLen >= UNKNOWN_LABEL_WIDTH + UNKNOWN_LABEL_PAD &&
       thickness >= UNKNOWN_LABEL_HEIGHT + UNKNOWN_LABEL_PAD;
-    const fitsHorizontalOnSide =
-      !fitsAlongArc &&
-      Math.abs(Math.cos(mid)) >= 0.65 &&
-      thickness >= UNKNOWN_LABEL_WIDTH + UNKNOWN_LABEL_PAD &&
-      arcLen >= UNKNOWN_LABEL_HEIGHT + UNKNOWN_LABEL_PAD;
-    if (!fitsAlongArc && !fitsHorizontalOnSide) return null;
+    if (!fitsAlongArc || !unknownLabelFitsSlice(slice, cx, cy, p.x, p.y, rotate)) return null;
     return (
       <text
         x={p.x}
@@ -213,7 +246,7 @@ function SliceLabel({
         fill="#8A847A"
         fontSize={10}
         fontFamily="var(--font-serif)"
-        transform={fitsAlongArc && rotate ? `rotate(${rotate} ${p.x} ${p.y})` : undefined}
+        transform={rotate ? `rotate(${rotate} ${p.x} ${p.y})` : undefined}
         style={{ pointerEvents: "none" }}
       >
         Unknown

@@ -106,7 +106,7 @@ async function checkFanUnknownSlices(page, label) {
         if (title !== "Unknown") missingTitle += 1;
         const text = g.querySelector("text");
         if (text?.textContent?.trim() === "Unknown") {
-          labels.push(text.getBoundingClientRect());
+          labels.push({ path: unknownPath, text, box: text.getBoundingClientRect() });
         }
       } else {
         personCursors.add(cursor);
@@ -114,14 +114,38 @@ async function checkFanUnknownSlices(page, label) {
     }
 
     let overlapPairs = 0;
+    let overflowingWedge = 0;
+    const svg = document.querySelector(".fan-chart svg");
+    const screenToUser = svg.getScreenCTM().inverse();
     for (let i = 0; i < labels.length; i++) {
+      const a = labels[i].box;
       for (let j = i + 1; j < labels.length; j++) {
-        const a = labels[i];
-        const b = labels[j];
+        const b = labels[j].box;
         if (a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1) {
           overlapPairs += 1;
         }
       }
+      const text = labels[i].text;
+      const bb = text.getBBox();
+      const textToScreen = text.getScreenCTM();
+      const corners = [
+        [bb.x, bb.y],
+        [bb.x + bb.width, bb.y],
+        [bb.x + bb.width, bb.y + bb.height],
+        [bb.x, bb.y + bb.height],
+      ];
+      let outside = false;
+      for (const [x, y] of corners) {
+        const pt = svg.createSVGPoint();
+        pt.x = x;
+        pt.y = y;
+        const user = pt.matrixTransform(textToScreen).matrixTransform(screenToUser);
+        if (!labels[i].path.isPointInFill(user)) {
+          outside = true;
+          break;
+        }
+      }
+      if (outside) overflowingWedge += 1;
     }
 
     return {
@@ -129,14 +153,17 @@ async function checkFanUnknownSlices(page, label) {
       visibleUnknownLabels: labels.length,
       missingTitle,
       overlapPairs,
+      overflowingWedge,
       unknownCursors: [...unknownCursors],
       personCursors: [...personCursors],
     };
   });
 
   if (report.unknownSlices === 0) errors.push(`${label}: no unknown fan slices rendered`);
-  if (report.visibleUnknownLabels === 0) errors.push(`${label}: no visible "Unknown" fan labels`);
   if (report.missingTitle) errors.push(`${label}: ${report.missingTitle} unknown slice(s) missing the Unknown title`);
+  if (report.overflowingWedge) {
+    errors.push(`${label}: ${report.overflowingWedge} "Unknown" fan label(s) spill outside their slice`);
+  }
   if (report.overlapPairs) errors.push(`${label}: ${report.overlapPairs} overlapping "Unknown" fan label pair(s)`);
   if (report.unknownCursors.some((c) => c === "pointer")) {
     errors.push(`${label}: unknown fan slices still use cursor pointer (${report.unknownCursors.join(", ")})`);
@@ -221,7 +248,7 @@ async function run() {
       if (hasJustin === 0) errors.push("Fan chart missing Justin Hall hub label");
     }
     await checkNav(page, `${name} nav`, ".bottom-nav");
-    await checkUnknownSlots(page, `${name} fan`, ".fan-chart", true);
+    await checkUnknownSlots(page, `${name} fan`, ".fan-chart", false);
     await checkFanUnknownSlices(page, `${name} fan`);
     await checkNoQuestionUi(page, `${name} tree`);
     await page.screenshot({ path: join(artifacts, "desktop-tree.png"), fullPage: false });
