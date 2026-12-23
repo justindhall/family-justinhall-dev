@@ -1,0 +1,982 @@
+[
+  {
+    "id": "ev-colonial-cheneys",
+    "type": "birth",
+    "personIds": [
+      "richard-cheney-immigrant"
+    ],
+    "title": "Colonial Maryland Cheneys",
+    "date": {
+      "year": 1630,
+      "qualifier": "about"
+    },
+    "placeId": "england",
+    "description": "Compiled genealogy traces the Chaney line to Richard Cheney, born about 1630 in England, who settled in Anne Arundel County, Maryland.",
+    "highlight": true,
+    "citations": [
+      {
+        "sourceId": "rootsweb-chaneys1-2003"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "ev-hezekiah-will",
+    "type": "other",
+    "personIds": [
+      "hezekiah-chaney-sr",
+      "abel-r-chaney"
+    ],
+    "title": "Hezekiah Chaney's will in Wythe County, VA",
+    "date": "1812-03-12",
+    "placeId": "wythe-county-va",
+    "description": "Hezekiah's will names his son Abel. Whether \"Abel\" is Abel R. Chaney is an open question. Revolutionary War service claimed for Hezekiah is disputed; DAR later refuted it.",
+    "highlight": true,
+    "citations": [
+      {
+        "sourceId": "rootsweb-hezekiah-2003"
+      },
+      {
+        "sourceId": "wikitree-chaney-832"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "ev-abel-moves-pike",
+    "type": "migration",
+    "personIds": [
+      "abel-r-chaney"
+    ],
+    "title": "Abel R. Chaney moves to Pike County, KY",
+    "date": {
+      "year": 1830,
+      "qualifier": "about"
+    },
+    "placeId": "pike-county-ky",
+    "fromPlaceId": "wythe-county-va",
+    "toPlaceId": "pike-county-ky",
+    "description": "Abel R. Chaney came to Pike County about 1830, after his father's death.",
+    "highlight": true,
+    "citations": [
+      {
+        "sourceId": "rootsweb-abelr-2003"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "ev-jonathan-h-enlists",
+    "type": "military",
+    "personIds": [
+      "jonathan-h-chaney"
+    ],
+    "title": "A Union soldier from Pike County",
+    "date": "1862-11-16",
+    "placeId": "pike-county-ky",
+    "description": "Jonathan H. Chaney enlists as a private, 39th Kentucky Infantry (Union).",
+    "highlight": true,
+    "citations": [
+      {
+        "sourceId": "rootsweb-john-chaney"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "ev-noah-enlists",
+    "type": "military",
+    "personIds": [
+      "noah-wilson-brown"
+    ],
+    "title": "A Confederate corporal from Stokes County, NC",
+    "date": "1862-03-20",
+    "placeId": "stokes-county-nc",
+    "description": "Noah Wilson Brown, Justin's 3x great-grandfather, enlists as 1st Corporal, Co. H (\"Danbury Blues\"), 53rd North Carolina Infantry (Confederate).",
+    "highlight": true,
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fg-noah-wilson-brown"
+      },
+      {
+        "sourceId": "fold3-noah-wilson-brown"
+      },
+      {
+        "sourceId": "fs-noah-wilson-brown"
+      },
+      {
+        "sourceId": "wikitree-brown-45638"
+      }
+    ]
+  },
+  {
+    "id": "ev-noah-dies",
+    "type": "death",
+    "personIds": [
+      "noah-wilson-brown"
+    ],
+    "title": "Noah Wilson Brown dies at Peace General Hospital, Raleigh",
+    "date": "1863-01-28",
+    "placeId": "raleigh-nc",
+    "description": "He died of disease and was buried at Oakwood Cemetery, Raleigh. His widow Nancy Jane (Duggins) Brown received a Confederate widow's pension in 1902.",
+    "highlight": true,
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fg-noah-wilson-brown"
+      },
+      {
+        "sourceId": "fold3-noah-wilson-brown"
+      },
+      {
+        "sourceId": "wikitree-duggins-96"
+      }
+    ]
+  },
+  {
+    "id": "ev-sparks-spanish-american-war",
+    "type": "military",
+    "personIds": [
+      "alexander-hamilton-sparks"
+    ],
+    "title": "A Spanish-American War veteran",
+    "date": "1898",
+    "placeId": "tazewell-county-va",
+    "description": "Alexander Hamilton Sparks, a carpenter, appears in the 1898 service index.",
+    "highlight": true,
+    "citations": [
+      {
+        "sourceId": "wikitree-sparks-9865"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "ev-syck-v-hellier",
+    "type": "other",
+    "personIds": [
+      "richard-syck-sr",
+      "sarah-ann-gannon",
+      "richard-h-syck",
+      "margrette-syck"
+    ],
+    "title": "Syck v. Hellier",
+    "date": "1910",
+    "placeId": "pike-county-ky",
+    "description": "A Kentucky Court of Appeals opinion names Richard Syck Sr.'s widow and children, linking the Syck generations.",
+    "highlight": true,
+    "citations": [
+      {
+        "sourceId": "court-syck-v-hellier-1910"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "ev-cordle-household-1920",
+    "type": "census",
+    "personIds": [
+      "james-skid-cordle",
+      "louella-rebecca-brown",
+      "nora-elizabeth-cordle"
+    ],
+    "title": "Ten children in the Cordle house, Seaboard, VA",
+    "date": "1920",
+    "placeId": "maiden-spring-tazewell-va",
+    "description": "James \"Jim\" Skid Cordle, a coal miner, and Louella with children aged 1 to 22.",
+    "highlight": true,
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fg-louella-cordle"
+      }
+    ]
+  },
+  {
+    "id": "ev-earl-orpha-marriage",
+    "type": "marriage",
+    "personIds": [
+      "earl-chaney",
+      "orpha-syck"
+    ],
+    "title": "Earl Chaney marries Orpha Syck in Pikeville, KY",
+    "date": "1929-10-07",
+    "placeId": "pikeville-pike-ky",
+    "highlight": true,
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fs-marriage-1929-chaney-syck"
+      }
+    ]
+  },
+  {
+    "id": "ev-hall-twins-born",
+    "type": "birth",
+    "personIds": [
+      "kelley-m-hall",
+      "dewey-e-hall"
+    ],
+    "title": "Twins in Hurley, VA",
+    "date": "1934",
+    "placeId": "hurley-buchanan-va",
+    "description": "Kelley M. and Dewey E. Hall, twin brothers, were born in Hurley, VA.",
+    "highlight": true,
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "obit-dewey-hall-2016"
+      },
+      {
+        "sourceId": "family-confirmation-2026"
+      }
+    ]
+  },
+  {
+    "id": "ev-coal-country",
+    "type": "residence",
+    "personIds": [
+      "earl-chaney",
+      "orpha-syck",
+      "dan-stevin-chaney"
+    ],
+    "title": "Coal country: Buchanan and Tazewell, VA, and Pike County, KY",
+    "date": {
+      "year": 1950,
+      "qualifier": "about"
+    },
+    "placeId": "richlands-tazewell-va",
+    "description": "Earl, a retired coal miner, was born in Big Rock; the family was in Richlands by the early 1950s.",
+    "highlight": true,
+    "citations": [
+      {
+        "sourceId": "notice-earl-chaney-1987"
+      },
+      {
+        "sourceId": "notice-dan-chaney-1987"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "ev-colin-born",
+    "type": "birth",
+    "personIds": [
+      "colin-kelley-hall"
+    ],
+    "title": "Colin born in Dayton, OH",
+    "date": "1961",
+    "placeId": "dayton-oh",
+    "highlight": true,
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "family-records-justin"
+      }
+    ]
+  },
+  {
+    "id": "ev-sherry-born",
+    "type": "birth",
+    "personIds": [
+      "sherry-lynn-chaney"
+    ],
+    "title": "Sherry born in Pikeville, KY",
+    "date": "1962",
+    "placeId": "pikeville-pike-ky",
+    "highlight": true,
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "family-records-justin"
+      }
+    ]
+  },
+  {
+    "id": "ev-ruth-moves-florida",
+    "type": "migration",
+    "personIds": [
+      "ruth-ann-sparks"
+    ],
+    "title": "Ruth moves with her family from Pikeville, KY",
+    "date": "1970",
+    "fromPlaceId": "pikeville-pike-ky",
+    "toPlaceId": "saint-cloud-fl",
+    "description": "Ruth moved with her family from Pikeville, KY, in 1970, to the St. Cloud, FL, area.",
+    "highlight": true,
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "obit-ruth-chaney-2015-legacy"
+      }
+    ]
+  },
+  {
+    "id": "ev-earl-chiefland",
+    "type": "migration",
+    "personIds": [
+      "earl-chaney"
+    ],
+    "title": "Earl moves from Kissimmee to Chiefland, FL",
+    "date": "1982",
+    "fromPlaceId": "kissimmee-fl",
+    "toPlaceId": "chiefland-levy-fl",
+    "highlight": true,
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "notice-earl-chaney-1987"
+      }
+    ]
+  },
+  {
+    "id": "ev-justin-born",
+    "type": "birth",
+    "personIds": [
+      "justin-derek-hall"
+    ],
+    "title": "Justin born in Orlando, FL",
+    "date": "1992",
+    "placeId": "orlando-fl",
+    "highlight": true,
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "family-records-justin"
+      }
+    ]
+  },
+  {
+    "id": "ev-justin-heidi-marriage",
+    "type": "marriage",
+    "personIds": [
+      "justin-derek-hall",
+      "heidi-ann-hall"
+    ],
+    "title": "Justin and Heidi marry",
+    "date": "2014-11-15",
+    "highlight": true,
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "family-records-justin"
+      }
+    ]
+  },
+  {
+    "id": "ev-ruth-dies",
+    "type": "death",
+    "personIds": [
+      "ruth-ann-sparks"
+    ],
+    "title": "Ruth Ann (Sparks) Chaney remembered",
+    "date": "2015-12-13",
+    "placeId": "saint-cloud-fl",
+    "highlight": true,
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "obit-ruth-chaney-2015-omg"
+      }
+    ]
+  },
+  {
+    "id": "ev-bobby-dies",
+    "type": "death",
+    "personIds": [
+      "bobby-allen-chaney"
+    ],
+    "title": "Bobby Allen Chaney remembered",
+    "date": "2024-10-22",
+    "placeId": "saint-cloud-fl",
+    "highlight": true,
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "obit-bobby-chaney-2024"
+      }
+    ]
+  },
+  {
+    "id": "mig-cheney-england-md",
+    "type": "migration",
+    "personIds": [
+      "richard-cheney-immigrant"
+    ],
+    "title": "Richard Cheney emigrates from England to Anne Arundel County, MD",
+    "fromPlaceId": "england",
+    "toPlaceId": "anne-arundel-county-md",
+    "highlight": false,
+    "citations": [
+      {
+        "sourceId": "rootsweb-chaneys1-2003"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "mig-chaney-md-wythe",
+    "type": "migration",
+    "personIds": [
+      "hezekiah-chaney-sr"
+    ],
+    "title": "Hezekiah Chaney Sr. settles in Wythe County, VA",
+    "fromPlaceId": "anne-arundel-county-md",
+    "toPlaceId": "wythe-county-va",
+    "highlight": false,
+    "citations": [
+      {
+        "sourceId": "rootsweb-hezekiah-2003"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "mig-chaney-millard-big-rock",
+    "type": "migration",
+    "personIds": [
+      "jonathan-christopher-chaney",
+      "earl-chaney"
+    ],
+    "title": "Chaney family across the state line: Millard, KY, and Big Rock, VA",
+    "fromPlaceId": "millard-pike-ky",
+    "toPlaceId": "big-rock-buchanan-va",
+    "description": "Jonathan Christopher Chaney was born in Millard, KY; his son Earl was born across the state line in Big Rock, VA.",
+    "highlight": false,
+    "citations": [
+      {
+        "sourceId": "fg-jonathan-christopher-chaney"
+      },
+      {
+        "sourceId": "fg-earl-chaney"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "mig-chaney-big-rock-pikeville",
+    "type": "migration",
+    "personIds": [
+      "earl-chaney",
+      "orpha-syck",
+      "betty-lou-chaney"
+    ],
+    "title": "Earl and Orpha in Pikeville, KY",
+    "date": {
+      "year": 1930,
+      "qualifier": "about"
+    },
+    "fromPlaceId": "big-rock-buchanan-va",
+    "toPlaceId": "pikeville-pike-ky",
+    "description": "Their daughter Betty was born in Pikeville in 1930.",
+    "highlight": false,
+    "citations": [
+      {
+        "sourceId": "obit-betty-lou-call-2009"
+      },
+      {
+        "sourceId": "fs-marriage-1929-chaney-syck"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "mig-chaney-pikeville-richlands",
+    "type": "migration",
+    "personIds": [
+      "earl-chaney",
+      "orpha-syck"
+    ],
+    "title": "Chaney family moves to Richlands, VA",
+    "date": {
+      "year": 1952,
+      "qualifier": "about"
+    },
+    "fromPlaceId": "pikeville-pike-ky",
+    "toPlaceId": "richlands-tazewell-va",
+    "highlight": false,
+    "citations": [
+      {
+        "sourceId": "notice-dan-chaney-1987"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "mig-chaney-richlands-pikeville",
+    "type": "migration",
+    "personIds": [
+      "earl-chaney",
+      "bobby-allen-chaney",
+      "ruth-ann-sparks",
+      "sherry-lynn-chaney"
+    ],
+    "title": "Family in Pikeville, KY",
+    "date": {
+      "year": 1962,
+      "qualifier": "about"
+    },
+    "fromPlaceId": "richlands-tazewell-va",
+    "toPlaceId": "pikeville-pike-ky",
+    "highlight": false,
+    "citations": [
+      {
+        "sourceId": "family-records-justin"
+      },
+      {
+        "sourceId": "obit-ruth-chaney-2015-legacy"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "mig-chaney-pikeville-stcloud",
+    "type": "migration",
+    "personIds": [
+      "ruth-ann-sparks",
+      "bobby-allen-chaney"
+    ],
+    "title": "Chaney family moves from Pikeville, KY, to St. Cloud, FL",
+    "date": "1970",
+    "fromPlaceId": "pikeville-pike-ky",
+    "toPlaceId": "saint-cloud-fl",
+    "highlight": false,
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "obit-ruth-chaney-2015-legacy"
+      }
+    ]
+  },
+  {
+    "id": "mig-chaney-stcloud-kissimmee",
+    "type": "migration",
+    "personIds": [
+      "earl-chaney"
+    ],
+    "title": "Earl in Kissimmee, FL",
+    "fromPlaceId": "saint-cloud-fl",
+    "toPlaceId": "kissimmee-fl",
+    "highlight": false,
+    "confidence": "probable"
+  },
+  {
+    "id": "mig-brown-stokes-tazewell",
+    "type": "migration",
+    "personIds": [
+      "louella-rebecca-brown",
+      "nancy-jane-duggins"
+    ],
+    "title": "Brown family from Stokes County, NC, to Tazewell County, VA",
+    "fromPlaceId": "stokes-county-nc",
+    "toPlaceId": "tazewell-county-va",
+    "highlight": false,
+    "citations": [
+      {
+        "sourceId": "fg-louella-cordle"
+      },
+      {
+        "sourceId": "wikitree-duggins-96"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "mig-duggins-rockingham",
+    "type": "migration",
+    "personIds": [
+      "nancy-jane-duggins"
+    ],
+    "title": "Nancy Jane (Duggins) Brown born in Rockingham County, NC",
+    "fromPlaceId": "rockingham-county-nc",
+    "toPlaceId": "stokes-county-nc",
+    "highlight": false,
+    "citations": [
+      {
+        "sourceId": "wikitree-duggins-96"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "mig-cordle-wilkes-tazewell",
+    "type": "migration",
+    "personIds": [
+      "jeremiah-cordle"
+    ],
+    "title": "Cordle family from Wilkes County, NC, to Tazewell County, VA",
+    "fromPlaceId": "wilkes-county-nc",
+    "toPlaceId": "tazewell-county-va",
+    "highlight": false,
+    "citations": [
+      {
+        "sourceId": "wikitree-cordle-114"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "mig-sparks-wilkes-tazewell",
+    "type": "migration",
+    "personIds": [
+      "jonas-james-sparks"
+    ],
+    "title": "Sparks family from Wilkes County, NC, to Tazewell County, VA",
+    "fromPlaceId": "wilkes-county-nc",
+    "toPlaceId": "tazewell-county-va",
+    "highlight": false,
+    "citations": [
+      {
+        "sourceId": "wikitree-sparks-3209"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "mig-sparks-tazewell-pikeville",
+    "type": "migration",
+    "personIds": [
+      "joseph-glenn-sparks",
+      "ruth-ann-sparks"
+    ],
+    "title": "Sparks family later in Pikeville, KY",
+    "fromPlaceId": "seaboard-tazewell-va",
+    "toPlaceId": "pikeville-pike-ky",
+    "highlight": false,
+    "citations": [
+      {
+        "sourceId": "obit-ruth-chaney-2015-legacy"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "mig-hall-hurley-dayton",
+    "type": "migration",
+    "personIds": [
+      "kelley-m-hall",
+      "jean-ann-hatfield",
+      "colin-kelley-hall"
+    ],
+    "title": "Hall family in Dayton, OH",
+    "date": {
+      "year": 1961,
+      "qualifier": "about"
+    },
+    "fromPlaceId": "hurley-buchanan-va",
+    "toPlaceId": "dayton-oh",
+    "description": "Colin was born in Dayton, OH, in 1961.",
+    "highlight": false,
+    "citations": [
+      {
+        "sourceId": "family-records-justin"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "mig-hall-dayton-stcloud",
+    "type": "migration",
+    "personIds": [
+      "colin-kelley-hall"
+    ],
+    "title": "Hall family in St. Cloud, FL",
+    "fromPlaceId": "dayton-oh",
+    "toPlaceId": "saint-cloud-fl",
+    "highlight": false,
+    "confidence": "probable"
+  },
+  {
+    "id": "mig-dewey-hurley-marion",
+    "type": "migration",
+    "personIds": [
+      "dewey-e-hall"
+    ],
+    "title": "Dewey E. Hall settles in Marion, OH",
+    "fromPlaceId": "hurley-buchanan-va",
+    "toPlaceId": "marion-oh",
+    "highlight": false,
+    "citations": [
+      {
+        "sourceId": "obit-dewey-hall-2016"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "ev-jonathan-c-marriage-maggie",
+    "type": "marriage",
+    "personIds": [
+      "jonathan-christopher-chaney",
+      "maggie-blackburn"
+    ],
+    "title": "Jonathan Christopher Chaney marries Maggie Blackburn",
+    "date": "1894-01-11",
+    "placeId": "pike-county-ky",
+    "citations": [
+      {
+        "sourceId": "rootsweb-john-chaney"
+      },
+      {
+        "sourceId": "wikitree-blackburn-6734"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "ev-james-louella-marriage",
+    "type": "marriage",
+    "personIds": [
+      "james-skid-cordle",
+      "louella-rebecca-brown"
+    ],
+    "title": "James Cordle marries Louella Brown",
+    "date": "1896-11-05",
+    "placeId": "tazewell-county-va",
+    "citations": [
+      {
+        "sourceId": "fg-louella-cordle"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "ev-alexander-pattie-marriage",
+    "type": "marriage",
+    "personIds": [
+      "alexander-hamilton-sparks",
+      "pattie-christian"
+    ],
+    "title": "Alexander Hamilton Sparks marries Pattie Christian",
+    "date": "1898-12-21",
+    "placeId": "tazewell-county-va",
+    "citations": [
+      {
+        "sourceId": "wikitree-sparks-9865"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "ev-noah-nancy-marriage",
+    "type": "marriage",
+    "personIds": [
+      "noah-wilson-brown",
+      "nancy-jane-duggins"
+    ],
+    "title": "Noah W. Brown marries Nancy Jane Duggins",
+    "date": "1847-02-24",
+    "placeId": "stokes-county-nc",
+    "citations": [
+      {
+        "sourceId": "wikitree-duggins-96"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "ev-nancy-jewell-marriage",
+    "type": "marriage",
+    "personIds": [
+      "nancy-jane-duggins",
+      "thomas-jewell"
+    ],
+    "title": "Nancy Jane Brown marries Thomas Jewell",
+    "date": "1868-10-02",
+    "placeId": "cove-creek-tazewell-va",
+    "citations": [
+      {
+        "sourceId": "wikitree-duggins-96"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "ev-jeremiah-marriage",
+    "type": "marriage",
+    "personIds": [
+      "jeremiah-cordle",
+      "elizabeth-riggins"
+    ],
+    "title": "Jeremiah Cordle marries Elizabeth Riggins",
+    "date": "1828-06-28",
+    "placeId": "wilkes-county-nc",
+    "citations": [
+      {
+        "sourceId": "wikitree-cordle-114"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "ev-abel-census-1850",
+    "type": "census",
+    "personIds": [
+      "abel-r-chaney",
+      "agnes-smith-slone",
+      "thomas-slone"
+    ],
+    "title": "Abel R. Chaney's household, Forks precinct, Pike County",
+    "date": "1850",
+    "placeId": "forks-pike-ky",
+    "citations": [
+      {
+        "sourceId": "rootsweb-abelr-2003"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "ev-hall-census-1940",
+    "type": "census",
+    "personIds": [
+      "johnie-hall",
+      "sarah-mullins",
+      "kelley-m-hall",
+      "dewey-e-hall"
+    ],
+    "title": "Johnie Hall household, Knox District, Buchanan County",
+    "date": "1940",
+    "placeId": "hurley-buchanan-va",
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fs-census-1940-hall"
+      }
+    ]
+  },
+  {
+    "id": "ev-hall-census-1950",
+    "type": "census",
+    "personIds": [
+      "sarah-mullins",
+      "kelley-m-hall",
+      "dewey-e-hall"
+    ],
+    "title": "Sarah Hall household, Buchanan County",
+    "date": "1950",
+    "placeId": "buchanan-county-va",
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fs-census-1950-hall"
+      }
+    ]
+  },
+  {
+    "id": "ev-syck-census-1920",
+    "type": "census",
+    "personIds": [
+      "richard-h-syck",
+      "margrette-syck",
+      "orpha-syck"
+    ],
+    "title": "Richard H. Syck household, Pike County, KY",
+    "date": "1920",
+    "placeId": "pike-county-ky",
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fs-census-1920-syck"
+      }
+    ]
+  },
+  {
+    "id": "ev-sparks-census-1910",
+    "type": "census",
+    "personIds": [
+      "alexander-hamilton-sparks",
+      "pattie-christian",
+      "joseph-glenn-sparks"
+    ],
+    "title": "Hamilton H. Sparks household, Maiden Spring, Tazewell County",
+    "date": "1910",
+    "placeId": "maiden-spring-tazewell-va",
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fs-census-1910-sparks"
+      }
+    ]
+  },
+  {
+    "id": "ev-sparks-draft-1940",
+    "type": "military",
+    "personIds": [
+      "joseph-glenn-sparks"
+    ],
+    "title": "Joseph Glenn Sparks registers for the WWII draft",
+    "date": "1940-10-16",
+    "placeId": "seaboard-tazewell-va",
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fs-draft-1940-sparks"
+      }
+    ]
+  },
+  {
+    "id": "ev-jonathan-h-marriage",
+    "type": "marriage",
+    "personIds": [
+      "jonathan-h-chaney",
+      "isabella-jane-raines"
+    ],
+    "title": "Jonathan H. Chaney marries Isabella Raines",
+    "date": "1862-03-30",
+    "placeId": "pike-county-ky",
+    "citations": [
+      {
+        "sourceId": "rootsweb-john-chaney"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "ev-dewey-army",
+    "type": "military",
+    "personIds": [
+      "dewey-e-hall"
+    ],
+    "title": "Dewey E. Hall serves in the U.S. Army",
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "obit-dewey-hall-2016"
+      }
+    ]
+  },
+  {
+    "id": "ev-dewey-dies",
+    "type": "death",
+    "personIds": [
+      "dewey-e-hall"
+    ],
+    "title": "Dewey E. Hall dies in Marion, OH",
+    "date": "2016-10-15",
+    "placeId": "marion-oh",
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "obit-dewey-hall-2016"
+      }
+    ]
+  },
+  {
+    "id": "ev-betty-born",
+    "type": "birth",
+    "personIds": [
+      "betty-lou-chaney"
+    ],
+    "title": "Betty Lou Chaney born in Pikeville, KY",
+    "date": "1930-07-29",
+    "placeId": "pikeville-pike-ky",
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "obit-betty-lou-call-2009"
+      }
+    ]
+  }
+]

@@ -1,0 +1,5301 @@
+[
+  {
+    "id": "justin-derek-hall",
+    "names": {
+      "given": "Justin",
+      "surname": "Hall",
+      "middle": "Derek"
+    },
+    "sex": "male",
+    "living": true,
+    "birth": {
+      "date": "1992",
+      "placeId": "orlando-fl",
+      "citations": [
+        {
+          "sourceId": "family-records-justin"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "parentIds": [
+      "colin-kelley-hall",
+      "sherry-lynn-chaney"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "root",
+    "generation": 0
+  },
+  {
+    "id": "heidi-ann-hall",
+    "names": {
+      "given": "Heidi",
+      "surname": "Bahrenburg",
+      "middle": "Ann",
+      "marriedSurnames": [
+        "Hall"
+      ]
+    },
+    "sex": "female",
+    "living": true,
+    "linkConfidence": "verified",
+    "lineage": "root",
+    "notes": [
+      {
+        "text": "Wife of Justin Hall; married November 15, 2014.",
+        "citations": [
+          {
+            "sourceId": "family-records-justin"
+          },
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "colin-kelley-hall",
+    "names": {
+      "given": "Colin",
+      "surname": "Hall",
+      "middle": "Kelley"
+    },
+    "sex": "male",
+    "living": true,
+    "birth": {
+      "date": "1961",
+      "placeId": "dayton-oh",
+      "citations": [
+        {
+          "sourceId": "family-records-justin"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "parentIds": [
+      "kelley-m-hall",
+      "jean-ann-hatfield"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "hall",
+    "generation": 1
+  },
+  {
+    "id": "sherry-lynn-chaney",
+    "names": {
+      "given": "Sherry",
+      "surname": "Chaney",
+      "middle": "Lynn",
+      "marriedSurnames": [
+        "Hall"
+      ]
+    },
+    "sex": "female",
+    "living": true,
+    "birth": {
+      "date": "1962",
+      "placeId": "pikeville-pike-ky",
+      "citations": [
+        {
+          "sourceId": "family-records-justin"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "parentIds": [
+      "bobby-allen-chaney",
+      "ruth-ann-sparks"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "chaney",
+    "generation": 1,
+    "notes": [
+      {
+        "text": "Maiden name Chaney, as both Chaney obituaries name her as a daughter of Bobby and Ruth Chaney.",
+        "citations": [
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          },
+          {
+            "sourceId": "obit-ruth-chaney-2015-legacy"
+          }
+        ]
+      }
+    ],
+    "storyIds": [
+      "story-migration"
+    ]
+  },
+  {
+    "id": "kelley-m-hall",
+    "names": {
+      "given": "Kelley",
+      "surname": "Hall",
+      "middle": "M."
+    },
+    "sex": "male",
+    "living": true,
+    "birth": {
+      "date": "1934",
+      "placeId": "hurley-buchanan-va",
+      "citations": [
+        {
+          "sourceId": "fs-census-1940-hall"
+        },
+        {
+          "sourceId": "fs-census-1950-hall"
+        },
+        {
+          "sourceId": "family-confirmation-2026"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "parentIds": [
+      "johnie-hall",
+      "sarah-mullins"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "hall",
+    "generation": 2,
+    "notes": [
+      {
+        "text": "Living, confirmed by the family. Twin brother of Dewey E. Hall, born the same year in Hurley, VA.",
+        "citations": [
+          {
+            "sourceId": "family-confirmation-2026"
+          },
+          {
+            "sourceId": "obit-dewey-hall-2016"
+          }
+        ]
+      },
+      {
+        "text": "The 1940 census lists him as Kelley, age 6; the 1950 census lists him as \"Kelly M.\", age 16.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1940-hall"
+          },
+          {
+            "sourceId": "fs-census-1950-hall"
+          }
+        ]
+      }
+    ],
+    "openQuestionIds": [
+      "oq-dad-side"
+    ],
+    "storyIds": [
+      "story-hall-twins"
+    ]
+  },
+  {
+    "id": "jean-ann-hatfield",
+    "names": {
+      "given": "Jean Ann",
+      "surname": "Hatfield",
+      "marriedSurnames": [
+        "Hall"
+      ]
+    },
+    "sex": "female",
+    "living": true,
+    "birth": {
+      "placeId": "tennessee",
+      "citations": [
+        {
+          "sourceId": "family-records-justin"
+        }
+      ]
+    },
+    "linkConfidence": "verified",
+    "lineage": "hatfield",
+    "generation": 2,
+    "notes": [
+      {
+        "text": "Born in Tennessee in the 1940s, per family records. No public record has been found for her yet.",
+        "citations": [
+          {
+            "sourceId": "family-records-justin"
+          }
+        ]
+      },
+      {
+        "text": "Family recollection: her mother left her birth father (Hatfield) and later married a man named Foster. Her mother's name and the Foster stepfather's first name are not yet known.",
+        "citations": [
+          {
+            "sourceId": "family-records-justin"
+          }
+        ]
+      },
+      {
+        "text": "Living status is not stated in the records; marked living because no death record is known."
+      },
+      {
+        "text": "A family video of Jean Ann exists and may hold more family details."
+      }
+    ],
+    "openQuestionIds": [
+      "oq-hatfield-parents",
+      "oq-jean-ann-video",
+      "oq-dad-side"
+    ]
+  },
+  {
+    "id": "bobby-allen-chaney",
+    "names": {
+      "given": "Bobby",
+      "surname": "Chaney",
+      "middle": "Allen",
+      "nickname": "Bob"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1932-01-30",
+      "placeId": "virginia",
+      "citations": [
+        {
+          "sourceId": "obit-bobby-chaney-2024"
+        },
+        {
+          "sourceId": "family-records-justin"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "death": {
+      "date": "2024-10-22",
+      "placeId": "saint-cloud-fl",
+      "citations": [
+        {
+          "sourceId": "obit-bobby-chaney-2024"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "parentIds": [
+      "earl-chaney",
+      "orpha-syck"
+    ],
+    "linkConfidence": "verified",
+    "disputed": true,
+    "lineage": "chaney",
+    "generation": 2,
+    "notes": [
+      {
+        "text": "Also called Robert. His obituary names his parents as Earl Chaney and Orpha Chaney (Syck).",
+        "citations": [
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          }
+        ]
+      },
+      {
+        "text": "Birthplace conflict: family records say Virginia; a user-submitted tree lists him as born in Kentucky.",
+        "citations": [
+          {
+            "sourceId": "family-records-justin"
+          },
+          {
+            "sourceId": "usertree-earl-orpha"
+          }
+        ]
+      }
+    ],
+    "openQuestionIds": [
+      "oq-bobby-birthplace"
+    ]
+  },
+  {
+    "id": "ruth-ann-sparks",
+    "names": {
+      "given": "Ruth",
+      "surname": "Sparks",
+      "middle": "Ann",
+      "marriedSurnames": [
+        "Chaney"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1942-03-12",
+      "placeId": "seaboard-tazewell-va",
+      "citations": [
+        {
+          "sourceId": "obit-ruth-chaney-2015-omg"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "death": {
+      "date": "2015-12-13",
+      "placeId": "saint-cloud-fl",
+      "citations": [
+        {
+          "sourceId": "obit-ruth-chaney-2015-omg"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "burial": {
+      "placeId": "mount-peace-cemetery-saint-cloud-fl",
+      "citations": [
+        {
+          "sourceId": "obit-ruth-chaney-2015-omg"
+        }
+      ]
+    },
+    "parentIds": [
+      "joseph-glenn-sparks",
+      "nora-elizabeth-cordle"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "sparks",
+    "generation": 2,
+    "occupation": [
+      "Homemaker"
+    ],
+    "notes": [
+      {
+        "text": "Born in Seaboard, a coal town in Tazewell County, VA, also known as Big Creek, which fits the family's recollection of Richlands, VA.",
+        "citations": [
+          {
+            "sourceId": "obit-ruth-chaney-2015-omg"
+          },
+          {
+            "sourceId": "ref-seaboard-va"
+          }
+        ]
+      },
+      {
+        "text": "Active church member. Moved with her family from Pikeville, KY, in 1970.",
+        "citations": [
+          {
+            "sourceId": "obit-ruth-chaney-2015-legacy"
+          }
+        ]
+      }
+    ],
+    "storyIds": [
+      "story-migration"
+    ]
+  },
+  {
+    "id": "johnie-hall",
+    "names": {
+      "given": "Johnie",
+      "surname": "Hall",
+      "nickname": "Johnny"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1894,
+        "qualifier": "about"
+      },
+      "placeId": "virginia",
+      "citations": [
+        {
+          "sourceId": "fs-census-1940-hall"
+        }
+      ]
+    },
+    "death": {
+      "date": {
+        "year": 1940,
+        "qualifier": "after",
+        "endYear": 1950
+      },
+      "citations": [
+        {
+          "sourceId": "fs-census-1940-hall"
+        },
+        {
+          "sourceId": "fs-census-1950-hall"
+        }
+      ]
+    },
+    "linkConfidence": "verified",
+    "lineage": "hall",
+    "generation": 3,
+    "notes": [
+      {
+        "text": "Named \"Johnny\" in his son Dewey's obituary. Present as head of household in 1940; Sarah is widowed in 1950.",
+        "citations": [
+          {
+            "sourceId": "obit-dewey-hall-2016"
+          },
+          {
+            "sourceId": "fs-census-1940-hall"
+          },
+          {
+            "sourceId": "fs-census-1950-hall"
+          }
+        ]
+      }
+    ],
+    "openQuestionIds": [
+      "oq-johnie-parents"
+    ],
+    "storyIds": [
+      "story-hall-twins"
+    ]
+  },
+  {
+    "id": "sarah-mullins",
+    "names": {
+      "given": "Sarah",
+      "surname": "Mullins",
+      "marriedSurnames": [
+        "Hall"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1897,
+        "qualifier": "about"
+      },
+      "placeId": "virginia",
+      "citations": [
+        {
+          "sourceId": "fs-census-1940-hall"
+        }
+      ]
+    },
+    "linkConfidence": "verified",
+    "lineage": "hall",
+    "generation": 3,
+    "notes": [
+      {
+        "text": "Maiden name Mullins comes from her son Dewey's published obituary, and her birth year matches the census.",
+        "citations": [
+          {
+            "sourceId": "obit-dewey-hall-2016"
+          },
+          {
+            "sourceId": "fs-census-1940-hall"
+          }
+        ]
+      }
+    ],
+    "openQuestionIds": [
+      "oq-johnie-parents"
+    ],
+    "storyIds": [
+      "story-hall-twins"
+    ]
+  },
+  {
+    "id": "earl-chaney",
+    "names": {
+      "given": "Earl",
+      "surname": "Chaney"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1904-08-08",
+      "placeId": "big-rock-buchanan-va",
+      "citations": [
+        {
+          "sourceId": "fg-earl-chaney"
+        },
+        {
+          "sourceId": "notice-earl-chaney-1987"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "death": {
+      "date": "1987-09-10",
+      "placeId": "levy-county-fl",
+      "citations": [
+        {
+          "sourceId": "fg-earl-chaney"
+        },
+        {
+          "sourceId": "notice-earl-chaney-1987"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "parentIds": [
+      "jonathan-christopher-chaney",
+      "watie-mcclanahan"
+    ],
+    "linkConfidence": "verified",
+    "disputed": true,
+    "lineage": "chaney",
+    "generation": 3,
+    "occupation": [
+      "Retired coal miner"
+    ],
+    "externalIds": {
+      "findagrave": "278271440"
+    },
+    "notes": [
+      {
+        "text": "His 1987 death notice says he was born in Big Rock, VA, moved to Chiefland from Kissimmee in 1982, and was a retired coal miner and a Baptist.",
+        "citations": [
+          {
+            "sourceId": "notice-earl-chaney-1987"
+          }
+        ]
+      },
+      {
+        "text": "Father: Jonathan Christopher Chaney, linked on both Find a Grave memorials.",
+        "citations": [
+          {
+            "sourceId": "fg-earl-chaney"
+          },
+          {
+            "sourceId": "fg-jonathan-christopher-chaney"
+          }
+        ]
+      },
+      {
+        "text": "Mother uncertain. His 1987 death notice calls Edna Goins his \"half sister\" and Stella Beavins his \"stepsister\", which suggests Earl and Edna had different mothers. Find a Grave links Edna to both Jonathan and Watie.",
+        "citations": [
+          {
+            "sourceId": "notice-earl-chaney-1987"
+          },
+          {
+            "sourceId": "fg-edna-goins"
+          }
+        ]
+      },
+      {
+        "text": "Watie is shown as his mother as the probable candidate, marked disputed. Maggie (Blackburn), Jonathan's first wife, was still married to him in 1900 but remarried in August 1902, before Earl's birth in 1904.",
+        "citations": [
+          {
+            "sourceId": "rootsweb-john-chaney"
+          },
+          {
+            "sourceId": "wikitree-blackburn-6734"
+          }
+        ]
+      },
+      {
+        "text": "Not the same person as other Earl Chaneys checked and excluded from this tree."
+      }
+    ],
+    "openQuestionIds": [
+      "oq-earl-mother",
+      "oq-edna-half-sister"
+    ],
+    "storyIds": [
+      "story-chaney-millard",
+      "story-earl-mother",
+      "story-migration"
+    ]
+  },
+  {
+    "id": "orpha-syck",
+    "names": {
+      "given": "Orpha",
+      "surname": "Syck",
+      "nickname": "Brownie",
+      "marriedSurnames": [
+        "Chaney"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1911,
+        "qualifier": "about"
+      },
+      "placeId": "kentucky",
+      "citations": [
+        {
+          "sourceId": "fs-tree-orpha-syck"
+        },
+        {
+          "sourceId": "fg-orpha-chaney"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": {
+        "year": 1975,
+        "qualifier": "about"
+      },
+      "citations": [
+        {
+          "sourceId": "usertree-earl-orpha"
+        },
+        {
+          "sourceId": "fg-orpha-chaney"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "parentIds": [
+      "richard-h-syck",
+      "margrette-syck"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "chaney",
+    "generation": 3,
+    "externalIds": {
+      "findagrave": "306958940",
+      "familysearch": "KCX7-7YS"
+    },
+    "notes": [
+      {
+        "text": "Named as Bobby's mother, \"Orpha Chaney (Syck)\", in his obituary. Her parents, Richard H. and Margrette \"Maggie\" Syck, are named in the 1920 census and her 1929 marriage record.",
+        "citations": [
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          },
+          {
+            "sourceId": "fs-census-1920-syck"
+          },
+          {
+            "sourceId": "fs-marriage-1929-chaney-syck"
+          }
+        ]
+      }
+    ],
+    "openQuestionIds": [
+      "oq-syck-parents"
+    ],
+    "storyIds": [
+      "story-syck-court",
+      "story-migration"
+    ]
+  },
+  {
+    "id": "joseph-glenn-sparks",
+    "names": {
+      "given": "Joseph",
+      "surname": "Sparks",
+      "middle": "Glenn"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1905-09-10",
+      "placeId": "seaboard-tazewell-va",
+      "citations": [
+        {
+          "sourceId": "fg-joseph-glenn-sparks"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "death": {
+      "date": "1986-11-21",
+      "placeId": "pittsylvania-county-va",
+      "citations": [
+        {
+          "sourceId": "fg-joseph-glenn-sparks"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "burial": {
+      "placeId": "danville-memorial-gardens-va",
+      "citations": [
+        {
+          "sourceId": "fg-joseph-glenn-sparks"
+        }
+      ]
+    },
+    "parentIds": [
+      "alexander-hamilton-sparks",
+      "pattie-christian"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "sparks",
+    "generation": 3,
+    "externalIds": {
+      "findagrave": "102699054",
+      "familysearch": "LKWB-TT9"
+    },
+    "notes": [
+      {
+        "text": "His WWII draft card gives his birth date as September 11, 1905; Find a Grave gives September 10, 1905.",
+        "citations": [
+          {
+            "sourceId": "fs-draft-1940-sparks"
+          },
+          {
+            "sourceId": "fg-joseph-glenn-sparks"
+          }
+        ]
+      }
+    ],
+    "openQuestionIds": [
+      "oq-sparks-parents"
+    ]
+  },
+  {
+    "id": "nora-elizabeth-cordle",
+    "names": {
+      "given": "Nora",
+      "surname": "Cordle",
+      "middle": "Elizabeth",
+      "marriedSurnames": [
+        "Sparks"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1916",
+      "citations": [
+        {
+          "sourceId": "fg-nora-sparks"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": "1955",
+      "citations": [
+        {
+          "sourceId": "fg-nora-sparks"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "burial": {
+      "placeId": "keen-cemetery-richlands-va",
+      "citations": [
+        {
+          "sourceId": "fg-nora-sparks"
+        }
+      ]
+    },
+    "parentIds": [
+      "james-skid-cordle",
+      "louella-rebecca-brown"
+    ],
+    "linkConfidence": "verified",
+    "disputed": true,
+    "lineage": "sparks",
+    "generation": 3,
+    "externalIds": {
+      "findagrave": "154217378"
+    },
+    "notes": [
+      {
+        "text": "Her memorial reads: \"Daughter of James Cordle and Louella Brown. Wife of Joseph Glenn Sparks.\"",
+        "citations": [
+          {
+            "sourceId": "fg-nora-sparks"
+          }
+        ]
+      },
+      {
+        "text": "Birth year conflict: her headstone gives 1916, but the 1920 census lists \"Nora Cordle 9\", which points to a birth about 1910–11. Headstone: 1916. 1920 census: about 1910–11.",
+        "citations": [
+          {
+            "sourceId": "fg-nora-sparks"
+          },
+          {
+            "sourceId": "fg-louella-cordle"
+          }
+        ]
+      }
+    ],
+    "openQuestionIds": [
+      "oq-nora-birth-year"
+    ],
+    "storyIds": [
+      "story-cordle-household"
+    ]
+  },
+  {
+    "id": "jonathan-christopher-chaney",
+    "names": {
+      "given": "Jonathan",
+      "surname": "Chaney",
+      "middle": "Christopher",
+      "nickname": "Kent"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1874-07-18",
+      "placeId": "millard-pike-ky",
+      "citations": [
+        {
+          "sourceId": "fg-jonathan-christopher-chaney"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "death": {
+      "date": "1936-04-02",
+      "placeId": "pikeville-pike-ky",
+      "citations": [
+        {
+          "sourceId": "fg-jonathan-christopher-chaney"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "burial": {
+      "placeId": "chaney-cemetery-millard-ky",
+      "citations": [
+        {
+          "sourceId": "fg-jonathan-christopher-chaney"
+        }
+      ]
+    },
+    "parentIds": [
+      "jonathan-h-chaney",
+      "isabella-jane-raines"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "chaney",
+    "generation": 4,
+    "externalIds": {
+      "findagrave": "278271059"
+    },
+    "notes": [
+      {
+        "text": "His death record listed Jonathan Chaney and Isabella Rains as parents, with his brother James D. Chaney as informant.",
+        "citations": [
+          {
+            "sourceId": "rootsweb-john-chaney"
+          }
+        ]
+      }
+    ],
+    "storyIds": [
+      "story-chaney-millard"
+    ]
+  },
+  {
+    "id": "watie-mcclanahan",
+    "names": {
+      "given": "Watie",
+      "surname": "McClanahan",
+      "marriedSurnames": [
+        "Damron",
+        "Chaney"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1882-03-25",
+      "placeId": "buchanan-county-va",
+      "citations": [
+        {
+          "sourceId": "fg-watie-chaney"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "death": {
+      "date": "1966-07-25",
+      "placeId": "louisville-ky",
+      "citations": [
+        {
+          "sourceId": "fg-watie-chaney"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "burial": {
+      "placeId": "mountain-view-memory-gardens-huddy-ky",
+      "citations": [
+        {
+          "sourceId": "fg-watie-chaney"
+        }
+      ]
+    },
+    "linkConfidence": "verified",
+    "disputed": true,
+    "lineage": "chaney",
+    "generation": 4,
+    "externalIds": {
+      "findagrave": "306963533"
+    },
+    "notes": [
+      {
+        "text": "Verified as Jonathan Christopher Chaney's wife. Probable as Earl's mother: her memorial links only Edna as a child, and Earl's memorial names only his father.",
+        "citations": [
+          {
+            "sourceId": "fg-watie-chaney"
+          },
+          {
+            "sourceId": "fg-earl-chaney"
+          }
+        ]
+      },
+      {
+        "text": "RootsWeb calls her \"Wattie McClanahan Damron\" in 1920, indicating an earlier marriage to a Damron, and gives her birth year as 1875; Find a Grave gives March 25, 1882.",
+        "citations": [
+          {
+            "sourceId": "rootsweb-john-chaney"
+          },
+          {
+            "sourceId": "fg-watie-chaney"
+          }
+        ]
+      }
+    ],
+    "openQuestionIds": [
+      "oq-watie-parents",
+      "oq-earl-mother"
+    ],
+    "storyIds": [
+      "story-chaney-millard",
+      "story-earl-mother"
+    ]
+  },
+  {
+    "id": "maggie-blackburn",
+    "names": {
+      "given": "Maggie",
+      "surname": "Blackburn",
+      "middle": "Pauline",
+      "marriedSurnames": [
+        "Chaney",
+        "Runyon"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1877-08-07",
+      "placeId": "pike-county-ky",
+      "citations": [
+        {
+          "sourceId": "wikitree-blackburn-6734"
+        }
+      ]
+    },
+    "death": {
+      "date": "1966-03-14",
+      "citations": [
+        {
+          "sourceId": "wikitree-blackburn-6734"
+        }
+      ]
+    },
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "First wife of Jonathan Christopher Chaney, married January 11, 1894. She later married William Joseph Runyon on August 16, 1902, and died in 1966, so the first marriage ended by divorce or separation, not her death.",
+        "citations": [
+          {
+            "sourceId": "wikitree-blackburn-6734"
+          },
+          {
+            "sourceId": "rootsweb-john-chaney"
+          }
+        ]
+      }
+    ],
+    "storyIds": [
+      "story-earl-mother"
+    ]
+  },
+  {
+    "id": "richard-h-syck",
+    "names": {
+      "given": "Richard",
+      "surname": "Syck",
+      "middle": "H.",
+      "nickname": "Jr."
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1873,
+        "qualifier": "about"
+      },
+      "placeId": "kentucky",
+      "citations": [
+        {
+          "sourceId": "fs-census-1920-syck"
+        }
+      ]
+    },
+    "parentIds": [
+      "richard-syck-sr",
+      "sarah-ann-gannon"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 4,
+    "notes": [
+      {
+        "text": "Very likely the \"Richard Syck, Jr.\" named in the 1910 court opinion Syck v. Hellier, which names his wife Maggie. The link rests on the matching name, wife, and county.",
+        "citations": [
+          {
+            "sourceId": "court-syck-v-hellier-1910"
+          },
+          {
+            "sourceId": "fs-marriage-1929-chaney-syck"
+          }
+        ]
+      }
+    ],
+    "openQuestionIds": [
+      "oq-richard-syck-parents"
+    ],
+    "storyIds": [
+      "story-syck-court"
+    ]
+  },
+  {
+    "id": "margrette-syck",
+    "names": {
+      "given": "Margrette",
+      "surname": "Syck",
+      "nickname": "Maggie"
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1875,
+        "qualifier": "about"
+      },
+      "placeId": "kentucky",
+      "citations": [
+        {
+          "sourceId": "fs-census-1920-syck"
+        }
+      ]
+    },
+    "linkConfidence": "verified",
+    "lineage": "chaney",
+    "generation": 4,
+    "notes": [
+      {
+        "text": "Maiden name not recorded. Listed as Margrette in the 1920 census and as Maggie Syck in the 1929 marriage record and the 1910 court opinion.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1920-syck"
+          },
+          {
+            "sourceId": "fs-marriage-1929-chaney-syck"
+          },
+          {
+            "sourceId": "court-syck-v-hellier-1910"
+          }
+        ]
+      }
+    ],
+    "storyIds": [
+      "story-syck-court"
+    ]
+  },
+  {
+    "id": "alexander-hamilton-sparks",
+    "names": {
+      "given": "Alexander",
+      "surname": "Sparks",
+      "middle": "Hamilton"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1878-09-29",
+      "placeId": "tazewell-county-va",
+      "citations": [
+        {
+          "sourceId": "wikitree-sparks-9865"
+        }
+      ]
+    },
+    "death": {
+      "date": "1953-06-02",
+      "placeId": "richlands-tazewell-va",
+      "citations": [
+        {
+          "sourceId": "wikitree-sparks-9865"
+        }
+      ]
+    },
+    "parentIds": [
+      "joseph-h-sparks",
+      "mary-jane-whitt"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "sparks",
+    "generation": 4,
+    "occupation": [
+      "Carpenter"
+    ],
+    "military": [
+      {
+        "conflict": "spanish-american-war",
+        "side": "us",
+        "status": "probable",
+        "citations": [
+          {
+            "sourceId": "wikitree-sparks-9865"
+          }
+        ]
+      }
+    ],
+    "externalIds": {
+      "wikitree": "Sparks-9865"
+    },
+    "notes": [
+      {
+        "text": "Listed as \"Hamilton H.\" in the 1910 census. Verified as Joseph Glenn's father through the matching children, dates, and place. A veteran of the Spanish-American War per the 1898 service index.",
+        "citations": [
+          {
+            "sourceId": "wikitree-sparks-9865"
+          },
+          {
+            "sourceId": "fs-census-1910-sparks"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pattie-christian",
+    "names": {
+      "given": "Pattie",
+      "surname": "Christian",
+      "marriedSurnames": [
+        "Sparks"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1882,
+        "qualifier": "about"
+      },
+      "placeId": "virginia",
+      "citations": [
+        {
+          "sourceId": "fs-census-1910-sparks"
+        }
+      ]
+    },
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "generation": 4,
+    "notes": [
+      {
+        "text": "Maiden name Christian is probable, from WikiTree.",
+        "citations": [
+          {
+            "sourceId": "wikitree-sparks-9865"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "james-skid-cordle",
+    "names": {
+      "given": "James",
+      "surname": "Cordle",
+      "nickname": "Jim Skid"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1873,
+        "qualifier": "about"
+      },
+      "placeId": "virginia",
+      "citations": [
+        {
+          "sourceId": "fg-louella-cordle"
+        }
+      ]
+    },
+    "parentIds": [
+      "campbell-charles-cordle",
+      "margaret-asbury"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "sparks",
+    "generation": 4,
+    "occupation": [
+      "Coal miner"
+    ],
+    "notes": [
+      {
+        "text": "Age 23 at his 1896 marriage and 46 in 1920. Coal miner in 1920 in the Maiden Spring district, Tazewell County.",
+        "citations": [
+          {
+            "sourceId": "fg-louella-cordle"
+          }
+        ]
+      }
+    ],
+    "storyIds": [
+      "story-cordle-household"
+    ]
+  },
+  {
+    "id": "louella-rebecca-brown",
+    "names": {
+      "given": "Louella",
+      "surname": "Brown",
+      "middle": "Rebecca",
+      "marriedSurnames": [
+        "Cordle",
+        "Smith"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1873-09-08",
+      "placeId": "stokes-county-nc",
+      "citations": [
+        {
+          "sourceId": "fg-louella-cordle"
+        }
+      ]
+    },
+    "death": {
+      "date": "1948-01-13",
+      "placeId": "seaboard-tazewell-va",
+      "citations": [
+        {
+          "sourceId": "fg-louella-cordle"
+        }
+      ]
+    },
+    "burial": {
+      "placeId": "cordle-cemetery-raven-va",
+      "citations": [
+        {
+          "sourceId": "fg-louella-cordle"
+        }
+      ]
+    },
+    "parentIds": [
+      "rufus-john-brown",
+      "mary-jane-lankford"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "sparks",
+    "generation": 4,
+    "externalIds": {
+      "findagrave": "263354474"
+    },
+    "notes": [
+      {
+        "text": "Died at home in Seaboard; her son Joe was the informant on her death certificate.",
+        "citations": [
+          {
+            "sourceId": "fg-louella-cordle"
+          }
+        ]
+      }
+    ],
+    "storyIds": [
+      "story-cordle-household",
+      "story-louella-stokes"
+    ]
+  },
+  {
+    "id": "jonathan-h-chaney",
+    "names": {
+      "given": "Jonathan",
+      "surname": "Chaney",
+      "middle": "H.",
+      "nickname": "Johnathon"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1843-11-13",
+      "placeId": "forks-pike-ky",
+      "citations": [
+        {
+          "sourceId": "rootsweb-john-chaney"
+        }
+      ]
+    },
+    "death": {
+      "date": "1912-08-07",
+      "placeId": "millard-pike-ky",
+      "citations": [
+        {
+          "sourceId": "rootsweb-john-chaney"
+        }
+      ]
+    },
+    "parentIds": [
+      "abel-r-chaney",
+      "agnes-smith-slone"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 5,
+    "military": [
+      {
+        "conflict": "civil-war",
+        "side": "union",
+        "unit": "39th Kentucky Infantry",
+        "rank": "Private",
+        "enlisted": "1862-11-16",
+        "status": "probable",
+        "citations": [
+          {
+            "sourceId": "rootsweb-john-chaney"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "text": "Died at age 69, killed in an accident at a sawmill, per his Kentucky death record. His death record lists his parents as Abel Chaney and Aggie Smith. Listed in the 1890 Pike County veterans schedule as a private, 39th Kentucky Infantry (Union).",
+        "citations": [
+          {
+            "sourceId": "rootsweb-john-chaney"
+          }
+        ]
+      }
+    ],
+    "storyIds": [
+      "story-jonathan-h-union"
+    ]
+  },
+  {
+    "id": "isabella-jane-raines",
+    "names": {
+      "given": "Isabella",
+      "surname": "Raines",
+      "middle": "Jane",
+      "nickname": "Ibby",
+      "marriedSurnames": [
+        "Chaney"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1840",
+      "placeId": "kentucky",
+      "citations": [
+        {
+          "sourceId": "rootsweb-john-chaney"
+        }
+      ]
+    },
+    "parentIds": [
+      "john-christopher-raines",
+      "sarah-justice"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 5
+  },
+  {
+    "id": "john-christopher-raines",
+    "names": {
+      "given": "John Christopher",
+      "surname": "Raines",
+      "nickname": "Kit"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1805",
+      "placeId": "russell-county-va",
+      "citations": [
+        {
+          "sourceId": "rootsweb-john-chaney"
+        }
+      ]
+    },
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 6
+  },
+  {
+    "id": "sarah-justice",
+    "names": {
+      "given": "Sarah",
+      "surname": "Justice",
+      "nickname": "Sallie",
+      "marriedSurnames": [
+        "Raines"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1806",
+      "placeId": "virginia",
+      "citations": [
+        {
+          "sourceId": "rootsweb-john-chaney"
+        }
+      ]
+    },
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 6
+  },
+  {
+    "id": "abel-r-chaney",
+    "names": {
+      "given": "Abel",
+      "surname": "Chaney",
+      "middle": "R."
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1800",
+      "placeId": "wythe-county-va",
+      "citations": [
+        {
+          "sourceId": "rootsweb-abelr-2003"
+        }
+      ]
+    },
+    "death": {
+      "date": "1875",
+      "placeId": "pike-county-ky",
+      "citations": [
+        {
+          "sourceId": "rootsweb-abelr-2003"
+        }
+      ]
+    },
+    "parentIds": [
+      "hezekiah-chaney-sr"
+    ],
+    "linkConfidence": "probable",
+    "disputed": true,
+    "lineage": "chaney",
+    "generation": 6,
+    "notes": [
+      {
+        "text": "Born in Wythe County, VA (then Montgomery County). Came to Pike County, KY, about 1830 after his father died. Married Agnes in 1838 in Pike County.",
+        "citations": [
+          {
+            "sourceId": "rootsweb-abelr-2003"
+          }
+        ]
+      },
+      {
+        "text": "Hezekiah Chaney Sr.'s 1812 will names a son \"Abel\". Whether that Abel is Abel R. Chaney is not yet confirmed.",
+        "citations": [
+          {
+            "sourceId": "rootsweb-hezekiah-2003"
+          },
+          {
+            "sourceId": "wikitree-chaney-832"
+          }
+        ]
+      },
+      {
+        "text": "In the 1850 census, Forks precinct, Pike County, household #34, Abel owned 350 acres.",
+        "citations": [
+          {
+            "sourceId": "rootsweb-abelr-2003"
+          }
+        ]
+      }
+    ],
+    "openQuestionIds": [
+      "oq-abel-will"
+    ]
+  },
+  {
+    "id": "agnes-smith-slone",
+    "names": {
+      "given": "Agnes",
+      "surname": "Smith",
+      "nickname": "Aggie",
+      "marriedSurnames": [
+        "Slone",
+        "Chaney"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1800",
+      "placeId": "wythe-county-va",
+      "citations": [
+        {
+          "sourceId": "rootsweb-abelr-2003"
+        }
+      ]
+    },
+    "death": {
+      "date": {
+        "year": 1867,
+        "qualifier": "after",
+        "endYear": 1872
+      },
+      "placeId": "pike-county-ky",
+      "citations": [
+        {
+          "sourceId": "rootsweb-abelr-2003"
+        }
+      ]
+    },
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 6,
+    "notes": [
+      {
+        "text": "Recorded as Agnes (Aggie) Smith Slone. Her son Thomas Slone from an earlier marriage lived in Abel's 1850 household as a stepson, and her brother James Slone lived next door.",
+        "citations": [
+          {
+            "sourceId": "rootsweb-abelr-2003"
+          },
+          {
+            "sourceId": "rootsweb-john-chaney"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thomas-slone",
+    "names": {
+      "given": "Thomas",
+      "surname": "Slone"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1827,
+        "qualifier": "about"
+      },
+      "citations": [
+        {
+          "sourceId": "rootsweb-abelr-2003"
+        }
+      ]
+    },
+    "parentIds": [
+      "agnes-smith-slone"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Son of Agnes from an earlier marriage; listed as a stepson, age 23, in Abel R. Chaney's 1850 household.",
+        "citations": [
+          {
+            "sourceId": "rootsweb-abelr-2003"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mary-j-chadwell",
+    "names": {
+      "given": "Mary J.",
+      "surname": "Chadwell",
+      "marriedSurnames": [
+        "Chaney"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Second wife of Abel R. Chaney, married May 10, 1873, in Grayson County, VA, when he was 68.",
+        "citations": [
+          {
+            "sourceId": "rootsweb-abelr-2003"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hezekiah-chaney-sr",
+    "names": {
+      "given": "Hezekiah",
+      "surname": "Chaney",
+      "suffix": "Sr."
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1742,
+        "qualifier": "about"
+      },
+      "placeId": "anne-arundel-county-md",
+      "citations": [
+        {
+          "sourceId": "rootsweb-hezekiah-2003"
+        }
+      ]
+    },
+    "death": {
+      "date": "1813-02",
+      "placeId": "wythe-county-va",
+      "citations": [
+        {
+          "sourceId": "rootsweb-hezekiah-2003"
+        }
+      ]
+    },
+    "parentIds": [
+      "richard-cheney-jr",
+      "susannah-cheney"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 7,
+    "military": [
+      {
+        "conflict": "other",
+        "unit": "Montgomery County, VA militia, Capt. James Newell's Company",
+        "enlisted": "1781-04-05",
+        "status": "disputed",
+        "citations": [
+          {
+            "sourceId": "rootsweb-hezekiah-2003"
+          },
+          {
+            "sourceId": "wikitree-chaney-832"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "text": "Settled on Cripple Creek (then Montgomery, later Wythe County), owned about 2,100 acres, a mill on \"Chaney Branch\", and a registered still (1798). His will, dated March 12, 1812 and proved April 13, 1813, names sons Hezekiah Jr., Archibald, Abel, Hoseah, and Hiram.",
+        "citations": [
+          {
+            "sourceId": "rootsweb-hezekiah-2003"
+          },
+          {
+            "sourceId": "wikitree-chaney-832"
+          }
+        ]
+      },
+      {
+        "text": "Revolutionary War service is disputed: RootsWeb and an old DAR entry claim militia service in 1781, but DAR has since refuted the ancestor entry.",
+        "citations": [
+          {
+            "sourceId": "rootsweb-hezekiah-2003"
+          },
+          {
+            "sourceId": "wikitree-chaney-832"
+          }
+        ]
+      },
+      {
+        "text": "Named as a son in the 1793 estate distribution of Richard Cheney Jr.",
+        "citations": [
+          {
+            "sourceId": "rootsweb-richard-jr-2003"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eleanor-chaney-wife",
+    "names": {
+      "given": "Eleanor",
+      "surname": "",
+      "marriedSurnames": [
+        "Chaney"
+      ],
+      "display": "Eleanor"
+    },
+    "sex": "female",
+    "living": false,
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "First wife of Hezekiah Chaney Sr. Which of his wives was Abel's mother is not recorded.",
+        "citations": [
+          {
+            "sourceId": "rootsweb-hezekiah-2003"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jane-chaney-wife",
+    "names": {
+      "given": "Jane",
+      "surname": "",
+      "marriedSurnames": [
+        "Chaney"
+      ],
+      "display": "Jane"
+    },
+    "sex": "female",
+    "living": false,
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Wife of Hezekiah Chaney Sr. Which of his wives was Abel's mother is not recorded.",
+        "citations": [
+          {
+            "sourceId": "rootsweb-hezekiah-2003"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "richard-cheney-jr",
+    "names": {
+      "given": "Richard",
+      "surname": "Cheney",
+      "nickname": "the Younger Jr."
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1721",
+      "placeId": "anne-arundel-county-md",
+      "citations": [
+        {
+          "sourceId": "rootsweb-richard-jr-2003"
+        }
+      ]
+    },
+    "death": {
+      "date": {
+        "year": 1793,
+        "qualifier": "before"
+      },
+      "citations": [
+        {
+          "sourceId": "rootsweb-richard-jr-2003"
+        }
+      ]
+    },
+    "parentIds": [
+      "richard-cheney-younger",
+      "mary-penn"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 8,
+    "notes": [
+      {
+        "text": "His estate was distributed March 16, 1793, with his son Abel as administrator.",
+        "citations": [
+          {
+            "sourceId": "rootsweb-richard-jr-2003"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "susannah-cheney",
+    "names": {
+      "given": "Susannah",
+      "surname": "",
+      "marriedSurnames": [
+        "Cheney"
+      ],
+      "display": "Susannah"
+    },
+    "sex": "female",
+    "living": false,
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 8,
+    "notes": [
+      {
+        "text": "Wife of Richard Cheney the Younger Jr.",
+        "citations": [
+          {
+            "sourceId": "rootsweb-richard-jr-2003"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "richard-cheney-younger",
+    "names": {
+      "given": "Richard",
+      "surname": "Cheney",
+      "nickname": "the Younger"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1684",
+      "placeId": "maryland",
+      "citations": [
+        {
+          "sourceId": "rootsweb-chaneys1-2003"
+        }
+      ]
+    },
+    "parentIds": [
+      "richard-cheney-immigrant"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 9,
+    "notes": [
+      {
+        "text": "Twin of John Cheney. Married Mary Penn.",
+        "citations": [
+          {
+            "sourceId": "rootsweb-chaneys1-2003"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mary-penn",
+    "names": {
+      "given": "Mary",
+      "surname": "Penn",
+      "marriedSurnames": [
+        "Cheney"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 9
+  },
+  {
+    "id": "richard-cheney-immigrant",
+    "names": {
+      "given": "Richard",
+      "surname": "Cheney"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1630,
+        "qualifier": "about"
+      },
+      "placeId": "england",
+      "citations": [
+        {
+          "sourceId": "rootsweb-chaneys1-2003"
+        }
+      ]
+    },
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 10,
+    "notes": [
+      {
+        "text": "Immigrant from England to Anne Arundel County, Maryland. Compiled genealogy only; an earlier 1565 generation in the compiled index is unsourced and not included.",
+        "citations": [
+          {
+            "sourceId": "rootsweb-chaneys1-2003"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mary-charity-wood",
+    "names": {
+      "given": "Mary Charity",
+      "surname": "Wood",
+      "marriedSurnames": [
+        "Cheney"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 10,
+    "notes": [
+      {
+        "text": "Wife of the immigrant Richard Cheney. Which wife was the mother of Richard the Younger is not recorded.",
+        "citations": [
+          {
+            "sourceId": "rootsweb-chaneys1-2003"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elinor-pindall",
+    "names": {
+      "given": "Elinor",
+      "surname": "Pindall",
+      "marriedSurnames": [
+        "Cheney"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 10,
+    "notes": [
+      {
+        "text": "Wife of the immigrant Richard Cheney. Which wife was the mother of Richard the Younger is not recorded.",
+        "citations": [
+          {
+            "sourceId": "rootsweb-chaneys1-2003"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "richard-syck-sr",
+    "names": {
+      "given": "Richard",
+      "surname": "Syck",
+      "nickname": "Hutchcraft"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1833-11-22",
+      "citations": [
+        {
+          "sourceId": "wikitree-syck-3"
+        }
+      ]
+    },
+    "death": {
+      "date": "1891",
+      "placeId": "pike-county-ky",
+      "citations": [
+        {
+          "sourceId": "court-syck-v-hellier-1910"
+        }
+      ]
+    },
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 5,
+    "externalIds": {
+      "wikitree": "Syck-3"
+    },
+    "notes": [
+      {
+        "text": "Died in 1891 per the court opinion; WikiTree says 1894. He and his wife owned a large farm across the river from Pikeville.",
+        "citations": [
+          {
+            "sourceId": "court-syck-v-hellier-1910"
+          },
+          {
+            "sourceId": "wikitree-syck-3"
+          }
+        ]
+      }
+    ],
+    "openQuestionIds": [
+      "oq-richard-syck-parents"
+    ],
+    "storyIds": [
+      "story-syck-court"
+    ]
+  },
+  {
+    "id": "sarah-ann-gannon",
+    "names": {
+      "given": "Sarah Ann",
+      "surname": "Gannon",
+      "nickname": "Sallie",
+      "marriedSurnames": [
+        "Syck"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1837",
+      "citations": [
+        {
+          "sourceId": "wikitree-syck-3"
+        }
+      ]
+    },
+    "death": {
+      "date": "1930",
+      "citations": [
+        {
+          "sourceId": "wikitree-syck-3"
+        }
+      ]
+    },
+    "parentIds": [
+      "daniel-gannon",
+      "orpha-williams-gannon"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 5,
+    "notes": [
+      {
+        "text": "Survived her husband as his widow, Sallie A. Syck.",
+        "citations": [
+          {
+            "sourceId": "court-syck-v-hellier-1910"
+          }
+        ]
+      }
+    ],
+    "storyIds": [
+      "story-syck-court"
+    ]
+  },
+  {
+    "id": "daniel-gannon",
+    "names": {
+      "given": "Daniel",
+      "surname": "Gannon"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1794",
+      "placeId": "surry-county-nc",
+      "citations": [
+        {
+          "sourceId": "wikitree-syck-18"
+        }
+      ]
+    },
+    "death": {
+      "date": "1877",
+      "citations": [
+        {
+          "sourceId": "wikitree-syck-18"
+        }
+      ]
+    },
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 6,
+    "notes": [
+      {
+        "text": "Probable parents of Sarah Ann (Gannon) Syck, from a WikiTree profile of her grandson.",
+        "citations": [
+          {
+            "sourceId": "wikitree-syck-18"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "orpha-williams-gannon",
+    "names": {
+      "given": "Orpha",
+      "surname": "Williams",
+      "marriedSurnames": [
+        "Gannon"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1794",
+      "placeId": "surry-county-nc",
+      "citations": [
+        {
+          "sourceId": "wikitree-syck-18"
+        }
+      ]
+    },
+    "death": {
+      "date": "1855",
+      "citations": [
+        {
+          "sourceId": "wikitree-syck-18"
+        }
+      ]
+    },
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 6,
+    "notes": [
+      {
+        "text": "A likely source of the name Orpha in the family.",
+        "citations": [
+          {
+            "sourceId": "wikitree-syck-18"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "joseph-h-sparks",
+    "names": {
+      "given": "Joseph H.",
+      "surname": "Sparks"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1852-07",
+      "placeId": "tazewell-county-va",
+      "citations": [
+        {
+          "sourceId": "wikitree-sparks-9862"
+        }
+      ]
+    },
+    "death": {
+      "date": {
+        "year": 1910,
+        "qualifier": "after"
+      }
+    },
+    "parentIds": [
+      "jonas-james-sparks",
+      "mary-hankins"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "generation": 5,
+    "externalIds": {
+      "wikitree": "Sparks-9862"
+    },
+    "notes": [
+      {
+        "text": "An 1898 marriage record names A. H. Sparks's father as J. H. Sparks.",
+        "citations": [
+          {
+            "sourceId": "wikitree-sparks-9862"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mary-jane-whitt",
+    "names": {
+      "given": "Mary Jane",
+      "surname": "Whitt",
+      "marriedSurnames": [
+        "Sparks"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1851-05",
+      "citations": [
+        {
+          "sourceId": "wikitree-whitt-2030"
+        }
+      ]
+    },
+    "death": {
+      "date": "1887",
+      "citations": [
+        {
+          "sourceId": "wikitree-whitt-2030"
+        }
+      ]
+    },
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "generation": 5,
+    "notes": [
+      {
+        "text": "Died in 1887 after the birth of her last child. Her parents are given as Archibald Whitt and Hannah D. Brewster.",
+        "citations": [
+          {
+            "sourceId": "wikitree-whitt-2030"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mary-ann-hankins",
+    "names": {
+      "given": "Mary Ann",
+      "surname": "Hankins",
+      "marriedSurnames": [
+        "Sparks"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "notes": [
+      {
+        "text": "Second wife of Joseph H. Sparks, married 1898.",
+        "citations": [
+          {
+            "sourceId": "wikitree-sparks-9862"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jonas-james-sparks",
+    "names": {
+      "given": "Jonas James",
+      "surname": "Sparks"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1833-10-23",
+      "placeId": "wilkes-county-nc",
+      "citations": [
+        {
+          "sourceId": "wikitree-sparks-3209"
+        }
+      ]
+    },
+    "death": {
+      "date": "1911-11-08",
+      "placeId": "tazewell-county-va",
+      "citations": [
+        {
+          "sourceId": "wikitree-sparks-3209"
+        }
+      ]
+    },
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "generation": 6,
+    "externalIds": {
+      "wikitree": "Sparks-3209"
+    },
+    "notes": [
+      {
+        "text": "Joseph H. Sparks's biography says he was born to \"Jonas James Sparks Jr., and Mary Hankins\", citing the 1860 census.",
+        "citations": [
+          {
+            "sourceId": "wikitree-sparks-9862"
+          },
+          {
+            "sourceId": "wikitree-sparks-3209"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mary-hankins",
+    "names": {
+      "given": "Mary",
+      "surname": "Hankins",
+      "marriedSurnames": [
+        "Sparks"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "generation": 6
+  },
+  {
+    "id": "campbell-charles-cordle",
+    "names": {
+      "given": "Campbell Charles",
+      "surname": "Cordle",
+      "nickname": "C. C."
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1847",
+      "placeId": "virginia",
+      "citations": [
+        {
+          "sourceId": "wikitree-caudell-108"
+        }
+      ]
+    },
+    "death": {
+      "date": "1919-12-15",
+      "placeId": "maiden-spring-tazewell-va",
+      "citations": [
+        {
+          "sourceId": "wikitree-caudell-108"
+        }
+      ]
+    },
+    "parentIds": [
+      "isom-skidmore-cordle",
+      "elizabeth-remines"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "generation": 5,
+    "notes": [
+      {
+        "text": "Also recorded as Caudell/Cordell. Louella's memorial biography says James was the \"son of C. C. and Margaret Cordle\"; the 1880 census lists Campbel Cordell with a son James J, age 6.",
+        "citations": [
+          {
+            "sourceId": "fg-louella-cordle"
+          },
+          {
+            "sourceId": "wikitree-caudell-108"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "margaret-asbury",
+    "names": {
+      "given": "Margaret",
+      "surname": "Asbury",
+      "marriedSurnames": [
+        "Cordle"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "generation": 5
+  },
+  {
+    "id": "isom-skidmore-cordle",
+    "names": {
+      "given": "Isom",
+      "surname": "Cordle",
+      "nickname": "Skidmore"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1834,
+        "qualifier": "about"
+      },
+      "citations": [
+        {
+          "sourceId": "wikitree-caudell-108"
+        }
+      ]
+    },
+    "parentIds": [
+      "jeremiah-cordle",
+      "elizabeth-riggins"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "generation": 6,
+    "notes": [
+      {
+        "text": "Recorded as Skidmore Caudle in the 1860 Russell County census. The \"Skid\" in \"Jim Skid Cordle\" may echo the Skidmore name; that is a guess, not evidence.",
+        "citations": [
+          {
+            "sourceId": "wikitree-caudell-108"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elizabeth-remines",
+    "names": {
+      "given": "Elizabeth",
+      "surname": "Remines",
+      "marriedSurnames": [
+        "Cordle"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "generation": 6
+  },
+  {
+    "id": "jeremiah-cordle",
+    "names": {
+      "given": "Jeremiah",
+      "surname": "Cordle"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1790,
+        "qualifier": "about"
+      },
+      "placeId": "north-carolina",
+      "citations": [
+        {
+          "sourceId": "wikitree-cordle-114"
+        }
+      ]
+    },
+    "death": {
+      "date": "1876",
+      "citations": [
+        {
+          "sourceId": "wikitree-cordle-114"
+        }
+      ]
+    },
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "generation": 7,
+    "externalIds": {
+      "wikitree": "Cordle-114"
+    },
+    "notes": [
+      {
+        "text": "Appears in the 1850 Tazewell County census and the 1860 census at Maiden Spring, Tazewell County, as a farmer.",
+        "citations": [
+          {
+            "sourceId": "wikitree-cordle-114"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elizabeth-riggins",
+    "names": {
+      "given": "Elizabeth",
+      "surname": "Riggins",
+      "marriedSurnames": [
+        "Cordle"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "generation": 7
+  },
+  {
+    "id": "rufus-john-brown",
+    "names": {
+      "given": "Rufus",
+      "surname": "Brown",
+      "middle": "John"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1848",
+      "citations": [
+        {
+          "sourceId": "fg-rufus-john-brown"
+        }
+      ]
+    },
+    "death": {
+      "date": "1926",
+      "citations": [
+        {
+          "sourceId": "fg-rufus-john-brown"
+        }
+      ]
+    },
+    "parentIds": [
+      "noah-wilson-brown",
+      "nancy-jane-duggins"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "sparks",
+    "generation": 5,
+    "externalIds": {
+      "findagrave": "114030653"
+    }
+  },
+  {
+    "id": "mary-jane-lankford",
+    "names": {
+      "given": "Mary Jane",
+      "surname": "Lankford",
+      "marriedSurnames": [
+        "Brown"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1850-05-29",
+      "citations": [
+        {
+          "sourceId": "fg-mary-jane-brown"
+        }
+      ]
+    },
+    "death": {
+      "date": "1926-04-02",
+      "citations": [
+        {
+          "sourceId": "fg-mary-jane-brown"
+        }
+      ]
+    },
+    "burial": {
+      "placeId": "shreve-cemetery-tazewell-va",
+      "citations": [
+        {
+          "sourceId": "fg-mary-jane-brown"
+        }
+      ]
+    },
+    "parentIds": [
+      "josiah-langford",
+      "sally-ann-smith"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "sparks",
+    "generation": 5,
+    "externalIds": {
+      "findagrave": "175484175"
+    },
+    "notes": [
+      {
+        "text": "Surname also spelled Langford.",
+        "citations": [
+          {
+            "sourceId": "fg-rufus-john-brown"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "noah-wilson-brown",
+    "names": {
+      "given": "Noah",
+      "surname": "Brown",
+      "middle": "Wilson"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1829-01",
+      "placeId": "stokes-county-nc",
+      "citations": [
+        {
+          "sourceId": "fg-noah-wilson-brown"
+        },
+        {
+          "sourceId": "wikitree-brown-45638"
+        }
+      ]
+    },
+    "death": {
+      "date": "1863-01-28",
+      "placeId": "raleigh-nc",
+      "citations": [
+        {
+          "sourceId": "fg-noah-wilson-brown"
+        },
+        {
+          "sourceId": "fold3-noah-wilson-brown"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "burial": {
+      "placeId": "oakwood-cemetery-raleigh-nc",
+      "citations": [
+        {
+          "sourceId": "fg-noah-wilson-brown"
+        }
+      ]
+    },
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "generation": 6,
+    "military": [
+      {
+        "conflict": "civil-war",
+        "side": "confederate",
+        "unit": "Co. H (\"Danbury Blues\"), 53rd North Carolina Infantry",
+        "rank": "1st Corporal",
+        "enlisted": "1862-03-20",
+        "status": "verified",
+        "citations": [
+          {
+            "sourceId": "fg-noah-wilson-brown"
+          },
+          {
+            "sourceId": "fold3-noah-wilson-brown"
+          },
+          {
+            "sourceId": "fs-noah-wilson-brown"
+          },
+          {
+            "sourceId": "wikitree-brown-45638"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "text": "Justin's 3x great-grandfather on the Cordle/Brown line. Died of disease on January 28, 1863, at Peace General Hospital, Raleigh, NC.",
+        "citations": [
+          {
+            "sourceId": "fg-noah-wilson-brown"
+          },
+          {
+            "sourceId": "fold3-noah-wilson-brown"
+          }
+        ]
+      },
+      {
+        "text": "His widow Nancy Jane (Duggins) Brown received a Confederate widow's pension in 1902.",
+        "citations": [
+          {
+            "sourceId": "wikitree-duggins-96"
+          }
+        ]
+      },
+      {
+        "text": "WikiTree notes family lore \"aka Hicks\", which is unexplained.",
+        "citations": [
+          {
+            "sourceId": "wikitree-brown-45638"
+          }
+        ]
+      }
+    ],
+    "storyIds": [
+      "story-noah-service"
+    ]
+  },
+  {
+    "id": "nancy-jane-duggins",
+    "names": {
+      "given": "Nancy Jane",
+      "surname": "Duggins",
+      "marriedSurnames": [
+        "Brown",
+        "Jewell"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1830-07-26",
+      "placeId": "rockingham-county-nc",
+      "citations": [
+        {
+          "sourceId": "wikitree-duggins-96"
+        }
+      ]
+    },
+    "death": {
+      "date": "1920-12-12",
+      "placeId": "maiden-spring-tazewell-va",
+      "citations": [
+        {
+          "sourceId": "wikitree-duggins-96"
+        }
+      ]
+    },
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "generation": 6,
+    "externalIds": {
+      "wikitree": "Duggins-96"
+    },
+    "notes": [
+      {
+        "text": "After Noah died in 1863 she married Thomas Jewell on October 2, 1868, at Cove Creek, Tazewell County, VA.",
+        "citations": [
+          {
+            "sourceId": "wikitree-duggins-96"
+          }
+        ]
+      }
+    ],
+    "storyIds": [
+      "story-noah-service"
+    ]
+  },
+  {
+    "id": "thomas-jewell",
+    "names": {
+      "given": "Thomas",
+      "surname": "Jewell"
+    },
+    "sex": "male",
+    "living": false,
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "notes": [
+      {
+        "text": "Second husband of Nancy Jane (Duggins) Brown.",
+        "citations": [
+          {
+            "sourceId": "wikitree-duggins-96"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "josiah-langford",
+    "names": {
+      "given": "Josiah",
+      "surname": "Langford"
+    },
+    "sex": "male",
+    "living": false,
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "generation": 6,
+    "notes": [
+      {
+        "text": "Named as Mary Jane Lankford's father in Rufus John Brown's memorial biography.",
+        "citations": [
+          {
+            "sourceId": "fg-rufus-john-brown"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sally-ann-smith",
+    "names": {
+      "given": "Sally Ann",
+      "surname": "Smith",
+      "marriedSurnames": [
+        "Langford"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "generation": 6
+  },
+  {
+    "id": "bobbi-stone",
+    "names": {
+      "given": "Bobbi",
+      "surname": "Chaney",
+      "marriedSurnames": [
+        "Stone"
+      ]
+    },
+    "sex": "female",
+    "living": true,
+    "parentIds": [
+      "bobby-allen-chaney",
+      "ruth-ann-sparks"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Daughter of Bobby and Ruth Chaney, married to Jeff. Living status not stated in the records; marked living because no death record is known.",
+        "citations": [
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jeff-stone",
+    "names": {
+      "given": "Jeff",
+      "surname": "Stone"
+    },
+    "sex": "male",
+    "living": true,
+    "linkConfidence": "verified",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Husband of Bobbi (Chaney) Stone. Living status not stated in the records; marked living because no death record is known.",
+        "citations": [
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jordan-vinas",
+    "names": {
+      "given": "Jordan",
+      "surname": "Vinas"
+    },
+    "living": true,
+    "linkConfidence": "verified",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Named as a grandchild in Bobby Chaney's obituary; shown as a child of Bobbi and Jeff Stone, which is probable. Living status not stated in the records; marked living because no death record is known.",
+        "citations": [
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          }
+        ]
+      }
+    ],
+    "parentIds": [
+      "bobbi-stone",
+      "jeff-stone"
+    ]
+  },
+  {
+    "id": "nora-vinas",
+    "names": {
+      "given": "Nora",
+      "surname": "Vinas"
+    },
+    "living": true,
+    "linkConfidence": "verified",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Named as a grandchild in Bobby Chaney's obituary; shown as a child of Bobbi and Jeff Stone, which is probable. Living status not stated in the records; marked living because no death record is known.",
+        "citations": [
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          }
+        ]
+      }
+    ],
+    "parentIds": [
+      "bobbi-stone",
+      "jeff-stone"
+    ]
+  },
+  {
+    "id": "betty-lou-chaney",
+    "names": {
+      "given": "Betty Lou",
+      "surname": "Chaney",
+      "marriedSurnames": [
+        "Call"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1930-07-29",
+      "placeId": "pikeville-pike-ky",
+      "citations": [
+        {
+          "sourceId": "obit-betty-lou-call-2009"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "death": {
+      "date": "2009-02-08",
+      "placeId": "chiefland-levy-fl",
+      "citations": [
+        {
+          "sourceId": "obit-betty-lou-call-2009"
+        }
+      ]
+    },
+    "parentIds": [
+      "earl-chaney",
+      "orpha-syck"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "chaney",
+    "occupation": [
+      "Retired nurse"
+    ],
+    "notes": [
+      {
+        "text": "Her obituary says she was born July 29, 1930, in Pikeville, KY, to Earl and Orpha Chaney.",
+        "citations": [
+          {
+            "sourceId": "obit-betty-lou-call-2009"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ronnie-chaney",
+    "names": {
+      "given": "Ronnie",
+      "surname": "Chaney"
+    },
+    "sex": "male",
+    "living": false,
+    "parentIds": [
+      "earl-chaney",
+      "orpha-syck"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Listed among the siblings who died before Bobby.",
+        "citations": [
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jerry-chaney",
+    "names": {
+      "given": "Jerry",
+      "surname": "Chaney"
+    },
+    "sex": "male",
+    "living": false,
+    "parentIds": [
+      "earl-chaney",
+      "orpha-syck"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Listed among the siblings who died before Bobby.",
+        "citations": [
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dan-stevin-chaney",
+    "names": {
+      "given": "Dan Stevin",
+      "surname": "Chaney",
+      "nickname": "Danny"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1954,
+        "qualifier": "about"
+      },
+      "placeId": "richlands-tazewell-va",
+      "citations": [
+        {
+          "sourceId": "notice-dan-chaney-1987"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": {
+        "year": 1987,
+        "month": 7,
+        "qualifier": "about"
+      },
+      "placeId": "kissimmee-fl",
+      "citations": [
+        {
+          "sourceId": "notice-dan-chaney-1987"
+        }
+      ]
+    },
+    "parentIds": [
+      "earl-chaney",
+      "orpha-syck"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Died at 33 in July 1987. His death notice says he was \"Born in Richlands, Va.\", which places the Chaney family in Richlands, Tazewell County, in the early 1950s.",
+        "citations": [
+          {
+            "sourceId": "notice-dan-chaney-1987"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "johnny-chaney",
+    "names": {
+      "given": "Johnny",
+      "surname": "Chaney"
+    },
+    "sex": "male",
+    "living": true,
+    "parentIds": [
+      "earl-chaney",
+      "orpha-syck"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Listed among Bobby's surviving siblings in 2024, of Kissimmee.",
+        "citations": [
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kay-chaney",
+    "names": {
+      "given": "Kay",
+      "surname": "",
+      "display": "Kay"
+    },
+    "sex": "female",
+    "living": true,
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Wife of Johnny Chaney, named in Bobby's obituary. Living status not stated in the records; marked living because no death record is known."
+      }
+    ]
+  },
+  {
+    "id": "james-chaney",
+    "names": {
+      "given": "James",
+      "surname": "Chaney"
+    },
+    "sex": "male",
+    "living": true,
+    "parentIds": [
+      "earl-chaney",
+      "orpha-syck"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Listed among Bobby's surviving siblings in 2024, of Lady Lake.",
+        "citations": [
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "brenda-chaney",
+    "names": {
+      "given": "Brenda",
+      "surname": "",
+      "display": "Brenda"
+    },
+    "sex": "female",
+    "living": true,
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Wife of James Chaney, named in Bobby's obituary. Living status not stated in the records; marked living because no death record is known."
+      }
+    ]
+  },
+  {
+    "id": "carolyn-chaney",
+    "names": {
+      "given": "Carolyn",
+      "surname": "Chaney",
+      "marriedSurnames": [
+        "Hurley"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "parentIds": [
+      "earl-chaney",
+      "orpha-syck"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Listed among the siblings who died before Bobby.",
+        "citations": [
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nina-chaney",
+    "names": {
+      "given": "Nina",
+      "surname": "Chaney",
+      "marriedSurnames": [
+        "Stump"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "parentIds": [
+      "earl-chaney",
+      "orpha-syck"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Listed among the siblings who died before Bobby. Printed as \"Stumpp\" in Bobby's obituary, probably \"Stump\" as in Earl's 1987 notice.",
+        "citations": [
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          },
+          {
+            "sourceId": "notice-earl-chaney-1987"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rosalie-chaney",
+    "names": {
+      "given": "Rosalie",
+      "surname": "Chaney",
+      "marriedSurnames": [
+        "Mitchell"
+      ]
+    },
+    "sex": "female",
+    "living": true,
+    "parentIds": [
+      "earl-chaney",
+      "orpha-syck"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Listed among Bobby's surviving siblings in 2024. Printed \"Rosalee\" in Earl's 1987 notice.",
+        "citations": [
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          },
+          {
+            "sourceId": "notice-earl-chaney-1987"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earlanna-chaney",
+    "names": {
+      "given": "Earlanna",
+      "surname": "Chaney",
+      "marriedSurnames": [
+        "Mullis",
+        "Lowery"
+      ]
+    },
+    "sex": "female",
+    "living": true,
+    "parentIds": [
+      "earl-chaney",
+      "orpha-syck"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Listed among Bobby's surviving siblings in 2024, of St. Cloud, married to Matt. Printed \"Earlana Mullis\" in Earl's 1987 notice.",
+        "citations": [
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          },
+          {
+            "sourceId": "notice-earl-chaney-1987"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "matt-lowery",
+    "names": {
+      "given": "Matt",
+      "surname": "Lowery"
+    },
+    "sex": "male",
+    "living": true,
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Husband of Earlanna (Chaney) Lowery, named in Bobby's obituary. Living status not stated in the records; marked living because no death record is known."
+      }
+    ]
+  },
+  {
+    "id": "fred-chaney",
+    "names": {
+      "given": "Fred",
+      "surname": "Chaney"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1901"
+    },
+    "death": {
+      "date": "1922"
+    },
+    "parentIds": [
+      "jonathan-christopher-chaney"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "externalIds": {
+      "findagrave": "225399240"
+    },
+    "notes": [
+      {
+        "text": "Born during Jonathan's first marriage, so he may be a son of Maggie (Blackburn). Mother not confirmed.",
+        "citations": [
+          {
+            "sourceId": "fg-jonathan-christopher-chaney"
+          },
+          {
+            "sourceId": "rootsweb-john-chaney"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thelma-m-chaney",
+    "names": {
+      "given": "Thelma",
+      "surname": "Chaney",
+      "middle": "M.",
+      "marriedSurnames": [
+        "Ratliff"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1906"
+    },
+    "death": {
+      "date": "1939"
+    },
+    "parentIds": [
+      "jonathan-christopher-chaney"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "externalIds": {
+      "findagrave": "278270859"
+    },
+    "notes": [
+      {
+        "text": "Listed as a sibling of Earl on Earl's memorial. Mother not confirmed.",
+        "citations": [
+          {
+            "sourceId": "fg-earl-chaney"
+          },
+          {
+            "sourceId": "fg-thelma-ratliff"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "edna-chaney",
+    "names": {
+      "given": "Edna",
+      "surname": "Chaney",
+      "marriedSurnames": [
+        "Goins"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1912"
+    },
+    "death": {
+      "date": "1991"
+    },
+    "parentIds": [
+      "jonathan-christopher-chaney",
+      "watie-mcclanahan"
+    ],
+    "linkConfidence": "probable",
+    "disputed": true,
+    "lineage": "chaney",
+    "externalIds": {
+      "findagrave": "306963950"
+    },
+    "notes": [
+      {
+        "text": "Earl's 1987 death notice calls Edna Goins of Williamson, WV, his \"half sister\". Find a Grave links Edna as a child of both Jonathan and Watie. Both versions are kept.",
+        "citations": [
+          {
+            "sourceId": "notice-earl-chaney-1987"
+          },
+          {
+            "sourceId": "fg-edna-goins"
+          }
+        ]
+      }
+    ],
+    "openQuestionIds": [
+      "oq-edna-half-sister",
+      "oq-earl-mother"
+    ],
+    "storyIds": [
+      "story-earl-mother"
+    ]
+  },
+  {
+    "id": "stella-damron",
+    "names": {
+      "given": "Stella",
+      "surname": "Damron",
+      "marriedSurnames": [
+        "Bevins"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "parentIds": [
+      "watie-mcclanahan"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Earl's 1987 death notice calls Stella Beavins of Pikeville, KY, his \"stepsister\". She was most likely Watie's daughter from her earlier Damron marriage.",
+        "citations": [
+          {
+            "sourceId": "notice-earl-chaney-1987"
+          },
+          {
+            "sourceId": "rootsweb-john-chaney"
+          },
+          {
+            "sourceId": "sortedbyname-chaney"
+          }
+        ]
+      }
+    ],
+    "storyIds": [
+      "story-earl-mother"
+    ]
+  },
+  {
+    "id": "phillip-damron",
+    "names": {
+      "given": "Phillip",
+      "surname": "Damron"
+    },
+    "sex": "male",
+    "living": false,
+    "parentIds": [
+      "watie-mcclanahan"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Watie's youngest son, listed as a Chaney in the 1930 census per RootsWeb.",
+        "citations": [
+          {
+            "sourceId": "rootsweb-john-chaney"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "george-t-chaney",
+    "names": {
+      "given": "George",
+      "surname": "Chaney",
+      "middle": "T."
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1895-02",
+      "citations": [
+        {
+          "sourceId": "rootsweb-john-chaney"
+        }
+      ]
+    },
+    "parentIds": [
+      "jonathan-christopher-chaney",
+      "maggie-blackburn"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Son of Jonathan and Maggie in the 1900 census; a half-brother of Earl.",
+        "citations": [
+          {
+            "sourceId": "rootsweb-john-chaney"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jessie-chaney",
+    "names": {
+      "given": "Jessie",
+      "surname": "Chaney"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1897-12-04",
+      "citations": [
+        {
+          "sourceId": "rootsweb-john-chaney"
+        }
+      ]
+    },
+    "parentIds": [
+      "jonathan-christopher-chaney",
+      "maggie-blackburn"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Later known as Jessie Bradley Chaney; a half-brother of Earl.",
+        "citations": [
+          {
+            "sourceId": "rootsweb-john-chaney"
+          },
+          {
+            "sourceId": "wikitree-blackburn-6734"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "abel-abe-chaney",
+    "names": {
+      "given": "Abel",
+      "surname": "Chaney",
+      "nickname": "Abe"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1863"
+    },
+    "burial": {
+      "placeId": "chaney-cemetery-millard-ky"
+    },
+    "parentIds": [
+      "jonathan-h-chaney",
+      "isabella-jane-raines"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Buried at Chaney Cemetery, Millard.",
+        "citations": [
+          {
+            "sourceId": "rootsweb-john-chaney"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "george-chaney-1865",
+    "names": {
+      "given": "George",
+      "surname": "Chaney"
+    },
+    "sex": "male",
+    "living": false,
+    "parentIds": [
+      "jonathan-h-chaney",
+      "isabella-jane-raines"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney"
+  },
+  {
+    "id": "lucinda-chaney",
+    "names": {
+      "given": "Lucinda",
+      "surname": "Chaney",
+      "nickname": "Sinda"
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1869"
+    },
+    "parentIds": [
+      "jonathan-h-chaney",
+      "isabella-jane-raines"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney"
+  },
+  {
+    "id": "john-chaney-sibling",
+    "names": {
+      "given": "John",
+      "surname": "Chaney"
+    },
+    "sex": "male",
+    "living": false,
+    "parentIds": [
+      "jonathan-h-chaney",
+      "isabella-jane-raines"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney"
+  },
+  {
+    "id": "aggy-a-chaney",
+    "names": {
+      "given": "Aggy A.",
+      "surname": "Chaney"
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1873"
+    },
+    "parentIds": [
+      "jonathan-h-chaney",
+      "isabella-jane-raines"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney"
+  },
+  {
+    "id": "james-d-chaney",
+    "names": {
+      "given": "James D.",
+      "surname": "Chaney"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1877"
+    },
+    "parentIds": [
+      "jonathan-h-chaney",
+      "isabella-jane-raines"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney"
+  },
+  {
+    "id": "lottie-chaney",
+    "names": {
+      "given": "Lottie",
+      "surname": "Chaney"
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1879"
+    },
+    "parentIds": [
+      "jonathan-h-chaney",
+      "isabella-jane-raines"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney"
+  },
+  {
+    "id": "cynthia-chaney",
+    "names": {
+      "given": "Cynthia",
+      "surname": "Chaney",
+      "marriedSurnames": [
+        "Bevins"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1880,
+        "qualifier": "about",
+        "endYear": 1881
+      }
+    },
+    "parentIds": [
+      "jonathan-h-chaney",
+      "isabella-jane-raines"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Married John Bevins.",
+        "citations": [
+          {
+            "sourceId": "rootsweb-john-chaney"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oscar-syck",
+    "names": {
+      "given": "Oscar",
+      "surname": "Syck"
+    },
+    "sex": "male",
+    "living": false,
+    "parentIds": [
+      "richard-syck-sr",
+      "sarah-ann-gannon"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "citations": [
+          {
+            "sourceId": "court-syck-v-hellier-1910"
+          }
+        ],
+        "text": "Named as a child of Richard Syck in the 1910 court opinion."
+      }
+    ]
+  },
+  {
+    "id": "polly-syck",
+    "names": {
+      "given": "Polly",
+      "surname": "Syck",
+      "marriedSurnames": [
+        "Williams"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "parentIds": [
+      "richard-syck-sr",
+      "sarah-ann-gannon"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "citations": [
+          {
+            "sourceId": "court-syck-v-hellier-1910"
+          }
+        ],
+        "text": "Named as a child of Richard Syck in the 1910 court opinion."
+      }
+    ]
+  },
+  {
+    "id": "william-barnabus-syck",
+    "names": {
+      "given": "William Barnabus",
+      "surname": "Syck",
+      "nickname": "W. B."
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1866"
+    },
+    "death": {
+      "date": "1930"
+    },
+    "parentIds": [
+      "richard-syck-sr",
+      "sarah-ann-gannon"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "citations": [
+          {
+            "sourceId": "court-syck-v-hellier-1910"
+          }
+        ],
+        "text": "Named as a child of Richard Syck in the 1910 court opinion."
+      }
+    ]
+  },
+  {
+    "id": "orpha-syck-ratliff",
+    "names": {
+      "given": "Orpha",
+      "surname": "Syck",
+      "marriedSurnames": [
+        "Ratliff"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1860-09-08",
+      "placeId": "pikeville-pike-ky"
+    },
+    "death": {
+      "date": "1938-02-10"
+    },
+    "parentIds": [
+      "richard-syck-sr",
+      "sarah-ann-gannon"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Married Richard H. Ratliff in 1885. A generation older than Orpha (Syck) Chaney, she is very likely her aunt, which fits the shared name.",
+        "citations": [
+          {
+            "sourceId": "court-syck-v-hellier-1910"
+          },
+          {
+            "sourceId": "wikitree-syck-3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bobby-syck",
+    "names": {
+      "given": "Bobby",
+      "surname": "Syck"
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1901,
+        "qualifier": "about"
+      }
+    },
+    "parentIds": [
+      "richard-h-syck",
+      "margrette-syck"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Listed as Bobby (female), age 19, in the 1920 census.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1920-syck"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "richard-syck-iii",
+    "names": {
+      "given": "Richard",
+      "surname": "Syck"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1903,
+        "qualifier": "about"
+      }
+    },
+    "parentIds": [
+      "richard-h-syck",
+      "margrette-syck"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Listed as Richard, age 17, in 1920; possibly Richard Hutchcraft \"Dick\" Syck III (1902–1979), which is inference.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1920-syck"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wesley-syck",
+    "names": {
+      "given": "Wesley",
+      "surname": "Syck"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1906,
+        "qualifier": "about"
+      }
+    },
+    "parentIds": [
+      "richard-h-syck",
+      "margrette-syck"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney"
+  },
+  {
+    "id": "forest-syck",
+    "names": {
+      "given": "Forest",
+      "surname": "Syck"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1908,
+        "qualifier": "about"
+      }
+    },
+    "parentIds": [
+      "richard-h-syck",
+      "margrette-syck"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney"
+  },
+  {
+    "id": "cathy-syck",
+    "names": {
+      "given": "Cathy",
+      "surname": "Syck"
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1910,
+        "qualifier": "about"
+      }
+    },
+    "parentIds": [
+      "richard-h-syck",
+      "margrette-syck"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney"
+  },
+  {
+    "id": "betty-elby-sparks",
+    "names": {
+      "given": "Betty Elby",
+      "surname": "Sparks",
+      "marriedSurnames": [
+        "Roberts"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1929"
+    },
+    "death": {
+      "date": "2012"
+    },
+    "parentIds": [
+      "joseph-glenn-sparks",
+      "nora-elizabeth-cordle"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "sparks",
+    "externalIds": {
+      "findagrave": "102907266"
+    },
+    "notes": [
+      {
+        "text": "Matches \"Elby Roberts\", a deceased sibling in Ruth Ann's obituary.",
+        "citations": [
+          {
+            "sourceId": "fg-betty-elby-roberts"
+          },
+          {
+            "sourceId": "obit-ruth-chaney-2015-omg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sam-groff",
+    "names": {
+      "given": "Sam",
+      "surname": "Groff"
+    },
+    "sex": "male",
+    "living": false,
+    "parentIds": [
+      "joseph-glenn-sparks",
+      "nora-elizabeth-cordle"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "notes": [
+      {
+        "text": "Listed among Ruth Ann's deceased siblings; relationship to the Sparks family as printed in her obituary.",
+        "citations": [
+          {
+            "sourceId": "obit-ruth-chaney-2015-omg"
+          }
+        ]
+      }
+    ],
+    "disputed": true
+  },
+  {
+    "id": "jim-sparks",
+    "names": {
+      "given": "Jim",
+      "surname": "Sparks"
+    },
+    "sex": "male",
+    "living": false,
+    "parentIds": [
+      "joseph-glenn-sparks",
+      "nora-elizabeth-cordle"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "sparks",
+    "notes": [
+      {
+        "text": "Listed among Ruth Ann's deceased siblings.",
+        "citations": [
+          {
+            "sourceId": "obit-ruth-chaney-2015-omg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bill-sparks",
+    "names": {
+      "given": "Bill",
+      "surname": "Sparks"
+    },
+    "sex": "male",
+    "living": false,
+    "parentIds": [
+      "joseph-glenn-sparks",
+      "nora-elizabeth-cordle"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "sparks",
+    "notes": [
+      {
+        "text": "Listed among Ruth Ann's deceased siblings.",
+        "citations": [
+          {
+            "sourceId": "obit-ruth-chaney-2015-omg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nathan-sparks",
+    "names": {
+      "given": "Nathan",
+      "surname": "Sparks"
+    },
+    "sex": "male",
+    "living": false,
+    "parentIds": [
+      "joseph-glenn-sparks",
+      "nora-elizabeth-cordle"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "sparks",
+    "notes": [
+      {
+        "text": "Listed among Ruth Ann's deceased siblings.",
+        "citations": [
+          {
+            "sourceId": "obit-ruth-chaney-2015-omg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "don-sparks",
+    "names": {
+      "given": "Don",
+      "surname": "Sparks"
+    },
+    "sex": "male",
+    "living": true,
+    "parentIds": [
+      "joseph-glenn-sparks",
+      "nora-elizabeth-cordle"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "sparks",
+    "notes": [
+      {
+        "text": "Listed among Ruth Ann's surviving siblings in 2015, of Ringgold, VA. Living status not stated in the records; marked living because no death record is known.",
+        "citations": [
+          {
+            "sourceId": "obit-ruth-chaney-2015-omg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gloria-jean-sparks",
+    "names": {
+      "given": "Gloria Jean",
+      "surname": "",
+      "display": "Gloria Jean"
+    },
+    "sex": "female",
+    "living": true,
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "notes": [
+      {
+        "text": "Wife of Don Sparks, named in Ruth Ann's obituary. Living status not stated in the records; marked living because no death record is known."
+      }
+    ]
+  },
+  {
+    "id": "bob-sparks",
+    "names": {
+      "given": "Bob",
+      "surname": "Sparks"
+    },
+    "sex": "male",
+    "living": true,
+    "parentIds": [
+      "joseph-glenn-sparks",
+      "nora-elizabeth-cordle"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "sparks",
+    "notes": [
+      {
+        "text": "Listed among Ruth Ann's surviving siblings in 2015, of Knoxville, TN. Living status not stated in the records; marked living because no death record is known.",
+        "citations": [
+          {
+            "sourceId": "obit-ruth-chaney-2015-omg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sally-sparks",
+    "names": {
+      "given": "Sally",
+      "surname": "",
+      "display": "Sally"
+    },
+    "sex": "female",
+    "living": true,
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "notes": [
+      {
+        "text": "Wife of Bob Sparks, named in Ruth Ann's obituary. Living status not stated in the records; marked living because no death record is known."
+      }
+    ]
+  },
+  {
+    "id": "glen-sparks",
+    "names": {
+      "given": "Glen",
+      "surname": "Sparks"
+    },
+    "sex": "male",
+    "living": true,
+    "parentIds": [
+      "joseph-glenn-sparks",
+      "nora-elizabeth-cordle"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "sparks",
+    "notes": [
+      {
+        "text": "Listed among Ruth Ann's surviving siblings in 2015, of Danville, VA. Living status not stated in the records; marked living because no death record is known.",
+        "citations": [
+          {
+            "sourceId": "obit-ruth-chaney-2015-omg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "loretta-sparks",
+    "names": {
+      "given": "Loretta",
+      "surname": "Sparks",
+      "marriedSurnames": [
+        "Dillon"
+      ]
+    },
+    "sex": "female",
+    "living": true,
+    "parentIds": [
+      "joseph-glenn-sparks",
+      "nora-elizabeth-cordle"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "sparks",
+    "notes": [
+      {
+        "text": "Listed among Ruth Ann's surviving siblings in 2015, of Pikeville, NC. Living status not stated in the records; marked living because no death record is known.",
+        "citations": [
+          {
+            "sourceId": "obit-ruth-chaney-2015-omg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lois-jeanette-white",
+    "names": {
+      "given": "Lois Jeanette",
+      "surname": "White",
+      "marriedSurnames": [
+        "Sparks"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1932"
+    },
+    "death": {
+      "date": "2006"
+    },
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "notes": [
+      {
+        "text": "Later wife of Joseph Glenn Sparks.",
+        "citations": [
+          {
+            "sourceId": "fg-joseph-glenn-sparks"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mary-b-sparks",
+    "names": {
+      "given": "Mary B.",
+      "surname": "Sparks"
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1900,
+        "qualifier": "about"
+      }
+    },
+    "parentIds": [
+      "alexander-hamilton-sparks",
+      "pattie-christian"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "notes": [
+      {
+        "text": "Also recorded as Mary Elizabeth.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1910-sparks"
+          },
+          {
+            "sourceId": "wikitree-sparks-9865"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "virgid-m-sparks",
+    "names": {
+      "given": "Virgid M.",
+      "surname": "Sparks"
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1902,
+        "qualifier": "about"
+      }
+    },
+    "parentIds": [
+      "alexander-hamilton-sparks",
+      "pattie-christian"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "notes": [
+      {
+        "text": "Also recorded as Virgie Mae.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1910-sparks"
+          },
+          {
+            "sourceId": "wikitree-sparks-9865"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elba-c-sparks",
+    "names": {
+      "given": "Elba C.",
+      "surname": "Sparks"
+    },
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1908,
+        "qualifier": "about"
+      }
+    },
+    "parentIds": [
+      "alexander-hamilton-sparks",
+      "pattie-christian"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "sparks"
+  },
+  {
+    "id": "bert-cordle",
+    "names": {
+      "given": "Bert",
+      "surname": "Cordle"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1898,
+        "qualifier": "about"
+      },
+      "citations": [
+        {
+          "sourceId": "fg-louella-cordle"
+        }
+      ]
+    },
+    "parentIds": [
+      "james-skid-cordle",
+      "louella-rebecca-brown"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "notes": [
+      {
+        "text": "Listed as Bert, age 22, in the 1920 Cordle household.",
+        "citations": [
+          {
+            "sourceId": "fg-louella-cordle"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mattie-cordle",
+    "names": {
+      "given": "Mattie",
+      "surname": "Cordle"
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1900,
+        "qualifier": "about"
+      },
+      "citations": [
+        {
+          "sourceId": "fg-louella-cordle"
+        }
+      ]
+    },
+    "parentIds": [
+      "james-skid-cordle",
+      "louella-rebecca-brown"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "notes": [
+      {
+        "text": "Listed as Mattie, age 20, in the 1920 Cordle household.",
+        "citations": [
+          {
+            "sourceId": "fg-louella-cordle"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "maggie-cordle",
+    "names": {
+      "given": "Maggie",
+      "surname": "Cordle"
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1902,
+        "qualifier": "about"
+      },
+      "citations": [
+        {
+          "sourceId": "fg-louella-cordle"
+        }
+      ]
+    },
+    "parentIds": [
+      "james-skid-cordle",
+      "louella-rebecca-brown"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "notes": [
+      {
+        "text": "Listed as Maggie, age 18, in the 1920 Cordle household.",
+        "citations": [
+          {
+            "sourceId": "fg-louella-cordle"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bertha-cordle",
+    "names": {
+      "given": "Bertha",
+      "surname": "Cordle"
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1906,
+        "qualifier": "about"
+      },
+      "citations": [
+        {
+          "sourceId": "fg-louella-cordle"
+        }
+      ]
+    },
+    "parentIds": [
+      "james-skid-cordle",
+      "louella-rebecca-brown"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "notes": [
+      {
+        "text": "Listed as Bertha, age 14, in the 1920 Cordle household.",
+        "citations": [
+          {
+            "sourceId": "fg-louella-cordle"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ollie-cordle",
+    "names": {
+      "given": "Ollie",
+      "surname": "Cordle"
+    },
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1909,
+        "qualifier": "about"
+      },
+      "citations": [
+        {
+          "sourceId": "fg-louella-cordle"
+        }
+      ]
+    },
+    "parentIds": [
+      "james-skid-cordle",
+      "louella-rebecca-brown"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "notes": [
+      {
+        "text": "Listed as Ollie, age 11, in the 1920 Cordle household.",
+        "citations": [
+          {
+            "sourceId": "fg-louella-cordle"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "charley-cordle",
+    "names": {
+      "given": "Charley",
+      "surname": "Cordle"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1913,
+        "qualifier": "about"
+      },
+      "citations": [
+        {
+          "sourceId": "fg-louella-cordle"
+        }
+      ]
+    },
+    "parentIds": [
+      "james-skid-cordle",
+      "louella-rebecca-brown"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "notes": [
+      {
+        "text": "Listed as Charley, age 7, in the 1920 Cordle household.",
+        "citations": [
+          {
+            "sourceId": "fg-louella-cordle"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ernest-cordle",
+    "names": {
+      "given": "Ernest",
+      "surname": "Cordle"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1915,
+        "qualifier": "about"
+      },
+      "citations": [
+        {
+          "sourceId": "fg-louella-cordle"
+        }
+      ]
+    },
+    "parentIds": [
+      "james-skid-cordle",
+      "louella-rebecca-brown"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "notes": [
+      {
+        "text": "Listed as Ernest, age 5, in the 1920 Cordle household.",
+        "citations": [
+          {
+            "sourceId": "fg-louella-cordle"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alice-cordle",
+    "names": {
+      "given": "Alice",
+      "surname": "Cordle"
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1916,
+        "qualifier": "about"
+      },
+      "citations": [
+        {
+          "sourceId": "fg-louella-cordle"
+        }
+      ]
+    },
+    "parentIds": [
+      "james-skid-cordle",
+      "louella-rebecca-brown"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "notes": [
+      {
+        "text": "Listed as Alice, age 4, in the 1920 Cordle household.",
+        "citations": [
+          {
+            "sourceId": "fg-louella-cordle"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "joe-cordle",
+    "names": {
+      "given": "Joe",
+      "surname": "Cordle"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1919,
+        "qualifier": "about"
+      },
+      "citations": [
+        {
+          "sourceId": "fg-louella-cordle"
+        }
+      ]
+    },
+    "parentIds": [
+      "james-skid-cordle",
+      "louella-rebecca-brown"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "notes": [
+      {
+        "text": "Listed as Joe, age 1, in the 1920 Cordle household.",
+        "citations": [
+          {
+            "sourceId": "fg-louella-cordle"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "frank-smith",
+    "names": {
+      "given": "Frank",
+      "surname": "Smith"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1862"
+    },
+    "death": {
+      "date": "1945"
+    },
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "notes": [
+      {
+        "text": "Second husband of Louella, married April 13, 1940.",
+        "citations": [
+          {
+            "sourceId": "fg-louella-cordle"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thomas-b-cordle",
+    "names": {
+      "given": "Thomas B.",
+      "surname": "Cordle"
+    },
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1871,
+        "qualifier": "about"
+      }
+    },
+    "parentIds": [
+      "campbell-charles-cordle",
+      "margaret-asbury"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "sparks"
+  },
+  {
+    "id": "martha-j-cordle",
+    "names": {
+      "given": "Martha J.",
+      "surname": "Cordle"
+    },
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1877,
+        "qualifier": "about"
+      }
+    },
+    "parentIds": [
+      "campbell-charles-cordle",
+      "margaret-asbury"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "sparks"
+  },
+  {
+    "id": "charles-s-cordle",
+    "names": {
+      "given": "Charles S.",
+      "surname": "Cordle"
+    },
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1880,
+        "qualifier": "about"
+      }
+    },
+    "parentIds": [
+      "campbell-charles-cordle",
+      "margaret-asbury"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "sparks"
+  },
+  {
+    "id": "willard-cordle",
+    "names": {
+      "given": "Willard",
+      "surname": "Cordle"
+    },
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1880,
+        "qualifier": "about"
+      }
+    },
+    "parentIds": [
+      "campbell-charles-cordle",
+      "margaret-asbury"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "sparks"
+  },
+  {
+    "id": "ned-cordle",
+    "names": {
+      "given": "Ned",
+      "surname": "Cordle"
+    },
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1883,
+        "qualifier": "about"
+      }
+    },
+    "parentIds": [
+      "campbell-charles-cordle",
+      "margaret-asbury"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "sparks"
+  },
+  {
+    "id": "john-cordle-cc",
+    "names": {
+      "given": "John",
+      "surname": "Cordle"
+    },
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1886,
+        "qualifier": "about"
+      }
+    },
+    "parentIds": [
+      "campbell-charles-cordle",
+      "margaret-asbury"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "sparks"
+  },
+  {
+    "id": "arthur-cordle",
+    "names": {
+      "given": "Arthur",
+      "surname": "Cordle"
+    },
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1890,
+        "qualifier": "about"
+      }
+    },
+    "parentIds": [
+      "campbell-charles-cordle",
+      "margaret-asbury"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "sparks"
+  },
+  {
+    "id": "sarah-margaret-brown",
+    "names": {
+      "given": "Sarah Margaret",
+      "surname": "Brown",
+      "marriedSurnames": [
+        "Hill"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1869"
+    },
+    "death": {
+      "date": "1951"
+    },
+    "parentIds": [
+      "rufus-john-brown",
+      "mary-jane-lankford"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "sparks"
+  },
+  {
+    "id": "elizabeth-jane-brown",
+    "names": {
+      "given": "Elizabeth Jane",
+      "surname": "Brown",
+      "marriedSurnames": [
+        "Tilley"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1884"
+    },
+    "death": {
+      "date": "1953"
+    },
+    "parentIds": [
+      "rufus-john-brown",
+      "mary-jane-lankford"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "sparks"
+  },
+  {
+    "id": "mary-ida-brown",
+    "names": {
+      "given": "Mary Ida",
+      "surname": "Brown",
+      "marriedSurnames": [
+        "Cordle"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1886"
+    },
+    "death": {
+      "date": "1941"
+    },
+    "parentIds": [
+      "rufus-john-brown",
+      "mary-jane-lankford"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "sparks"
+  },
+  {
+    "id": "robert-e-hall",
+    "names": {
+      "given": "Robert",
+      "surname": "Hall",
+      "middle": "E."
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1919,
+        "qualifier": "about"
+      },
+      "placeId": "virginia",
+      "citations": [
+        {
+          "sourceId": "fs-census-1940-hall"
+        }
+      ]
+    },
+    "parentIds": [
+      "johnie-hall",
+      "sarah-mullins"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "hall",
+    "notes": [
+      {
+        "text": "Listed as Robert, age 21, in 1940 and Robert E., age 37, in 1950. Living status unknown; marked not living because no record confirms he is living.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1940-hall"
+          },
+          {
+            "sourceId": "fs-census-1950-hall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dorothy-hall",
+    "names": {
+      "given": "Dorothy",
+      "surname": "Hall"
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1922,
+        "qualifier": "about"
+      },
+      "placeId": "virginia",
+      "citations": [
+        {
+          "sourceId": "fs-census-1940-hall"
+        }
+      ]
+    },
+    "parentIds": [
+      "johnie-hall",
+      "sarah-mullins"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "hall",
+    "notes": [
+      {
+        "text": "Listed as Dorothy, age 18, in 1940. Living status unknown; marked not living because no record confirms she is living.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1940-hall"
+          },
+          {
+            "sourceId": "fs-census-1950-hall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "blanche-hall",
+    "names": {
+      "given": "Blanche",
+      "surname": "Hall"
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1924,
+        "qualifier": "about"
+      },
+      "placeId": "virginia",
+      "citations": [
+        {
+          "sourceId": "fs-census-1940-hall"
+        }
+      ]
+    },
+    "parentIds": [
+      "johnie-hall",
+      "sarah-mullins"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "hall",
+    "notes": [
+      {
+        "text": "Listed as Blanche, age 16, in 1940. Living status unknown; marked not living because no record confirms she is living.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1940-hall"
+          },
+          {
+            "sourceId": "fs-census-1950-hall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "virginia-hall",
+    "names": {
+      "given": "Virginia",
+      "surname": "Hall"
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1928,
+        "qualifier": "about"
+      },
+      "placeId": "virginia",
+      "citations": [
+        {
+          "sourceId": "fs-census-1940-hall"
+        }
+      ]
+    },
+    "parentIds": [
+      "johnie-hall",
+      "sarah-mullins"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "hall",
+    "notes": [
+      {
+        "text": "Listed as Virginia, age 12, in 1940. Living status unknown; marked not living because no record confirms she is living.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1940-hall"
+          },
+          {
+            "sourceId": "fs-census-1950-hall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "leon-hall",
+    "names": {
+      "given": "Leon",
+      "surname": "Hall"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1930,
+        "qualifier": "about"
+      },
+      "placeId": "virginia",
+      "citations": [
+        {
+          "sourceId": "fs-census-1940-hall"
+        }
+      ]
+    },
+    "parentIds": [
+      "johnie-hall",
+      "sarah-mullins"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "hall",
+    "notes": [
+      {
+        "text": "Listed as Leon, age 10, in 1940 and G. Leon, age 19, in 1950. Living status unknown; marked not living because no record confirms he is living.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1940-hall"
+          },
+          {
+            "sourceId": "fs-census-1950-hall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "charles-e-hall",
+    "names": {
+      "given": "Charles",
+      "surname": "Hall",
+      "middle": "E."
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1932,
+        "qualifier": "about"
+      },
+      "placeId": "virginia",
+      "citations": [
+        {
+          "sourceId": "fs-census-1940-hall"
+        }
+      ]
+    },
+    "parentIds": [
+      "johnie-hall",
+      "sarah-mullins"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "hall",
+    "notes": [
+      {
+        "text": "Listed as Charles, age 8, in 1940 and Charles E., age 17, in 1950. Living status unknown; marked not living because no record confirms he is living.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1940-hall"
+          },
+          {
+            "sourceId": "fs-census-1950-hall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "benny-hall",
+    "names": {
+      "given": "Benny",
+      "surname": "Hall"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1939,
+        "qualifier": "about"
+      },
+      "placeId": "virginia",
+      "citations": [
+        {
+          "sourceId": "fs-census-1940-hall"
+        }
+      ]
+    },
+    "parentIds": [
+      "johnie-hall",
+      "sarah-mullins"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "hall",
+    "notes": [
+      {
+        "text": "Listed as Benny, age 1, in 1940. Living status unknown; marked not living because no record confirms he is living.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1940-hall"
+          },
+          {
+            "sourceId": "fs-census-1950-hall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jack-b-hall",
+    "names": {
+      "given": "Jack",
+      "surname": "Hall",
+      "middle": "B."
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1939,
+        "qualifier": "about"
+      },
+      "placeId": "virginia",
+      "citations": [
+        {
+          "sourceId": "fs-census-1940-hall"
+        }
+      ]
+    },
+    "parentIds": [
+      "johnie-hall",
+      "sarah-mullins"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "hall",
+    "notes": [
+      {
+        "text": "Listed as Jack B., age 11, in 1950. Living status unknown; marked not living because no record confirms he is living.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1940-hall"
+          },
+          {
+            "sourceId": "fs-census-1950-hall"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dewey-e-hall",
+    "names": {
+      "given": "Dewey",
+      "surname": "Hall",
+      "middle": "E."
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1934-03-12",
+      "placeId": "hurley-buchanan-va",
+      "citations": [
+        {
+          "sourceId": "obit-dewey-hall-2016"
+        },
+        {
+          "sourceId": "family-confirmation-2026"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "death": {
+      "date": "2016-10-15",
+      "placeId": "marion-oh",
+      "citations": [
+        {
+          "sourceId": "obit-dewey-hall-2016"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "parentIds": [
+      "johnie-hall",
+      "sarah-mullins"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "hall",
+    "military": [
+      {
+        "conflict": "other",
+        "side": "us",
+        "unit": "U.S. Army",
+        "status": "verified",
+        "citations": [
+          {
+            "sourceId": "obit-dewey-hall-2016"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "text": "Twin brother of Kelley M. Hall, born the same day in Hurley, VA. His obituary says he was born to Johnny and Sarah (Mullins) Hall. He served in the U.S. Army and lived in Marion, Ohio.",
+        "citations": [
+          {
+            "sourceId": "obit-dewey-hall-2016"
+          },
+          {
+            "sourceId": "family-confirmation-2026"
+          }
+        ]
+      }
+    ],
+    "openQuestionIds": [
+      "oq-dad-side"
+    ],
+    "storyIds": [
+      "story-hall-twins"
+    ]
+  }
+]

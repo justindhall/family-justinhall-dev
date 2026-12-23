@@ -1,0 +1,1713 @@
+[
+  {
+    "id": "u-justin-heidi",
+    "partnerIds": [
+      "justin-derek-hall",
+      "heidi-ann-hall"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "2014-11-15"
+    },
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "family-records-justin"
+      },
+      {
+        "sourceId": "obit-bobby-chaney-2024"
+      }
+    ]
+  },
+  {
+    "id": "u-colin-sherry",
+    "partnerIds": [
+      "colin-kelley-hall",
+      "sherry-lynn-chaney"
+    ],
+    "type": "marriage",
+    "children": [
+      {
+        "personId": "justin-derek-hall",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "family-records-justin"
+          },
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          }
+        ]
+      }
+    ],
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "family-records-justin"
+      },
+      {
+        "sourceId": "obit-bobby-chaney-2024"
+      }
+    ]
+  },
+  {
+    "id": "u-kelley-jean-ann",
+    "partnerIds": [
+      "kelley-m-hall",
+      "jean-ann-hatfield"
+    ],
+    "type": "marriage",
+    "children": [
+      {
+        "personId": "colin-kelley-hall",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "family-records-justin"
+          }
+        ]
+      }
+    ],
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "family-records-justin"
+      }
+    ]
+  },
+  {
+    "id": "u-johnie-sarah",
+    "partnerIds": [
+      "johnie-hall",
+      "sarah-mullins"
+    ],
+    "type": "marriage",
+    "children": [
+      {
+        "personId": "robert-e-hall",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-census-1940-hall"
+          },
+          {
+            "sourceId": "fs-census-1950-hall"
+          },
+          {
+            "sourceId": "obit-dewey-hall-2016"
+          }
+        ]
+      },
+      {
+        "personId": "dorothy-hall",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-census-1940-hall"
+          },
+          {
+            "sourceId": "fs-census-1950-hall"
+          },
+          {
+            "sourceId": "obit-dewey-hall-2016"
+          }
+        ]
+      },
+      {
+        "personId": "blanche-hall",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-census-1940-hall"
+          },
+          {
+            "sourceId": "fs-census-1950-hall"
+          },
+          {
+            "sourceId": "obit-dewey-hall-2016"
+          }
+        ]
+      },
+      {
+        "personId": "virginia-hall",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-census-1940-hall"
+          },
+          {
+            "sourceId": "fs-census-1950-hall"
+          },
+          {
+            "sourceId": "obit-dewey-hall-2016"
+          }
+        ]
+      },
+      {
+        "personId": "leon-hall",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-census-1940-hall"
+          },
+          {
+            "sourceId": "fs-census-1950-hall"
+          },
+          {
+            "sourceId": "obit-dewey-hall-2016"
+          }
+        ]
+      },
+      {
+        "personId": "charles-e-hall",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-census-1940-hall"
+          },
+          {
+            "sourceId": "fs-census-1950-hall"
+          },
+          {
+            "sourceId": "obit-dewey-hall-2016"
+          }
+        ]
+      },
+      {
+        "personId": "kelley-m-hall",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-census-1940-hall"
+          },
+          {
+            "sourceId": "fs-census-1950-hall"
+          },
+          {
+            "sourceId": "obit-dewey-hall-2016"
+          }
+        ]
+      },
+      {
+        "personId": "dewey-e-hall",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-census-1940-hall"
+          },
+          {
+            "sourceId": "fs-census-1950-hall"
+          },
+          {
+            "sourceId": "obit-dewey-hall-2016"
+          }
+        ]
+      },
+      {
+        "personId": "benny-hall",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-census-1940-hall"
+          },
+          {
+            "sourceId": "fs-census-1950-hall"
+          },
+          {
+            "sourceId": "obit-dewey-hall-2016"
+          }
+        ]
+      },
+      {
+        "personId": "jack-b-hall",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-census-1940-hall"
+          },
+          {
+            "sourceId": "fs-census-1950-hall"
+          },
+          {
+            "sourceId": "obit-dewey-hall-2016"
+          }
+        ]
+      }
+    ],
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fs-census-1940-hall"
+      },
+      {
+        "sourceId": "fs-census-1950-hall"
+      },
+      {
+        "sourceId": "obit-dewey-hall-2016"
+      }
+    ]
+  },
+  {
+    "id": "u-bobby-ruth",
+    "partnerIds": [
+      "bobby-allen-chaney",
+      "ruth-ann-sparks"
+    ],
+    "type": "marriage",
+    "children": [
+      {
+        "personId": "sherry-lynn-chaney",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          },
+          {
+            "sourceId": "obit-ruth-chaney-2015-omg"
+          }
+        ]
+      },
+      {
+        "personId": "bobbi-stone",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          },
+          {
+            "sourceId": "obit-ruth-chaney-2015-omg"
+          }
+        ]
+      }
+    ],
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "obit-bobby-chaney-2024"
+      },
+      {
+        "sourceId": "obit-ruth-chaney-2015-omg"
+      }
+    ]
+  },
+  {
+    "id": "u-bobbi-jeff-stone",
+    "partnerIds": [
+      "bobbi-stone",
+      "jeff-stone"
+    ],
+    "type": "marriage",
+    "children": [
+      {
+        "personId": "jordan-vinas",
+        "confidence": "probable"
+      },
+      {
+        "personId": "nora-vinas",
+        "confidence": "probable"
+      }
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "obit-bobby-chaney-2024"
+      }
+    ]
+  },
+  {
+    "id": "u-earl-orpha",
+    "partnerIds": [
+      "earl-chaney",
+      "orpha-syck"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "1929-10-07",
+      "placeId": "pikeville-pike-ky",
+      "citations": [
+        {
+          "sourceId": "fs-marriage-1929-chaney-syck"
+        }
+      ]
+    },
+    "children": [
+      {
+        "personId": "betty-lou-chaney",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1929-chaney-syck"
+          },
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          },
+          {
+            "sourceId": "notice-earl-chaney-1987"
+          }
+        ]
+      },
+      {
+        "personId": "bobby-allen-chaney",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1929-chaney-syck"
+          },
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          },
+          {
+            "sourceId": "notice-earl-chaney-1987"
+          }
+        ]
+      },
+      {
+        "personId": "ronnie-chaney",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1929-chaney-syck"
+          },
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          },
+          {
+            "sourceId": "notice-earl-chaney-1987"
+          }
+        ]
+      },
+      {
+        "personId": "jerry-chaney",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1929-chaney-syck"
+          },
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          },
+          {
+            "sourceId": "notice-earl-chaney-1987"
+          }
+        ]
+      },
+      {
+        "personId": "dan-stevin-chaney",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1929-chaney-syck"
+          },
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          },
+          {
+            "sourceId": "notice-earl-chaney-1987"
+          }
+        ]
+      },
+      {
+        "personId": "johnny-chaney",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1929-chaney-syck"
+          },
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          },
+          {
+            "sourceId": "notice-earl-chaney-1987"
+          }
+        ]
+      },
+      {
+        "personId": "james-chaney",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1929-chaney-syck"
+          },
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          },
+          {
+            "sourceId": "notice-earl-chaney-1987"
+          }
+        ]
+      },
+      {
+        "personId": "carolyn-chaney",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1929-chaney-syck"
+          },
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          },
+          {
+            "sourceId": "notice-earl-chaney-1987"
+          }
+        ]
+      },
+      {
+        "personId": "nina-chaney",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1929-chaney-syck"
+          },
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          },
+          {
+            "sourceId": "notice-earl-chaney-1987"
+          }
+        ]
+      },
+      {
+        "personId": "rosalie-chaney",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1929-chaney-syck"
+          },
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          },
+          {
+            "sourceId": "notice-earl-chaney-1987"
+          }
+        ]
+      },
+      {
+        "personId": "earlanna-chaney",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1929-chaney-syck"
+          },
+          {
+            "sourceId": "obit-bobby-chaney-2024"
+          },
+          {
+            "sourceId": "notice-earl-chaney-1987"
+          }
+        ]
+      }
+    ],
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fs-marriage-1929-chaney-syck"
+      },
+      {
+        "sourceId": "obit-bobby-chaney-2024"
+      },
+      {
+        "sourceId": "notice-earl-chaney-1987"
+      }
+    ]
+  },
+  {
+    "id": "u-johnny-kay-chaney",
+    "partnerIds": [
+      "johnny-chaney",
+      "kay-chaney"
+    ],
+    "type": "unknown",
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "obit-bobby-chaney-2024"
+      }
+    ]
+  },
+  {
+    "id": "u-james-brenda-chaney",
+    "partnerIds": [
+      "james-chaney",
+      "brenda-chaney"
+    ],
+    "type": "unknown",
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "obit-bobby-chaney-2024"
+      }
+    ]
+  },
+  {
+    "id": "u-earlanna-matt-lowery",
+    "partnerIds": [
+      "earlanna-chaney",
+      "matt-lowery"
+    ],
+    "type": "unknown",
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "obit-bobby-chaney-2024"
+      }
+    ]
+  },
+  {
+    "id": "u-jonathan-c-chaney-maggie-blackburn",
+    "partnerIds": [
+      "jonathan-christopher-chaney",
+      "maggie-blackburn"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "1894-01-11",
+      "placeId": "pike-county-ky",
+      "citations": [
+        {
+          "sourceId": "rootsweb-john-chaney"
+        },
+        {
+          "sourceId": "wikitree-blackburn-6734"
+        }
+      ]
+    },
+    "end": {
+      "reason": "divorce"
+    },
+    "children": [
+      {
+        "personId": "george-t-chaney",
+        "confidence": "probable"
+      },
+      {
+        "personId": "jessie-chaney",
+        "confidence": "probable"
+      }
+    ],
+    "order": 1,
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "rootsweb-john-chaney"
+      },
+      {
+        "sourceId": "wikitree-blackburn-6734"
+      }
+    ]
+  },
+  {
+    "id": "u-jonathan-c-chaney-unknown",
+    "partnerIds": [
+      "jonathan-christopher-chaney"
+    ],
+    "type": "unknown",
+    "children": [
+      {
+        "personId": "fred-chaney",
+        "confidence": "probable"
+      },
+      {
+        "personId": "thelma-m-chaney",
+        "confidence": "probable"
+      }
+    ],
+    "order": 2,
+    "confidence": "probable",
+    "disputed": true,
+    "citations": [
+      {
+        "sourceId": "fg-jonathan-christopher-chaney"
+      }
+    ]
+  },
+  {
+    "id": "u-jonathan-c-chaney-watie",
+    "partnerIds": [
+      "jonathan-christopher-chaney",
+      "watie-mcclanahan"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": {
+        "year": 1915,
+        "qualifier": "about"
+      }
+    },
+    "children": [
+      {
+        "personId": "earl-chaney",
+        "confidence": "probable"
+      },
+      {
+        "personId": "edna-chaney",
+        "confidence": "probable"
+      }
+    ],
+    "order": 3,
+    "confidence": "probable",
+    "disputed": true,
+    "citations": [
+      {
+        "sourceId": "fg-watie-chaney"
+      },
+      {
+        "sourceId": "rootsweb-john-chaney"
+      },
+      {
+        "sourceId": "notice-earl-chaney-1987"
+      }
+    ]
+  },
+  {
+    "id": "u-watie-damron",
+    "partnerIds": [
+      "watie-mcclanahan"
+    ],
+    "type": "unknown",
+    "children": [
+      {
+        "personId": "stella-damron",
+        "confidence": "probable"
+      },
+      {
+        "personId": "phillip-damron",
+        "confidence": "probable"
+      }
+    ],
+    "order": 1,
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "rootsweb-john-chaney"
+      },
+      {
+        "sourceId": "sortedbyname-chaney"
+      }
+    ]
+  },
+  {
+    "id": "u-jonathan-h-isabella",
+    "partnerIds": [
+      "jonathan-h-chaney",
+      "isabella-jane-raines"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "1862-03-30",
+      "placeId": "pike-county-ky",
+      "citations": [
+        {
+          "sourceId": "rootsweb-john-chaney"
+        }
+      ]
+    },
+    "children": [
+      {
+        "personId": "abel-abe-chaney",
+        "confidence": "probable"
+      },
+      {
+        "personId": "george-chaney-1865",
+        "confidence": "probable"
+      },
+      {
+        "personId": "lucinda-chaney",
+        "confidence": "probable"
+      },
+      {
+        "personId": "john-chaney-sibling",
+        "confidence": "probable"
+      },
+      {
+        "personId": "aggy-a-chaney",
+        "confidence": "probable"
+      },
+      {
+        "personId": "jonathan-christopher-chaney",
+        "confidence": "probable"
+      },
+      {
+        "personId": "james-d-chaney",
+        "confidence": "probable"
+      },
+      {
+        "personId": "lottie-chaney",
+        "confidence": "probable"
+      },
+      {
+        "personId": "cynthia-chaney",
+        "confidence": "probable"
+      }
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "rootsweb-john-chaney"
+      }
+    ]
+  },
+  {
+    "id": "u-kit-raines-sarah-justice",
+    "partnerIds": [
+      "john-christopher-raines",
+      "sarah-justice"
+    ],
+    "type": "marriage",
+    "children": [
+      {
+        "personId": "isabella-jane-raines",
+        "confidence": "probable"
+      }
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "rootsweb-john-chaney"
+      }
+    ]
+  },
+  {
+    "id": "u-abel-r-agnes",
+    "partnerIds": [
+      "abel-r-chaney",
+      "agnes-smith-slone"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "1838",
+      "placeId": "pike-county-ky"
+    },
+    "children": [
+      {
+        "personId": "jonathan-h-chaney",
+        "confidence": "probable"
+      }
+    ],
+    "order": 1,
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "rootsweb-abelr-2003"
+      },
+      {
+        "sourceId": "rootsweb-john-chaney"
+      }
+    ]
+  },
+  {
+    "id": "u-agnes-earlier-slone",
+    "partnerIds": [
+      "agnes-smith-slone"
+    ],
+    "type": "unknown",
+    "children": [
+      {
+        "personId": "thomas-slone",
+        "confidence": "probable",
+        "relation": "biological"
+      }
+    ],
+    "order": 1,
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "rootsweb-abelr-2003"
+      }
+    ]
+  },
+  {
+    "id": "u-abel-r-mary-chadwell",
+    "partnerIds": [
+      "abel-r-chaney",
+      "mary-j-chadwell"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "1873-05-10",
+      "placeId": "grayson-county-va"
+    },
+    "order": 2,
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "rootsweb-abelr-2003"
+      }
+    ]
+  },
+  {
+    "id": "u-hezekiah-eleanor",
+    "partnerIds": [
+      "hezekiah-chaney-sr",
+      "eleanor-chaney-wife"
+    ],
+    "type": "marriage",
+    "order": 1,
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "rootsweb-hezekiah-2003"
+      }
+    ]
+  },
+  {
+    "id": "u-hezekiah-jane",
+    "partnerIds": [
+      "hezekiah-chaney-sr",
+      "jane-chaney-wife"
+    ],
+    "type": "marriage",
+    "order": 2,
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "rootsweb-hezekiah-2003"
+      }
+    ]
+  },
+  {
+    "id": "u-hezekiah-children",
+    "partnerIds": [
+      "hezekiah-chaney-sr"
+    ],
+    "type": "unknown",
+    "children": [
+      {
+        "personId": "abel-r-chaney",
+        "confidence": "probable"
+      }
+    ],
+    "confidence": "probable",
+    "disputed": true,
+    "citations": [
+      {
+        "sourceId": "rootsweb-hezekiah-2003"
+      },
+      {
+        "sourceId": "wikitree-chaney-832"
+      }
+    ]
+  },
+  {
+    "id": "u-richard-jr-susannah",
+    "partnerIds": [
+      "richard-cheney-jr",
+      "susannah-cheney"
+    ],
+    "type": "marriage",
+    "children": [
+      {
+        "personId": "hezekiah-chaney-sr",
+        "confidence": "probable"
+      }
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "rootsweb-richard-jr-2003"
+      }
+    ]
+  },
+  {
+    "id": "u-richard-younger-mary-penn",
+    "partnerIds": [
+      "richard-cheney-younger",
+      "mary-penn"
+    ],
+    "type": "marriage",
+    "children": [
+      {
+        "personId": "richard-cheney-jr",
+        "confidence": "probable"
+      }
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "rootsweb-chaneys1-2003"
+      }
+    ]
+  },
+  {
+    "id": "u-richard-immigrant-mary-wood",
+    "partnerIds": [
+      "richard-cheney-immigrant",
+      "mary-charity-wood"
+    ],
+    "type": "marriage",
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "rootsweb-chaneys1-2003"
+      }
+    ]
+  },
+  {
+    "id": "u-richard-immigrant-elinor-pindall",
+    "partnerIds": [
+      "richard-cheney-immigrant",
+      "elinor-pindall"
+    ],
+    "type": "marriage",
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "rootsweb-chaneys1-2003"
+      }
+    ]
+  },
+  {
+    "id": "u-richard-immigrant-children",
+    "partnerIds": [
+      "richard-cheney-immigrant"
+    ],
+    "type": "unknown",
+    "children": [
+      {
+        "personId": "richard-cheney-younger",
+        "confidence": "probable"
+      }
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "rootsweb-chaneys1-2003"
+      }
+    ]
+  },
+  {
+    "id": "u-richard-h-margrette-syck",
+    "partnerIds": [
+      "richard-h-syck",
+      "margrette-syck"
+    ],
+    "type": "marriage",
+    "children": [
+      {
+        "personId": "bobby-syck",
+        "confidence": "probable"
+      },
+      {
+        "personId": "richard-syck-iii",
+        "confidence": "probable"
+      },
+      {
+        "personId": "wesley-syck",
+        "confidence": "probable"
+      },
+      {
+        "personId": "forest-syck",
+        "confidence": "probable"
+      },
+      {
+        "personId": "cathy-syck",
+        "confidence": "probable"
+      },
+      {
+        "personId": "orpha-syck",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-census-1920-syck"
+          },
+          {
+            "sourceId": "fs-marriage-1929-chaney-syck"
+          }
+        ]
+      }
+    ],
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fs-census-1920-syck"
+      },
+      {
+        "sourceId": "fs-marriage-1929-chaney-syck"
+      }
+    ]
+  },
+  {
+    "id": "u-richard-sr-sarah-syck",
+    "partnerIds": [
+      "richard-syck-sr",
+      "sarah-ann-gannon"
+    ],
+    "type": "marriage",
+    "children": [
+      {
+        "personId": "orpha-syck-ratliff",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "court-syck-v-hellier-1910"
+          }
+        ]
+      },
+      {
+        "personId": "oscar-syck",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "court-syck-v-hellier-1910"
+          }
+        ]
+      },
+      {
+        "personId": "polly-syck",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "court-syck-v-hellier-1910"
+          }
+        ]
+      },
+      {
+        "personId": "richard-h-syck",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "court-syck-v-hellier-1910"
+          }
+        ]
+      },
+      {
+        "personId": "william-barnabus-syck",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "court-syck-v-hellier-1910"
+          }
+        ]
+      }
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "court-syck-v-hellier-1910"
+      }
+    ]
+  },
+  {
+    "id": "u-daniel-orpha-gannon",
+    "partnerIds": [
+      "daniel-gannon",
+      "orpha-williams-gannon"
+    ],
+    "type": "marriage",
+    "children": [
+      {
+        "personId": "sarah-ann-gannon",
+        "confidence": "probable"
+      }
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "wikitree-syck-18"
+      }
+    ]
+  },
+  {
+    "id": "u-joseph-nora-sparks",
+    "partnerIds": [
+      "joseph-glenn-sparks",
+      "nora-elizabeth-cordle"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "1926"
+    },
+    "children": [
+      {
+        "personId": "betty-elby-sparks",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "obit-ruth-chaney-2015-omg"
+          },
+          {
+            "sourceId": "fg-joseph-glenn-sparks"
+          }
+        ]
+      },
+      {
+        "personId": "ruth-ann-sparks",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "obit-ruth-chaney-2015-omg"
+          },
+          {
+            "sourceId": "fg-joseph-glenn-sparks"
+          }
+        ]
+      },
+      {
+        "personId": "don-sparks",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "obit-ruth-chaney-2015-omg"
+          },
+          {
+            "sourceId": "fg-joseph-glenn-sparks"
+          }
+        ]
+      },
+      {
+        "personId": "bob-sparks",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "obit-ruth-chaney-2015-omg"
+          },
+          {
+            "sourceId": "fg-joseph-glenn-sparks"
+          }
+        ]
+      },
+      {
+        "personId": "glen-sparks",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "obit-ruth-chaney-2015-omg"
+          },
+          {
+            "sourceId": "fg-joseph-glenn-sparks"
+          }
+        ]
+      },
+      {
+        "personId": "loretta-sparks",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "obit-ruth-chaney-2015-omg"
+          },
+          {
+            "sourceId": "fg-joseph-glenn-sparks"
+          }
+        ]
+      },
+      {
+        "personId": "sam-groff",
+        "confidence": "probable"
+      },
+      {
+        "personId": "jim-sparks",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "obit-ruth-chaney-2015-omg"
+          },
+          {
+            "sourceId": "fg-joseph-glenn-sparks"
+          }
+        ]
+      },
+      {
+        "personId": "bill-sparks",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "obit-ruth-chaney-2015-omg"
+          },
+          {
+            "sourceId": "fg-joseph-glenn-sparks"
+          }
+        ]
+      },
+      {
+        "personId": "nathan-sparks",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "obit-ruth-chaney-2015-omg"
+          },
+          {
+            "sourceId": "fg-joseph-glenn-sparks"
+          }
+        ]
+      }
+    ],
+    "order": 1,
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "obit-ruth-chaney-2015-omg"
+      },
+      {
+        "sourceId": "fg-joseph-glenn-sparks"
+      }
+    ]
+  },
+  {
+    "id": "u-joseph-lois-sparks",
+    "partnerIds": [
+      "joseph-glenn-sparks",
+      "lois-jeanette-white"
+    ],
+    "type": "marriage",
+    "order": 2,
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "fg-joseph-glenn-sparks"
+      }
+    ]
+  },
+  {
+    "id": "u-don-gloria-sparks",
+    "partnerIds": [
+      "don-sparks",
+      "gloria-jean-sparks"
+    ],
+    "type": "unknown",
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "obit-ruth-chaney-2015-omg"
+      }
+    ]
+  },
+  {
+    "id": "u-bob-sally-sparks",
+    "partnerIds": [
+      "bob-sparks",
+      "sally-sparks"
+    ],
+    "type": "unknown",
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "obit-ruth-chaney-2015-omg"
+      }
+    ]
+  },
+  {
+    "id": "u-alexander-pattie-sparks",
+    "partnerIds": [
+      "alexander-hamilton-sparks",
+      "pattie-christian"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "1898-12-21",
+      "placeId": "tazewell-county-va",
+      "citations": [
+        {
+          "sourceId": "wikitree-sparks-9865"
+        }
+      ]
+    },
+    "children": [
+      {
+        "personId": "mary-b-sparks",
+        "confidence": "probable"
+      },
+      {
+        "personId": "virgid-m-sparks",
+        "confidence": "probable"
+      },
+      {
+        "personId": "joseph-glenn-sparks",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "wikitree-sparks-9865"
+          },
+          {
+            "sourceId": "fs-census-1910-sparks"
+          }
+        ]
+      },
+      {
+        "personId": "elba-c-sparks",
+        "confidence": "probable"
+      }
+    ],
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "wikitree-sparks-9865"
+      },
+      {
+        "sourceId": "fs-census-1910-sparks"
+      }
+    ]
+  },
+  {
+    "id": "u-joseph-h-mary-jane-sparks",
+    "partnerIds": [
+      "joseph-h-sparks",
+      "mary-jane-whitt"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "1873-12-08",
+      "placeId": "tazewell-county-va"
+    },
+    "children": [
+      {
+        "personId": "alexander-hamilton-sparks",
+        "confidence": "probable"
+      }
+    ],
+    "order": 1,
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "wikitree-sparks-9862"
+      }
+    ]
+  },
+  {
+    "id": "u-joseph-h-mary-ann-sparks",
+    "partnerIds": [
+      "joseph-h-sparks",
+      "mary-ann-hankins"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "1898"
+    },
+    "order": 2,
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "wikitree-sparks-9862"
+      }
+    ]
+  },
+  {
+    "id": "u-jonas-mary-sparks",
+    "partnerIds": [
+      "jonas-james-sparks",
+      "mary-hankins"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "1851-08-19"
+    },
+    "children": [
+      {
+        "personId": "joseph-h-sparks",
+        "confidence": "probable"
+      }
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "wikitree-sparks-3209"
+      }
+    ]
+  },
+  {
+    "id": "u-james-louella-cordle",
+    "partnerIds": [
+      "james-skid-cordle",
+      "louella-rebecca-brown"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "1896-11-05",
+      "placeId": "tazewell-county-va"
+    },
+    "children": [
+      {
+        "personId": "bert-cordle",
+        "confidence": "probable"
+      },
+      {
+        "personId": "mattie-cordle",
+        "confidence": "probable"
+      },
+      {
+        "personId": "maggie-cordle",
+        "confidence": "probable"
+      },
+      {
+        "personId": "bertha-cordle",
+        "confidence": "probable"
+      },
+      {
+        "personId": "ollie-cordle",
+        "confidence": "probable"
+      },
+      {
+        "personId": "nora-elizabeth-cordle",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fg-louella-cordle"
+          },
+          {
+            "sourceId": "fg-nora-sparks"
+          }
+        ]
+      },
+      {
+        "personId": "charley-cordle",
+        "confidence": "probable"
+      },
+      {
+        "personId": "ernest-cordle",
+        "confidence": "probable"
+      },
+      {
+        "personId": "alice-cordle",
+        "confidence": "probable"
+      },
+      {
+        "personId": "joe-cordle",
+        "confidence": "probable"
+      }
+    ],
+    "order": 1,
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fg-louella-cordle"
+      },
+      {
+        "sourceId": "fg-nora-sparks"
+      }
+    ]
+  },
+  {
+    "id": "u-louella-frank-smith",
+    "partnerIds": [
+      "louella-rebecca-brown",
+      "frank-smith"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "1940-04-13"
+    },
+    "order": 2,
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "fg-louella-cordle"
+      }
+    ]
+  },
+  {
+    "id": "u-cc-margaret-cordle",
+    "partnerIds": [
+      "campbell-charles-cordle",
+      "margaret-asbury"
+    ],
+    "type": "marriage",
+    "children": [
+      {
+        "personId": "thomas-b-cordle",
+        "confidence": "probable"
+      },
+      {
+        "personId": "james-skid-cordle",
+        "confidence": "probable"
+      },
+      {
+        "personId": "martha-j-cordle",
+        "confidence": "probable"
+      },
+      {
+        "personId": "charles-s-cordle",
+        "confidence": "probable"
+      },
+      {
+        "personId": "willard-cordle",
+        "confidence": "probable"
+      },
+      {
+        "personId": "ned-cordle",
+        "confidence": "probable"
+      },
+      {
+        "personId": "john-cordle-cc",
+        "confidence": "probable"
+      },
+      {
+        "personId": "arthur-cordle",
+        "confidence": "probable"
+      }
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "wikitree-caudell-108"
+      },
+      {
+        "sourceId": "fg-louella-cordle"
+      }
+    ]
+  },
+  {
+    "id": "u-isom-elizabeth-cordle",
+    "partnerIds": [
+      "isom-skidmore-cordle",
+      "elizabeth-remines"
+    ],
+    "type": "marriage",
+    "children": [
+      {
+        "personId": "campbell-charles-cordle",
+        "confidence": "probable"
+      }
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "wikitree-caudell-108"
+      }
+    ]
+  },
+  {
+    "id": "u-jeremiah-elizabeth-cordle",
+    "partnerIds": [
+      "jeremiah-cordle",
+      "elizabeth-riggins"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "1828-06-28",
+      "placeId": "wilkes-county-nc",
+      "citations": [
+        {
+          "sourceId": "wikitree-cordle-114"
+        }
+      ]
+    },
+    "children": [
+      {
+        "personId": "isom-skidmore-cordle",
+        "confidence": "probable"
+      }
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "wikitree-cordle-114"
+      }
+    ]
+  },
+  {
+    "id": "u-rufus-mary-jane-brown",
+    "partnerIds": [
+      "rufus-john-brown",
+      "mary-jane-lankford"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "1871"
+    },
+    "children": [
+      {
+        "personId": "sarah-margaret-brown",
+        "confidence": "probable"
+      },
+      {
+        "personId": "louella-rebecca-brown",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fg-louella-cordle"
+          },
+          {
+            "sourceId": "fg-mary-jane-brown"
+          }
+        ]
+      },
+      {
+        "personId": "elizabeth-jane-brown",
+        "confidence": "probable"
+      },
+      {
+        "personId": "mary-ida-brown",
+        "confidence": "probable"
+      }
+    ],
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fg-louella-cordle"
+      },
+      {
+        "sourceId": "fg-mary-jane-brown"
+      }
+    ]
+  },
+  {
+    "id": "u-noah-nancy-brown",
+    "partnerIds": [
+      "noah-wilson-brown",
+      "nancy-jane-duggins"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "1847-02-24",
+      "placeId": "stokes-county-nc",
+      "citations": [
+        {
+          "sourceId": "wikitree-duggins-96"
+        }
+      ]
+    },
+    "children": [
+      {
+        "personId": "rufus-john-brown",
+        "confidence": "probable"
+      }
+    ],
+    "order": 1,
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "wikitree-duggins-96"
+      },
+      {
+        "sourceId": "wikitree-brown-45638"
+      }
+    ]
+  },
+  {
+    "id": "u-nancy-thomas-jewell",
+    "partnerIds": [
+      "nancy-jane-duggins",
+      "thomas-jewell"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "1868-10-02",
+      "placeId": "cove-creek-tazewell-va"
+    },
+    "order": 2,
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "wikitree-duggins-96"
+      }
+    ]
+  },
+  {
+    "id": "u-josiah-sally-langford",
+    "partnerIds": [
+      "josiah-langford",
+      "sally-ann-smith"
+    ],
+    "type": "marriage",
+    "children": [
+      {
+        "personId": "mary-jane-lankford",
+        "confidence": "probable"
+      }
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "fg-rufus-john-brown"
+      }
+    ]
+  }
+]

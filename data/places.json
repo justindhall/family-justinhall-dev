@@ -1,0 +1,555 @@
+[
+  {
+    "id": "england",
+    "name": "England",
+    "country": "England",
+    "kind": "country",
+    "lat": 52.3555,
+    "lng": -1.1743,
+    "historicalNote": "Birthplace of the immigrant Richard Cheney (about 1630), per compiled genealogy."
+  },
+  {
+    "id": "anne-arundel-county-md",
+    "name": "Anne Arundel County",
+    "county": "Anne Arundel County",
+    "state": "MD",
+    "country": "USA",
+    "kind": "county",
+    "lat": 38.99,
+    "lng": -76.55,
+    "historicalNote": "Colonial home of the Cheney/Chaney family."
+  },
+  {
+    "id": "maryland",
+    "name": "Maryland",
+    "state": "MD",
+    "country": "USA",
+    "kind": "state",
+    "lat": 39.0458,
+    "lng": -76.6413
+  },
+  {
+    "id": "wythe-county-va",
+    "name": "Wythe County",
+    "county": "Wythe County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "county",
+    "lat": 36.9171,
+    "lng": -81.0785,
+    "historicalNote": "Formed from Montgomery County, VA. Hezekiah Chaney Sr. settled on Cripple Creek here."
+  },
+  {
+    "id": "montgomery-county-va",
+    "name": "Montgomery County",
+    "county": "Montgomery County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "county",
+    "lat": 37.1743,
+    "lng": -80.3873,
+    "historicalNote": "Hezekiah Chaney Sr.'s claimed militia service in 1781 is disputed."
+  },
+  {
+    "id": "grayson-county-va",
+    "name": "Grayson County",
+    "county": "Grayson County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "county",
+    "lat": 36.656,
+    "lng": -81.2246
+  },
+  {
+    "id": "russell-county-va",
+    "name": "Russell County",
+    "county": "Russell County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "county",
+    "lat": 36.9337,
+    "lng": -82.0957
+  },
+  {
+    "id": "pike-county-ky",
+    "name": "Pike County",
+    "county": "Pike County",
+    "state": "KY",
+    "country": "USA",
+    "kind": "county",
+    "lat": 37.469,
+    "lng": -82.3958,
+    "historicalNote": "Home of the Chaney and Syck families."
+  },
+  {
+    "id": "pikeville-pike-ky",
+    "name": "Pikeville",
+    "county": "Pike County",
+    "state": "KY",
+    "country": "USA",
+    "kind": "town",
+    "lat": 37.4793,
+    "lng": -82.5188
+  },
+  {
+    "id": "millard-pike-ky",
+    "name": "Millard",
+    "county": "Pike County",
+    "state": "KY",
+    "country": "USA",
+    "kind": "town",
+    "lat": 37.4107,
+    "lng": -82.4335
+  },
+  {
+    "id": "forks-pike-ky",
+    "name": "Forks",
+    "county": "Pike County",
+    "state": "KY",
+    "country": "USA",
+    "kind": "region",
+    "lat": 37.47,
+    "lng": -82.45,
+    "historicalNote": "Forks precinct of Pike County, KY, where the 1850 census lists Abel R. Chaney's household."
+  },
+  {
+    "id": "chaney-cemetery-millard-ky",
+    "name": "Chaney Cemetery",
+    "county": "Pike County",
+    "state": "KY",
+    "country": "USA",
+    "kind": "cemetery",
+    "lat": 37.4107,
+    "lng": -82.4345,
+    "historicalNote": "Family cemetery at Millard, Pike County, KY."
+  },
+  {
+    "id": "huddy-pike-ky",
+    "name": "Huddy",
+    "county": "Pike County",
+    "state": "KY",
+    "country": "USA",
+    "kind": "town",
+    "lat": 37.5915,
+    "lng": -82.2746
+  },
+  {
+    "id": "mountain-view-memory-gardens-huddy-ky",
+    "name": "Mountain View Memory Gardens",
+    "county": "Pike County",
+    "state": "KY",
+    "country": "USA",
+    "kind": "cemetery",
+    "lat": 37.5915,
+    "lng": -82.2756
+  },
+  {
+    "id": "louisville-ky",
+    "name": "Louisville",
+    "county": "Jefferson County",
+    "state": "KY",
+    "country": "USA",
+    "kind": "town",
+    "lat": 38.2527,
+    "lng": -85.7585
+  },
+  {
+    "id": "buchanan-county-va",
+    "name": "Buchanan County",
+    "county": "Buchanan County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "county",
+    "lat": 37.2665,
+    "lng": -82.0365,
+    "historicalNote": "Formed in 1858 from Russell and Tazewell counties. County records burned in 1885 and were damaged by a 1977 flood."
+  },
+  {
+    "id": "big-rock-buchanan-va",
+    "name": "Big Rock",
+    "county": "Buchanan County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "town",
+    "lat": 37.3565,
+    "lng": -82.1932,
+    "historicalNote": "Coalfield community on the Levisa Fork near the Kentucky line."
+  },
+  {
+    "id": "hurley-buchanan-va",
+    "name": "Hurley",
+    "county": "Buchanan County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "town",
+    "lat": 37.4182,
+    "lng": -82.0182,
+    "historicalNote": "Blackey/Hurley area of the Knox District."
+  },
+  {
+    "id": "tazewell-county-va",
+    "name": "Tazewell County",
+    "county": "Tazewell County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "county",
+    "lat": 37.1249,
+    "lng": -81.5604
+  },
+  {
+    "id": "maiden-spring-tazewell-va",
+    "name": "Maiden Spring",
+    "county": "Tazewell County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "region",
+    "lat": 37.12,
+    "lng": -81.75,
+    "historicalNote": "Maiden Spring district of Tazewell County, VA, which included the Seaboard coal town."
+  },
+  {
+    "id": "seaboard-tazewell-va",
+    "name": "Seaboard",
+    "county": "Tazewell County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "town",
+    "lat": 37.155,
+    "lng": -81.83,
+    "historicalNote": "Coal town in Tazewell County, also known as Big Creek."
+  },
+  {
+    "id": "richlands-tazewell-va",
+    "name": "Richlands",
+    "county": "Tazewell County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "town",
+    "lat": 37.0932,
+    "lng": -81.7937
+  },
+  {
+    "id": "keen-cemetery-richlands-va",
+    "name": "Keen Cemetery",
+    "county": "Tazewell County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "cemetery",
+    "lat": 37.0932,
+    "lng": -81.7947
+  },
+  {
+    "id": "raven-tazewell-va",
+    "name": "Raven",
+    "county": "Tazewell County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "town",
+    "lat": 37.0857,
+    "lng": -81.8565
+  },
+  {
+    "id": "cordle-cemetery-raven-va",
+    "name": "Cordle Cemetery",
+    "county": "Tazewell County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "cemetery",
+    "lat": 37.0857,
+    "lng": -81.8575
+  },
+  {
+    "id": "shreve-cemetery-tazewell-va",
+    "name": "Shreve Cemetery",
+    "county": "Tazewell County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "cemetery",
+    "lat": 37.13,
+    "lng": -81.6
+  },
+  {
+    "id": "cove-creek-tazewell-va",
+    "name": "Cove Creek",
+    "county": "Tazewell County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "region",
+    "lat": 37.07,
+    "lng": -81.55
+  },
+  {
+    "id": "pittsylvania-county-va",
+    "name": "Pittsylvania County",
+    "county": "Pittsylvania County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "county",
+    "lat": 36.8215,
+    "lng": -79.397
+  },
+  {
+    "id": "danville-va",
+    "name": "Danville",
+    "county": "Pittsylvania County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "town",
+    "lat": 36.586,
+    "lng": -79.395
+  },
+  {
+    "id": "danville-memorial-gardens-va",
+    "name": "Danville Memorial Gardens",
+    "county": "Pittsylvania County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "cemetery",
+    "lat": 36.6,
+    "lng": -79.4
+  },
+  {
+    "id": "ringgold-va",
+    "name": "Ringgold",
+    "county": "Pittsylvania County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "town",
+    "lat": 36.6043,
+    "lng": -79.3064
+  },
+  {
+    "id": "virginia",
+    "name": "Virginia",
+    "state": "VA",
+    "country": "USA",
+    "kind": "state",
+    "lat": 37.4316,
+    "lng": -78.6569
+  },
+  {
+    "id": "kentucky",
+    "name": "Kentucky",
+    "state": "KY",
+    "country": "USA",
+    "kind": "state",
+    "lat": 37.8393,
+    "lng": -84.27
+  },
+  {
+    "id": "stokes-county-nc",
+    "name": "Stokes County",
+    "county": "Stokes County",
+    "state": "NC",
+    "country": "USA",
+    "kind": "county",
+    "lat": 36.4015,
+    "lng": -80.234
+  },
+  {
+    "id": "rockingham-county-nc",
+    "name": "Rockingham County",
+    "county": "Rockingham County",
+    "state": "NC",
+    "country": "USA",
+    "kind": "county",
+    "lat": 36.3962,
+    "lng": -79.775
+  },
+  {
+    "id": "wilkes-county-nc",
+    "name": "Wilkes County",
+    "county": "Wilkes County",
+    "state": "NC",
+    "country": "USA",
+    "kind": "county",
+    "lat": 36.2065,
+    "lng": -81.163
+  },
+  {
+    "id": "surry-county-nc",
+    "name": "Surry County",
+    "county": "Surry County",
+    "state": "NC",
+    "country": "USA",
+    "kind": "county",
+    "lat": 36.4148,
+    "lng": -80.6878
+  },
+  {
+    "id": "raleigh-nc",
+    "name": "Raleigh",
+    "county": "Wake County",
+    "state": "NC",
+    "country": "USA",
+    "kind": "town",
+    "lat": 35.7796,
+    "lng": -78.6382
+  },
+  {
+    "id": "oakwood-cemetery-raleigh-nc",
+    "name": "Oakwood Cemetery",
+    "county": "Wake County",
+    "state": "NC",
+    "country": "USA",
+    "kind": "cemetery",
+    "lat": 35.7869,
+    "lng": -78.6263
+  },
+  {
+    "id": "pikeville-wayne-nc",
+    "name": "Pikeville",
+    "county": "Wayne County",
+    "state": "NC",
+    "country": "USA",
+    "kind": "town",
+    "lat": 35.4971,
+    "lng": -77.9825
+  },
+  {
+    "id": "north-carolina",
+    "name": "North Carolina",
+    "state": "NC",
+    "country": "USA",
+    "kind": "state",
+    "lat": 35.5397,
+    "lng": -79.8431
+  },
+  {
+    "id": "tennessee",
+    "name": "Tennessee",
+    "state": "TN",
+    "country": "USA",
+    "kind": "state",
+    "lat": 35.5175,
+    "lng": -86.5804
+  },
+  {
+    "id": "knoxville-tn",
+    "name": "Knoxville",
+    "county": "Knox County",
+    "state": "TN",
+    "country": "USA",
+    "kind": "town",
+    "lat": 35.9606,
+    "lng": -83.9207
+  },
+  {
+    "id": "williamson-wv",
+    "name": "Williamson",
+    "county": "Mingo County",
+    "state": "WV",
+    "country": "USA",
+    "kind": "town",
+    "lat": 37.6743,
+    "lng": -82.2774
+  },
+  {
+    "id": "dayton-oh",
+    "name": "Dayton",
+    "county": "Montgomery County",
+    "state": "OH",
+    "country": "USA",
+    "kind": "town",
+    "lat": 39.7589,
+    "lng": -84.1916
+  },
+  {
+    "id": "marion-oh",
+    "name": "Marion",
+    "county": "Marion County",
+    "state": "OH",
+    "country": "USA",
+    "kind": "town",
+    "lat": 40.5887,
+    "lng": -83.1285
+  },
+  {
+    "id": "ohio",
+    "name": "Ohio",
+    "state": "OH",
+    "country": "USA",
+    "kind": "state",
+    "lat": 40.4173,
+    "lng": -82.9071
+  },
+  {
+    "id": "orlando-fl",
+    "name": "Orlando",
+    "county": "Orange County",
+    "state": "FL",
+    "country": "USA",
+    "kind": "town",
+    "lat": 28.5383,
+    "lng": -81.3792
+  },
+  {
+    "id": "saint-cloud-fl",
+    "name": "St. Cloud",
+    "county": "Osceola County",
+    "state": "FL",
+    "country": "USA",
+    "kind": "town",
+    "lat": 28.2489,
+    "lng": -81.2812
+  },
+  {
+    "id": "mount-peace-cemetery-saint-cloud-fl",
+    "name": "Mount Peace Cemetery",
+    "county": "Osceola County",
+    "state": "FL",
+    "country": "USA",
+    "kind": "cemetery",
+    "lat": 28.2489,
+    "lng": -81.2822
+  },
+  {
+    "id": "kissimmee-fl",
+    "name": "Kissimmee",
+    "county": "Osceola County",
+    "state": "FL",
+    "country": "USA",
+    "kind": "town",
+    "lat": 28.292,
+    "lng": -81.4076
+  },
+  {
+    "id": "chiefland-levy-fl",
+    "name": "Chiefland",
+    "county": "Levy County",
+    "state": "FL",
+    "country": "USA",
+    "kind": "town",
+    "lat": 29.4749,
+    "lng": -82.8598
+  },
+  {
+    "id": "levy-county-fl",
+    "name": "Levy County",
+    "county": "Levy County",
+    "state": "FL",
+    "country": "USA",
+    "kind": "county",
+    "lat": 29.28,
+    "lng": -82.79
+  },
+  {
+    "id": "lady-lake-fl",
+    "name": "Lady Lake",
+    "county": "Lake County",
+    "state": "FL",
+    "country": "USA",
+    "kind": "town",
+    "lat": 28.9175,
+    "lng": -81.9229
+  },
+  {
+    "id": "florida",
+    "name": "Florida",
+    "state": "FL",
+    "country": "USA",
+    "kind": "state",
+    "lat": 27.6648,
+    "lng": -81.5158
+  }
+]
