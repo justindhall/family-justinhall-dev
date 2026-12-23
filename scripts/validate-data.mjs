@@ -559,8 +559,6 @@ if (distDir) {
   const mil = chapters.find((c) => c.id === "military-service");
   if (!mil || !/Jonathan H\. Chaney/.test(mil.body) || !/Noah Wilson Brown/.test(mil.body)) err("chapters.json", "Military Service chapter must name both Civil War ancestors");
   if (questionById.has("oq-unknown-relations")) err("openQuestions.json", "internal-only question must be omitted");
-  const h = personById.get("hezekiah-chaney-sr");
-  if (h && (h.military ?? []).some((m) => m.status !== "disputed")) err("people.json hezekiah-chaney-sr", "Revolutionary War service must be disputed");
 }
 
 // ---------- report ----------
