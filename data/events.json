@@ -711,6 +711,9 @@
     "citations": [
       {
         "sourceId": "fg-louella-cordle"
+      },
+      {
+        "sourceId": "tcmi-marriage-1896-cordle-brown"
       }
     ],
     "confidence": "probable"
@@ -769,9 +772,12 @@
     "citations": [
       {
         "sourceId": "wikitree-duggins-96"
+      },
+      {
+        "sourceId": "fs-marriage-1868-thomas-jewell-nancy-brown"
       }
     ],
-    "confidence": "probable"
+    "confidence": "verified"
   },
   {
     "id": "ev-jeremiah-marriage",
@@ -1042,6 +1048,9 @@
     "citations": [
       {
         "sourceId": "fg-dorothy-foster"
+      },
+      {
+        "sourceId": "obit-dorothy-foster-2000"
       }
     ]
   },

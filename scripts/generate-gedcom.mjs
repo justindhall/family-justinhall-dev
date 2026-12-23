@@ -23,13 +23,14 @@ function parseDate(d) {
     const [y, m, day] = d.split("-").map(Number);
     return { year: y, month: Number.isFinite(m) ? m : undefined, day: Number.isFinite(day) ? day : undefined };
   }
-  return { year: d.year, month: d.month, day: d.day, qualifier: d.qualifier };
+  return { year: d.year, month: d.month, day: d.day, qualifier: d.qualifier, endYear: d.endYear };
 }
 
 function formatGedcomDate(d, living) {
   const p = parseDate(d);
   if (!p) return undefined;
   if (living) return String(p.year);
+  if (p.qualifier === "after" && p.endYear !== undefined) return `BET ${p.year} AND ${p.endYear}`;
   const q = p.qualifier === "about" ? "ABT " : p.qualifier === "before" ? "BEF " : p.qualifier === "after" ? "AFT " : "";
   if (p.month && p.day) return `${q}${String(p.day).padStart(2, "0")} ${MONTHS[p.month - 1]} ${p.year}`;
   if (p.month) return `${q}${MONTHS[p.month - 1]} ${p.year}`;
