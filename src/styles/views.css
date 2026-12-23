@@ -23,19 +23,24 @@
   filter: grayscale(82%) brightness(1.07) contrast(0.86) sepia(14%);
 }
 
-.places-map .leaflet-control-container .leaflet-bottom.leaflet-right {
-  bottom: 72px;
-  right: 12px;
-}
-
 .places-map .leaflet-control-attribution {
   font-size: 11px;
   background: color-mix(in srgb, var(--surface) 88%, transparent) !important;
   color: var(--ink-3);
 }
 
+/* Hide default Leaflet zoom — app floating pill owns zoom. */
+.places-map .leaflet-control-zoom {
+  display: none !important;
+}
+
 .places-view .context-controls {
-  z-index: 35;
+  z-index: 55;
+}
+
+.arc-arrowhead {
+  background: transparent !important;
+  border: none !important;
 }
 
 .place-cluster span {
@@ -52,14 +57,15 @@
 
 .place-drawer {
   position: absolute;
-  z-index: 45;
+  /* Above top chrome (z 50) so the drawer is never clipped under Hall Family Tree. */
+  z-index: 55;
   background: var(--surface);
   border: 1px solid var(--line);
   overflow: auto;
 }
 
 .place-drawer.is-desktop {
-  top: 16px;
+  top: calc(56px + var(--top-safe));
   right: 16px;
   bottom: 16px;
   width: 360px;

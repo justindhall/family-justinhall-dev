@@ -39,6 +39,9 @@ export function TreeView({
   const [pan, setPan] = useState(defaultPan);
   const drag = useRef<{ x: number; y: number; px: number; py: number } | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const zoomRef = useRef(zoom);
+  const pinchRef = useRef<{ dist: number; zoom: number } | null>(null);
+  zoomRef.current = zoom;
 
   const recenter = useCallback(() => {
     setPan(mobile ? { x: 0, y: 0 } : effectiveChart === "fan" ? { x: 0, y: -36 } : { x: 0, y: 0 });
@@ -56,13 +59,47 @@ export function TreeView({
     }
   }, [focus]);
 
+  // Pinch-zoom on touch devices (tree-stage uses touch-action: none).
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const distOf = (t: TouchList) =>
+      Math.hypot(t[0]!.clientX - t[1]!.clientX, t[0]!.clientY - t[1]!.clientY);
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length === 2) {
+        pinchRef.current = { dist: distOf(e.touches), zoom: zoomRef.current };
+        drag.current = null;
+      }
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length !== 2 || !pinchRef.current) return;
+      e.preventDefault();
+      const ratio = distOf(e.touches) / (pinchRef.current.dist || 1);
+      setZoom(Math.min(2.5, Math.max(0.35, pinchRef.current.zoom * ratio)));
+    };
+    const onTouchEnd = () => {
+      pinchRef.current = null;
+    };
+    el.addEventListener("touchstart", onTouchStart, { passive: true });
+    el.addEventListener("touchmove", onTouchMove, { passive: false });
+    el.addEventListener("touchend", onTouchEnd);
+    el.addEventListener("touchcancel", onTouchEnd);
+    return () => {
+      el.removeEventListener("touchstart", onTouchStart);
+      el.removeEventListener("touchmove", onTouchMove);
+      el.removeEventListener("touchend", onTouchEnd);
+      el.removeEventListener("touchcancel", onTouchEnd);
+    };
+  }, []);
+
   const onPointerDown = (e: React.PointerEvent) => {
+    if (pinchRef.current) return;
     if ((e.target as HTMLElement).closest("button, select, a")) return;
     drag.current = { x: e.clientX, y: e.clientY, px: pan.x, py: pan.y };
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
   };
   const onPointerMove = (e: React.PointerEvent) => {
-    if (!drag.current) return;
+    if (!drag.current || pinchRef.current) return;
     setPan({
       x: drag.current.px + (e.clientX - drag.current.x),
       y: drag.current.py + (e.clientY - drag.current.y),
@@ -170,17 +207,15 @@ export function TreeView({
             <option value="pedigree">Pedigree</option>
           </select>
         </div>
-        {!mobile ? (
-          <div className="control-pill">
-            <button type="button" aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(0.35, z * 0.9))}>
-              −
-            </button>
-            <span className="zoom-pct tabular">{zoomPct}%</span>
-            <button type="button" aria-label="Zoom in" onClick={() => setZoom((z) => Math.min(2.5, z * 1.1))}>
-              +
-            </button>
-          </div>
-        ) : null}
+        <div className="control-pill">
+          <button type="button" aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(0.35, z * 0.9))}>
+            −
+          </button>
+          <span className="zoom-pct tabular">{zoomPct}%</span>
+          <button type="button" aria-label="Zoom in" onClick={() => setZoom((z) => Math.min(2.5, z * 1.1))}>
+            +
+          </button>
+        </div>
         <div className="control-pill">
           <button type="button" aria-label="Re-center" onClick={recenter}>
             ◎

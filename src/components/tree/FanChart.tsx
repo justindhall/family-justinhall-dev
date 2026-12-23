@@ -66,7 +66,8 @@ export function FanChart({
     zoom < 0.6 ? "overview" : zoom > 1.4 ? "close" : "mid";
 
   return (
-    <div className="fan-chart" style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})` }}>
+    <div className="fan-chart-wrap">
+      <div className="fan-chart" style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})` }}>
       <svg
         ref={svgRef}
         viewBox={`0 0 ${width} ${height}`}
@@ -100,22 +101,10 @@ export function FanChart({
                   setHoverId(id);
                   onHover(id);
                 }
-                const rect = svgRef.current?.getBoundingClientRect();
-                if (!rect) return;
-                setTooltip({
-                  x: e.clientX - rect.left,
-                  y: e.clientY - rect.top,
-                  slice,
-                });
+                setTooltip({ x: e.clientX, y: e.clientY, slice });
               }}
               onMouseMove={(e) => {
-                const rect = svgRef.current?.getBoundingClientRect();
-                if (!rect || !tooltip) return;
-                setTooltip({
-                  x: e.clientX - rect.left,
-                  y: e.clientY - rect.top,
-                  slice,
-                });
+                setTooltip((prev) => (prev ? { ...prev, x: e.clientX, y: e.clientY, slice } : { x: e.clientX, y: e.clientY, slice }));
               }}
               onMouseLeave={() => {
                 setHoverId(undefined);
@@ -180,6 +169,7 @@ export function FanChart({
           );
         })}
       </svg>
+      </div>
       {tooltip ? <FanTooltip slice={tooltip.slice} x={tooltip.x} y={tooltip.y} nodes={nodes} /> : null}
     </div>
   );
@@ -220,10 +210,9 @@ function SliceLabel({
   }
   if (!slice.person) return null;
 
-  // Generation-0 hub: always show "Justin Hall" centered in the semi-circle (never clipped by arc-length math).
+  // Generation-0 hub: name only inside the semi-circle (years live in the hover tooltip).
   if (slice.generation === 0) {
-    const hubY = cy - slice.outerR * 0.42;
-    const lines = [shortName(slice.person), formatChartYears(slice.person)].filter(Boolean);
+    const hubY = cy - slice.outerR * 0.38;
     return (
       <text
         x={cx}
@@ -231,16 +220,12 @@ function SliceLabel({
         textAnchor="middle"
         dominantBaseline="middle"
         fill={color}
-        fontSize={14}
+        fontSize={15}
         fontFamily="var(--font-serif)"
         fontWeight={500}
         style={{ pointerEvents: "none" }}
       >
-        {lines.map((ln, i) => (
-          <tspan key={i} x={cx} dy={i === 0 ? (lines.length > 1 ? "-0.4em" : 0) : "1.2em"}>
-            {ln}
-          </tspan>
-        ))}
+        {shortName(slice.person)}
       </text>
     );
   }

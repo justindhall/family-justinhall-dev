@@ -61,8 +61,14 @@ export function TimelineView({
       }
     } else {
       for (const e of events) list.push(fromEvent(e));
+      const coveredBirth = new Set(
+        events.filter((e) => e.type === "birth").flatMap((e) => e.personIds),
+      );
+      const coveredDeath = new Set(
+        events.filter((e) => e.type === "death").flatMap((e) => e.personIds),
+      );
       for (const p of people) {
-        if (p.birth?.date) {
+        if (p.birth?.date && !coveredBirth.has(p.id)) {
           list.push({
             id: `p-birth-${p.id}`,
             year: yearOf(p.birth.date) ?? 0,
@@ -73,7 +79,7 @@ export function TimelineView({
             type: "birth",
           });
         }
-        if (!p.living && p.death?.date) {
+        if (!p.living && p.death?.date && !coveredDeath.has(p.id)) {
           list.push({
             id: `p-death-${p.id}`,
             year: yearOf(p.death.date) ?? 0,

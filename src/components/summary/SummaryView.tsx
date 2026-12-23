@@ -156,7 +156,7 @@ function ChapterBlock({
       </p>
       <h2>{title}</h2>
       <div className="chapter-body">
-        {renderParagraphs(segments, nameIndex, onSelectPerson)}
+        {renderParagraphs(segments, nameIndex, onSelectPerson, id)}
       </div>
       {citeMap.length > 0 ? (
         <ol className="chapter-footnotes">
@@ -200,6 +200,7 @@ function renderParagraphs(
   segments: ReturnType<typeof parseInlineCitations>,
   names: { name: string; id: string }[],
   onSelectPerson: (id: string) => void,
+  chapterId: string,
 ) {
   const text = segments
     .map((s) => (s.type === "text" ? s.text ?? "" : `⟦${s.n}⟧`))
@@ -207,7 +208,7 @@ function renderParagraphs(
   const paras = text.split(/\n\n+/);
   return paras.map((para, i) => (
     <p key={i}>
-      {linkify(para, names, onSelectPerson)}
+      {linkify(para, names, onSelectPerson, chapterId)}
     </p>
   ));
 }
@@ -236,6 +237,7 @@ function linkify(
   para: string,
   names: { name: string; id: string }[],
   onSelectPerson: (id: string) => void,
+  chapterId: string,
 ) {
   // Replace citation markers, person names, then inline markdown on leftover text.
   const parts: ReactNode[] = [];
@@ -267,9 +269,18 @@ function linkify(
     if (citeIdx >= 0 && (nameIdx < 0 || citeIdx <= nameIdx)) {
       if (citeIdx > 0) pushText(remaining.slice(0, citeIdx));
       const n = Number(cite![1]);
+      const fnId = `fn-${chapterId}-${n}`;
       parts.push(
         <sup key={key++}>
-          <a href={`#fn-cite-${n}`}>{n}</a>
+          <a
+            href={`#${fnId}`}
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById(fnId)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }}
+          >
+            {n}
+          </a>
         </sup>,
       );
       remaining = remaining.slice(citeIdx + cite![0].length);

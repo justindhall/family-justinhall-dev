@@ -25,6 +25,13 @@
   cursor: grabbing;
 }
 
+.fan-chart-wrap {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
 .fan-chart,
 .pedigree-chart {
   transform-origin: center bottom;
@@ -43,8 +50,8 @@
 }
 
 .fan-tooltip {
-  position: absolute;
-  z-index: 5;
+  position: fixed;
+  z-index: 60;
   transform: translate(-50%, -120%);
   pointer-events: none;
   background: var(--tooltip-bg);

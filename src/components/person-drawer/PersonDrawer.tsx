@@ -12,9 +12,9 @@ import { formatDate, formatLifespan, yearOf } from "../../lib/dates";
 import { displayName } from "../../lib/names";
 import { militaryTag } from "../../lib/military";
 import { getFamilyGroups, nearestAncestorOnTree, relationshipToRoot } from "../../lib/relationships";
-import { sourceTypeLabel } from "../../lib/citations";
+import { parseInlineCitations, sourceTypeLabel } from "../../lib/citations";
 import { useIsMobile } from "../../hooks/useMediaQuery";
-import type { DrawerTab, Person } from "../../types";
+import type { DrawerTab, Person, Story } from "../../types";
 import { Avatar } from "../ui/Avatar";
 import { ConfidenceBadge } from "../ui/ConfidenceBadge";
 
@@ -152,6 +152,60 @@ export function PersonDrawer({
   );
 }
 
+function StoryBio({ story }: { story: Story }) {
+  const order: string[] = [];
+  const numberFor = (sourceId: string) => {
+    let i = order.indexOf(sourceId);
+    if (i < 0) {
+      order.push(sourceId);
+      i = order.length - 1;
+    }
+    return i + 1;
+  };
+  const parts = parseInlineCitations(story.body, numberFor);
+  return (
+    <article className="bio-block">
+      <h3>{story.title}</h3>
+      <p>
+        {parts.map((part, i) => {
+          if (part.type === "cite") {
+            return <sup key={i}>{part.n}</sup>;
+          }
+          return <span key={i}>{part.text}</span>;
+        })}
+      </p>
+      {order.length > 0 ? (
+        <ol className="story-citations">
+          {order.map((id, i) => {
+            const src = sourceById.get(id);
+            return (
+              <li key={id}>
+                <span className="cite-n">{i + 1}.</span>{" "}
+                {src ? (
+                  <>
+                    {sourceTypeLabel(src.type)}
+                    {src.title ? ` — ${src.title}` : ""}
+                    {src.url ? (
+                      <>
+                        {" "}
+                        <a href={src.url} target="_blank" rel="noreferrer">
+                          View source ↗
+                        </a>
+                      </>
+                    ) : null}
+                  </>
+                ) : (
+                  id
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      ) : null}
+    </article>
+  );
+}
+
 function StoryTab({
   person,
   onSelectPerson,
@@ -170,10 +224,7 @@ function StoryTab({
   return (
     <div className="story-tab">
       {bios.map((s) => (
-        <article key={s!.id} className="bio-block">
-          <h3>{s!.title}</h3>
-          <p>{s!.body.replace(/\[@[a-z0-9-]+\]/g, "")}</p>
-        </article>
+        <StoryBio key={s!.id} story={s!} />
       ))}
 
       {media.length > 0 ? (

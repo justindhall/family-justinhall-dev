@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import {
   MapContainer,
   TileLayer,
@@ -7,8 +7,8 @@ import {
   Pane,
   Polyline,
   Tooltip,
-  ZoomControl,
   useMap,
+  useMapEvents,
 } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -48,7 +48,6 @@ function curvePoints(from: Place, to: Place): [number, number][] {
   const dx = lat2 - lat1;
   const dy = lng2 - lng1;
   const len = Math.hypot(dx, dy) || 1;
-  // Bow ~18% perpendicular
   const bx = mx - (dy / len) * len * 0.18;
   const by = my + (dx / len) * len * 0.18;
   const pts: [number, number][] = [];
@@ -61,6 +60,24 @@ function curvePoints(from: Place, to: Place): [number, number][] {
   return pts;
 }
 
+function segmentBearing(a: [number, number], b: [number, number]): number {
+  const lat1 = (a[0] * Math.PI) / 180;
+  const lat2 = (b[0] * Math.PI) / 180;
+  const dLng = ((b[1] - a[1]) * Math.PI) / 180;
+  const y = Math.sin(dLng) * Math.cos(lat2);
+  const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLng);
+  return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+}
+
+function arrowIcon(color: string, bearing: number) {
+  return L.divIcon({
+    className: "arc-arrowhead",
+    html: `<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="transform:rotate(${bearing}deg)"><path d="M1.5 1.5 L12.5 7 L1.5 12.5 Z" fill="${color}"/></svg>`,
+    iconSize: [14, 14],
+    iconAnchor: [7, 7],
+  });
+}
+
 function FitBounds({ places: pls }: { places: Place[] }) {
   const map = useMap();
   useEffect(() => {
@@ -69,6 +86,42 @@ function FitBounds({ places: pls }: { places: Place[] }) {
     map.fitBounds(b.pad(0.2));
   }, [map, pls]);
   return null;
+}
+
+function MapBridge({
+  onReady,
+  onZoom,
+}: {
+  onReady: (map: L.Map) => void;
+  onZoom: (z: number) => void;
+}) {
+  const map = useMap();
+  useEffect(() => {
+    onReady(map);
+    onZoom(map.getZoom());
+  }, [map, onReady, onZoom]);
+  useMapEvents({
+    zoomend: () => onZoom(map.getZoom()),
+  });
+  return null;
+}
+
+/** Cluster precision shrinks as zoom rises so nearby places split open. */
+function clusterKey(p: Place, zoom: number): string {
+  if (zoom >= 9) return p.id;
+  if (zoom >= 7) return `${p.lat.toFixed(2)},${p.lng.toFixed(2)}`;
+  if (zoom >= 5) return `${p.lat.toFixed(1)},${p.lng.toFixed(1)}`;
+  return `${p.lat.toFixed(0)},${p.lng.toFixed(0)}`;
+}
+
+function buildClusters(zoom: number): Place[][] {
+  const buckets = new Map<string, Place[]>();
+  for (const p of places) {
+    const key = clusterKey(p, zoom);
+    if (!buckets.has(key)) buckets.set(key, []);
+    buckets.get(key)!.push(p);
+  }
+  return [...buckets.values()];
 }
 
 export function PlacesView({
@@ -93,6 +146,11 @@ export function PlacesView({
   });
   const [lineages, setLineages] = useState<LineageId[]>([]);
   const [hoverArc, setHoverArc] = useState<string | undefined>();
+  const [zoom, setZoom] = useState(5);
+  const [map, setMap] = useState<L.Map | null>(null);
+
+  const onMapReady = useCallback((m: L.Map) => setMap(m), []);
+  const onZoom = useCallback((z: number) => setZoom(z), []);
 
   useEffect(() => {
     try {
@@ -135,7 +193,9 @@ export function PlacesView({
     return out;
   }, []);
 
-  const filteredArcs = arcs.filter((a) => !lineages.length || lineages.includes(a.lineage) || a.lineage === "root");
+  const filteredArcs = arcs.filter(
+    (a) => !lineages.length || lineages.includes(a.lineage) || a.lineage === "root",
+  );
 
   const selected = placeId ? placeById.get(placeId) : undefined;
   const placePeople = useMemo(() => {
@@ -167,16 +227,14 @@ export function PlacesView({
     return rows;
   }, [selected]);
 
-  // Simple clustering by rounded coords at low zoom — approximate with fixed groups
-  const clusters = useMemo(() => {
-    const buckets = new Map<string, Place[]>();
-    for (const p of places) {
-      const key = `${p.lat.toFixed(1)},${p.lng.toFixed(1)}`;
-      if (!buckets.has(key)) buckets.set(key, []);
-      buckets.get(key)!.push(p);
-    }
-    return [...buckets.values()];
-  }, []);
+  const clusters = useMemo(() => buildClusters(zoom), [zoom]);
+  const worldFade = zoom <= 4;
+
+  const zoomIntoCluster = (group: Place[]) => {
+    if (!map || group.length === 0) return;
+    const b = L.latLngBounds(group.map((p) => [p.lat, p.lng] as [number, number]));
+    map.fitBounds(b.pad(0.35), { animate: true });
+  };
 
   return (
     <div className="places-view">
@@ -193,34 +251,44 @@ export function PlacesView({
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
             url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
-          <ZoomControl position="bottomright" />
           <FitBounds places={places} />
+          <MapBridge onReady={onMapReady} onZoom={onZoom} />
           <Pane name="arcs" style={{ zIndex: 350 }}>
             {arcsOn &&
               filteredArcs.map((arc) => {
                 const dim = hoverArc && hoverArc !== arc.id;
                 const color = arc.lineage === "root" ? "#5B564E" : ARC_COLORS[arc.lineage];
+                const tip = arc.points[arc.points.length - 1]!;
+                const prev = arc.points[arc.points.length - 2] ?? tip;
+                const bearing = segmentBearing(prev, tip);
                 return (
-                  <Polyline
-                    key={arc.id}
-                    positions={arc.points}
-                    pathOptions={{
-                      color,
-                      weight: hoverArc === arc.id ? 3 : mobile ? 1.5 : 2,
-                      opacity: dim ? 0.3 : hoverArc === arc.id ? 1 : 0.7,
-                      dashArray: arc.probable ? "6 4" : undefined,
-                      lineCap: "round",
-                    }}
-                    eventHandlers={{
-                      mouseover: () => setHoverArc(arc.id),
-                      mouseout: () => setHoverArc(undefined),
-                      click: () => setHoverArc(arc.id),
-                    }}
-                  >
-                    <Tooltip sticky>
-                      {`${arc.from.name} → ${arc.to.name}${arc.year ? ` · ${arc.year}` : ""}`}
-                    </Tooltip>
-                  </Polyline>
+                  <Fragment key={arc.id}>
+                    <Polyline
+                      positions={arc.points}
+                      pathOptions={{
+                        color,
+                        weight: hoverArc === arc.id ? 3 : mobile ? 1.5 : 2,
+                        opacity: dim ? 0.3 : hoverArc === arc.id ? 1 : worldFade ? 0.4 : 0.7,
+                        dashArray: arc.probable ? "6 4" : undefined,
+                        lineCap: "round",
+                      }}
+                      eventHandlers={{
+                        mouseover: () => setHoverArc(arc.id),
+                        mouseout: () => setHoverArc(undefined),
+                        click: () => setHoverArc(arc.id),
+                      }}
+                    >
+                      <Tooltip sticky>
+                        {`${arc.from.name} → ${arc.to.name}${arc.year ? ` · ${arc.year}` : ""}`}
+                      </Tooltip>
+                    </Polyline>
+                    <Marker
+                      position={tip}
+                      interactive={false}
+                      icon={arrowIcon(color, bearing)}
+                      opacity={dim ? 0.3 : worldFade ? 0.4 : 1}
+                    />
+                  </Fragment>
                 );
               })}
           </Pane>
@@ -256,13 +324,11 @@ export function PlacesView({
             });
             return (
               <Marker
-                key={`c-${i}`}
+                key={`c-${i}-${group.map((g) => g.id).join("-")}`}
                 position={[lat, lng]}
                 icon={icon}
                 eventHandlers={{
-                  click: () => {
-                    if (group[0]) onSelectPlace(group[0].id);
-                  },
+                  click: () => zoomIntoCluster(group),
                 }}
               />
             );
@@ -274,6 +340,14 @@ export function PlacesView({
         <div className="control-pill">
           <button type="button" className={arcsOn ? "is-on" : undefined} onClick={() => setArcsOn((v) => !v)}>
             Migration arcs
+          </button>
+        </div>
+        <div className="control-pill">
+          <button type="button" aria-label="Zoom out" disabled={!map} onClick={() => map?.zoomOut()}>
+            −
+          </button>
+          <button type="button" aria-label="Zoom in" disabled={!map} onClick={() => map?.zoomIn()}>
+            +
           </button>
         </div>
         {!mobile ? (

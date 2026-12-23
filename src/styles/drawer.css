@@ -147,6 +147,26 @@
   margin: 0 0 12px;
 }
 
+.bio-block p sup {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1;
+  margin-left: 1px;
+  color: var(--ink-2);
+}
+
+.story-citations {
+  margin: 0 0 16px;
+  padding-left: 1.25rem;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ink-2);
+}
+
+.story-citations a {
+  color: var(--ink-2);
+}
+
 .life-events {
   list-style: none;
   margin: 0;

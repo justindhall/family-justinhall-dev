@@ -158,10 +158,18 @@
     break-inside: avoid;
     font-size: 8.5pt;
     margin-top: 0.2in;
-    padding-top: 0.1in;
-    border-top: 1px solid #1f1d1a;
-    width: 1in;
+    padding-top: 0.15in;
+    width: 100%;
     max-width: 100%;
+    border-top: none;
+  }
+
+  .chapter-footnotes::before {
+    content: "";
+    display: block;
+    width: 1in;
+    border-top: 1px solid #1f1d1a;
+    margin: 0 0 0.1in;
   }
 
   .confidence-print {

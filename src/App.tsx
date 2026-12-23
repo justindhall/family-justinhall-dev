@@ -28,7 +28,8 @@ export function App() {
   const [searchOpen, setSearchOpen] = useState(false);
 
   const chart: ChartKind = route.chart ?? (mobile ? "pedigree" : "fan");
-  const gens: GenLimit = route.gens ?? (mobile ? 4 : 6);
+  // Spec: selector default is "all"; 6/4 are camera framing only (handled in TreeView).
+  const gens: GenLimit = route.gens ?? "all";
   const drawerTab: DrawerTab = route.drawerTab ?? "story";
 
   useEffect(() => {
