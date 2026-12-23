@@ -11,11 +11,17 @@
       "qualifier": "about"
     },
     "placeId": "england",
-    "description": "Compiled genealogy traces the Chaney line to Richard Cheney, born about 1630 in England, who settled in Anne Arundel County, Maryland.",
+    "description": "Compiled genealogy traces a colonial Cheney line to Richard Cheney, who patented land on South River, Anne Arundel County, Maryland, on July 23, 1658. Connection to our Pike County, KY Chaney line is disputed (possible namesake conflation at Abel R. Chaney), and the 1616 St. Mary Woolnoth, London baptism claim is disproven by a 1625 London will.",
     "highlight": true,
     "citations": [
       {
         "sourceId": "rootsweb-chaneys1-2003"
+      },
+      {
+        "sourceId": "md-land-patent-1658-richard-cheyney"
+      },
+      {
+        "sourceId": "lva-chancery-197-1817-015"
       }
     ],
     "confidence": "probable"
@@ -30,7 +36,7 @@
     "title": "Hezekiah Chaney's will in Wythe County, VA",
     "date": "1812-03-12",
     "placeId": "wythe-county-va",
-    "description": "Hezekiah's will names his son Abel. Whether \"Abel\" is Abel R. Chaney is an open question. Revolutionary War service claimed for Hezekiah is disputed; DAR later refuted it.",
+    "description": "Hezekiah Chaney Sr.'s March 12, 1812 will (Wythe Co. Will Book 2, p. 88; scanned in LVA Chancery CFN 197-1820-044) and LVA Chancery CFN 197-1817-015 show his son Abel was an adult landowner by 1812 (Abel Robert Cheyne, ~1784–1854), making the link to our Pike County Abel R. Chaney (~1800) disputed / likely namesake conflation. Hezekiah's Revolutionary War claim is also disputed.",
     "highlight": true,
     "citations": [
       {
@@ -38,6 +44,15 @@
       },
       {
         "sourceId": "wikitree-chaney-832"
+      },
+      {
+        "sourceId": "va-will-1812-hezekiah-chaney-sr"
+      },
+      {
+        "sourceId": "lva-chancery-197-1817-015"
+      },
+      {
+        "sourceId": "lva-chancery-197-1820-044"
       }
     ],
     "confidence": "probable"
@@ -107,6 +122,9 @@
       },
       {
         "sourceId": "wikitree-brown-45638"
+      },
+      {
+        "sourceId": "nps-cwss-53rd-nc-infantry"
       }
     ]
   },
@@ -143,14 +161,17 @@
     "title": "A Spanish-American War veteran",
     "date": "1898",
     "placeId": "tazewell-county-va",
-    "description": "Alexander Hamilton Sparks, a carpenter, appears in the 1898 service index.",
+    "description": "Alexander Hamilton Sparks, a carpenter from Tazewell County, VA, appears in the 1898 U.S. Index to Compiled Service Records for the War with Spain.",
     "highlight": true,
     "citations": [
       {
         "sourceId": "wikitree-sparks-9865"
+      },
+      {
+        "sourceId": "fs-military-1898-alexander-sparks"
       }
     ],
-    "confidence": "probable"
+    "confidence": "verified"
   },
   {
     "id": "ev-syck-v-hellier",
@@ -164,14 +185,23 @@
     "title": "Syck v. Hellier",
     "date": "1910",
     "placeId": "pike-county-ky",
-    "description": "A Kentucky Court of Appeals opinion names Richard Syck Sr.'s widow and children, linking the Syck generations.",
+    "description": "A 1910 Kentucky Court of Appeals opinion names Richard Syck Sr.'s widow and children; Richard H. Syck's 1961 Kentucky death certificate and three siblings' death certificates now verify him as the son of Richard Syck Sr. and Sarah Ann Gannon.",
     "highlight": true,
     "citations": [
       {
         "sourceId": "court-syck-v-hellier-1910"
+      },
+      {
+        "sourceId": "fs-death-1961-richard-h-syck"
+      },
+      {
+        "sourceId": "fs-marriage-1859-richard-syck-gannon"
+      },
+      {
+        "sourceId": "fs-census-1880-richard-syck-pike-ky"
       }
     ],
-    "confidence": "probable"
+    "confidence": "verified"
   },
   {
     "id": "ev-cordle-household-1920",
@@ -754,9 +784,12 @@
     "citations": [
       {
         "sourceId": "wikitree-sparks-9865"
+      },
+      {
+        "sourceId": "fs-marriage-1898-alexander-sparks-christian"
       }
     ],
-    "confidence": "probable"
+    "confidence": "verified"
   },
   {
     "id": "ev-noah-nancy-marriage",
@@ -771,9 +804,13 @@
     "citations": [
       {
         "sourceId": "wikitree-duggins-96"
+      },
+      {
+        "sourceId": "fs-marriage-1847-noah-brown-duggins"
       }
     ],
-    "confidence": "probable"
+    "confidence": "verified",
+    "description": "Primary Stokes County, NC marriage bond (p. 37) for Noah W. Brown and Nancy Duggins."
   },
   {
     "id": "ev-nancy-jewell-marriage",
@@ -805,6 +842,9 @@
     "citations": [
       {
         "sourceId": "wikitree-cordle-114"
+      },
+      {
+        "sourceId": "nc-marriage-bond-1828-jeremiah-caudle-riggins"
       }
     ],
     "confidence": "probable"
@@ -1052,6 +1092,60 @@
     "citations": [
       {
         "sourceId": "fg-dorothy-foster"
+      }
+    ]
+  },
+  {
+    "id": "ev-sherwood-mary-mullins-marriage",
+    "type": "marriage",
+    "personIds": [
+      "sherwood-mullins-sr",
+      "mary-ann-roberts"
+    ],
+    "title": "Sherwood Mullins Sr. marries Mary Ann Roberts in Floyd County, KY",
+    "date": "1813-04-05",
+    "placeId": "floyd-county-ky",
+    "description": "Primary Floyd County, KY marriage record for Sherwood 'Sherd' Mullins Sr. and Mary Ann Roberts, parents of Elizabeth Mullins.",
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fs-marriage-1813-sherwood-mullins-roberts"
+      }
+    ]
+  },
+  {
+    "id": "ev-richard-sarah-syck-marriage",
+    "type": "marriage",
+    "personIds": [
+      "richard-syck-sr",
+      "sarah-ann-gannon"
+    ],
+    "title": "Richard Syck Sr. marries Sarah Ann Gannon in Pike County, KY",
+    "date": "1859-09-08",
+    "placeId": "pike-county-ky",
+    "description": "Primary Pike County, KY marriage record for Richard Syck Sr. and Sarah A. Gannon, parents of Richard H. Syck.",
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fs-marriage-1859-richard-syck-gannon"
+      }
+    ]
+  },
+  {
+    "id": "ev-johnie-sarah-marriage",
+    "type": "marriage",
+    "personIds": [
+      "johnie-hall",
+      "sarah-mullins"
+    ],
+    "title": "Johnie Hall marries Sarah Etta Mullins in Hurley, VA",
+    "date": "1915-08-17",
+    "placeId": "hurley-buchanan-va",
+    "description": "Probable marriage date and place from FamilySearch L2CT-TZ4; primary Virginia marriage scan queued.",
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "fs-census-1940-hall"
       }
     ]
   }

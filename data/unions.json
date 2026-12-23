@@ -245,7 +245,11 @@
       {
         "sourceId": "obit-dewey-hall-2016"
       }
-    ]
+    ],
+    "start": {
+      "date": "1915-08-17",
+      "placeId": "hurley-buchanan-va"
+    }
   },
   {
     "id": "u-bobby-ruth",
@@ -884,6 +888,15 @@
       },
       {
         "sourceId": "wikitree-chaney-832"
+      },
+      {
+        "sourceId": "va-will-1812-hezekiah-chaney-sr"
+      },
+      {
+        "sourceId": "lva-chancery-197-1817-015"
+      },
+      {
+        "sourceId": "lva-chancery-197-1820-044"
       }
     ]
   },
@@ -1035,37 +1048,52 @@
     "children": [
       {
         "personId": "orpha-syck-ratliff",
-        "confidence": "probable",
+        "confidence": "verified",
         "citations": [
           {
             "sourceId": "court-syck-v-hellier-1910"
+          },
+          {
+            "sourceId": "fs-death-1938-orpha-syck-ratliff"
           }
         ]
       },
       {
         "personId": "oscar-syck",
-        "confidence": "probable",
+        "confidence": "verified",
         "citations": [
           {
             "sourceId": "court-syck-v-hellier-1910"
+          },
+          {
+            "sourceId": "fs-death-1957-oscar-syck"
           }
         ]
       },
       {
         "personId": "polly-syck",
-        "confidence": "probable",
+        "confidence": "verified",
         "citations": [
           {
             "sourceId": "court-syck-v-hellier-1910"
+          },
+          {
+            "sourceId": "fs-death-1948-polly-syck-williams"
           }
         ]
       },
       {
         "personId": "richard-h-syck",
-        "confidence": "probable",
+        "confidence": "verified",
         "citations": [
           {
             "sourceId": "court-syck-v-hellier-1910"
+          },
+          {
+            "sourceId": "fs-death-1961-richard-h-syck"
+          },
+          {
+            "sourceId": "fs-census-1880-richard-syck-pike-ky"
           }
         ]
       },
@@ -1079,12 +1107,27 @@
         ]
       }
     ],
-    "confidence": "probable",
+    "confidence": "verified",
     "citations": [
       {
         "sourceId": "court-syck-v-hellier-1910"
+      },
+      {
+        "sourceId": "fs-marriage-1859-richard-syck-gannon"
+      },
+      {
+        "sourceId": "fs-census-1880-richard-syck-pike-ky"
       }
-    ]
+    ],
+    "start": {
+      "date": "1859-09-08",
+      "placeId": "pike-county-ky",
+      "citations": [
+        {
+          "sourceId": "fs-marriage-1859-richard-syck-gannon"
+        }
+      ]
+    }
   },
   {
     "id": "u-daniel-orpha-gannon",
@@ -1096,13 +1139,21 @@
     "children": [
       {
         "personId": "sarah-ann-gannon",
-        "confidence": "probable"
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-census-1850-daniel-gannon-pike-ky"
+          }
+        ]
       }
     ],
     "confidence": "probable",
     "citations": [
       {
         "sourceId": "wikitree-syck-18"
+      },
+      {
+        "sourceId": "fs-census-1850-daniel-gannon-pike-ky"
       }
     ]
   },
@@ -1297,6 +1348,9 @@
       "citations": [
         {
           "sourceId": "wikitree-sparks-9865"
+        },
+        {
+          "sourceId": "fs-marriage-1898-alexander-sparks-christian"
         }
       ]
     },
@@ -1333,6 +1387,24 @@
       },
       {
         "sourceId": "fs-census-1910-sparks"
+      },
+      {
+        "sourceId": "fs-marriage-1898-alexander-sparks-christian"
+      },
+      {
+        "sourceId": "fs-census-1910-alexander-sparks-tazewell-va"
+      },
+      {
+        "sourceId": "fs-census-1920-alexander-sparks-tazewell-va"
+      },
+      {
+        "sourceId": "fs-census-1930-alexander-sparks-tazewell-va"
+      },
+      {
+        "sourceId": "fs-census-1940-alexander-sparks-tazewell-va"
+      },
+      {
+        "sourceId": "fs-census-1950-alexander-sparks-tazewell-va"
       }
     ]
   },
@@ -1345,19 +1417,44 @@
     "type": "marriage",
     "start": {
       "date": "1873-12-08",
-      "placeId": "tazewell-county-va"
+      "placeId": "tazewell-county-va",
+      "citations": [
+        {
+          "sourceId": "fs-marriage-1873-joseph-sparks-whitt"
+        }
+      ]
     },
     "children": [
       {
         "personId": "alexander-hamilton-sparks",
-        "confidence": "probable"
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-death-1953-alexander-hamilton-sparks"
+          },
+          {
+            "sourceId": "fs-marriage-1898-alexander-sparks-christian"
+          },
+          {
+            "sourceId": "fs-census-1880-joseph-sparks-tazewell-va"
+          }
+        ]
       }
     ],
     "order": 1,
-    "confidence": "probable",
+    "confidence": "verified",
     "citations": [
       {
         "sourceId": "wikitree-sparks-9862"
+      },
+      {
+        "sourceId": "fs-marriage-1873-joseph-sparks-whitt"
+      },
+      {
+        "sourceId": "fs-census-1880-joseph-sparks-tazewell-va"
+      },
+      {
+        "sourceId": "fs-birth-1887-silas-h-sparks"
       }
     ]
   },
@@ -1376,6 +1473,12 @@
     "citations": [
       {
         "sourceId": "wikitree-sparks-9862"
+      },
+      {
+        "sourceId": "fs-census-1900-joseph-sparks-tazewell-va"
+      },
+      {
+        "sourceId": "fs-census-1910-joseph-sparks-tazewell-va"
       }
     ]
   },
@@ -1399,6 +1502,12 @@
     "citations": [
       {
         "sourceId": "wikitree-sparks-3209"
+      },
+      {
+        "sourceId": "fs-census-1860-jonas-sparks-tazewell-va"
+      },
+      {
+        "sourceId": "fs-census-1870-jonas-sparks-tazewell-va"
       }
     ]
   },
@@ -1576,6 +1685,9 @@
       "citations": [
         {
           "sourceId": "wikitree-cordle-114"
+        },
+        {
+          "sourceId": "nc-marriage-bond-1828-jeremiah-caudle-riggins"
         }
       ]
     },
@@ -1589,6 +1701,9 @@
     "citations": [
       {
         "sourceId": "wikitree-cordle-114"
+      },
+      {
+        "sourceId": "nc-marriage-bond-1828-jeremiah-caudle-riggins"
       }
     ]
   },
@@ -1651,23 +1766,37 @@
       "citations": [
         {
           "sourceId": "wikitree-duggins-96"
+        },
+        {
+          "sourceId": "fs-marriage-1847-noah-brown-duggins"
         }
       ]
     },
     "children": [
       {
         "personId": "rufus-john-brown",
-        "confidence": "probable"
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-census-1860-noah-brown-stokes-nc"
+          }
+        ]
       }
     ],
     "order": 1,
-    "confidence": "probable",
+    "confidence": "verified",
     "citations": [
       {
         "sourceId": "wikitree-duggins-96"
       },
       {
         "sourceId": "wikitree-brown-45638"
+      },
+      {
+        "sourceId": "fs-marriage-1847-noah-brown-duggins"
+      },
+      {
+        "sourceId": "fs-census-1860-noah-brown-stokes-nc"
       }
     ]
   },
@@ -1687,6 +1816,9 @@
     "citations": [
       {
         "sourceId": "wikitree-duggins-96"
+      },
+      {
+        "sourceId": "fs-census-1870-thomas-jewell-tazewell-va"
       }
     ]
   },
@@ -2148,6 +2280,9 @@
       },
       {
         "sourceId": "wikitree-gibson-8343"
+      },
+      {
+        "sourceId": "fs-census-1870-joseph-hatfield-jr-tn"
       }
     ]
   },
@@ -2161,18 +2296,36 @@
     "children": [
       {
         "personId": "joseph-fowler-hatfield-jr",
-        "confidence": "probable",
+        "confidence": "verified",
         "citations": [
           {
             "sourceId": "wikitree-hatfield-1804"
+          },
+          {
+            "sourceId": "fs-death-1920-joseph-hatfield-jr"
+          },
+          {
+            "sourceId": "fs-census-1850-joseph-hatfield-campbell-tn"
+          },
+          {
+            "sourceId": "fs-census-1860-joseph-hatfield-scott-tn"
           }
         ]
       }
     ],
-    "confidence": "probable",
+    "confidence": "verified",
     "citations": [
       {
         "sourceId": "wikitree-hatfield-1804"
+      },
+      {
+        "sourceId": "fs-death-1920-joseph-hatfield-jr"
+      },
+      {
+        "sourceId": "fs-census-1850-joseph-hatfield-campbell-tn"
+      },
+      {
+        "sourceId": "fs-census-1860-joseph-hatfield-scott-tn"
       }
     ]
   },
@@ -2198,6 +2351,242 @@
     "citations": [
       {
         "sourceId": "wikitree-hatfield-1804"
+      }
+    ]
+  },
+  {
+    "id": "u-james-epson-mary-jane-hall",
+    "partnerIds": [
+      "james-epson-hall",
+      "mary-jane-johnson-lane"
+    ],
+    "type": "marriage",
+    "confidence": "probable",
+    "children": [
+      {
+        "personId": "malachi-hall",
+        "relation": "biological",
+        "confidence": "probable"
+      },
+      {
+        "personId": "johnie-hall",
+        "relation": "biological",
+        "confidence": "probable"
+      }
+    ]
+  },
+  {
+    "id": "u-william-riley-lucinda-hall",
+    "partnerIds": [
+      "william-riley-hall",
+      "lucinda-justice"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "1829-08-16",
+      "placeId": "floyd-county-ky"
+    },
+    "confidence": "probable",
+    "children": [
+      {
+        "personId": "james-epson-hall",
+        "relation": "biological",
+        "confidence": "probable"
+      }
+    ]
+  },
+  {
+    "id": "u-reuben-nancy-hall",
+    "partnerIds": [
+      "reuben-hall-sr",
+      "nancy-branham-smith"
+    ],
+    "type": "marriage",
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fs-census-1820-reuben-hall-scott-va"
+      },
+      {
+        "sourceId": "fs-census-1830-reuben-hall-floyd-ky"
+      },
+      {
+        "sourceId": "fs-census-1840-reuben-hall-perry-ky"
+      },
+      {
+        "sourceId": "fs-census-1850-reuben-hall-letcher-ky"
+      },
+      {
+        "sourceId": "fs-census-1860-reuben-hall-letcher-ky"
+      }
+    ],
+    "children": [
+      {
+        "personId": "william-riley-hall",
+        "relation": "biological",
+        "confidence": "probable"
+      }
+    ]
+  },
+  {
+    "id": "u-jesse-candacia-hall",
+    "partnerIds": [
+      "jesse-hall",
+      "candacia-hall"
+    ],
+    "type": "marriage",
+    "confidence": "probable",
+    "children": [
+      {
+        "personId": "reuben-hall-sr",
+        "relation": "biological",
+        "confidence": "probable"
+      }
+    ]
+  },
+  {
+    "id": "u-james-rebecca-mullins",
+    "partnerIds": [
+      "james-m-mullins",
+      "rebecca-mcpeek"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "1884-03-02",
+      "placeId": "pike-county-ky"
+    },
+    "confidence": "probable",
+    "children": [
+      {
+        "personId": "sarah-mullins",
+        "relation": "biological",
+        "confidence": "probable"
+      }
+    ]
+  },
+  {
+    "id": "u-elijah-elizabeth-mullins",
+    "partnerIds": [
+      "elijah-mullins",
+      "elizabeth-mullins"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": {
+        "year": 1844,
+        "qualifier": "about"
+      }
+    },
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fs-census-1850-elijah-mullins-pike-ky"
+      },
+      {
+        "sourceId": "fs-census-1860-elijah-mullins-wise-va"
+      },
+      {
+        "sourceId": "fs-census-1870-elijah-mullins-pike-ky"
+      },
+      {
+        "sourceId": "fs-census-1880-elijah-mullins-ky"
+      },
+      {
+        "sourceId": "fs-birth-1859-nancy-mullens"
+      },
+      {
+        "sourceId": "fs-birth-1861-mary-mullins"
+      }
+    ],
+    "children": [
+      {
+        "personId": "james-m-mullins",
+        "relation": "biological",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1865-james-mullins-vance"
+          },
+          {
+            "sourceId": "fs-marriage-1873-james-mullins-hubbord"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u-sherwood-mary-mullins",
+    "partnerIds": [
+      "sherwood-mullins-sr",
+      "mary-ann-roberts"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "1813-04-05",
+      "placeId": "floyd-county-ky",
+      "citations": [
+        {
+          "sourceId": "fs-marriage-1813-sherwood-mullins-roberts"
+        }
+      ]
+    },
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fs-marriage-1813-sherwood-mullins-roberts"
+      },
+      {
+        "sourceId": "fs-census-1850-sherwood-mullins-russell-va"
+      }
+    ],
+    "children": [
+      {
+        "personId": "elizabeth-mullins",
+        "relation": "biological",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1813-sherwood-mullins-roberts"
+          },
+          {
+            "sourceId": "fs-census-1850-sherwood-mullins-russell-va"
+          },
+          {
+            "sourceId": "fs-census-1850-elijah-mullins-pike-ky"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u-george-malinda-mcpeek",
+    "partnerIds": [
+      "george-washington-mcpeek-sr",
+      "malinda-gray"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "1841-09-09",
+      "placeId": "scott-county-va"
+    },
+    "end": {
+      "date": "1880-04-16",
+      "reason": "divorce"
+    },
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fs-census-1870-george-mcpeek-pike-ky"
+      },
+      {
+        "sourceId": "fs-census-1880-george-mcpeek-pike-ky"
+      }
+    ],
+    "children": [
+      {
+        "personId": "rebecca-mcpeek",
+        "relation": "biological",
+        "confidence": "probable"
       }
     ]
   }
