@@ -18,14 +18,17 @@
     "id": "hall-hatfield",
     "order": 2,
     "title": "Hall & Hatfield",
-    "body": "Justin's father, Colin Kelley Hall, was born in 1961 in Dayton, Ohio.[@family-records-justin] His parents are Kelley M. Hall and Jean Ann (Hatfield) Hall.\n\nKelley M. Hall was born in 1934 in Hurley, Buchanan County, Virginia, and is living. His twin brother, Dewey E. Hall, was born the same day in Hurley and died in Marion, Ohio, in 2016.[@family-confirmation-2026][@obit-dewey-hall-2016]\n\nThe twins' parents were Johnie (\"Johnny\") Hall and Sarah (Mullins) Hall, who appear with their children in the 1940 and 1950 censuses of Buchanan County.[@fs-census-1940-hall][@fs-census-1950-hall][@obit-dewey-hall-2016]\n\nJean Ann (Hatfield) Hall was born in Tennessee. Family recollection says her mother later married a man named Foster; her parents are not yet known.[@family-records-justin]",
+    "body": "Justin's father, Colin Kelley Hall, was born in 1961 in Dayton, Ohio.[@family-records-justin] His parents are Kelley M. Hall and Jean Ann (Hatfield) Hall.\n\nKelley M. Hall was born in 1934 in Hurley, Buchanan County, Virginia, and is living. His twin brother, Dewey E. Hall, was born the same day in Hurley and died in Marion, Ohio, in 2016.[@family-confirmation-2026][@obit-dewey-hall-2016]\n\nThe twins' parents were Johnie (\"Johnny\") Hall and Sarah (Mullins) Hall, who appear with their children in the 1940 and 1950 censuses of Buchanan County.[@fs-census-1940-hall][@fs-census-1950-hall][@obit-dewey-hall-2016]\n\nJean Ann (Hatfield) Hall was born in Tennessee and died in 2024.[@family-records-justin][@family-confirmation-2026] Her birth parents were Mac Hatfield and Dorothy Malicoat; Dorothy later married Fred Foster, Jean Ann's stepfather.[@family-confirmation-sherry-2026]",
     "personIds": [
       "colin-kelley-hall",
       "kelley-m-hall",
       "jean-ann-hatfield",
       "dewey-e-hall",
       "johnie-hall",
-      "sarah-mullins"
+      "sarah-mullins",
+      "mac-hatfield",
+      "dorothy-malicoat",
+      "fred-foster"
     ]
   },
   {
@@ -83,7 +86,7 @@
     "id": "military-service",
     "order": 6,
     "title": "Military Service",
-    "body": "Two of Justin's ancestors served on opposite sides in the Civil War.\n\nJonathan H. Chaney, on the maternal Chaney line, is listed in the 1890 Pike County veterans schedule as a private, 39th Kentucky Infantry (Union), enlisted November 16, 1862.[@rootsweb-john-chaney]\n\nNoah Wilson Brown (1829–1863), Justin's 3x great-grandfather on the Cordle/Brown line, enlisted March 20, 1862, as 1st Corporal, Co. H (\"Danbury Blues\"), 53rd North Carolina Infantry (Confederate). He died of disease on January 28, 1863, at Peace General Hospital, Raleigh, North Carolina. His widow, Nancy Jane (Duggins) Brown, received a Confederate widow's pension in 1902.[@fg-noah-wilson-brown][@fold3-noah-wilson-brown][@wikitree-duggins-96]\n\nAlexander Hamilton Sparks, a carpenter, appears in the 1898 Spanish-American War service index.[@wikitree-sparks-9865]\n\nDewey E. Hall served in the U.S. Army.[@obit-dewey-hall-2016]\n\nRevolutionary War service is claimed for Hezekiah Chaney Sr. in the Montgomery County, Virginia, militia in 1781, but DAR later refuted that claim, so it is **Disputed**.[@wikitree-chaney-832]",
+    "body": "Two of Justin's ancestors served on opposite sides in the Civil War.\n\nJonathan H. Chaney, on the maternal Chaney line, is listed in the 1890 Pike County veterans schedule as a private, 39th Kentucky Infantry (Union), enlisted November 16, 1862.[@rootsweb-john-chaney]\n\nNoah Wilson Brown (1829\u20131863), Justin's 3x great-grandfather on the Cordle/Brown line, enlisted March 20, 1862, as 1st Corporal, Co. H (\"Danbury Blues\"), 53rd North Carolina Infantry (Confederate). He died of disease on January 28, 1863, at Peace General Hospital, Raleigh, North Carolina. His widow, Nancy Jane (Duggins) Brown, received a Confederate widow's pension in 1902.[@fg-noah-wilson-brown][@fold3-noah-wilson-brown][@wikitree-duggins-96]\n\nAlexander Hamilton Sparks, a carpenter, appears in the 1898 Spanish-American War service index.[@wikitree-sparks-9865]\n\nDewey E. Hall served in the U.S. Army.[@obit-dewey-hall-2016]\n\nRevolutionary War service is claimed for Hezekiah Chaney Sr. in the Montgomery County, Virginia, militia in 1781, but DAR later refuted that claim, so it is **Disputed**.[@wikitree-chaney-832]",
     "personIds": [
       "jonathan-h-chaney",
       "noah-wilson-brown",
@@ -111,6 +114,6 @@
     "id": "open-questions",
     "order": 8,
     "title": "Open Questions",
-    "body": "Some parts of the family story are still missing. Who was Earl Chaney's mother? Who were Jean Ann Hatfield's parents? Was Bobby born in Virginia or Kentucky? The Open Questions page lists each question, who it is asked of, and what has been answered so far."
+    "body": "Some parts of the family story are still missing. Who was Earl Chaney's mother? Where do the Hatfield and Malicoat lines go before Mac and Dorothy? Was Bobby born in Virginia or Kentucky? The Open Questions page lists each question, who it is asked of, and what has been answered so far."
   }
 ]
