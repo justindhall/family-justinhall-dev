@@ -1,0 +1,31 @@
+{
+  "rootPersonId": "justin-derek-hall",
+  "lineages": [
+    {
+      "id": "root",
+      "label": "Justin",
+      "side": "root"
+    },
+    {
+      "id": "hall",
+      "label": "Hall (incl. Mullins)",
+      "side": "paternal"
+    },
+    {
+      "id": "hatfield",
+      "label": "Hatfield (incl. Foster)",
+      "side": "paternal"
+    },
+    {
+      "id": "chaney",
+      "label": "Chaney (incl. Syck, McClanahan, Raines, Smith/Slone)",
+      "side": "maternal"
+    },
+    {
+      "id": "sparks",
+      "label": "Sparks (incl. Cordle, Brown, Duggins, Langford, Christian, Whitt, Hankins)",
+      "side": "maternal"
+    }
+  ],
+  "lastUpdated": "2026-12-22"
+}
