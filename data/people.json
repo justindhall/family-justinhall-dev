@@ -1293,9 +1293,26 @@
         }
       ]
     },
+    "death": {
+      "date": "1941-10-12",
+      "placeId": "pike-county-ky",
+      "citations": [
+        {
+          "sourceId": "fs-death-1941-margaret-ramsey-syck"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "parentIds": [
+      "james-wesley-ramsey",
+      "emeline-austin"
+    ],
     "linkConfidence": "verified",
     "lineage": "chaney",
     "generation": 4,
+    "storyIds": [
+      "story-syck-court"
+    ],
     "notes": [
       {
         "text": "Listed as Margrette in the 1920 census and as Maggie Syck in the 1929 marriage record and the 1910 court opinion.",
@@ -1333,24 +1350,7 @@
           }
         ]
       }
-    ],
-    "storyIds": [
-      "story-syck-court"
-    ],
-    "parentIds": [
-      "james-wesley-ramsey",
-      "emeline-austin"
-    ],
-    "death": {
-      "date": "1941-10-12",
-      "placeId": "pike-county-ky",
-      "citations": [
-        {
-          "sourceId": "fs-death-1941-margaret-ramsey-syck"
-        }
-      ],
-      "confidence": "verified"
-    }
+    ]
   },
   {
     "id": "james-wesley-ramsey",
@@ -1601,6 +1601,10 @@
         }
       ]
     },
+    "parentIds": [
+      "crockett-christian",
+      "elizabeth-christian"
+    ],
     "linkConfidence": "verified",
     "lineage": "sparks",
     "generation": 4,
@@ -1635,10 +1639,6 @@
           }
         ]
       }
-    ],
-    "parentIds": [
-      "crockett-christian",
-      "elizabeth-christian"
     ]
   },
   {
@@ -2775,9 +2775,6 @@
     },
     "sex": "female",
     "living": false,
-    "linkConfidence": "probable",
-    "lineage": "sparks",
-    "generation": 5,
     "birth": {
       "date": "1849",
       "citations": [
@@ -2796,6 +2793,9 @@
       ],
       "confidence": "probable"
     },
+    "linkConfidence": "probable",
+    "lineage": "sparks",
+    "generation": 5,
     "notes": [
       {
         "text": "Her husband's memorial lists her as Margaret S. \"Maggie\" Asbury Cordle (1849–1919). She is not the Margaret Asberry (born 1856) who was a daughter of F. K. Asberry and Patsey Harrison; that Margaret married Milburn Whitt. Her own parents are not known.",
@@ -2831,13 +2831,39 @@
       ],
       "confidence": "probable"
     },
+    "death": {
+      "date": {
+        "year": 1880,
+        "qualifier": "after"
+      },
+      "citations": [
+        {
+          "sourceId": "ctssites-1880-tazewell-ed90b"
+        }
+      ],
+      "confidence": "probable"
+    },
     "parentIds": [
       "jeremiah-cordle",
       "elizabeth-riggins"
     ],
     "linkConfidence": "probable",
+    "disputed": true,
     "lineage": "sparks",
     "generation": 6,
+    "military": [
+      {
+        "conflict": "civil-war",
+        "side": "confederate",
+        "unit": "Company C, 16th Regiment Virginia Cavalry (Capt. Jonathan Hankins)",
+        "status": "probable",
+        "citations": [
+          {
+            "sourceId": "harman-annals-tazewell-1922"
+          }
+        ]
+      }
+    ],
     "notes": [
       {
         "text": "Recorded as Skidmore Caudle in the 1860 Russell County census. The \"Skid\" in \"Jim Skid Cordle\" may echo the Skidmore name; that is a guess, not evidence.",
@@ -2872,33 +2898,7 @@
           }
         ]
       }
-    ],
-    "military": [
-      {
-        "conflict": "civil-war",
-        "side": "confederate",
-        "unit": "Company C, 16th Regiment Virginia Cavalry (Capt. Jonathan Hankins)",
-        "status": "probable",
-        "citations": [
-          {
-            "sourceId": "harman-annals-tazewell-1922"
-          }
-        ]
-      }
-    ],
-    "death": {
-      "date": {
-        "year": 1880,
-        "qualifier": "after"
-      },
-      "citations": [
-        {
-          "sourceId": "ctssites-1880-tazewell-ed90b"
-        }
-      ],
-      "confidence": "probable"
-    },
-    "disputed": true
+    ]
   },
   {
     "id": "elizabeth-remines",
@@ -6385,10 +6385,44 @@
     },
     "sex": "female",
     "living": false,
+    "birth": {
+      "date": {
+        "year": 1934,
+        "qualifier": "about"
+      },
+      "citations": [
+        {
+          "sourceId": "fs-census-1940-dorothy-hatfield-lafollette-tn"
+        },
+        {
+          "sourceId": "fs-census-1950-fred-foster-lafollette-tn"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": {
+        "year": 2012,
+        "qualifier": "after",
+        "endYear": 2023
+      },
+      "citations": [
+        {
+          "sourceId": "obit-paul-edward-cross-2012"
+        },
+        {
+          "sourceId": "obit-everette-starlyn-foster-2023"
+        }
+      ],
+      "confidence": "probable"
+    },
     "parentIds": [
       "mac-hatfield",
       "dorothy-malicoat"
     ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 2,
     "notes": [
       {
         "text": "Sister of Jean Ann, listed in obituaries of Dorothy's Foster children. A daughter \"Minnie Jane\" appears in Dorothy Hatfield's 1940 LaFollette census household and \"Jane\" appears in Fred and Dorothy Foster's 1950 household, strongly supporting that she was a Hatfield child.",
@@ -6438,43 +6472,9 @@
         ]
       }
     ],
-    "linkConfidence": "probable",
-    "lineage": "hatfield",
-    "generation": 2,
     "openQuestionIds": [
       "oq-jean-ann-siblings"
-    ],
-    "birth": {
-      "date": {
-        "year": 1934,
-        "qualifier": "about"
-      },
-      "citations": [
-        {
-          "sourceId": "fs-census-1940-dorothy-hatfield-lafollette-tn"
-        },
-        {
-          "sourceId": "fs-census-1950-fred-foster-lafollette-tn"
-        }
-      ],
-      "confidence": "probable"
-    },
-    "death": {
-      "date": {
-        "year": 2012,
-        "qualifier": "after",
-        "endYear": 2023
-      },
-      "citations": [
-        {
-          "sourceId": "obit-paul-edward-cross-2012"
-        },
-        {
-          "sourceId": "obit-everette-starlyn-foster-2023"
-        }
-      ],
-      "confidence": "probable"
-    }
+    ]
   },
   {
     "id": "eudena-horton",
@@ -6919,10 +6919,25 @@
       ],
       "confidence": "probable"
     },
+    "death": {
+      "date": "2005",
+      "citations": [
+        {
+          "sourceId": "fg-fred-franklin-foster"
+        },
+        {
+          "sourceId": "obit-everette-starlyn-foster-2023"
+        }
+      ],
+      "confidence": "probable"
+    },
     "parentIds": [
       "fred-foster",
       "birdie-ann-haggard"
     ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 2,
     "notes": [
       {
         "text": "Probably a daughter of Fred and Birdie Foster, and so a step-sibling of Dorothy's children, including Jean Ann.",
@@ -6949,22 +6964,7 @@
           }
         ]
       }
-    ],
-    "linkConfidence": "probable",
-    "lineage": "hatfield",
-    "generation": 2,
-    "death": {
-      "date": "2005",
-      "citations": [
-        {
-          "sourceId": "fg-fred-franklin-foster"
-        },
-        {
-          "sourceId": "obit-everette-starlyn-foster-2023"
-        }
-      ],
-      "confidence": "probable"
-    }
+    ]
   },
   {
     "id": "laban-mallicoat",
@@ -7099,6 +7099,21 @@
       ],
       "confidence": "verified"
     },
+    "burial": {
+      "placeId": "oak-grove-cemetery-rocky-top-tn",
+      "citations": [
+        {
+          "sourceId": "fs-death-1959-rebecca-mallicote"
+        }
+      ]
+    },
+    "parentIds": [
+      "james-goodman",
+      "sarah-adkins"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 4,
     "notes": [
       {
         "text": "Wife of Laban Mallicoat. Her 1959 death certificate names Dorothy Foster as her daughter and the informant, and Dorothy is in Laban and Rebecca's household in the 1920 and 1930 censuses of LaFollette.",
@@ -7133,22 +7148,7 @@
           }
         ]
       }
-    ],
-    "linkConfidence": "probable",
-    "lineage": "hatfield",
-    "generation": 4,
-    "parentIds": [
-      "james-goodman",
-      "sarah-adkins"
-    ],
-    "burial": {
-      "placeId": "oak-grove-cemetery-rocky-top-tn",
-      "citations": [
-        {
-          "sourceId": "fs-death-1959-rebecca-mallicote"
-        }
-      ]
-    }
+    ]
   },
   {
     "id": "james-goodman",
@@ -7330,6 +7330,25 @@
       ],
       "confidence": "probable"
     },
+    "death": {
+      "date": {
+        "year": 1870,
+        "qualifier": "after",
+        "endYear": 1880
+      },
+      "citations": [
+        {
+          "sourceId": "tngenweb-campbell-1870"
+        },
+        {
+          "sourceId": "tngenweb-campbell-1880-franky-mallicoat"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 6,
     "notes": [
       {
         "text": "Probably the father of John Mallicoat: Aaron and Frances have a son John, 6 months old, in 1850, still in their household in 1860 and aged 19 in 1870, which fits the John, 30, with wife Frony and son Laban in 1880. The John Malicote, 35, with wife Susan, in District 1 in 1870 is a different man. By 1880 Franky headed her own household, so Aaron probably died between 1870 and 1880.",
@@ -7359,26 +7378,7 @@
           }
         ]
       }
-    ],
-    "linkConfidence": "probable",
-    "lineage": "hatfield",
-    "generation": 6,
-    "death": {
-      "date": {
-        "year": 1870,
-        "qualifier": "after",
-        "endYear": 1880
-      },
-      "citations": [
-        {
-          "sourceId": "tngenweb-campbell-1870"
-        },
-        {
-          "sourceId": "tngenweb-campbell-1880-franky-mallicoat"
-        }
-      ],
-      "confidence": "probable"
-    }
+    ]
   },
   {
     "id": "frances-malicoat",
@@ -7737,6 +7737,9 @@
       ],
       "confidence": "probable"
     },
+    "linkConfidence": "verified",
+    "lineage": "hatfield",
+    "generation": 6,
     "externalIds": {
       "wikitree": "Hatfield-1804"
     },
@@ -7771,10 +7774,7 @@
           }
         ]
       }
-    ],
-    "linkConfidence": "verified",
-    "lineage": "hatfield",
-    "generation": 6
+    ]
   },
   {
     "id": "elizabeth-lovett",
@@ -8398,6 +8398,9 @@
     "linkConfidence": "probable",
     "lineage": "hall",
     "generation": 7,
+    "externalIds": {
+      "wikitree": "Hall-1210"
+    },
     "notes": [
       {
         "text": "Possible father of Reuben Hall Sr. (unresolved compiled-tree link; do not treat as verified without primary Virginia or North Carolina probate or deed evidence)."
@@ -8405,10 +8408,7 @@
       {
         "text": "DAR and WikiTree research concludes this Jesse Hall was not the Revolutionary War pensioner Jesse Hall of Wilkes County, NC. WikiTree says Hall FTDNA project results show this Jesse was patrilineally an Adkins, but FamilyTreeDNA kits attributed to a Jesse Hall born about 1746 carry two different terminal SNPs (I-FT344905 and I-FTD55962), which places them in a cluster without identifying a father. The Adkins origin is unproven."
       }
-    ],
-    "externalIds": {
-      "wikitree": "Hall-1210"
-    }
+    ]
   },
   {
     "id": "candacia-hall",
@@ -8882,6 +8882,10 @@
       ],
       "confidence": "probable"
     },
+    "parentIds": [
+      "miles-elswick",
+      "visa-elswick"
+    ],
     "linkConfidence": "verified",
     "lineage": "chaney",
     "generation": 4,
@@ -8917,10 +8921,6 @@
           }
         ]
       }
-    ],
-    "parentIds": [
-      "miles-elswick",
-      "visa-elswick"
     ]
   },
   {
@@ -9130,9 +9130,37 @@
     },
     "sex": "male",
     "living": false,
+    "birth": {
+      "date": {
+        "year": 1777,
+        "qualifier": "about"
+      },
+      "citations": [
+        {
+          "sourceId": "fs-census-1860-simeon-justice-buchanan-va"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": {
+        "year": 1860,
+        "qualifier": "after"
+      },
+      "citations": [
+        {
+          "sourceId": "fs-census-1860-simeon-justice-buchanan-va"
+        }
+      ],
+      "confidence": "probable"
+    },
     "linkConfidence": "verified",
     "lineage": "hall",
     "generation": 6,
+    "externalIds": {
+      "familysearch": "GPSM-7Y6",
+      "wikitree": "Justice-68"
+    },
     "notes": [
       {
         "text": "Verified father of Lucinda (Justice) Hall: the clerk's certificate on the Floyd County, KY marriage license of August 15, 1829, records that William Hall produced the necessary certificate from his father Reubin Hall and Simeon Justice, \"the father of the said Lucinda Justice\", consenting to the marriage. Compiled trees (yeahpot.com, Geni, WikiTree) that make Lucinda the daughter of Jonathan Justice and Hannah (Doty) Justice are contradicted by this certificate; Jonathan Justice, Hannah Doty, her father Azariah Doty (DAR A033359) and John Justice (pension W9092) are not Lucinda's ancestors.",
@@ -9180,34 +9208,6 @@
           }
         ]
       }
-    ],
-    "birth": {
-      "date": {
-        "year": 1777,
-        "qualifier": "about"
-      },
-      "citations": [
-        {
-          "sourceId": "fs-census-1860-simeon-justice-buchanan-va"
-        }
-      ],
-      "confidence": "probable"
-    },
-    "death": {
-      "date": {
-        "year": 1860,
-        "qualifier": "after"
-      },
-      "citations": [
-        {
-          "sourceId": "fs-census-1860-simeon-justice-buchanan-va"
-        }
-      ],
-      "confidence": "probable"
-    },
-    "externalIds": {
-      "familysearch": "GPSM-7Y6",
-      "wikitree": "Justice-68"
-    }
+    ]
   }
 ]
