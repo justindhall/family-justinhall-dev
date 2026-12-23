@@ -1,0 +1,116 @@
+[
+  {
+    "id": "overview",
+    "order": 1,
+    "title": "Overview",
+    "body": "This is the family tree of Justin Hall, bringing together four grandparent lines: Hall and Hatfield on his father's side, and Chaney and Sparks on his mother's side.[@family-records-justin]\n\nThe maternal lines reach back through the coalfields of Buchanan and Tazewell counties, Virginia, and Pike County, Kentucky, and further to colonial Maryland. Each fact carries a confidence level: **Verified** or **Probable**. Where records disagree, the profile is marked **Disputed** and both versions are kept.",
+    "personIds": [
+      "justin-derek-hall",
+      "colin-kelley-hall",
+      "sherry-lynn-chaney",
+      "kelley-m-hall",
+      "jean-ann-hatfield",
+      "bobby-allen-chaney",
+      "ruth-ann-sparks"
+    ]
+  },
+  {
+    "id": "hall-hatfield",
+    "order": 2,
+    "title": "Hall & Hatfield",
+    "body": "Justin's father, Colin Kelley Hall, was born in 1961 in Dayton, Ohio.[@family-records-justin] His parents are Kelley M. Hall and Jean Ann (Hatfield) Hall.\n\nKelley M. Hall was born in 1934 in Hurley, Buchanan County, Virginia, and is living. His twin brother, Dewey E. Hall, was born the same day in Hurley and died in Marion, Ohio, in 2016.[@family-confirmation-2026][@obit-dewey-hall-2016]\n\nThe twins' parents were Johnie (\"Johnny\") Hall and Sarah (Mullins) Hall, who appear with their children in the 1940 and 1950 censuses of Buchanan County.[@fs-census-1940-hall][@fs-census-1950-hall][@obit-dewey-hall-2016]\n\nJean Ann (Hatfield) Hall was born in Tennessee. Family recollection says her mother later married a man named Foster; her parents are not yet known.[@family-records-justin]",
+    "personIds": [
+      "colin-kelley-hall",
+      "kelley-m-hall",
+      "jean-ann-hatfield",
+      "dewey-e-hall",
+      "johnie-hall",
+      "sarah-mullins"
+    ]
+  },
+  {
+    "id": "chaney-syck",
+    "order": 3,
+    "title": "Chaney & Syck",
+    "body": "Justin's mother, Sherry Lynn (Chaney) Hall, was born in 1962 in Pikeville, Kentucky, the daughter of Bobby Allen Chaney and Ruth Ann (Sparks) Chaney.[@family-records-justin][@obit-bobby-chaney-2024]\n\nBobby's parents were Earl Chaney and Orpha (Syck) Chaney.[@obit-bobby-chaney-2024] Earl was born in 1904 in Big Rock, Virginia, and was a retired coal miner.[@notice-earl-chaney-1987] He married Orpha Syck in Pikeville on October 7, 1929.[@fs-marriage-1929-chaney-syck]\n\nEarl's father was Jonathan Christopher Chaney of Millard, Pike County, Kentucky. Who Earl's mother was is still an open question: the 1987 notice calls Edna Goins Earl's \"half sister\", while Find a Grave links Edna to both Jonathan and Watie (McClanahan) Chaney.[@notice-earl-chaney-1987][@fg-edna-goins]\n\nOrpha's parents were probably Richard H. Syck and Margrette \"Maggie\" Syck.[@fs-census-1920-syck] Richard H. is very likely the Richard Syck, Jr., named in the 1910 court opinion *Syck v. Hellier*, son of Richard Syck Sr. and Sarah Ann (Gannon) Syck.[@court-syck-v-hellier-1910]\n\nAbove Jonathan Christopher, compiled genealogy traces the Chaney line through Jonathan H. Chaney and Abel R. Chaney to Hezekiah Chaney Sr. of Wythe County, Virginia, and back to the Cheneys of colonial Anne Arundel County, Maryland. These links are probable.[@rootsweb-john-chaney][@rootsweb-hezekiah-2003][@rootsweb-chaneys1-2003]",
+    "personIds": [
+      "sherry-lynn-chaney",
+      "bobby-allen-chaney",
+      "earl-chaney",
+      "orpha-syck",
+      "jonathan-christopher-chaney",
+      "watie-mcclanahan",
+      "richard-h-syck",
+      "richard-syck-sr",
+      "jonathan-h-chaney",
+      "abel-r-chaney",
+      "hezekiah-chaney-sr"
+    ]
+  },
+  {
+    "id": "sparks",
+    "order": 4,
+    "title": "Sparks",
+    "body": "Ruth Ann (Sparks) Chaney was born in 1942 in Seaboard, Tazewell County, Virginia, to Joseph and Nora (Cordle) Sparks, and died in St. Cloud, Florida, in 2015.[@obit-ruth-chaney-2015-omg]\n\nJoseph Glenn Sparks was born in Seaboard in 1905. His parents were Alexander Hamilton Sparks and Pattie (Christian) Sparks, as the 1910 census and matching family details show.[@fs-census-1910-sparks][@wikitree-sparks-9865]\n\nAlexander Hamilton Sparks was probably the son of Joseph H. Sparks and Mary Jane (Whitt) Sparks, and Joseph H. was probably the son of Jonas James Sparks and Mary (Hankins) Sparks.[@wikitree-sparks-9862][@wikitree-sparks-3209]",
+    "personIds": [
+      "ruth-ann-sparks",
+      "joseph-glenn-sparks",
+      "alexander-hamilton-sparks",
+      "pattie-christian",
+      "joseph-h-sparks",
+      "mary-jane-whitt",
+      "jonas-james-sparks",
+      "mary-hankins"
+    ]
+  },
+  {
+    "id": "cordle-brown",
+    "order": 5,
+    "title": "Cordle & Brown",
+    "body": "Nora Elizabeth (Cordle) Sparks was the daughter of James \"Jim\" Skid Cordle, a coal miner, and Louella Rebecca (Brown) Cordle.[@fg-nora-sparks] The 1920 census shows the Cordle household with ten children aged 1 to 22.[@fg-louella-cordle]\n\nLouella was born in Stokes County, North Carolina, in 1873, the daughter of Rufus John Brown and Mary Jane (Lankford) Brown.[@fg-louella-cordle][@fg-mary-jane-brown] Rufus was the son of Noah Wilson Brown and Nancy Jane (Duggins) Brown.[@fg-rufus-john-brown]\n\nJames Cordle was probably the son of Campbell Charles \"C. C.\" Cordle and Margaret (Asbury) Cordle, and the Cordle line probably reaches back to Jeremiah Cordle and Elizabeth Riggins, who married in Wilkes County, North Carolina, in 1828.[@wikitree-caudell-108][@wikitree-cordle-114]",
+    "personIds": [
+      "nora-elizabeth-cordle",
+      "james-skid-cordle",
+      "louella-rebecca-brown",
+      "rufus-john-brown",
+      "mary-jane-lankford",
+      "noah-wilson-brown",
+      "campbell-charles-cordle",
+      "jeremiah-cordle"
+    ]
+  },
+  {
+    "id": "military-service",
+    "order": 6,
+    "title": "Military Service",
+    "body": "Two of Justin's ancestors served on opposite sides in the Civil War.\n\nJonathan H. Chaney, on the maternal Chaney line, is listed in the 1890 Pike County veterans schedule as a private, 39th Kentucky Infantry (Union), enlisted November 16, 1862.[@rootsweb-john-chaney]\n\nNoah Wilson Brown (1829–1863), Justin's 3x great-grandfather on the Cordle/Brown line, enlisted March 20, 1862, as 1st Corporal, Co. H (\"Danbury Blues\"), 53rd North Carolina Infantry (Confederate). He died of disease on January 28, 1863, at Peace General Hospital, Raleigh, North Carolina. His widow, Nancy Jane (Duggins) Brown, received a Confederate widow's pension in 1902.[@fg-noah-wilson-brown][@fold3-noah-wilson-brown][@wikitree-duggins-96]\n\nAlexander Hamilton Sparks, a carpenter, appears in the 1898 Spanish-American War service index.[@wikitree-sparks-9865]\n\nDewey E. Hall served in the U.S. Army.[@obit-dewey-hall-2016]\n\nRevolutionary War service is claimed for Hezekiah Chaney Sr. in the Montgomery County, Virginia, militia in 1781, but DAR later refuted that claim, so it is **Disputed**.[@wikitree-chaney-832]",
+    "personIds": [
+      "jonathan-h-chaney",
+      "noah-wilson-brown",
+      "alexander-hamilton-sparks",
+      "dewey-e-hall",
+      "hezekiah-chaney-sr"
+    ]
+  },
+  {
+    "id": "migration",
+    "order": 7,
+    "title": "Migration",
+    "body": "The compiled Cheney line runs from England to Anne Arundel County, Maryland, then to Wythe County, Virginia, and Pike County, Kentucky.[@rootsweb-chaneys1-2003][@rootsweb-abelr-2003]\n\nOn the maternal side, Earl Chaney was born in Big Rock, Virginia. His daughter Betty was born in Pikeville, Kentucky, in 1930, and the family was in Richlands, Virginia, by the early 1950s.[@obit-betty-lou-call-2009][@notice-dan-chaney-1987] Sherry was born in Pikeville in 1962, and Ruth moved with her family from Pikeville in 1970 to the St. Cloud, Florida, area.[@family-records-justin][@obit-ruth-chaney-2015-legacy] Earl moved from Kissimmee to Chiefland, Florida, in 1982.[@notice-earl-chaney-1987]\n\nOn the paternal side, the Hall family came from Hurley, Virginia; Colin was born in Dayton, Ohio, in 1961; and Dewey settled in Marion, Ohio.[@family-records-justin][@obit-dewey-hall-2016]",
+    "personIds": [
+      "richard-cheney-immigrant",
+      "hezekiah-chaney-sr",
+      "abel-r-chaney",
+      "earl-chaney",
+      "ruth-ann-sparks",
+      "colin-kelley-hall",
+      "dewey-e-hall"
+    ]
+  },
+  {
+    "id": "open-questions",
+    "order": 8,
+    "title": "Open Questions",
+    "body": "Some parts of the family story are still missing. Who was Earl Chaney's mother? Who were Jean Ann Hatfield's parents? Was Bobby born in Virginia or Kentucky? The Open Questions page lists each question, who it is asked of, and what has been answered so far."
+  }
+]

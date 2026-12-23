@@ -1,0 +1,214 @@
+[
+  {
+    "id": "story-chaney-millard",
+    "title": "The Chaney family of Millard",
+    "body": "Jonathan Christopher Chaney was born in Millard, Pike County, KY, in 1874, and is buried in the family cemetery there. His son Earl was born across the state line in Big Rock, Buchanan County, VA, in 1904.[@fg-jonathan-christopher-chaney][@fg-earl-chaney]",
+    "personIds": [
+      "jonathan-christopher-chaney",
+      "watie-mcclanahan",
+      "earl-chaney"
+    ],
+    "placeIds": [
+      "millard-pike-ky",
+      "chaney-cemetery-millard-ky",
+      "big-rock-buchanan-va"
+    ],
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fg-jonathan-christopher-chaney"
+      },
+      {
+        "sourceId": "fg-earl-chaney"
+      }
+    ]
+  },
+  {
+    "id": "story-earl-mother",
+    "title": "Who was Earl's mother?",
+    "body": "Earl's 1987 death notice calls Edna Goins his \"half sister\" and Stella Beavins his \"stepsister\". Find a Grave links Edna to both Jonathan and Watie. Records disagree, and the question is still open.[@notice-earl-chaney-1987][@fg-edna-goins]",
+    "personIds": [
+      "earl-chaney",
+      "edna-chaney",
+      "stella-damron",
+      "watie-mcclanahan",
+      "maggie-blackburn"
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "notice-earl-chaney-1987"
+      },
+      {
+        "sourceId": "fg-edna-goins"
+      }
+    ]
+  },
+  {
+    "id": "story-cordle-household",
+    "title": "The Cordle household in 1920",
+    "body": "In 1920 the Cordle household in the Maiden Spring district of Tazewell County, VA, held James, a coal miner, Louella, and ten children aged 1 to 22, including Nora.[@fg-louella-cordle]",
+    "personIds": [
+      "james-skid-cordle",
+      "louella-rebecca-brown",
+      "nora-elizabeth-cordle"
+    ],
+    "placeIds": [
+      "maiden-spring-tazewell-va",
+      "seaboard-tazewell-va"
+    ],
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fg-louella-cordle"
+      }
+    ]
+  },
+  {
+    "id": "story-louella-stokes",
+    "title": "From Stokes County, NC, to Seaboard, VA",
+    "body": "Louella Rebecca (Brown) Cordle was born in Stokes County, NC, in 1873 and died at home in Seaboard, VA, in 1948. She is buried at Cordle Cemetery, Raven, VA.[@fg-louella-cordle]",
+    "personIds": [
+      "louella-rebecca-brown"
+    ],
+    "placeIds": [
+      "stokes-county-nc",
+      "seaboard-tazewell-va",
+      "cordle-cemetery-raven-va"
+    ],
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fg-louella-cordle"
+      }
+    ]
+  },
+  {
+    "id": "story-syck-court",
+    "title": "The Syck generations and Syck v. Hellier",
+    "body": "A 1910 Kentucky Court of Appeals opinion records that Richard Syck of Pike County died in 1891, leaving his widow Sallie A. Syck and five children, including Richard Syck, Jr. A later deed names \"Richard Syck and Maggie Syck, his wife\". Richard H. Syck, Orpha's father, is very likely that Richard Syck, Jr.[@court-syck-v-hellier-1910]",
+    "personIds": [
+      "richard-syck-sr",
+      "sarah-ann-gannon",
+      "richard-h-syck",
+      "margrette-syck",
+      "orpha-syck"
+    ],
+    "placeIds": [
+      "pike-county-ky"
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "court-syck-v-hellier-1910"
+      }
+    ]
+  },
+  {
+    "id": "story-noah-service",
+    "title": "Noah Wilson Brown, Confederate corporal",
+    "body": "Noah Wilson Brown enlisted on March 20, 1862, as 1st Corporal, Co. H (\"Danbury Blues\"), 53rd North Carolina Infantry. He died of disease on January 28, 1863, at Peace General Hospital, Raleigh, NC, and is buried at Oakwood Cemetery. His widow Nancy Jane (Duggins) Brown received a Confederate widow's pension in 1902.[@fg-noah-wilson-brown][@fold3-noah-wilson-brown][@wikitree-duggins-96]",
+    "personIds": [
+      "noah-wilson-brown",
+      "nancy-jane-duggins"
+    ],
+    "placeIds": [
+      "stokes-county-nc",
+      "raleigh-nc",
+      "oakwood-cemetery-raleigh-nc"
+    ],
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fg-noah-wilson-brown"
+      },
+      {
+        "sourceId": "fold3-noah-wilson-brown"
+      },
+      {
+        "sourceId": "fs-noah-wilson-brown"
+      },
+      {
+        "sourceId": "wikitree-brown-45638"
+      }
+    ]
+  },
+  {
+    "id": "story-jonathan-h-union",
+    "title": "Jonathan H. Chaney, Union soldier",
+    "body": "Jonathan H. Chaney is listed in the 1890 Pike County veterans schedule as a private, 39th Kentucky Infantry (Union), enlisted November 16, 1862. He died in 1912, killed in an accident at a sawmill.[@rootsweb-john-chaney]",
+    "personIds": [
+      "jonathan-h-chaney"
+    ],
+    "placeIds": [
+      "pike-county-ky",
+      "millard-pike-ky"
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "rootsweb-john-chaney"
+      }
+    ]
+  },
+  {
+    "id": "story-hall-twins",
+    "title": "Twin brothers in Hurley",
+    "body": "Kelley M. Hall and Dewey E. Hall were twin brothers, born in Hurley, Buchanan County, VA, to Johnny and Sarah (Mullins) Hall. Dewey later lived in Marion, Ohio, and served in the U.S. Army.[@obit-dewey-hall-2016][@family-confirmation-2026]",
+    "personIds": [
+      "kelley-m-hall",
+      "dewey-e-hall",
+      "johnie-hall",
+      "sarah-mullins"
+    ],
+    "placeIds": [
+      "hurley-buchanan-va",
+      "marion-oh"
+    ],
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "obit-dewey-hall-2016"
+      },
+      {
+        "sourceId": "family-confirmation-2026"
+      },
+      {
+        "sourceId": "fs-census-1940-hall"
+      }
+    ]
+  },
+  {
+    "id": "story-migration",
+    "title": "From the coalfields to Florida",
+    "body": "The maternal families came from the Buchanan and Tazewell coalfields of Virginia and Pike County, KY. Earl and Orpha's daughter Betty was born in Pikeville, KY, in 1930; the family was in Richlands, VA, by the early 1950s; Sherry was born in Pikeville in 1962; Ruth moved with her family from Pikeville in 1970; and Earl moved from Kissimmee to Chiefland, FL, in 1982.[@obit-betty-lou-call-2009][@notice-dan-chaney-1987][@obit-ruth-chaney-2015-legacy][@notice-earl-chaney-1987]",
+    "personIds": [
+      "earl-chaney",
+      "orpha-syck",
+      "ruth-ann-sparks",
+      "sherry-lynn-chaney"
+    ],
+    "placeIds": [
+      "big-rock-buchanan-va",
+      "pikeville-pike-ky",
+      "richlands-tazewell-va",
+      "saint-cloud-fl",
+      "chiefland-levy-fl"
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "obit-betty-lou-call-2009"
+      },
+      {
+        "sourceId": "notice-dan-chaney-1987"
+      },
+      {
+        "sourceId": "obit-ruth-chaney-2015-legacy"
+      },
+      {
+        "sourceId": "notice-earl-chaney-1987"
+      }
+    ]
+  }
+]

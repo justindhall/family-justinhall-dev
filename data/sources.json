@@ -1,0 +1,506 @@
+[
+  {
+    "id": "family-records-justin",
+    "title": "Family records (Justin)",
+    "type": "family-source",
+    "informant": {
+      "name": "Justin Hall",
+      "date": "2026-12"
+    },
+    "notes": "Birth details and family relationships supplied by Justin and confirmed by family lists.",
+    "visibility": "public"
+  },
+  {
+    "id": "obit-bobby-chaney-2024",
+    "title": "Obituary of Bobby Allen Chaney (2024)",
+    "type": "obituary",
+    "url": "https://www.echovita.com/us/obituaries/fl/saint-cloud/bobby-chaney-18775826",
+    "publisher": "Echovita",
+    "visibility": "public"
+  },
+  {
+    "id": "obit-ruth-chaney-2015-omg",
+    "title": "Obituary of Ruth Ann (Sparks) Chaney (2015)",
+    "type": "obituary",
+    "url": "https://www.osceolamemgds.com/obituaries/Ruth-Ann-Chaney?obId=46084227",
+    "publisher": "Osceola Memory Gardens",
+    "visibility": "public"
+  },
+  {
+    "id": "obit-ruth-chaney-2015-legacy",
+    "title": "Obituary of Ruth Ann (Sparks) Chaney (2015), Osceola News-Gazette",
+    "type": "obituary",
+    "url": "https://www.legacy.com/us/obituaries/osceolanewsgazette/name/ruth-chaney-obituary?id=37147455",
+    "publisher": "Legacy.com / Osceola News-Gazette",
+    "visibility": "public"
+  },
+  {
+    "id": "notice-earl-chaney-1987",
+    "title": "Death notice of Earl Chaney, Orlando Sentinel, September 12, 1987",
+    "type": "death-notice",
+    "publisher": "Orlando Sentinel",
+    "date": "1987-09-12",
+    "notes": "Cited by newspaper and date.",
+    "visibility": "public"
+  },
+  {
+    "id": "notice-dan-chaney-1987",
+    "title": "Death notice of Dan Stevin Chaney, Orlando Sentinel, July 15, 1987",
+    "type": "death-notice",
+    "publisher": "Orlando Sentinel",
+    "date": "1987-07-15",
+    "notes": "Cited by newspaper and date.",
+    "visibility": "public"
+  },
+  {
+    "id": "obit-betty-lou-call-2009",
+    "title": "Obituary of Betty Lou (Chaney) Call (2009), Levy County Citizen",
+    "type": "obituary",
+    "url": "https://www.chronicleonline.com/weeklies/levy_county_citizen/archives/betty-lou-call/article_c442e198-f597-504b-8061-f594c784f9a5.html",
+    "publisher": "Levy County Citizen",
+    "visibility": "public"
+  },
+  {
+    "id": "usertree-earl-orpha",
+    "title": "User-submitted family tree: Earl Chaney and Orpha Syck",
+    "type": "user-tree",
+    "url": "https://www.mytrees.com/ancestry-family/wa003503-10366/Family_Preview_for_carl_clark_married_1946_to_ireta_totten_in_Usa.html",
+    "publisher": "MyTrees",
+    "visibility": "public"
+  },
+  {
+    "id": "ref-seaboard-va",
+    "title": "Seaboard, Virginia",
+    "type": "reference",
+    "url": "https://en.wikipedia.org/wiki/Seaboard,_Virginia",
+    "publisher": "Wikipedia",
+    "visibility": "public"
+  },
+  {
+    "id": "ref-big-rock-va",
+    "title": "Big Rock, Buchanan County: from early postal stop to coalfield community",
+    "type": "reference",
+    "url": "https://appalachianhistorian.org/big-rock-buchanan-county-from-early-postal-stop-to-coalfield-community/",
+    "publisher": "Appalachian Historian",
+    "visibility": "public"
+  },
+  {
+    "id": "ref-syck-surname",
+    "title": "Syck surname hub",
+    "type": "reference",
+    "url": "https://www.wikitree.com/genealogy/SYCK",
+    "publisher": "WikiTree",
+    "visibility": "public"
+  },
+  {
+    "id": "fg-earl-chaney",
+    "title": "Find a Grave memorial: Earl Chaney (1904–1987)",
+    "type": "findagrave",
+    "url": "https://www.findagrave.com/memorial/278271440/earl-chaney",
+    "publisher": "Find a Grave",
+    "notes": "Memorial family links are contributor-entered.",
+    "visibility": "public"
+  },
+  {
+    "id": "fg-jonathan-christopher-chaney",
+    "title": "Find a Grave memorial: Jonathan Christopher Chaney (1874–1936)",
+    "type": "findagrave",
+    "url": "https://www.findagrave.com/memorial/278271059/jonathan_christopher-chaney",
+    "publisher": "Find a Grave",
+    "notes": "Memorial family links are contributor-entered.",
+    "visibility": "public"
+  },
+  {
+    "id": "fg-watie-chaney",
+    "title": "Find a Grave memorial: Watie (McClanahan) Chaney (1882–1966)",
+    "type": "findagrave",
+    "url": "https://www.findagrave.com/memorial/306963533/watie-chaney",
+    "publisher": "Find a Grave",
+    "notes": "Memorial family links are contributor-entered.",
+    "visibility": "public"
+  },
+  {
+    "id": "fg-fred-chaney",
+    "title": "Find a Grave memorial: Fred Chaney (1901–1922)",
+    "type": "findagrave",
+    "url": "https://www.findagrave.com/memorial/225399240/fred-chaney",
+    "publisher": "Find a Grave",
+    "notes": "Memorial family links are contributor-entered.",
+    "visibility": "public"
+  },
+  {
+    "id": "fg-thelma-ratliff",
+    "title": "Find a Grave memorial: Thelma M. (Chaney) Ratliff (1906–1939)",
+    "type": "findagrave",
+    "url": "https://www.findagrave.com/memorial/278270859/thelma_m-ratliff",
+    "publisher": "Find a Grave",
+    "notes": "Memorial family links are contributor-entered.",
+    "visibility": "public"
+  },
+  {
+    "id": "fg-edna-goins",
+    "title": "Find a Grave memorial: Edna (Chaney) Goins (1912–1991)",
+    "type": "findagrave",
+    "url": "https://www.findagrave.com/memorial/306963950/edna-goins",
+    "publisher": "Find a Grave",
+    "notes": "Memorial family links are contributor-entered.",
+    "visibility": "public"
+  },
+  {
+    "id": "fg-orpha-chaney",
+    "title": "Find a Grave memorial: Orpha S. Chaney (1911–1975)",
+    "type": "findagrave",
+    "url": "https://www.findagrave.com/memorial/306958940/orpha-s-chaney",
+    "publisher": "Find a Grave",
+    "notes": "Memorial family links are contributor-entered.",
+    "visibility": "public"
+  },
+  {
+    "id": "fg-joseph-glenn-sparks",
+    "title": "Find a Grave memorial: Joseph Glenn Sparks (1905–1986)",
+    "type": "findagrave",
+    "url": "https://www.findagrave.com/memorial/102699054/joseph_glenn-sparks",
+    "publisher": "Find a Grave",
+    "notes": "Memorial family links are contributor-entered.",
+    "visibility": "public"
+  },
+  {
+    "id": "fg-nora-sparks",
+    "title": "Find a Grave memorial: Nora Elizabeth (Cordle) Sparks",
+    "type": "findagrave",
+    "url": "https://www.findagrave.com/memorial/154217378/nora-elizabeth-sparks",
+    "publisher": "Find a Grave",
+    "notes": "Memorial family links are contributor-entered.",
+    "visibility": "public"
+  },
+  {
+    "id": "fg-betty-elby-roberts",
+    "title": "Find a Grave memorial: Betty Elby (Sparks) Roberts (1929–2012)",
+    "type": "findagrave",
+    "url": "https://www.findagrave.com/memorial/102907266/betty_elby-roberts",
+    "publisher": "Find a Grave",
+    "notes": "Memorial family links are contributor-entered.",
+    "visibility": "public"
+  },
+  {
+    "id": "fg-louella-cordle",
+    "title": "Find a Grave memorial: Louella Rebecca (Brown) Cordle (1873–1948)",
+    "type": "findagrave",
+    "url": "https://www.findagrave.com/memorial/263354474/louella_rebecca-cordle",
+    "publisher": "Find a Grave",
+    "notes": "Memorial family links are contributor-entered.",
+    "visibility": "public"
+  },
+  {
+    "id": "fg-rufus-john-brown",
+    "title": "Find a Grave memorial: Rufus John Brown (1848–1926)",
+    "type": "findagrave",
+    "url": "https://www.findagrave.com/memorial/114030653/rufus_john-brown",
+    "publisher": "Find a Grave",
+    "notes": "Memorial family links are contributor-entered.",
+    "visibility": "public"
+  },
+  {
+    "id": "fg-mary-jane-brown",
+    "title": "Find a Grave memorial: Mary Jane (Lankford) Brown (1850–1926)",
+    "type": "findagrave",
+    "url": "https://www.findagrave.com/memorial/175484175/mary_jane-brown",
+    "publisher": "Find a Grave",
+    "notes": "Memorial family links are contributor-entered.",
+    "visibility": "public"
+  },
+  {
+    "id": "fg-charles-campbell-cordle",
+    "title": "Find a Grave memorial: Charles Campbell Cordle",
+    "type": "findagrave",
+    "url": "https://www.findagrave.com/memorial/199161445/charles-campbell-cordle",
+    "publisher": "Find a Grave",
+    "notes": "Memorial family links are contributor-entered.",
+    "visibility": "public"
+  },
+  {
+    "id": "fg-noah-wilson-brown",
+    "title": "Find a Grave memorial: Noah Wilson Brown (1829–1863)",
+    "type": "findagrave",
+    "url": "https://www.findagrave.com/memorial/143871334/noah_wilson-brown",
+    "publisher": "Find a Grave",
+    "notes": "Memorial family links are contributor-entered.",
+    "visibility": "public"
+  },
+  {
+    "id": "fold3-noah-wilson-brown",
+    "title": "Fold3 memorial: Noah Wilson Brown, Civil War Stories",
+    "type": "military-record",
+    "url": "https://www.fold3.com/memorial/659526901/noah-wilson-brown-civil-war-stories",
+    "publisher": "Fold3",
+    "visibility": "public"
+  },
+  {
+    "id": "fs-noah-wilson-brown",
+    "title": "FamilySearch ancestors: Noah Wilson Brown (1829–1863)",
+    "type": "compiled-genealogy",
+    "url": "https://ancestors.familysearch.org/en/LZG9-WRY/noah-wilson-brown-1829-1863",
+    "publisher": "FamilySearch",
+    "visibility": "public"
+  },
+  {
+    "id": "wikitree-brown-45638",
+    "title": "WikiTree: Noah Wilson Brown (1829–1863)",
+    "type": "compiled-genealogy",
+    "url": "https://www.wikitree.com/wiki/Brown-45638",
+    "publisher": "WikiTree",
+    "visibility": "public"
+  },
+  {
+    "id": "wikitree-duggins-96",
+    "title": "WikiTree: Nancy Jane (Duggins) Brown",
+    "type": "compiled-genealogy",
+    "url": "https://www.wikitree.com/wiki/Duggins-96",
+    "publisher": "WikiTree",
+    "visibility": "public"
+  },
+  {
+    "id": "wikitree-blackburn-6734",
+    "title": "WikiTree: Maggie Pauline (Blackburn) Runyon",
+    "type": "compiled-genealogy",
+    "url": "https://www.wikitree.com/wiki/Blackburn-6734",
+    "publisher": "WikiTree",
+    "visibility": "public"
+  },
+  {
+    "id": "rootsweb-john-chaney",
+    "title": "RootsWeb Chaney genealogy: Jonathan H. Chaney family (archived copy)",
+    "type": "compiled-genealogy",
+    "url": "http://web.archive.org/web/20240910162602/http://sites.rootsweb.com/~genbel/chaney/johnch.html",
+    "publisher": "RootsWeb (Internet Archive)",
+    "visibility": "public"
+  },
+  {
+    "id": "rootsweb-abe-chaney",
+    "title": "RootsWeb Chaney genealogy: Abe Chaney page",
+    "type": "compiled-genealogy",
+    "url": "http://freepages.genealogy.rootsweb.com/~genbel/chaney/allie.html",
+    "publisher": "RootsWeb",
+    "visibility": "public"
+  },
+  {
+    "id": "rootsweb-abelr-2003",
+    "title": "RootsWeb 'Belcher, Ramey, Chaney, May, and Wells Family Research': Abel R. Chaney (archived 2003 copy)",
+    "type": "compiled-genealogy",
+    "url": "http://web.archive.org/web/20031112175415id_/http://freepages.genealogy.rootsweb.com:80/~genbel/chaney/abelr.html",
+    "publisher": "RootsWeb, compiled by Gayl Ramey Wells (Internet Archive)",
+    "visibility": "public"
+  },
+  {
+    "id": "rootsweb-hezekiah-2003",
+    "title": "RootsWeb Chaney genealogy: Hezekiah Chaney Sr. (archived 2003 copy)",
+    "type": "compiled-genealogy",
+    "url": "http://web.archive.org/web/20031112183205id_/http://freepages.genealogy.rootsweb.com:80/~genbel/chaney/hezekiah.html",
+    "publisher": "RootsWeb, compiled by Gayl Ramey Wells (Internet Archive)",
+    "visibility": "public"
+  },
+  {
+    "id": "rootsweb-richard-jr-2003",
+    "title": "RootsWeb Chaney genealogy: Richard Cheney the Younger Jr. (archived 2003 copy)",
+    "type": "compiled-genealogy",
+    "url": "http://web.archive.org/web/20030924144552id_/http://freepages.genealogy.rootsweb.com:80/~genbel/chaney/richjr.html",
+    "publisher": "RootsWeb, compiled by Gayl Ramey Wells (Internet Archive)",
+    "visibility": "public"
+  },
+  {
+    "id": "rootsweb-chaneys1-2003",
+    "title": "RootsWeb Chaney genealogy: early Cheneys (archived 2003 copy)",
+    "type": "compiled-genealogy",
+    "url": "http://web.archive.org/web/20031226155254id_/http://freepages.genealogy.rootsweb.com:80/~genbel/chaney/chaneys1.html",
+    "publisher": "RootsWeb, compiled by Gayl Ramey Wells (Internet Archive)",
+    "visibility": "public"
+  },
+  {
+    "id": "wikitree-chaney-832",
+    "title": "WikiTree: Hezekiah Chaney (will abstract)",
+    "type": "compiled-genealogy",
+    "url": "https://www.wikitree.com/wiki/Chaney-832",
+    "publisher": "WikiTree",
+    "visibility": "public"
+  },
+  {
+    "id": "sortedbyname-chaney",
+    "title": "Chaney surname index (search excerpt)",
+    "type": "reference",
+    "url": "https://sortedbyname.com/letter_c/chaney/index_436.html",
+    "publisher": "SortedByName",
+    "visibility": "public"
+  },
+  {
+    "id": "court-syck-v-hellier-1910",
+    "title": "Syck v. Hellier, 140 Ky. 388 (Kentucky Court of Appeals, 1910)",
+    "type": "court-record",
+    "url": "https://openjurist.org/140/ky/388/syck-v-hellier",
+    "publisher": "Kentucky Court of Appeals",
+    "date": "1910",
+    "visibility": "public"
+  },
+  {
+    "id": "wikitree-syck-3",
+    "title": "WikiTree: Richard Syck Sr.",
+    "type": "compiled-genealogy",
+    "url": "https://www.wikitree.com/wiki/Syck-3",
+    "publisher": "WikiTree",
+    "visibility": "public"
+  },
+  {
+    "id": "wikitree-syck-18",
+    "title": "WikiTree: Harry Ephraim Syck",
+    "type": "compiled-genealogy",
+    "url": "https://www.wikitree.com/wiki/Syck-18",
+    "publisher": "WikiTree",
+    "visibility": "public"
+  },
+  {
+    "id": "fs-census-1920-syck",
+    "title": "1920 U.S. Census, Pike County, KY: Richard H. Syck household",
+    "type": "census",
+    "url": "https://www.familysearch.org/ark:/61903/1:1:MHPH-BH5",
+    "publisher": "FamilySearch",
+    "visibility": "public"
+  },
+  {
+    "id": "fs-marriage-1929-chaney-syck",
+    "title": "Kentucky County Marriages: Earl Chaney and Orphia Syck, October 7, 1929, Pikeville",
+    "type": "marriage-record",
+    "url": "https://www.familysearch.org/ark:/61903/1:1:Q2D8-BMJ5",
+    "publisher": "FamilySearch",
+    "visibility": "public"
+  },
+  {
+    "id": "fs-census-1910-sparks",
+    "title": "1910 U.S. Census, Maiden Spring, Tazewell County, VA: Hamilton H. Sparks household",
+    "type": "census",
+    "url": "https://www.familysearch.org/ark:/61903/1:1:MPGB-L7D",
+    "publisher": "FamilySearch",
+    "visibility": "public"
+  },
+  {
+    "id": "fs-census-1930-sparks",
+    "title": "1930 U.S. Census, Maiden Spring, Tazewell County, VA: Joseph G. Sparks household",
+    "type": "census",
+    "url": "https://www.familysearch.org/ark:/61903/1:1:CJZV-PPZ",
+    "publisher": "FamilySearch",
+    "visibility": "public"
+  },
+  {
+    "id": "fs-census-1940-sparks",
+    "title": "1940 U.S. Census, Maiden Spring, Tazewell County, VA: Joe Sparks household",
+    "type": "census",
+    "url": "https://www.familysearch.org/ark:/61903/1:1:VR16-RGM",
+    "publisher": "FamilySearch",
+    "visibility": "public"
+  },
+  {
+    "id": "fs-draft-1940-sparks",
+    "title": "WWII draft registration card: Joseph Glenn Sparks, October 16, 1940, Seaboard, VA",
+    "type": "draft-card",
+    "url": "https://www.familysearch.org/ark:/61903/1:1:Q2WR-4G24",
+    "publisher": "FamilySearch",
+    "visibility": "public"
+  },
+  {
+    "id": "fs-census-1940-hall",
+    "title": "1940 U.S. Census, Knox District, Buchanan County, VA: Johnie Hall household",
+    "type": "census",
+    "url": "https://www.familysearch.org/ark:/61903/1:1:VRYX-7M5",
+    "publisher": "FamilySearch",
+    "visibility": "public"
+  },
+  {
+    "id": "fs-census-1950-hall",
+    "title": "1950 U.S. Census, Buchanan County, VA: Sarah Hall household",
+    "type": "census",
+    "url": "https://www.familysearch.org/ark:/61903/1:1:6XLV-YN68",
+    "publisher": "FamilySearch",
+    "visibility": "public"
+  },
+  {
+    "id": "fs-tree-orpha-syck",
+    "title": "FamilySearch Family Tree: Orpha \"Brownie\" Syck (KCX7-7YS)",
+    "type": "user-tree",
+    "url": "https://www.familysearch.org/tree/person/details/KCX7-7YS",
+    "publisher": "FamilySearch",
+    "visibility": "public"
+  },
+  {
+    "id": "fs-tree-joseph-sparks",
+    "title": "FamilySearch Family Tree: Joseph Glenn Sparks (LKWB-TT9)",
+    "type": "user-tree",
+    "url": "https://www.familysearch.org/tree/person/details/LKWB-TT9",
+    "publisher": "FamilySearch",
+    "visibility": "public"
+  },
+  {
+    "id": "obit-dewey-hall-2016",
+    "title": "Obituary of Dewey E. Hall (2016), Marion Star",
+    "type": "obituary",
+    "url": "https://www.legacy.com/us/obituaries/marionstar/name/dewey-hall-obituary?id=12160351",
+    "publisher": "Legacy.com / Marion Star",
+    "date": "2016-10-18",
+    "visibility": "public"
+  },
+  {
+    "id": "family-confirmation-2026",
+    "title": "Family confirmation: Kelley M. Hall living, twin of Dewey E. Hall",
+    "type": "family-source",
+    "informant": {
+      "name": "Hall family",
+      "date": "2026-12"
+    },
+    "visibility": "public"
+  },
+  {
+    "id": "wikitree-sparks-9865",
+    "title": "WikiTree: Alexander Hamilton Sparks (1878–1953)",
+    "type": "compiled-genealogy",
+    "url": "https://www.wikitree.com/wiki/Sparks-9865",
+    "publisher": "WikiTree",
+    "visibility": "public"
+  },
+  {
+    "id": "wikitree-sparks-9862",
+    "title": "WikiTree: Joseph H. Sparks (b. 1852)",
+    "type": "compiled-genealogy",
+    "url": "https://www.wikitree.com/wiki/Sparks-9862",
+    "publisher": "WikiTree",
+    "visibility": "public"
+  },
+  {
+    "id": "wikitree-whitt-2030",
+    "title": "WikiTree: Mary Jane (Whitt) Sparks",
+    "type": "compiled-genealogy",
+    "url": "https://www.wikitree.com/wiki/Whitt-2030",
+    "publisher": "WikiTree",
+    "visibility": "public"
+  },
+  {
+    "id": "wikitree-sparks-3209",
+    "title": "WikiTree: Jonas James Sparks (1833–1911)",
+    "type": "compiled-genealogy",
+    "url": "https://www.wikitree.com/wiki/Sparks-3209",
+    "publisher": "WikiTree",
+    "visibility": "public"
+  },
+  {
+    "id": "wikitree-caudell-108",
+    "title": "WikiTree: Campbell Charles (Caudell) Cordle",
+    "type": "compiled-genealogy",
+    "url": "https://www.wikitree.com/wiki/Caudell-108",
+    "publisher": "WikiTree",
+    "visibility": "public"
+  },
+  {
+    "id": "wikitree-cordle-114",
+    "title": "WikiTree: Jeremiah (Cordle) Cordell",
+    "type": "compiled-genealogy",
+    "url": "https://www.wikitree.com/wiki/Cordle-114",
+    "publisher": "WikiTree",
+    "visibility": "public"
+  }
+]

@@ -1,0 +1,235 @@
+[
+  {
+    "id": "oq-earl-mother",
+    "question": "Who was Earl Chaney's mother: Maggie (Blackburn), Watie (McClanahan), or someone else? Did the family know of half-sister Edna Goins or stepsister Stella Beavins?",
+    "askedOf": [
+      "sherry"
+    ],
+    "personIds": [
+      "earl-chaney",
+      "watie-mcclanahan",
+      "maggie-blackburn",
+      "edna-chaney",
+      "stella-damron"
+    ],
+    "priority": 1,
+    "status": "open",
+    "origin": "Questions for Sherry #1"
+  },
+  {
+    "id": "oq-syck-parents",
+    "question": "What were the names of Orpha Syck's parents, or where in Pike County, KY, did the Syck family live?",
+    "askedOf": [
+      "sherry"
+    ],
+    "personIds": [
+      "orpha-syck",
+      "richard-h-syck",
+      "margrette-syck"
+    ],
+    "priority": 2,
+    "status": "partly-answered",
+    "answer": "The 1920 census and Orpha's 1929 marriage record name her parents as Richard H. Syck and Margrette \"Maggie\" Syck. Richard H. is very likely Richard Syck Jr., son of Richard Syck Sr.",
+    "answerCitations": [
+      {
+        "sourceId": "fs-census-1920-syck"
+      },
+      {
+        "sourceId": "fs-marriage-1929-chaney-syck"
+      },
+      {
+        "sourceId": "court-syck-v-hellier-1910"
+      }
+    ],
+    "origin": "Questions for Sherry #2"
+  },
+  {
+    "id": "oq-sparks-parents",
+    "question": "What were the names of Joseph Glenn Sparks's parents, or of siblings who stayed in Seaboard or Richlands?",
+    "askedOf": [
+      "sherry"
+    ],
+    "personIds": [
+      "joseph-glenn-sparks",
+      "alexander-hamilton-sparks",
+      "pattie-christian"
+    ],
+    "priority": 3,
+    "status": "answered",
+    "answer": "Alexander Hamilton Sparks and Pattie (Christian) Sparks, with siblings Mary B., Virgid M., and Elba C. in the 1910 census.",
+    "answerCitations": [
+      {
+        "sourceId": "fs-census-1910-sparks"
+      },
+      {
+        "sourceId": "wikitree-sparks-9865"
+      }
+    ],
+    "origin": "Questions for Sherry #3"
+  },
+  {
+    "id": "oq-watie-parents",
+    "question": "Who were Watie McClanahan's parents, and is the name Damron (her first husband) remembered in the family?",
+    "askedOf": [
+      "sherry"
+    ],
+    "personIds": [
+      "watie-mcclanahan"
+    ],
+    "priority": 4,
+    "status": "open",
+    "origin": "Questions for Sherry #4"
+  },
+  {
+    "id": "oq-dad-side",
+    "question": "What were the full names of Kelley Hall's parents in Hurley, VA? Was \"Kelley\" his legal first name? What was Jean Ann Hatfield's mother's name, and what was the Foster stepfather's first name?",
+    "askedOf": [
+      "sherry",
+      "justin"
+    ],
+    "personIds": [
+      "kelley-m-hall",
+      "jean-ann-hatfield",
+      "johnie-hall",
+      "sarah-mullins",
+      "dewey-e-hall"
+    ],
+    "priority": 5,
+    "status": "partly-answered",
+    "answer": "Kelley's parents were Johnie (Johnny) Hall and Sarah (Mullins) Hall, and the 1950 census shows \"Kelly M.\" Jean Ann's mother and the Foster stepfather remain open.",
+    "answerCitations": [
+      {
+        "sourceId": "obit-dewey-hall-2016"
+      },
+      {
+        "sourceId": "fs-census-1950-hall"
+      }
+    ],
+    "origin": "Questions for Sherry #5"
+  },
+  {
+    "id": "oq-family-records",
+    "question": "Does the family have Bible records, obituaries, funeral cards, or photos with names on the back for the Chaney, Syck, Sparks, or Hall families?",
+    "askedOf": [
+      "sherry"
+    ],
+    "personIds": [],
+    "priority": 6,
+    "status": "open",
+    "origin": "Questions for Sherry #6"
+  },
+  {
+    "id": "oq-bobby-birthplace",
+    "question": "Was Bobby born in Virginia or Kentucky?",
+    "askedOf": [
+      "sherry",
+      "justin"
+    ],
+    "personIds": [
+      "bobby-allen-chaney"
+    ],
+    "priority": 7,
+    "status": "open",
+    "origin": "Questions for Sherry #7"
+  },
+  {
+    "id": "oq-jean-ann-video",
+    "question": "What does the family video of Jean Ann Hatfield Hall contain?",
+    "askedOf": [
+      "justin"
+    ],
+    "personIds": [
+      "jean-ann-hatfield"
+    ],
+    "priority": 8,
+    "status": "open",
+    "origin": "Pass 1, Gaps and questions"
+  },
+  {
+    "id": "oq-hatfield-parents",
+    "question": "Who were Jean Ann Hatfield's parents, including her mother and the Foster stepfather?",
+    "askedOf": [
+      "justin",
+      "sherry"
+    ],
+    "personIds": [
+      "jean-ann-hatfield"
+    ],
+    "priority": 9,
+    "status": "open",
+    "origin": "Pass 1, Gaps and questions"
+  },
+  {
+    "id": "oq-edna-half-sister",
+    "question": "Was Edna Goins Earl's half-sister, as the 1987 death notice says, or a child of both Jonathan and Watie, as Find a Grave links her?",
+    "askedOf": [
+      "sherry",
+      "records"
+    ],
+    "personIds": [
+      "edna-chaney",
+      "earl-chaney",
+      "jonathan-christopher-chaney",
+      "watie-mcclanahan"
+    ],
+    "priority": 10,
+    "status": "open",
+    "origin": "Pass 2, open conflict"
+  },
+  {
+    "id": "oq-nora-birth-year",
+    "question": "When was Nora Cordle born? Her stone says 1916, but the 1920 census implies about 1910–11.",
+    "askedOf": [
+      "records"
+    ],
+    "personIds": [
+      "nora-elizabeth-cordle"
+    ],
+    "priority": 11,
+    "status": "open",
+    "origin": "Pass 2"
+  },
+  {
+    "id": "oq-abel-will",
+    "question": "Is \"Abel\" named in Hezekiah Chaney's 1812 will the same person as Abel R. Chaney?",
+    "askedOf": [
+      "records"
+    ],
+    "personIds": [
+      "abel-r-chaney",
+      "hezekiah-chaney-sr"
+    ],
+    "priority": 12,
+    "status": "open",
+    "origin": "Pass 5, Next checks"
+  },
+  {
+    "id": "oq-richard-syck-parents",
+    "question": "Does Richard H. Syck's 1900/1910 census household or death record name his parents?",
+    "askedOf": [
+      "records"
+    ],
+    "personIds": [
+      "richard-h-syck",
+      "richard-syck-sr"
+    ],
+    "priority": 13,
+    "status": "open",
+    "origin": "Pass 5, Next checks"
+  },
+  {
+    "id": "oq-johnie-parents",
+    "question": "Who were the parents of Johnie Hall and Sarah Mullins?",
+    "askedOf": [
+      "records",
+      "sherry"
+    ],
+    "personIds": [
+      "johnie-hall",
+      "sarah-mullins"
+    ],
+    "priority": 14,
+    "status": "open",
+    "origin": "Pass 5"
+  }
+]
