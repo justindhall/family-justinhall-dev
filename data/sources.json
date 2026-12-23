@@ -513,5 +513,210 @@
     },
     "notes": "Confirmed Jean Ann (Hatfield) Hall's birth father Mac Hatfield, mother Dorothy Malicoat, and stepfather Fred Foster.",
     "visibility": "public"
+  },
+  {
+    "id": "obit-charles-edward-foster-2011",
+    "title": "Obituary: Charles Edward Foster (1947\u20132011)",
+    "type": "obituary",
+    "url": "https://www.legacy.com/us/obituaries/knoxnews/name/charles-foster-obituary?id=13928796",
+    "publisher": "Knoxville News Sentinel (via Legacy.com)",
+    "date": "2011-06",
+    "visibility": "public",
+    "notes": "Family-supplied survivors list names his parents, Fred and Dorothy Foster, and his sisters, including Jean Ann and Kelly Hall. A July 2, 2011 guest book entry is signed by Colin, Sherry and Justin Hall."
+  },
+  {
+    "id": "obit-fred-foster-jr-2020",
+    "title": "Obituary: Fred Franklin Foster Jr. (d. 2020)",
+    "type": "obituary",
+    "url": "https://www.legacy.com/us/obituaries/lafollettepress/name/fred-foster-obituary?id=38803105",
+    "publisher": "LaFollette Press (via Legacy.com)",
+    "date": "2020-06",
+    "visibility": "public",
+    "notes": "Names his parents as Fred Franklin Foster Sr. and Dorothy Malicoat Foster."
+  },
+  {
+    "id": "obit-paul-edward-cross-2012",
+    "title": "Obituary: Paul Edward Cross (d. 2012)",
+    "type": "obituary",
+    "url": "https://www.legacy.com/us/obituaries/lafollettepress/name/paul-cross-obituary?id=20969407",
+    "publisher": "LaFollette Press (via Legacy.com)",
+    "date": "2012-09",
+    "visibility": "public",
+    "notes": "Names his wife Gayle and her parents, Fred and Dorothy Foster, and lists Gayle's siblings."
+  },
+  {
+    "id": "obit-robert-foster-sr-2020",
+    "title": "Obituary: Robert Donald Foster Sr. (d. 2020)",
+    "type": "obituary",
+    "url": "https://www.legacy.com/us/obituaries/lafollettepress/name/robert-foster-obituary?id=62007756",
+    "publisher": "LaFollette Press (via Legacy.com)",
+    "date": "2020-10",
+    "visibility": "public",
+    "notes": "Names his parents as Fred and Birdie Foster."
+  },
+  {
+    "id": "fg-dorothy-foster",
+    "title": "Find a Grave memorial: Dorothy Aleace (Mallicote) Foster (1913\u20132000)",
+    "type": "findagrave",
+    "url": "https://www.findagrave.com/memorial/14335424/dorothy-aleace-foster",
+    "publisher": "Find a Grave",
+    "visibility": "public",
+    "notes": "Gravestone inscription reads \"Married (Fred F.) April 5, 1944\". Family links are contributor-entered; this memorial and several related Hatfield and Foster memorials were created by the same contributor."
+  },
+  {
+    "id": "fg-fred-franklin-foster",
+    "title": "Find a Grave memorial: Fred Franklin Foster (1906\u20131993)",
+    "type": "findagrave",
+    "url": "https://www.findagrave.com/memorial/14335419/fred-franklin-foster",
+    "publisher": "Find a Grave",
+    "visibility": "public",
+    "notes": "Gravestone inscription reads \"Married (Dorothy A.) April 5, 1944\". Family links are contributor-entered."
+  },
+  {
+    "id": "fg-james-mack-hatfield",
+    "title": "Find a Grave memorial: James Mack Hatfield (1902\u20131958)",
+    "type": "findagrave",
+    "url": "https://www.findagrave.com/memorial/27520373/james-mack-hatfield",
+    "publisher": "Find a Grave",
+    "visibility": "public",
+    "notes": "Contributor links; lists Ancestry record sets including Tennessee deaths, Tennessee marriages, and Ohio county marriages."
+  },
+  {
+    "id": "fg-joseph-layburne-hatfield",
+    "title": "Find a Grave memorial: Joseph Layburne \"Joe\" Hatfield (1932\u20132001)",
+    "type": "findagrave",
+    "url": "https://www.findagrave.com/memorial/6698435/joseph-layburne-hatfield",
+    "publisher": "Find a Grave",
+    "visibility": "public",
+    "notes": "Memorial family links are contributor-entered."
+  },
+  {
+    "id": "fg-laban-mallicoat",
+    "title": "Find a Grave memorial: Laban Mallicoat (1875\u20131940)",
+    "type": "findagrave",
+    "url": "https://www.findagrave.com/memorial/142110491/laban-mallicoat",
+    "publisher": "Find a Grave",
+    "visibility": "public",
+    "notes": "Contributor biography says he was the son of John Mallicoat and his wife Safronia Nash, and lists Dorothy among his children."
+  },
+  {
+    "id": "fg-minnie-hatfield",
+    "title": "Find a Grave memorial: Minnie Florence (Butler) Hatfield (1878\u20131954)",
+    "type": "findagrave",
+    "url": "https://www.findagrave.com/memorial/27520374/minnie_florence-hatfield",
+    "publisher": "Find a Grave",
+    "visibility": "public",
+    "notes": "Memorial family links are contributor-entered."
+  },
+  {
+    "id": "fg-joseph-fowler-hatfield-jr",
+    "title": "Find a Grave memorial: Joseph Fowler Hatfield Jr. (1838\u20131920)",
+    "type": "findagrave",
+    "url": "https://www.findagrave.com/memorial/121185260/joseph_fowler-hatfield",
+    "publisher": "Find a Grave",
+    "visibility": "public",
+    "notes": "Contributor biography. Links a parent as \"Elizabeth Lovette Gibson Hatfield\", which does not match the Lovett surname on the 1920 death certificate."
+  },
+  {
+    "id": "fg-rebecca-mallicoat",
+    "title": "Find a Grave search listing: Rebecca Jan (Goodman) Mallicoat (1887\u20131959)",
+    "type": "findagrave",
+    "url": "https://www.findagrave.com/memorial/search?firstname=Rebecca&middlename=Jan&lastname=Mallicoat",
+    "publisher": "Find a Grave",
+    "visibility": "public",
+    "notes": "Memorial listing giving 28 Feb 1887 \u2013 25 May 1959, Rocky Top, Campbell County, TN. The memorial ID was not captured."
+  },
+  {
+    "id": "fg-gayle-cross",
+    "title": "Find a Grave listing: Gayle (Foster) Cross",
+    "type": "findagrave",
+    "url": "https://www.findagrave.com/memorial/200395667/gayle-cross",
+    "publisher": "Find a Grave",
+    "visibility": "public",
+    "notes": "Contributor listing that places her birth in 1948, after Dorothy's 1944 marriage to Fred Foster."
+  },
+  {
+    "id": "wikitree-hatfield-2131",
+    "title": "WikiTree: James Mack Hatfield",
+    "type": "compiled-genealogy",
+    "url": "https://www.wikitree.com/wiki/Hatfield-2131",
+    "publisher": "WikiTree",
+    "visibility": "public",
+    "notes": "Derivative tree citing the 1920 census and a Tennessee death record. Its title gives 1903 as the birth year; Find a Grave gives 1902."
+  },
+  {
+    "id": "wikitree-hatfield-1816",
+    "title": "WikiTree: Joseph Joshua Hatfield",
+    "type": "compiled-genealogy",
+    "url": "https://www.wikitree.com/wiki/Hatfield-1816",
+    "publisher": "WikiTree",
+    "visibility": "public",
+    "notes": "Derivative tree citing the 1900, 1920 and 1930 censuses."
+  },
+  {
+    "id": "wikitree-hatfield-1806",
+    "title": "WikiTree: Joseph Fowler Hatfield (Jr.)",
+    "type": "compiled-genealogy",
+    "url": "https://www.wikitree.com/wiki/Hatfield-1806",
+    "publisher": "WikiTree",
+    "visibility": "public",
+    "notes": "Derivative tree citing 1850\u20131920 records, including a 1920 Tennessee death record."
+  },
+  {
+    "id": "wikitree-hatfield-1804",
+    "title": "WikiTree: Joseph Fowler Hatfield Sr.",
+    "type": "compiled-genealogy",
+    "url": "https://www.wikitree.com/wiki/Hatfield-1804",
+    "publisher": "WikiTree",
+    "visibility": "public",
+    "notes": "Derivative tree that transcribes the 1850 and 1860 census households and the 1920 death certificate of Joseph F. Hatfield Jr., which names his father Joseph F. Hatfield Sr. and mother Elizabeth Lovett."
+  },
+  {
+    "id": "wikitree-gibson-8343",
+    "title": "WikiTree: Manerva (Gibson) Hatfield",
+    "type": "compiled-genealogy",
+    "url": "https://www.wikitree.com/wiki/Gibson-8343",
+    "publisher": "WikiTree",
+    "visibility": "public"
+  },
+  {
+    "id": "tngenweb-campbell-1880",
+    "title": "1880 U.S. census, Campbell County, TN, 5th Civil District, ED 122, p. 418A (transcription)",
+    "type": "census",
+    "url": "https://www.tngenweb.org/campbell/census/1880/418a.html",
+    "publisher": "TNGenWeb, Campbell County",
+    "date": "1880",
+    "visibility": "public",
+    "notes": "Dwelling 116: John Malicate, 30; Frony, wife, 30; Laban, son, 3; Franklin, son, 1."
+  },
+  {
+    "id": "tngenweb-campbell-1870",
+    "title": "1870 U.S. census, Campbell County, TN, District 1, p. 10 (transcription)",
+    "type": "census",
+    "url": "https://www.tngenweb.org/campbell/census/1870/d1p10.html",
+    "publisher": "TNGenWeb, Campbell County",
+    "date": "1870",
+    "visibility": "public",
+    "notes": "Dwelling 75: Aaron Malicote, 52; Franky, 49; John, 19; and other children."
+  },
+  {
+    "id": "tngenweb-campbell-1860",
+    "title": "1860 U.S. census, Campbell County, TN (transcription)",
+    "type": "census",
+    "url": "https://www.tngenweb.org/campbell/census/1860/p1.html",
+    "publisher": "TNGenWeb, Campbell County",
+    "date": "1860",
+    "visibility": "public",
+    "notes": "Aaron Malicoate/Malicote, 40, Francis, 37, and children including John."
+  },
+  {
+    "id": "tngenweb-campbell-1850",
+    "title": "1850 U.S. census, Campbell County, TN (transcription)",
+    "type": "census",
+    "url": "https://www.tngenweb.org/campbell/census/1850/p8.html",
+    "publisher": "TNGenWeb, Campbell County",
+    "date": "1850",
+    "visibility": "public",
+    "notes": "Family 286: Aaron Malicoat, 28; Frances, 28; Milton, 5; Mary, 4; John, 6/12."
   }
 ]

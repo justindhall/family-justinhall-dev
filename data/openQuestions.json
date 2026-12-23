@@ -168,15 +168,49 @@
       "jean-ann-hatfield",
       "mac-hatfield",
       "dorothy-malicoat",
-      "fred-foster"
+      "fred-foster",
+      "laban-mallicoat",
+      "john-mallicoat",
+      "joseph-joshua-hatfield",
+      "joseph-fowler-hatfield-sr"
     ],
     "priority": 9,
-    "status": "answered",
+    "status": "partly-answered",
     "origin": "Pass 1, Gaps and questions",
-    "answer": "Jean Ann's birth father was Mac Hatfield, her mother was Dorothy Malicoat, and her stepfather was Fred Foster (whom Dorothy married after Mac Hatfield). Exact dates, birthplaces, and earlier ancestry remain to be researched.",
+    "answer": "Jean Ann's birth father was Mac Hatfield, whom records spell James \"Mack\" Hatfield (1902\u20131958) (probable); her mother was Dorothy Aleace (Malicoat) Hatfield Foster (1913\u20132000) (verified); and her stepfather was Fred Franklin Foster Sr. (1906\u20131993), whom Dorothy married on April 5, 1944 (verified). Dorothy's parents were probably Laban Mallicoat and Rebecca Jan Goodman, and Laban's parents were probably John and \"Frony\" Mallicoat; Aaron and Frances Malicoat are possible parents of John. Mack's parents were probably Joseph Joshua Hatfield and Minnie Florence Butler, then Joseph Fowler Hatfield Jr. and Manerva Gibson, then Joseph Fowler Hatfield Sr. and Elizabeth Lovett; George Hatfield and Susan Ellis are possible parents of Joseph Sr. Still open: a record that directly names Jean Ann's father, Jean Ann's birth date, which sisters were Hatfields and which were Fosters, and the earlier Malicoat and Hatfield links.",
     "answerCitations": [
       {
         "sourceId": "family-confirmation-sherry-2026"
+      },
+      {
+        "sourceId": "obit-charles-edward-foster-2011"
+      },
+      {
+        "sourceId": "obit-paul-edward-cross-2012"
+      },
+      {
+        "sourceId": "fg-dorothy-foster"
+      },
+      {
+        "sourceId": "fg-fred-franklin-foster"
+      },
+      {
+        "sourceId": "fg-james-mack-hatfield"
+      },
+      {
+        "sourceId": "wikitree-hatfield-2131"
+      },
+      {
+        "sourceId": "fg-laban-mallicoat"
+      },
+      {
+        "sourceId": "tngenweb-campbell-1880"
+      },
+      {
+        "sourceId": "wikitree-hatfield-1816"
+      },
+      {
+        "sourceId": "wikitree-hatfield-1804"
       }
     ]
   },
@@ -252,5 +286,55 @@
     "priority": 14,
     "status": "open",
     "origin": "Pass 5"
+  },
+  {
+    "id": "oq-jean-ann-siblings",
+    "question": "Which of Jean Ann's sisters Jane (Brown), Eudena (Horton) and Sharon (Sharp) were Hatfield children, and which were Foster children? Is there a record that directly names Jean Ann's father?",
+    "askedOf": [
+      "sherry",
+      "records"
+    ],
+    "personIds": [
+      "jean-ann-hatfield",
+      "jane-brown",
+      "eudena-horton",
+      "sharon-sharp",
+      "mac-hatfield",
+      "fred-foster"
+    ],
+    "priority": 10,
+    "status": "open",
+    "origin": "Pass 6, Conflicts and open questions"
+  },
+  {
+    "id": "oq-mack-hatfield-records",
+    "question": "Was Mack Hatfield born in 1902 or 1903? Why do Find a Grave and Ancestry list Ohio county marriage records for him? Did Mack and Dorothy divorce?",
+    "askedOf": [
+      "records"
+    ],
+    "personIds": [
+      "mac-hatfield",
+      "dorothy-malicoat"
+    ],
+    "priority": 11,
+    "status": "open",
+    "origin": "Pass 6, Conflicts and open questions"
+  },
+  {
+    "id": "oq-malicoat-ancestry",
+    "question": "Were Aaron and Frances Malicoat the parents of John Mallicoat, and was John's wife Frony's maiden name Nash? Why does one WikiTree profile give Dorothy's maiden name as Morse?",
+    "askedOf": [
+      "records"
+    ],
+    "personIds": [
+      "john-mallicoat",
+      "frony-mallicoat",
+      "aaron-malicoat",
+      "frances-malicoat",
+      "dorothy-malicoat"
+    ],
+    "priority": 12,
+    "status": "open",
+    "origin": "Pass 6, Conflicts and open questions"
   }
 ]

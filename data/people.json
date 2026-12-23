@@ -229,10 +229,16 @@
         ]
       },
       {
-        "text": "Birth parents were Mac Hatfield and Dorothy Malicoat. Dorothy later married Fred Foster, Jean Ann's stepfather.",
+        "text": "Her mother was Dorothy (Malicoat) Hatfield Foster (verified) and her birth father was Mac (records: James \"Mack\") Hatfield (probable). Dorothy later married Fred Foster, Jean Ann's stepfather (verified).",
         "citations": [
           {
             "sourceId": "family-confirmation-sherry-2026"
+          },
+          {
+            "sourceId": "obit-charles-edward-foster-2011"
+          },
+          {
+            "sourceId": "obit-paul-edward-cross-2012"
           }
         ]
       },
@@ -242,6 +248,7 @@
     ],
     "openQuestionIds": [
       "oq-hatfield-parents",
+      "oq-jean-ann-siblings",
       "oq-jean-ann-video",
       "oq-dad-side"
     ],
@@ -5320,33 +5327,127 @@
   {
     "id": "mac-hatfield",
     "names": {
-      "given": "Mac",
-      "surname": "Hatfield"
+      "given": "James",
+      "surname": "Hatfield",
+      "nickname": "Mack"
     },
     "sex": "male",
     "living": false,
-    "linkConfidence": "verified",
+    "linkConfidence": "probable",
     "lineage": "hatfield",
     "generation": 3,
     "notes": [
       {
-        "text": "Birth father of Jean Ann (Hatfield) Hall, confirmed by family.",
+        "text": "Birth father of Jean Ann (Hatfield) Hall, named \"Mac\" (M-A-C) by the family.",
         "citations": [
           {
             "sourceId": "family-confirmation-sherry-2026"
           }
         ]
+      },
+      {
+        "text": "Records identify Dorothy's first husband as James \"Mack\" Hatfield, married in 1931. That he is the family's \"Mac\" is probable: same spouse, same county as Jean Ann's birthplace, and a matching nickname. No record found so far names Jean Ann's father directly.",
+        "citations": [
+          {
+            "sourceId": "fg-james-mack-hatfield"
+          },
+          {
+            "sourceId": "fg-dorothy-foster"
+          },
+          {
+            "sourceId": "wikitree-hatfield-2131"
+          }
+        ]
+      },
+      {
+        "text": "The family spells the name \"Mac\"; every record found spells it \"Mack\". Treat them as the same name.",
+        "citations": [
+          {
+            "sourceId": "family-confirmation-sherry-2026"
+          },
+          {
+            "sourceId": "wikitree-hatfield-2131"
+          },
+          {
+            "sourceId": "fg-james-mack-hatfield"
+          }
+        ]
+      },
+      {
+        "text": "Born February 13, 1902, per Find a Grave. The WikiTree profile title gives 1903, a minor conflict. Died April 27, 1958, in Jacksboro, Tennessee, and was buried at Oak Grove Missionary Baptist Church Cemetery, Rocky Top (formerly Coal Creek).",
+        "citations": [
+          {
+            "sourceId": "fg-james-mack-hatfield"
+          },
+          {
+            "sourceId": "wikitree-hatfield-2131"
+          }
+        ]
+      },
+      {
+        "text": "His parents were probably Joseph Joshua \"Joe\" Hatfield and Minnie Florence (Butler) Hatfield.",
+        "citations": [
+          {
+            "sourceId": "fg-james-mack-hatfield"
+          },
+          {
+            "sourceId": "fg-minnie-hatfield"
+          },
+          {
+            "sourceId": "wikitree-hatfield-1816"
+          }
+        ]
+      },
+      {
+        "text": "Find a Grave lists \"Ohio County Marriage Records\" among his Ancestry record sets. It is unclear whether this is a later marriage or a namesake.",
+        "citations": [
+          {
+            "sourceId": "fg-james-mack-hatfield"
+          }
+        ]
       }
     ],
     "openQuestionIds": [
-      "oq-hatfield-parents"
-    ]
+      "oq-hatfield-parents",
+      "oq-mack-hatfield-records"
+    ],
+    "birth": {
+      "date": "1902-02-13",
+      "citations": [
+        {
+          "sourceId": "fg-james-mack-hatfield"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": "1958-04-27",
+      "placeId": "jacksboro-campbell-tn",
+      "citations": [
+        {
+          "sourceId": "wikitree-hatfield-2131"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "burial": {
+      "placeId": "oak-grove-cemetery-rocky-top-tn"
+    },
+    "parentIds": [
+      "joseph-joshua-hatfield",
+      "minnie-florence-butler"
+    ],
+    "externalIds": {
+      "findagrave": "27520373",
+      "wikitree": "Hatfield-2131"
+    }
   },
   {
     "id": "dorothy-malicoat",
     "names": {
       "given": "Dorothy",
       "surname": "Malicoat",
+      "middle": "Aleace",
       "marriedSurnames": [
         "Hatfield",
         "Foster"
@@ -5359,23 +5460,100 @@
     "generation": 3,
     "notes": [
       {
-        "text": "Mother of Jean Ann (Hatfield) Hall. First married Mac Hatfield, and later married Fred Foster.",
+        "text": "Mother of Jean Ann (Hatfield) Hall (verified). First married Mac Hatfield, and later married Fred Foster, Jean Ann's stepfather.",
         "citations": [
           {
             "sourceId": "family-confirmation-sherry-2026"
+          },
+          {
+            "sourceId": "obit-charles-edward-foster-2011"
+          },
+          {
+            "sourceId": "obit-paul-edward-cross-2012"
+          }
+        ]
+      },
+      {
+        "text": "Dorothy Aleace (Malicoat) Hatfield Foster, born May 20, 1913, in Campbell County, Tennessee, died June 8, 2000, in Knoxville, and was buried at Davis Chapel Community Baptist Church Cemetery near LaFollette. The middle name Aleace appears only on her Find a Grave memorial.",
+        "citations": [
+          {
+            "sourceId": "fg-dorothy-foster"
+          }
+        ]
+      },
+      {
+        "text": "Her maiden name is spelled Malicoat by the family and in Fred Foster Jr.'s 2020 obituary, and Mallicote on her Find a Grave memorial. Her parents were probably Laban Mallicoat and Rebecca Jan Goodman, per linked Find a Grave memorials; no certificate has been read yet.",
+        "citations": [
+          {
+            "sourceId": "family-confirmation-sherry-2026"
+          },
+          {
+            "sourceId": "obit-fred-foster-jr-2020"
+          },
+          {
+            "sourceId": "fg-dorothy-foster"
+          },
+          {
+            "sourceId": "fg-laban-mallicoat"
+          }
+        ]
+      },
+      {
+        "text": "One WikiTree profile calls her \"Dorothy Aleace (Morse) Foster\", which conflicts with Malicoat/Mallicote. It may be a WikiTree error or an unknown earlier married name; unresolved.",
+        "citations": [
+          {
+            "sourceId": "wikitree-hatfield-2131"
           }
         ]
       }
     ],
     "openQuestionIds": [
-      "oq-hatfield-parents"
-    ]
+      "oq-hatfield-parents",
+      "oq-malicoat-ancestry"
+    ],
+    "birth": {
+      "date": "1913-05-20",
+      "placeId": "campbell-county-tn",
+      "citations": [
+        {
+          "sourceId": "fg-dorothy-foster"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": "2000-06-08",
+      "placeId": "knoxville-tn",
+      "citations": [
+        {
+          "sourceId": "fg-dorothy-foster"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "burial": {
+      "placeId": "davis-chapel-cemetery-lafollette-tn",
+      "citations": [
+        {
+          "sourceId": "fg-dorothy-foster"
+        }
+      ]
+    },
+    "parentIds": [
+      "laban-mallicoat",
+      "rebecca-jan-goodman"
+    ],
+    "externalIds": {
+      "findagrave": "14335424"
+    }
   },
   {
     "id": "fred-foster",
     "names": {
       "given": "Fred",
-      "surname": "Foster"
+      "surname": "Foster",
+      "middle": "Franklin",
+      "suffix": "Sr."
     },
     "sex": "male",
     "living": false,
@@ -5384,16 +5562,1265 @@
     "generation": 3,
     "notes": [
       {
-        "text": "Stepfather of Jean Ann (Hatfield) Hall; married Dorothy Malicoat after her marriage to Mac Hatfield.",
+        "text": "Stepfather of Jean Ann (Hatfield) Hall (verified); married Dorothy Malicoat after her marriage to Mac Hatfield.",
         "citations": [
           {
             "sourceId": "family-confirmation-sherry-2026"
+          },
+          {
+            "sourceId": "obit-charles-edward-foster-2011"
+          },
+          {
+            "sourceId": "obit-paul-edward-cross-2012"
+          }
+        ]
+      },
+      {
+        "text": "Fred Franklin Foster Sr., born June 6, 1906, died October 27, 1993, and was buried beside Dorothy at Davis Chapel Community Baptist Church Cemetery near LaFollette. Both gravestones record their marriage on April 5, 1944.",
+        "citations": [
+          {
+            "sourceId": "fg-fred-franklin-foster"
+          },
+          {
+            "sourceId": "fg-dorothy-foster"
+          }
+        ]
+      },
+      {
+        "text": "His first wife was Birdie Ann Haggard (1912\u20131941). Their children, Robert and Sadie, were step-siblings of Dorothy's children.",
+        "citations": [
+          {
+            "sourceId": "fg-fred-franklin-foster"
+          },
+          {
+            "sourceId": "obit-robert-foster-sr-2020"
           }
         ]
       }
     ],
     "openQuestionIds": [
       "oq-hatfield-parents"
+    ],
+    "birth": {
+      "date": "1906-06-06",
+      "citations": [
+        {
+          "sourceId": "fg-fred-franklin-foster"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": "1993-10-27",
+      "citations": [
+        {
+          "sourceId": "fg-fred-franklin-foster"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "burial": {
+      "placeId": "davis-chapel-cemetery-lafollette-tn",
+      "citations": [
+        {
+          "sourceId": "fg-fred-franklin-foster"
+        }
+      ]
+    },
+    "externalIds": {
+      "findagrave": "14335419"
+    }
+  },
+  {
+    "id": "joseph-layburne-hatfield",
+    "names": {
+      "given": "Joseph",
+      "surname": "Hatfield",
+      "middle": "Layburne",
+      "nickname": "Joe"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1932-08-20",
+      "placeId": "clinchmore-campbell-tn",
+      "citations": [
+        {
+          "sourceId": "fg-joseph-layburne-hatfield"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": "2001-11-17",
+      "citations": [
+        {
+          "sourceId": "fg-joseph-layburne-hatfield"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "burial": {
+      "placeId": "deer-park-tx",
+      "citations": [
+        {
+          "sourceId": "fg-joseph-layburne-hatfield"
+        }
+      ]
+    },
+    "parentIds": [
+      "mac-hatfield",
+      "dorothy-malicoat"
+    ],
+    "externalIds": {
+      "findagrave": "6698435"
+    },
+    "notes": [
+      {
+        "text": "Probably a son of James Mack and Dorothy Hatfield, and so a half-brother of Jean Ann. Married Mildred, who died in 1995; buried in Deer Park, Texas.",
+        "citations": [
+          {
+            "sourceId": "fg-joseph-layburne-hatfield"
+          },
+          {
+            "sourceId": "fg-dorothy-foster"
+          },
+          {
+            "sourceId": "fg-james-mack-hatfield"
+          }
+        ]
+      }
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 2
+  },
+  {
+    "id": "ralph-hatfield",
+    "names": {
+      "given": "Ralph",
+      "surname": "Hatfield"
+    },
+    "sex": "male",
+    "living": true,
+    "parentIds": [
+      "mac-hatfield",
+      "dorothy-malicoat"
+    ],
+    "notes": [
+      {
+        "text": "Listed as a brother, \"of Ohio\", in a 2012 obituary. His Hatfield surname suggests he was a son of Mack and Dorothy, which is possible but not confirmed.",
+        "citations": [
+          {
+            "sourceId": "obit-paul-edward-cross-2012"
+          }
+        ]
+      },
+      {
+        "text": "Living status not confirmed; shown as living for privacy, with no birth details beyond a year."
+      }
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 2
+  },
+  {
+    "id": "jane-brown",
+    "names": {
+      "given": "Jane",
+      "surname": "Brown"
+    },
+    "sex": "female",
+    "living": true,
+    "parentIds": [
+      "dorothy-malicoat"
+    ],
+    "notes": [
+      {
+        "text": "Sister of Jean Ann, listed in obituaries of Dorothy's Foster children. Whether her father was Mack Hatfield or Fred Foster is not yet known.",
+        "citations": [
+          {
+            "sourceId": "obit-charles-edward-foster-2011"
+          },
+          {
+            "sourceId": "obit-paul-edward-cross-2012"
+          }
+        ]
+      },
+      {
+        "text": "A 2012 obituary placed her in Dayton, Ohio. That may explain why Jean Ann's son Colin was born in Dayton in 1961, but this is an inference.",
+        "citations": [
+          {
+            "sourceId": "obit-paul-edward-cross-2012"
+          }
+        ]
+      },
+      {
+        "text": "Living status not confirmed; shown as living for privacy, with no birth details beyond a year."
+      }
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 2,
+    "openQuestionIds": [
+      "oq-jean-ann-siblings"
     ]
+  },
+  {
+    "id": "eudena-horton",
+    "names": {
+      "given": "Eudena",
+      "surname": "Horton"
+    },
+    "sex": "female",
+    "living": true,
+    "parentIds": [
+      "dorothy-malicoat"
+    ],
+    "notes": [
+      {
+        "text": "Sister of Jean Ann, listed in obituaries of Dorothy's Foster children. Whether her father was Mack Hatfield or Fred Foster is not yet known.",
+        "citations": [
+          {
+            "sourceId": "obit-charles-edward-foster-2011"
+          },
+          {
+            "sourceId": "obit-paul-edward-cross-2012"
+          }
+        ]
+      },
+      {
+        "text": "Living status not confirmed; shown as living for privacy, with no birth details beyond a year."
+      }
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 2,
+    "openQuestionIds": [
+      "oq-jean-ann-siblings"
+    ]
+  },
+  {
+    "id": "sharon-sharp",
+    "names": {
+      "given": "Sharon",
+      "surname": "Sharp"
+    },
+    "sex": "female",
+    "living": true,
+    "parentIds": [
+      "dorothy-malicoat"
+    ],
+    "notes": [
+      {
+        "text": "Sister of Jean Ann, listed in obituaries of Dorothy's Foster children. Whether her father was Mack Hatfield or Fred Foster is not yet known.",
+        "citations": [
+          {
+            "sourceId": "obit-charles-edward-foster-2011"
+          },
+          {
+            "sourceId": "obit-paul-edward-cross-2012"
+          }
+        ]
+      },
+      {
+        "text": "Living status not confirmed; shown as living for privacy, with no birth details beyond a year."
+      }
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 2,
+    "openQuestionIds": [
+      "oq-jean-ann-siblings"
+    ]
+  },
+  {
+    "id": "fred-franklin-foster-jr",
+    "names": {
+      "given": "Fred",
+      "surname": "Foster",
+      "middle": "Franklin",
+      "suffix": "Jr.",
+      "nickname": "Freddy"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1945,
+        "qualifier": "about"
+      }
+    },
+    "death": {
+      "date": "2020",
+      "citations": [
+        {
+          "sourceId": "obit-fred-foster-jr-2020"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "parentIds": [
+      "fred-foster",
+      "dorothy-malicoat"
+    ],
+    "notes": [
+      {
+        "text": "Son of Fred Franklin Foster Sr. and Dorothy Malicoat Foster, and so a half-brother of Jean Ann. Born about 1945; died June 17, 2020.",
+        "citations": [
+          {
+            "sourceId": "obit-fred-foster-jr-2020"
+          }
+        ]
+      }
+    ],
+    "linkConfidence": "verified",
+    "lineage": "hatfield",
+    "generation": 2
+  },
+  {
+    "id": "charles-edward-foster",
+    "names": {
+      "given": "Charles",
+      "surname": "Foster",
+      "middle": "Edward"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1947-02-15"
+    },
+    "death": {
+      "date": "2011-06-28"
+    },
+    "burial": {
+      "placeId": "cumberland-view-cemetery-jacksboro-tn"
+    },
+    "parentIds": [
+      "fred-foster",
+      "dorothy-malicoat"
+    ],
+    "notes": [
+      {
+        "text": "Probably a son of Fred and Dorothy Foster, and so a half-brother of Jean Ann. Married Kay Jordan.",
+        "citations": [
+          {
+            "sourceId": "obit-charles-edward-foster-2011"
+          },
+          {
+            "sourceId": "fg-dorothy-foster"
+          },
+          {
+            "sourceId": "fg-fred-franklin-foster"
+          }
+        ]
+      }
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 2
+  },
+  {
+    "id": "gayle-cross",
+    "names": {
+      "given": "Gayle",
+      "surname": "Foster",
+      "marriedSurnames": [
+        "Cross"
+      ]
+    },
+    "sex": "female",
+    "living": true,
+    "birth": {
+      "date": "1948",
+      "citations": [
+        {
+          "sourceId": "fg-gayle-cross"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "parentIds": [
+      "fred-foster",
+      "dorothy-malicoat"
+    ],
+    "externalIds": {
+      "findagrave": "200395667"
+    },
+    "notes": [
+      {
+        "text": "Probably a daughter of Fred and Dorothy Foster, and so a half-sister of Jean Ann; she was born in 1948, after their 1944 marriage. Married Paul Edward Cross.",
+        "citations": [
+          {
+            "sourceId": "obit-paul-edward-cross-2012"
+          },
+          {
+            "sourceId": "fg-gayle-cross"
+          }
+        ]
+      },
+      {
+        "text": "Living status not confirmed; shown as living for privacy, with no birth details beyond a year."
+      }
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 2
+  },
+  {
+    "id": "arnold-lee-foster",
+    "names": {
+      "given": "Arnold",
+      "surname": "Foster",
+      "middle": "Lee"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1949"
+    },
+    "death": {
+      "date": "1952"
+    },
+    "parentIds": [
+      "fred-foster",
+      "dorothy-malicoat"
+    ],
+    "notes": [
+      {
+        "text": "Probably a son of Fred and Dorothy Foster, and so a half-brother of Jean Ann. He died young.",
+        "citations": [
+          {
+            "sourceId": "fg-dorothy-foster"
+          }
+        ]
+      }
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 2
+  },
+  {
+    "id": "birdie-ann-haggard",
+    "names": {
+      "given": "Birdie",
+      "surname": "Haggard",
+      "middle": "Ann",
+      "marriedSurnames": [
+        "Foster"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1912"
+    },
+    "death": {
+      "date": "1941"
+    },
+    "notes": [
+      {
+        "text": "First wife of Fred Franklin Foster Sr. and mother of Robert and Sadie Foster.",
+        "citations": [
+          {
+            "sourceId": "fg-fred-franklin-foster"
+          },
+          {
+            "sourceId": "obit-robert-foster-sr-2020"
+          }
+        ]
+      }
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 3
+  },
+  {
+    "id": "robert-donald-foster",
+    "names": {
+      "given": "Robert",
+      "surname": "Foster",
+      "middle": "Donald",
+      "suffix": "Sr."
+    },
+    "sex": "male",
+    "living": false,
+    "death": {
+      "date": "2020",
+      "citations": [
+        {
+          "sourceId": "obit-robert-foster-sr-2020"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "parentIds": [
+      "fred-foster",
+      "birdie-ann-haggard"
+    ],
+    "notes": [
+      {
+        "text": "Son of Fred and Birdie Foster, and so a step-sibling of Dorothy's children, including Jean Ann. Died October 19, 2020.",
+        "citations": [
+          {
+            "sourceId": "obit-robert-foster-sr-2020"
+          },
+          {
+            "sourceId": "fg-fred-franklin-foster"
+          }
+        ]
+      }
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 2
+  },
+  {
+    "id": "sadie-louise-foster",
+    "names": {
+      "given": "Sadie",
+      "surname": "Foster",
+      "middle": "Louise",
+      "marriedSurnames": [
+        "Adkinson"
+      ]
+    },
+    "sex": "female",
+    "living": true,
+    "birth": {
+      "date": "1932",
+      "citations": [
+        {
+          "sourceId": "fg-fred-franklin-foster"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "parentIds": [
+      "fred-foster",
+      "birdie-ann-haggard"
+    ],
+    "notes": [
+      {
+        "text": "Probably a daughter of Fred and Birdie Foster, and so a step-sibling of Dorothy's children, including Jean Ann.",
+        "citations": [
+          {
+            "sourceId": "fg-fred-franklin-foster"
+          }
+        ]
+      },
+      {
+        "text": "Living status not confirmed; shown as living for privacy, with no birth details beyond a year."
+      }
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 2
+  },
+  {
+    "id": "laban-mallicoat",
+    "names": {
+      "given": "Laban",
+      "surname": "Mallicoat"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1875-01-04",
+      "placeId": "tennessee",
+      "citations": [
+        {
+          "sourceId": "fg-laban-mallicoat"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": "1940-12-21",
+      "citations": [
+        {
+          "sourceId": "fg-laban-mallicoat"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "burial": {
+      "placeId": "sharp-cemetery-lafollette-tn",
+      "citations": [
+        {
+          "sourceId": "fg-laban-mallicoat"
+        }
+      ]
+    },
+    "parentIds": [
+      "john-mallicoat",
+      "frony-mallicoat"
+    ],
+    "externalIds": {
+      "findagrave": "142110491"
+    },
+    "notes": [
+      {
+        "text": "Probably the father of Dorothy (Malicoat) Hatfield Foster; his memorial lists Dorothy as his child.",
+        "citations": [
+          {
+            "sourceId": "fg-laban-mallicoat"
+          },
+          {
+            "sourceId": "fg-dorothy-foster"
+          }
+        ]
+      },
+      {
+        "text": "Married Rebecca Jan Goodman in 1907. Listed as Laban, son, age 3, in the household of John and Frony Malicate in the 1880 census of Campbell County.",
+        "citations": [
+          {
+            "sourceId": "fg-laban-mallicoat"
+          },
+          {
+            "sourceId": "tngenweb-campbell-1880"
+          }
+        ]
+      }
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 4
+  },
+  {
+    "id": "rebecca-jan-goodman",
+    "names": {
+      "given": "Rebecca",
+      "surname": "Goodman",
+      "middle": "Jan",
+      "marriedSurnames": [
+        "Mallicoat"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1887-02-28",
+      "citations": [
+        {
+          "sourceId": "fg-rebecca-mallicoat"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": "1959-05-25",
+      "placeId": "rocky-top-campbell-tn",
+      "citations": [
+        {
+          "sourceId": "fg-rebecca-mallicoat"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "notes": [
+      {
+        "text": "Probably the mother of Dorothy (Malicoat) Hatfield Foster and wife of Laban Mallicoat. Her own parents have not been researched.",
+        "citations": [
+          {
+            "sourceId": "fg-dorothy-foster"
+          },
+          {
+            "sourceId": "fg-rebecca-mallicoat"
+          }
+        ]
+      }
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 4
+  },
+  {
+    "id": "john-mallicoat",
+    "names": {
+      "given": "John",
+      "surname": "Mallicoat"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1850,
+        "qualifier": "about"
+      },
+      "placeId": "tennessee",
+      "citations": [
+        {
+          "sourceId": "tngenweb-campbell-1880"
+        },
+        {
+          "sourceId": "tngenweb-campbell-1850"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "parentIds": [
+      "aaron-malicoat",
+      "frances-malicoat"
+    ],
+    "notes": [
+      {
+        "text": "Probably the father of Laban Mallicoat: in 1880, John \"Malicate\", 30, and his wife Frony lived in Campbell County with sons Laban, 3, and Franklin, 1.",
+        "citations": [
+          {
+            "sourceId": "tngenweb-campbell-1880"
+          },
+          {
+            "sourceId": "fg-laban-mallicoat"
+          }
+        ]
+      },
+      {
+        "text": "The surname appears as Malicoat, Malicoate, Malicote, Malicate and Mallicoat in different records."
+      }
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 5,
+    "openQuestionIds": [
+      "oq-malicoat-ancestry"
+    ]
+  },
+  {
+    "id": "frony-mallicoat",
+    "names": {
+      "given": "Frony",
+      "surname": "Mallicoat",
+      "nickname": "Safronia"
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1850,
+        "qualifier": "about"
+      },
+      "placeId": "tennessee",
+      "citations": [
+        {
+          "sourceId": "tngenweb-campbell-1880"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "notes": [
+      {
+        "text": "Probably the mother of Laban Mallicoat; listed as \"Frony\", wife, age 30, in John's 1880 household.",
+        "citations": [
+          {
+            "sourceId": "tngenweb-campbell-1880"
+          }
+        ]
+      },
+      {
+        "text": "Laban's Find a Grave biography names his mother as \"Safronia Nash\". Frony is a common short form of Safronia, but the maiden name Nash is possible only, resting on contributor text.",
+        "citations": [
+          {
+            "sourceId": "fg-laban-mallicoat"
+          }
+        ]
+      }
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 5,
+    "openQuestionIds": [
+      "oq-malicoat-ancestry"
+    ]
+  },
+  {
+    "id": "aaron-malicoat",
+    "names": {
+      "given": "Aaron",
+      "surname": "Malicoat"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1822,
+        "qualifier": "about"
+      },
+      "placeId": "tennessee",
+      "citations": [
+        {
+          "sourceId": "tngenweb-campbell-1850"
+        },
+        {
+          "sourceId": "tngenweb-campbell-1870"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "notes": [
+      {
+        "text": "Possible father of John Mallicoat. Aaron and Frances appear with a son John, aged 6 months in 1850 and 19 in 1870, which fits John aged 30 in 1880, but no record explicitly ties the 1880 John to Aaron. Another John Malicote, 35, lived in District 1 in 1870.",
+        "citations": [
+          {
+            "sourceId": "tngenweb-campbell-1850"
+          },
+          {
+            "sourceId": "tngenweb-campbell-1860"
+          },
+          {
+            "sourceId": "tngenweb-campbell-1870"
+          }
+        ]
+      },
+      {
+        "text": "Earlier Malicoat men in the 1850 census, such as Phillip and Larkin, are not linked to Aaron by any record found."
+      }
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 6
+  },
+  {
+    "id": "frances-malicoat",
+    "names": {
+      "given": "Frances",
+      "surname": "Malicoat",
+      "nickname": "Franky"
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1822,
+        "qualifier": "about"
+      },
+      "placeId": "north-carolina",
+      "citations": [
+        {
+          "sourceId": "tngenweb-campbell-1850"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "notes": [
+      {
+        "text": "Possible mother of John Mallicoat and wife of Aaron; listed as Frances in 1850 and 1860 and as Franky in 1870.",
+        "citations": [
+          {
+            "sourceId": "tngenweb-campbell-1850"
+          },
+          {
+            "sourceId": "tngenweb-campbell-1860"
+          },
+          {
+            "sourceId": "tngenweb-campbell-1870"
+          }
+        ]
+      }
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 6
+  },
+  {
+    "id": "joseph-joshua-hatfield",
+    "names": {
+      "given": "Joseph",
+      "surname": "Hatfield",
+      "middle": "Joshua",
+      "nickname": "Joe"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1873-03-04",
+      "placeId": "campbell-county-tn",
+      "citations": [
+        {
+          "sourceId": "wikitree-hatfield-1816"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": "1957-09-02",
+      "placeId": "jacksboro-campbell-tn",
+      "citations": [
+        {
+          "sourceId": "wikitree-hatfield-1816"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "burial": {
+      "placeId": "oak-grove-cemetery-rocky-top-tn"
+    },
+    "parentIds": [
+      "joseph-fowler-hatfield-jr",
+      "manerva-gibson"
+    ],
+    "externalIds": {
+      "wikitree": "Hatfield-1816"
+    },
+    "notes": [
+      {
+        "text": "Probably the father of James \"Mack\" Hatfield, per Find a Grave links and WikiTree citing the 1920 census, in which James M is in Joseph J's household.",
+        "citations": [
+          {
+            "sourceId": "fg-james-mack-hatfield"
+          },
+          {
+            "sourceId": "wikitree-hatfield-1816"
+          }
+        ]
+      },
+      {
+        "text": "Married Minnie Florence Butler on December 26, 1900, in Scott County, Tennessee.",
+        "citations": [
+          {
+            "sourceId": "wikitree-hatfield-1816"
+          }
+        ]
+      }
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 4
+  },
+  {
+    "id": "minnie-florence-butler",
+    "names": {
+      "given": "Minnie",
+      "surname": "Butler",
+      "middle": "Florence",
+      "marriedSurnames": [
+        "Hatfield"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1878-10-29",
+      "citations": [
+        {
+          "sourceId": "fg-minnie-hatfield"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": "1954-10-23",
+      "placeId": "jacksboro-campbell-tn",
+      "citations": [
+        {
+          "sourceId": "fg-minnie-hatfield"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "burial": {
+      "placeId": "oak-grove-cemetery-rocky-top-tn"
+    },
+    "externalIds": {
+      "findagrave": "27520374"
+    },
+    "notes": [
+      {
+        "text": "Probably the mother of James \"Mack\" Hatfield.",
+        "citations": [
+          {
+            "sourceId": "fg-minnie-hatfield"
+          },
+          {
+            "sourceId": "fg-james-mack-hatfield"
+          }
+        ]
+      },
+      {
+        "text": "Find a Grave names her parents as Richard C. \"Mack\" Butler (1855\u20131947) and Isabell Vann, a possible source of the name Mack. Not verified.",
+        "citations": [
+          {
+            "sourceId": "fg-minnie-hatfield"
+          }
+        ]
+      }
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 4
+  },
+  {
+    "id": "joseph-fowler-hatfield-jr",
+    "names": {
+      "given": "Joseph",
+      "surname": "Hatfield",
+      "middle": "Fowler",
+      "suffix": "Jr."
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1838-12-25",
+      "placeId": "norma-scott-tn",
+      "citations": [
+        {
+          "sourceId": "fg-joseph-fowler-hatfield-jr"
+        },
+        {
+          "sourceId": "wikitree-hatfield-1806"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": "1920-04-28",
+      "placeId": "jacksboro-campbell-tn",
+      "citations": [
+        {
+          "sourceId": "fg-joseph-fowler-hatfield-jr"
+        },
+        {
+          "sourceId": "wikitree-hatfield-1806"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "parentIds": [
+      "joseph-fowler-hatfield-sr",
+      "elizabeth-lovett"
+    ],
+    "externalIds": {
+      "findagrave": "121185260",
+      "wikitree": "Hatfield-1806"
+    },
+    "notes": [
+      {
+        "text": "Probably the father of Joseph Joshua Hatfield; WikiTree cites the 1900 census of Scott County, with Joseph J in Jos Hatfield's household.",
+        "citations": [
+          {
+            "sourceId": "wikitree-hatfield-1806"
+          },
+          {
+            "sourceId": "wikitree-hatfield-1816"
+          }
+        ]
+      },
+      {
+        "text": "Married Manerva Gibson on May 12, 1861, in Scott County, Tennessee.",
+        "citations": [
+          {
+            "sourceId": "wikitree-hatfield-1806"
+          },
+          {
+            "sourceId": "wikitree-gibson-8343"
+          }
+        ]
+      }
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 5
+  },
+  {
+    "id": "manerva-gibson",
+    "names": {
+      "given": "Manerva",
+      "surname": "Gibson",
+      "marriedSurnames": [
+        "Hatfield"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1842-05",
+      "citations": [
+        {
+          "sourceId": "wikitree-gibson-8343"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": "1926",
+      "citations": [
+        {
+          "sourceId": "wikitree-gibson-8343"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "externalIds": {
+      "wikitree": "Gibson-8343"
+    },
+    "notes": [
+      {
+        "text": "Probably the mother of Joseph Joshua Hatfield and wife of Joseph Fowler Hatfield Jr.",
+        "citations": [
+          {
+            "sourceId": "wikitree-gibson-8343"
+          },
+          {
+            "sourceId": "wikitree-hatfield-1806"
+          }
+        ]
+      }
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 5
+  },
+  {
+    "id": "joseph-fowler-hatfield-sr",
+    "names": {
+      "given": "Joseph",
+      "surname": "Hatfield",
+      "middle": "Fowler",
+      "suffix": "Sr."
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1800,
+        "qualifier": "about"
+      },
+      "placeId": "kentucky",
+      "citations": [
+        {
+          "sourceId": "wikitree-hatfield-1804"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": "1870-12",
+      "placeId": "scott-county-tn",
+      "citations": [
+        {
+          "sourceId": "wikitree-hatfield-1804"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "parentIds": [
+      "george-hatfield",
+      "susan-ellis"
+    ],
+    "externalIds": {
+      "wikitree": "Hatfield-1804"
+    },
+    "notes": [
+      {
+        "text": "Probably the father of Joseph Fowler Hatfield Jr. The 1920 death certificate of Joseph F. Hatfield names his father as Joseph F. Hatfield Sr., and the 1850 census lists Joseph Jr., 12, with Joseph, 50, and Elizabeth, 49.",
+        "citations": [
+          {
+            "sourceId": "wikitree-hatfield-1804"
+          }
+        ]
+      }
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 6
+  },
+  {
+    "id": "elizabeth-lovett",
+    "names": {
+      "given": "Elizabeth",
+      "surname": "Lovett",
+      "marriedSurnames": [
+        "Hatfield"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1801,
+        "qualifier": "about"
+      },
+      "placeId": "kentucky",
+      "citations": [
+        {
+          "sourceId": "wikitree-hatfield-1804"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "notes": [
+      {
+        "text": "Probably the mother of Joseph Fowler Hatfield Jr.; his 1920 death certificate names his mother as Elizabeth Lovett.",
+        "citations": [
+          {
+            "sourceId": "wikitree-hatfield-1804"
+          }
+        ]
+      },
+      {
+        "text": "Find a Grave links the parent as \"Elizabeth Lovette Gibson Hatfield\" (1800\u20131879), a naming inconsistency that is unresolved.",
+        "citations": [
+          {
+            "sourceId": "fg-joseph-fowler-hatfield-jr"
+          }
+        ]
+      }
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 6
+  },
+  {
+    "id": "george-hatfield",
+    "names": {
+      "given": "George",
+      "surname": "Hatfield"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1770,
+        "qualifier": "about"
+      }
+    },
+    "notes": [
+      {
+        "text": "Possible father of Joseph Fowler Hatfield Sr., per an unsourced WikiTree entry. Not traced further. No evidence connects this Campbell and Scott County Hatfield family to the Hatfield\u2013McCoy families.",
+        "citations": [
+          {
+            "sourceId": "wikitree-hatfield-1804"
+          }
+        ]
+      }
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 7
+  },
+  {
+    "id": "susan-ellis",
+    "names": {
+      "given": "Susan",
+      "surname": "Ellis",
+      "marriedSurnames": [
+        "Hatfield"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "notes": [
+      {
+        "text": "Possible mother of Joseph Fowler Hatfield Sr. and wife of George Hatfield, per an unsourced WikiTree entry.",
+        "citations": [
+          {
+            "sourceId": "wikitree-hatfield-1804"
+          }
+        ]
+      }
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hatfield",
+    "generation": 7
   }
 ]

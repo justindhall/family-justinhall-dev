@@ -561,5 +561,119 @@
     "kind": "town",
     "lat": 36.3828,
     "lng": -84.1202
+  },
+  {
+    "id": "campbell-county-tn",
+    "name": "Campbell County",
+    "county": "Campbell County",
+    "state": "TN",
+    "country": "USA",
+    "kind": "county",
+    "lat": 36.41,
+    "lng": -84.15
+  },
+  {
+    "id": "scott-county-tn",
+    "name": "Scott County",
+    "county": "Scott County",
+    "state": "TN",
+    "country": "USA",
+    "kind": "county",
+    "lat": 36.43,
+    "lng": -84.51
+  },
+  {
+    "id": "jacksboro-campbell-tn",
+    "name": "Jacksboro",
+    "county": "Campbell County",
+    "state": "TN",
+    "country": "USA",
+    "kind": "town",
+    "lat": 36.3314,
+    "lng": -84.1889
+  },
+  {
+    "id": "rocky-top-campbell-tn",
+    "name": "Rocky Top",
+    "county": "Campbell County",
+    "state": "TN",
+    "country": "USA",
+    "kind": "town",
+    "lat": 36.2242,
+    "lng": -84.1558,
+    "historicalNote": "Formerly named Coal Creek."
+  },
+  {
+    "id": "clinchmore-campbell-tn",
+    "name": "Clinchmore",
+    "county": "Campbell County",
+    "state": "TN",
+    "country": "USA",
+    "kind": "town",
+    "lat": 36.2194,
+    "lng": -84.2822
+  },
+  {
+    "id": "norma-scott-tn",
+    "name": "Norma",
+    "county": "Scott County",
+    "state": "TN",
+    "country": "USA",
+    "kind": "town",
+    "lat": 36.337,
+    "lng": -84.3855
+  },
+  {
+    "id": "deer-park-tx",
+    "name": "Deer Park",
+    "state": "TX",
+    "country": "USA",
+    "kind": "town",
+    "lat": 29.692,
+    "lng": -95.1181
+  },
+  {
+    "id": "davis-chapel-cemetery-lafollette-tn",
+    "name": "Davis Chapel Community Baptist Church Cemetery",
+    "county": "Campbell County",
+    "state": "TN",
+    "country": "USA",
+    "kind": "cemetery",
+    "lat": 36.385,
+    "lng": -84.0661,
+    "historicalNote": "In the Davis Chapel community near LaFollette; burial place of Dorothy and Fred Foster."
+  },
+  {
+    "id": "oak-grove-cemetery-rocky-top-tn",
+    "name": "Oak Grove Missionary Baptist Church Cemetery",
+    "county": "Campbell County",
+    "state": "TN",
+    "country": "USA",
+    "kind": "cemetery",
+    "lat": 36.252,
+    "lng": -84.1439,
+    "historicalNote": "Near Rocky Top (formerly Coal Creek); burial place of James Mack Hatfield and his parents."
+  },
+  {
+    "id": "sharp-cemetery-lafollette-tn",
+    "name": "Sharp Cemetery",
+    "county": "Campbell County",
+    "state": "TN",
+    "country": "USA",
+    "kind": "cemetery",
+    "lat": 36.3876,
+    "lng": -84.0971,
+    "historicalNote": "Near LaFollette; burial place of Laban Mallicoat."
+  },
+  {
+    "id": "cumberland-view-cemetery-jacksboro-tn",
+    "name": "Cumberland View Cemetery",
+    "county": "Campbell County",
+    "state": "TN",
+    "country": "USA",
+    "kind": "cemetery",
+    "lat": 36.3106,
+    "lng": -84.1424,
+    "historicalNote": "Near Jacksboro; burial place of Charles Edward Foster."
   }
 ]
