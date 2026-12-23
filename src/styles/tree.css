@@ -1,0 +1,79 @@
+.tree-view {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--canvas);
+}
+
+.tree-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 48px;
+  touch-action: none;
+  cursor: grab;
+}
+
+.tree-stage:active {
+  cursor: grabbing;
+}
+
+.fan-chart,
+.pedigree-chart {
+  transform-origin: center bottom;
+  transition: transform var(--motion-slow) var(--ease);
+  will-change: transform;
+}
+
+.pedigree-chart {
+  transform-origin: left center;
+  align-self: center;
+}
+
+.fan-slice {
+  transition: opacity var(--motion-fast) var(--ease);
+  cursor: pointer;
+}
+
+.fan-tooltip {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, -120%);
+  pointer-events: none;
+  background: var(--tooltip-bg);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: var(--r-pill);
+  font-size: 12px;
+  line-height: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  white-space: nowrap;
+  box-shadow: var(--shadow-float);
+}
+
+.fan-tooltip strong {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.fan-tooltip.pedigree-tip {
+  position: relative;
+  transform: none;
+  width: max-content;
+}
+
+@media (max-width: 767px) {
+  .tree-stage {
+    padding-bottom: 24px;
+    align-items: center;
+  }
+
+  .fan-chart {
+    transform-origin: center center;
+  }
+}

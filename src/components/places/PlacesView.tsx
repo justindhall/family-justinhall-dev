@@ -1,0 +1,317 @@
+import { useEffect, useMemo, useState } from "react";
+import { MapContainer, TileLayer, CircleMarker, Marker, Pane, Polyline, Tooltip, useMap } from "react-leaflet";
+import L from "leaflet";
+import "leaflet/dist/leaflet.css";
+import { events, people, personById, placeById, places } from "../../data";
+import { formatDate, yearOf } from "../../lib/dates";
+import { displayName } from "../../lib/names";
+import type { LineageId, Place } from "../../types";
+import { useIsMobile } from "../../hooks/useMediaQuery";
+
+const ARC_COLORS: Record<LineageId, string> = {
+  hall: "#9C8456",
+  hatfield: "#A8786C",
+  chaney: "#6F8560",
+  sparks: "#5F7E8E",
+  root: "#5B564E",
+};
+
+interface MigrationArc {
+  id: string;
+  from: Place;
+  to: Place;
+  title: string;
+  year?: number;
+  lineage: LineageId;
+  probable: boolean;
+  personIds: string[];
+  points: [number, number][];
+}
+
+function curvePoints(from: Place, to: Place): [number, number][] {
+  const lat1 = from.lat;
+  const lng1 = from.lng;
+  const lat2 = to.lat;
+  const lng2 = to.lng;
+  const mx = (lat1 + lat2) / 2;
+  const my = (lng1 + lng2) / 2;
+  const dx = lat2 - lat1;
+  const dy = lng2 - lng1;
+  const len = Math.hypot(dx, dy) || 1;
+  // Bow ~18% perpendicular
+  const bx = mx - (dy / len) * len * 0.18;
+  const by = my + (dx / len) * len * 0.18;
+  const pts: [number, number][] = [];
+  for (let i = 0; i <= 24; i++) {
+    const t = i / 24;
+    const lat = (1 - t) * (1 - t) * lat1 + 2 * (1 - t) * t * bx + t * t * lat2;
+    const lng = (1 - t) * (1 - t) * lng1 + 2 * (1 - t) * t * by + t * t * lng2;
+    pts.push([lat, lng]);
+  }
+  return pts;
+}
+
+function FitBounds({ places: pls }: { places: Place[] }) {
+  const map = useMap();
+  useEffect(() => {
+    if (!pls.length) return;
+    const b = L.latLngBounds(pls.map((p) => [p.lat, p.lng] as [number, number]));
+    map.fitBounds(b.pad(0.2));
+  }, [map, pls]);
+  return null;
+}
+
+export function PlacesView({
+  placeId,
+  onSelectPlace,
+  onSelectPerson,
+  onClosePlace,
+}: {
+  placeId?: string;
+  onSelectPlace: (id: string) => void;
+  onSelectPerson: (id: string) => void;
+  onClosePlace: () => void;
+}) {
+  const mobile = useIsMobile();
+  const [arcsOn, setArcsOn] = useState(() => {
+    try {
+      const v = sessionStorage.getItem("migration-arcs");
+      return v === null ? true : v === "1";
+    } catch {
+      return true;
+    }
+  });
+  const [lineages, setLineages] = useState<LineageId[]>([]);
+  const [hoverArc, setHoverArc] = useState<string | undefined>();
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem("migration-arcs", arcsOn ? "1" : "0");
+    } catch {
+      // ignore
+    }
+  }, [arcsOn]);
+
+  const arcs = useMemo(() => {
+    const out: MigrationArc[] = [];
+    for (const e of events) {
+      if (e.type !== "migration" || !e.fromPlaceId || !e.toPlaceId) continue;
+      const from = placeById.get(e.fromPlaceId);
+      const to = placeById.get(e.toPlaceId);
+      if (!from || !to) continue;
+      const persons = e.personIds.map((id) => personById.get(id)).filter(Boolean);
+      const lineageCounts = new Map<LineageId, number>();
+      for (const p of persons) {
+        if (!p || p.lineage === "root") continue;
+        lineageCounts.set(p.lineage, (lineageCounts.get(p.lineage) ?? 0) + 1);
+      }
+      let lineage: LineageId = "root";
+      if (lineageCounts.size === 1) lineage = [...lineageCounts.keys()][0]!;
+      else if (lineageCounts.size > 1) lineage = "root";
+      else if (persons[0]) lineage = persons[0]!.lineage;
+
+      out.push({
+        id: e.id,
+        from,
+        to,
+        title: e.title,
+        year: yearOf(e.date),
+        lineage,
+        probable: e.confidence === "probable",
+        personIds: e.personIds,
+        points: curvePoints(from, to),
+      });
+    }
+    return out;
+  }, []);
+
+  const filteredArcs = arcs.filter((a) => !lineages.length || lineages.includes(a.lineage) || a.lineage === "root");
+
+  const selected = placeId ? placeById.get(placeId) : undefined;
+  const placePeople = useMemo(() => {
+    if (!selected) return [];
+    const rows: { personId: string; type: string; date?: string }[] = [];
+    for (const p of people) {
+      if (p.birth?.placeId === selected.id) {
+        rows.push({
+          personId: p.id,
+          type: "Birth",
+          date: formatDate(p.birth.date, { living: p.living }),
+        });
+      }
+      if (!p.living && p.death?.placeId === selected.id) {
+        rows.push({ personId: p.id, type: "Death", date: formatDate(p.death.date) });
+      }
+    }
+    for (const e of events) {
+      if (e.placeId === selected.id || e.fromPlaceId === selected.id || e.toPlaceId === selected.id) {
+        for (const pid of e.personIds) {
+          rows.push({
+            personId: pid,
+            type: e.type[0]!.toUpperCase() + e.type.slice(1),
+            date: formatDate(e.date),
+          });
+        }
+      }
+    }
+    return rows;
+  }, [selected]);
+
+  // Simple clustering by rounded coords at low zoom — approximate with fixed groups
+  const clusters = useMemo(() => {
+    const buckets = new Map<string, Place[]>();
+    for (const p of places) {
+      const key = `${p.lat.toFixed(1)},${p.lng.toFixed(1)}`;
+      if (!buckets.has(key)) buckets.set(key, []);
+      buckets.get(key)!.push(p);
+    }
+    return [...buckets.values()];
+  }, []);
+
+  return (
+    <div className="places-view">
+      <div className="places-map">
+        <MapContainer
+          center={[37.5, -82]}
+          zoom={5}
+          style={{ height: "100%", width: "100%", background: "#F4F1EA" }}
+          scrollWheelZoom
+        >
+          <TileLayer
+            attribution='&copy; <a href="https://carto.com/">CARTO</a> · OpenStreetMap'
+            url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+          />
+          <FitBounds places={places} />
+          <Pane name="arcs" style={{ zIndex: 350 }}>
+            {arcsOn &&
+              filteredArcs.map((arc) => {
+                const dim = hoverArc && hoverArc !== arc.id;
+                const color = arc.lineage === "root" ? "#5B564E" : ARC_COLORS[arc.lineage];
+                return (
+                  <Polyline
+                    key={arc.id}
+                    positions={arc.points}
+                    pathOptions={{
+                      color,
+                      weight: hoverArc === arc.id ? 3 : mobile ? 1.5 : 2,
+                      opacity: dim ? 0.3 : hoverArc === arc.id ? 1 : 0.7,
+                      dashArray: arc.probable ? "6 4" : undefined,
+                      lineCap: "round",
+                    }}
+                    eventHandlers={{
+                      mouseover: () => setHoverArc(arc.id),
+                      mouseout: () => setHoverArc(undefined),
+                      click: () => setHoverArc(arc.id),
+                    }}
+                  >
+                    <Tooltip sticky>
+                      {`${arc.from.name} → ${arc.to.name}${arc.year ? ` · ${arc.year}` : ""}`}
+                    </Tooltip>
+                  </Polyline>
+                );
+              })}
+          </Pane>
+          {clusters.map((group, i) => {
+            if (group.length === 1) {
+              const p = group[0]!;
+              const isCemetery = p.kind === "cemetery";
+              return (
+                <CircleMarker
+                  key={p.id}
+                  center={[p.lat, p.lng]}
+                  radius={isCemetery ? 6 : 5}
+                  pathOptions={{
+                    color: "#2B2A27",
+                    fillColor: "#2B2A27",
+                    fillOpacity: 1,
+                    weight: 1,
+                  }}
+                  eventHandlers={{ click: () => onSelectPlace(p.id) }}
+                >
+                  <Tooltip direction="top">{p.name}</Tooltip>
+                </CircleMarker>
+              );
+            }
+            const lat = group.reduce((s, p) => s + p.lat, 0) / group.length;
+            const lng = group.reduce((s, p) => s + p.lng, 0) / group.length;
+            const size = group.length >= 8 ? 44 : group.length >= 4 ? 36 : 28;
+            const icon = L.divIcon({
+              className: "place-cluster",
+              html: `<span style="width:${size}px;height:${size}px">${group.length}</span>`,
+              iconSize: [size, size],
+              iconAnchor: [size / 2, size / 2],
+            });
+            return (
+              <Marker
+                key={`c-${i}`}
+                position={[lat, lng]}
+                icon={icon}
+                eventHandlers={{
+                  click: () => {
+                    if (group[0]) onSelectPlace(group[0].id);
+                  },
+                }}
+              />
+            );
+          })}
+        </MapContainer>
+      </div>
+
+      <div className="context-controls no-print">
+        <div className="control-pill">
+          <button type="button" className={arcsOn ? "is-on" : undefined} onClick={() => setArcsOn((v) => !v)}>
+            Migration arcs
+          </button>
+        </div>
+        {!mobile ? (
+          <div className="control-pill lineage-chips">
+            {(["hall", "hatfield", "chaney", "sparks"] as LineageId[]).map((id) => (
+              <button
+                key={id}
+                type="button"
+                className={lineages.includes(id) ? "is-on" : undefined}
+                onClick={() =>
+                  setLineages((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
+                }
+              >
+                {id[0]!.toUpperCase() + id.slice(1)}
+              </button>
+            ))}
+          </div>
+        ) : null}
+      </div>
+
+      {selected ? (
+        <aside className={`place-drawer ${mobile ? "is-mobile" : "is-desktop"}`}>
+          <div className="drawer-top">
+            <button type="button" className="icon-btn ghost" aria-label="Close" onClick={onClosePlace}>
+              ×
+            </button>
+          </div>
+          <div className="place-header">
+            <h2>{selected.name}</h2>
+            <p>{[selected.county, selected.state, selected.country].filter(Boolean).join(", ")}</p>
+            {selected.historicalNote ? <p className="hist">{selected.historicalNote}</p> : null}
+          </div>
+          <ul className="place-people">
+            {placePeople.map((row, i) => {
+              const p = personById.get(row.personId);
+              if (!p) return null;
+              return (
+                <li key={`${row.personId}-${i}`}>
+                  <button type="button" onClick={() => onSelectPerson(p.id)}>
+                    <strong>{displayName(p)}</strong>
+                    <span>
+                      {row.type}
+                      {row.date ? ` · ${row.date}` : ""}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </aside>
+      ) : null}
+    </div>
+  );
+}

@@ -1,0 +1,271 @@
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { meta, personById, sortedChapters, sourceById } from "../../data";
+import { parseInlineCitations } from "../../lib/citations";
+import { displayName } from "../../lib/names";
+
+export function SummaryView({
+  chapterId,
+  onSelectPerson,
+  onOpenQuestions,
+  onExport,
+}: {
+  chapterId?: string;
+  onSelectPerson: (id: string) => void;
+  onOpenQuestions: () => void;
+  onExport: () => void;
+}) {
+  const [active, setActive] = useState(chapterId ?? sortedChapters[0]?.id);
+  const refs = useRef<Record<string, HTMLElement | null>>({});
+
+  useEffect(() => {
+    if (chapterId && refs.current[chapterId]) {
+      refs.current[chapterId]?.scrollIntoView({ behavior: "smooth", block: "start" });
+      setActive(chapterId);
+    }
+  }, [chapterId]);
+
+  useEffect(() => {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target.id) setActive(visible.target.id.replace("chapter-", ""));
+      },
+      { rootMargin: "-20% 0px -55% 0px", threshold: [0.2, 0.5] },
+    );
+    for (const ch of sortedChapters) {
+      const el = refs.current[ch.id];
+      if (el) obs.observe(el);
+    }
+    return () => obs.disconnect();
+  }, []);
+
+  const compiled = useMemo(() => {
+    const d = new Date(meta.lastUpdated + "T00:00:00");
+    return d.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  }, []);
+
+  return (
+    <div className="summary-page">
+      <div className="gazette-masthead" hidden>
+        <div className="rules-top">
+          <div className="gazette-kicker">Family history · The Hall, Hatfield, Chaney & Sparks families</div>
+          <div className="gazette-title">The Hall Family Gazette</div>
+          <div className="gazette-dateline">
+            <span>family.justinhall.dev</span>
+            <span>Compiled {compiled}</span>
+            <span>For the family</span>
+          </div>
+        </div>
+      </div>
+
+      <header className="summary-screen-header">
+        <p className="kicker">The Hall Family</p>
+        <h1>The Hall Family Tree</h1>
+        <p className="intro">
+          A short, sourced account of how the Hall, Hatfield, Chaney, and Sparks families meet in this tree — and the
+          questions that remain.
+        </p>
+        <button type="button" className="print-gazette-btn no-print" onClick={() => window.print()}>
+          <PrinterIcon /> Print Family Gazette
+        </button>
+      </header>
+
+      <nav className="tick-tracker no-print" aria-label="Chapters">
+        {sortedChapters.map((ch) => (
+          <button
+            key={ch.id}
+            type="button"
+            className={active === ch.id ? "is-active" : undefined}
+            title={ch.title}
+            onClick={() => refs.current[ch.id]?.scrollIntoView({ behavior: "smooth" })}
+          >
+            <span />
+          </button>
+        ))}
+      </nav>
+
+      <div className="summary-body">
+        {sortedChapters.map((ch, idx) => (
+          <ChapterBlock
+            key={ch.id}
+            id={ch.id}
+            order={idx + 1}
+            title={ch.title}
+            body={ch.body}
+            personIds={ch.personIds}
+            isQuestions={ch.id === "open-questions" || /open questions/i.test(ch.title)}
+            setRef={(el) => {
+              refs.current[ch.id] = el;
+            }}
+            onSelectPerson={onSelectPerson}
+            onOpenQuestions={onOpenQuestions}
+            onExport={onExport}
+            isLast={idx === sortedChapters.length - 1}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ChapterBlock({
+  id,
+  order,
+  title,
+  body,
+  personIds,
+  isQuestions,
+  setRef,
+  onSelectPerson,
+  onOpenQuestions,
+  onExport,
+  isLast,
+}: {
+  id: string;
+  order: number;
+  title: string;
+  body: string;
+  personIds?: string[];
+  isQuestions: boolean;
+  setRef: (el: HTMLElement | null) => void;
+  onSelectPerson: (id: string) => void;
+  onOpenQuestions: () => void;
+  onExport: () => void;
+  isLast: boolean;
+}) {
+  const citeMap = useMemo(() => {
+    const ids: string[] = [];
+    for (const m of body.matchAll(/\[@([a-z0-9-]+)\]/g)) {
+      if (!ids.includes(m[1]!)) ids.push(m[1]!);
+    }
+    return ids;
+  }, [body]);
+
+  const numberFor = (sourceId: string) => citeMap.indexOf(sourceId) + 1;
+  const segments = parseInlineCitations(body, numberFor);
+  const nameIndex = buildNameIndex(personIds);
+
+  return (
+    <section
+      id={`chapter-${id}`}
+      className={`summary-chapter ${isQuestions ? "is-questions" : ""}`}
+      ref={setRef}
+    >
+      <p className="chapter-kicker">
+        Chapter {order} · {title}
+      </p>
+      <h2>{title}</h2>
+      <div className="chapter-body">
+        {renderParagraphs(segments, nameIndex, onSelectPerson)}
+      </div>
+      {citeMap.length > 0 ? (
+        <ol className="chapter-footnotes">
+          {citeMap.map((sid, i) => {
+            const s = sourceById.get(sid);
+            return (
+              <li key={sid} id={`fn-${id}-${i + 1}`}>
+                {s?.title ?? sid}
+                {s?.publisher ? ` — ${s.publisher}` : ""}
+                {s?.date ? ` (${s.date})` : ""}
+              </li>
+            );
+          })}
+        </ol>
+      ) : null}
+      {isLast ? (
+        <p className="gedcom-link no-print">
+          <button type="button" className="text-link" onClick={onExport}>
+            Download the family tree (GEDCOM .ged)
+          </button>
+          {" · "}
+          <button type="button" className="text-link" onClick={onOpenQuestions}>
+            Open Questions
+          </button>
+        </p>
+      ) : null}
+    </section>
+  );
+}
+
+function buildNameIndex(personIds?: string[]): { name: string; id: string }[] {
+  const list = (personIds ?? [])
+    .map((id) => personById.get(id))
+    .filter(Boolean)
+    .map((p) => ({ id: p!.id, name: displayName(p!) }))
+    .sort((a, b) => b.name.length - a.name.length);
+  return list;
+}
+
+function renderParagraphs(
+  segments: ReturnType<typeof parseInlineCitations>,
+  names: { name: string; id: string }[],
+  onSelectPerson: (id: string) => void,
+) {
+  const text = segments
+    .map((s) => (s.type === "text" ? s.text ?? "" : `⟦${s.n}⟧`))
+    .join("");
+  const paras = text.split(/\n\n+/);
+  return paras.map((para, i) => (
+    <p key={i}>
+      {linkify(para, names, onSelectPerson)}
+    </p>
+  ));
+}
+
+function linkify(
+  para: string,
+  names: { name: string; id: string }[],
+  onSelectPerson: (id: string) => void,
+) {
+  // Replace citation markers and person names
+  const parts: ReactNode[] = [];
+  let remaining = para;
+  let key = 0;
+  while (remaining.length) {
+    const cite = remaining.match(/⟦(\d+)⟧/);
+    let nextName: { index: number; name: string; id: string } | null = null;
+    for (const n of names) {
+      const idx = remaining.indexOf(n.name);
+      if (idx >= 0 && (nextName === null || idx < nextName.index)) {
+        nextName = { index: idx, name: n.name, id: n.id };
+      }
+    }
+    const citeIdx = cite?.index ?? -1;
+    const nameIdx = nextName?.index ?? -1;
+    if (citeIdx < 0 && nameIdx < 0) {
+      parts.push(remaining);
+      break;
+    }
+    if (citeIdx >= 0 && (nameIdx < 0 || citeIdx <= nameIdx)) {
+      if (citeIdx > 0) parts.push(remaining.slice(0, citeIdx));
+      const n = Number(cite![1]);
+      parts.push(
+        <sup key={key++}>
+          <a href={`#fn-cite-${n}`}>{n}</a>
+        </sup>,
+      );
+      remaining = remaining.slice(citeIdx + cite![0].length);
+    } else if (nextName) {
+      if (nextName.index > 0) parts.push(remaining.slice(0, nextName.index));
+      parts.push(
+        <button key={key++} type="button" className="person-link" onClick={() => onSelectPerson(nextName!.id)}>
+          {nextName.name}
+        </button>,
+      );
+      remaining = remaining.slice(nextName.index + nextName.name.length);
+    }
+  }
+  return parts;
+}
+
+function PrinterIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
+      <path
+        d="M4 6V2.5h8V6M4 12H3a1.5 1.5 0 0 1-1.5-1.5v-3A1.5 1.5 0 0 1 3 6h10a1.5 1.5 0 0 1 1.5 1.5v3A1.5 1.5 0 0 1 13 12h-1M4 9.5h8V14H4V9.5Z"
+        stroke="currentColor"
+        strokeWidth="1.3"
+      />
+    </svg>
+  );
+}
