@@ -1958,6 +1958,9 @@
       },
       {
         "sourceId": "obit-fred-foster-jr-2020"
+      },
+      {
+        "sourceId": "obit-everette-starlyn-foster-2023"
       }
     ],
     "start": {
@@ -2014,6 +2017,15 @@
         "citations": [
           {
             "sourceId": "fg-dorothy-foster"
+          }
+        ]
+      },
+      {
+        "personId": "everette-starlyn-foster",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "obit-everette-starlyn-foster-2023"
           }
         ]
       },
@@ -2102,6 +2114,15 @@
           },
           {
             "sourceId": "fg-laban-mallicoat"
+          },
+          {
+            "sourceId": "fs-census-1920-laban-mallicoat"
+          },
+          {
+            "sourceId": "fs-census-1930-laban-mallicote"
+          },
+          {
+            "sourceId": "fs-death-1959-rebecca-mallicote"
           }
         ]
       }
@@ -2113,6 +2134,40 @@
       },
       {
         "sourceId": "fg-dorothy-foster"
+      },
+      {
+        "sourceId": "fs-census-1920-laban-mallicoat"
+      },
+      {
+        "sourceId": "fs-census-1930-laban-mallicote"
+      },
+      {
+        "sourceId": "fs-death-1959-rebecca-mallicote"
+      }
+    ]
+  },
+  {
+    "id": "u-james-goodman-sarah-adkins",
+    "partnerIds": [
+      "james-goodman",
+      "sarah-adkins"
+    ],
+    "type": "marriage",
+    "children": [
+      {
+        "personId": "rebecca-jan-goodman",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-death-1959-rebecca-mallicote"
+          }
+        ]
+      }
+    ],
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fs-death-1959-rebecca-mallicote"
       }
     ]
   },
@@ -2167,6 +2222,9 @@
           },
           {
             "sourceId": "tngenweb-campbell-1870"
+          },
+          {
+            "sourceId": "tngenweb-campbell-1880"
           }
         ]
       }
@@ -2310,31 +2368,6 @@
       },
       {
         "sourceId": "fs-census-1860-joseph-hatfield-scott-tn"
-      }
-    ]
-  },
-  {
-    "id": "u-george-susan-hatfield",
-    "partnerIds": [
-      "george-hatfield",
-      "susan-ellis"
-    ],
-    "type": "unknown",
-    "children": [
-      {
-        "personId": "joseph-fowler-hatfield-sr",
-        "confidence": "probable",
-        "citations": [
-          {
-            "sourceId": "wikitree-hatfield-1804"
-          }
-        ]
-      }
-    ],
-    "confidence": "probable",
-    "citations": [
-      {
-        "sourceId": "wikitree-hatfield-1804"
       }
     ]
   },

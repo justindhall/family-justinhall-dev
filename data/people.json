@@ -251,6 +251,20 @@
       },
       {
         "text": "A family video of Jean Ann exists and may hold more family details."
+      },
+      {
+        "text": "Listed among Dorothy Foster's children in her June 2000 obituary index, and named as a surviving sister in her half-brother Everette Starlyn Foster's obituary; he died April 10, 2023. Records therefore place her death between April 10, 2023 and the end of 2024, and family records give 2024.",
+        "citations": [
+          {
+            "sourceId": "obit-dorothy-foster-2000"
+          },
+          {
+            "sourceId": "obit-everette-starlyn-foster-2023"
+          },
+          {
+            "sourceId": "family-confirmation-2026"
+          }
+        ]
       }
     ],
     "openQuestionIds": [
@@ -264,6 +278,9 @@
       "citations": [
         {
           "sourceId": "family-confirmation-2026"
+        },
+        {
+          "sourceId": "obit-everette-starlyn-foster-2023"
         }
       ],
       "confidence": "verified"
@@ -5941,7 +5958,7 @@
         ]
       },
       {
-        "text": "Primary 1958 Tennessee death certificate (State File No. 58-09021, visually verified) resolves the 1902 vs. 1903 birth-year conflict: born February 13, 1903, in Campbell County, TN (age 55 at death), died April 27, 1958, in Jacksboro, Campbell County, TN (Dead on Arrival at Hospital, ICD 420.1, arteriosclerotic heart disease), divorced, coal miner, non-veteran, buried May 1, 1958, at Oak Grove Cemetery, Lake City (now Rocky Top), TN.",
+        "text": "His 1958 Tennessee death certificate (State File No. 58-09021, visually verified) resolves the 1902 vs. 1903 birth-year conflict: born February 13, 1903, in Tennessee (age 55). He died April 27, 1958, in Jacksboro, Campbell County, TN, recorded as dead on arrival at the hospital; the reverse side, to which the cause of death refers, was not located. Divorced; coal miner. He was buried May 11, 1958, at Oak Grove, Lake City (now Rocky Top), TN, by McLain Funeral Home of LaFollette.",
         "citations": [
           {
             "sourceId": "fs-death-1958-mack-hatfield"
@@ -5983,7 +6000,7 @@
     ],
     "birth": {
       "date": "1903-02-13",
-      "placeId": "campbell-county-tn",
+      "placeId": "tennessee",
       "citations": [
         {
           "sourceId": "fs-death-1958-mack-hatfield"
@@ -6136,6 +6153,9 @@
       "citations": [
         {
           "sourceId": "fg-dorothy-foster"
+        },
+        {
+          "sourceId": "obit-dorothy-foster-2000"
         }
       ],
       "confidence": "probable"
@@ -6341,7 +6361,12 @@
         ]
       },
       {
-        "text": "Living status not confirmed; shown as living for privacy, with no birth details beyond a year."
+        "text": "Named among the survivors in Everette Starlyn Foster's April 2023 obituary; as a living person he is shown with no birth details beyond a year.",
+        "citations": [
+          {
+            "sourceId": "obit-everette-starlyn-foster-2023"
+          }
+        ]
       }
     ],
     "linkConfidence": "probable",
@@ -6351,11 +6376,15 @@
   {
     "id": "jane-brown",
     "names": {
-      "given": "Jane",
-      "surname": "Brown"
+      "given": "Minnie Jane",
+      "nickname": "Jane",
+      "surname": "Hatfield",
+      "marriedSurnames": [
+        "Brown"
+      ]
     },
     "sex": "female",
-    "living": true,
+    "living": false,
     "parentIds": [
       "mac-hatfield",
       "dorothy-malicoat"
@@ -6387,7 +6416,15 @@
         ]
       },
       {
-        "text": "Living status not confirmed; shown as living for privacy, with no birth details beyond a year."
+        "text": "She was living in September 2012, when Paul Edward Cross's obituary named her, and had died by April 2023, when Everette Starlyn Foster's obituary lists her among those who preceded him.",
+        "citations": [
+          {
+            "sourceId": "obit-paul-edward-cross-2012"
+          },
+          {
+            "sourceId": "obit-everette-starlyn-foster-2023"
+          }
+        ]
       },
       {
         "text": "Hatfield child of Mack Hatfield and Dorothy: Charles Edward Foster's 2011 obituary lists \"Jane Brown\" among the blended family, and the 1940 census shows Minnie Jane in Dorothy Hatfield's household.",
@@ -6406,7 +6443,38 @@
     "generation": 2,
     "openQuestionIds": [
       "oq-jean-ann-siblings"
-    ]
+    ],
+    "birth": {
+      "date": {
+        "year": 1934,
+        "qualifier": "about"
+      },
+      "citations": [
+        {
+          "sourceId": "fs-census-1940-dorothy-hatfield-lafollette-tn"
+        },
+        {
+          "sourceId": "fs-census-1950-fred-foster-lafollette-tn"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": {
+        "year": 2012,
+        "qualifier": "after",
+        "endYear": 2023
+      },
+      "citations": [
+        {
+          "sourceId": "obit-paul-edward-cross-2012"
+        },
+        {
+          "sourceId": "obit-everette-starlyn-foster-2023"
+        }
+      ],
+      "confidence": "probable"
+    }
   },
   {
     "id": "eudena-horton",
@@ -6436,7 +6504,12 @@
         ]
       },
       {
-        "text": "Living status not confirmed; shown as living for privacy, with no birth details beyond a year."
+        "text": "Named among the survivors in Everette Starlyn Foster's April 2023 obituary; as a living person she is shown with no birth details beyond a year.",
+        "citations": [
+          {
+            "sourceId": "obit-everette-starlyn-foster-2023"
+          }
+        ]
       },
       {
         "text": "Daughter of Fred Foster and his first wife Birdie Ann Haggard, born before Birdie's death in 1941; Jean Ann's step-sister. Based on Charles Edward Foster's 2011 obituary and the 1950 census.",
@@ -6485,7 +6558,12 @@
         ]
       },
       {
-        "text": "Living status not confirmed; shown as living for privacy, with no birth details beyond a year."
+        "text": "Named among the survivors in Everette Starlyn Foster's April 2023 obituary; as a living person she is shown with no birth details beyond a year.",
+        "citations": [
+          {
+            "sourceId": "obit-everette-starlyn-foster-2023"
+          }
+        ]
       },
       {
         "text": "Daughter of Fred and Dorothy Foster, born after the April 1950 census; listed as \"Sharon & Ronnie Sharp\" in Charles Edward Foster's 2011 obituary.",
@@ -6632,7 +6710,12 @@
         ]
       },
       {
-        "text": "Living status not confirmed; shown as living for privacy, with no birth details beyond a year."
+        "text": "Named among the survivors in Everette Starlyn Foster's April 2023 obituary; as a living person she is shown with no birth details beyond a year.",
+        "citations": [
+          {
+            "sourceId": "obit-everette-starlyn-foster-2023"
+          }
+        ]
       }
     ],
     "linkConfidence": "probable",
@@ -6686,6 +6769,61 @@
     "generation": 2
   },
   {
+    "id": "everette-starlyn-foster",
+    "names": {
+      "given": "Everette",
+      "middle": "Starlyn",
+      "nickname": "Starlyn",
+      "surname": "Foster"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1952-02-26",
+      "citations": [
+        {
+          "sourceId": "obit-everette-starlyn-foster-2023"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "death": {
+      "date": "2023-04-10",
+      "citations": [
+        {
+          "sourceId": "obit-everette-starlyn-foster-2023"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "parentIds": [
+      "fred-foster",
+      "dorothy-malicoat"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "hatfield",
+    "generation": 2,
+    "notes": [
+      {
+        "text": "Son of Fred and Dorothy Foster, and so a half-brother of Jean Ann. Born February 26, 1952; died April 10, 2023, age 71, of LaFollette, TN. Also named as a brother in Charles Edward Foster's 2011 and Paul Edward Cross's 2012 obituaries and among Dorothy Foster's children in her 2000 obituary index.",
+        "citations": [
+          {
+            "sourceId": "obit-everette-starlyn-foster-2023"
+          },
+          {
+            "sourceId": "obit-charles-edward-foster-2011"
+          },
+          {
+            "sourceId": "obit-paul-edward-cross-2012"
+          },
+          {
+            "sourceId": "obit-dorothy-foster-2000"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "birdie-ann-haggard",
     "names": {
       "given": "Birdie",
@@ -6731,13 +6869,13 @@
     "sex": "male",
     "living": false,
     "death": {
-      "date": "2020",
+      "date": "2020-10-19",
       "citations": [
         {
           "sourceId": "obit-robert-foster-sr-2020"
         }
       ],
-      "confidence": "probable"
+      "confidence": "verified"
     },
     "parentIds": [
       "fred-foster",
@@ -6771,7 +6909,7 @@
       ]
     },
     "sex": "female",
-    "living": true,
+    "living": false,
     "birth": {
       "date": "1932",
       "citations": [
@@ -6795,12 +6933,38 @@
         ]
       },
       {
-        "text": "Living status not confirmed; shown as living for privacy, with no birth details beyond a year."
+        "text": "Died in 2005 according to her father's memorial links. She is listed as Louise Atkinson among Dorothy Foster's children in June 2000, is not among the survivors in Charles Edward Foster's June 2011 obituary, and is named as Sadie Louise Atkinson among those who preceded Everette Starlyn Foster in death.",
+        "citations": [
+          {
+            "sourceId": "fg-fred-franklin-foster"
+          },
+          {
+            "sourceId": "obit-dorothy-foster-2000"
+          },
+          {
+            "sourceId": "obit-charles-edward-foster-2011"
+          },
+          {
+            "sourceId": "obit-everette-starlyn-foster-2023"
+          }
+        ]
       }
     ],
     "linkConfidence": "probable",
     "lineage": "hatfield",
-    "generation": 2
+    "generation": 2,
+    "death": {
+      "date": "2005",
+      "citations": [
+        {
+          "sourceId": "fg-fred-franklin-foster"
+        },
+        {
+          "sourceId": "obit-everette-starlyn-foster-2023"
+        }
+      ],
+      "confidence": "probable"
+    }
   },
   {
     "id": "laban-mallicoat",
@@ -6854,13 +7018,19 @@
     },
     "notes": [
       {
-        "text": "Probably the father of Dorothy (Malicoat) Hatfield Foster; his memorial lists Dorothy as his child.",
+        "text": "Probably the father of Dorothy (Malicoat) Hatfield Foster: his memorial lists her as his child, and she is in his and Rebecca's household in the 1920 (Dortha, 7) and 1930 (Dorothy, 17) censuses of LaFollette.",
         "citations": [
           {
             "sourceId": "fg-laban-mallicoat"
           },
           {
             "sourceId": "fg-dorothy-foster"
+          },
+          {
+            "sourceId": "fs-census-1920-laban-mallicoat"
+          },
+          {
+            "sourceId": "fs-census-1930-laban-mallicote"
           }
         ]
       },
@@ -6918,23 +7088,29 @@
     },
     "death": {
       "date": "1959-05-25",
-      "placeId": "rocky-top-campbell-tn",
+      "placeId": "lafollette-campbell-tn",
       "citations": [
+        {
+          "sourceId": "fs-death-1959-rebecca-mallicote"
+        },
         {
           "sourceId": "fg-rebecca-mallicoat"
         }
       ],
-      "confidence": "probable"
+      "confidence": "verified"
     },
     "notes": [
       {
-        "text": "Probably the mother of Dorothy (Malicoat) Hatfield Foster and wife of Laban Mallicoat. Her own parents have not been researched.",
+        "text": "Wife of Laban Mallicoat. Her 1959 death certificate names Dorothy Foster as her daughter and the informant, and Dorothy is in Laban and Rebecca's household in the 1920 and 1930 censuses of LaFollette.",
         "citations": [
           {
-            "sourceId": "fg-dorothy-foster"
+            "sourceId": "fs-death-1959-rebecca-mallicote"
           },
           {
-            "sourceId": "fg-rebecca-mallicoat"
+            "sourceId": "fs-census-1920-laban-mallicoat"
+          },
+          {
+            "sourceId": "fs-census-1930-laban-mallicote"
           }
         ]
       },
@@ -6945,11 +7121,81 @@
             "sourceId": "fs-death-1940-laban-mallicoat"
           }
         ]
+      },
+      {
+        "text": "Her Tennessee death certificate records her as Rebecca Mallicote, died May 25, 1959, in LaFollette, age 73, wife of Laborn Mallicote and daughter of James Goodman and Sarah Adkins; cause bronchopneumonia due to senile dementia; buried May 27, 1959, at Oak Grove, Lake City. An age of 73 points to a birth about 1886, a year earlier than the February 28, 1887 on her memorial.",
+        "citations": [
+          {
+            "sourceId": "fs-death-1959-rebecca-mallicote"
+          },
+          {
+            "sourceId": "fg-rebecca-mallicoat"
+          }
+        ]
       }
     ],
     "linkConfidence": "probable",
     "lineage": "hatfield",
-    "generation": 4
+    "generation": 4,
+    "parentIds": [
+      "james-goodman",
+      "sarah-adkins"
+    ],
+    "burial": {
+      "placeId": "oak-grove-cemetery-rocky-top-tn",
+      "citations": [
+        {
+          "sourceId": "fs-death-1959-rebecca-mallicote"
+        }
+      ]
+    }
+  },
+  {
+    "id": "james-goodman",
+    "names": {
+      "given": "James",
+      "surname": "Goodman"
+    },
+    "sex": "male",
+    "living": false,
+    "linkConfidence": "verified",
+    "lineage": "hatfield",
+    "generation": 5,
+    "notes": [
+      {
+        "text": "Father of Rebecca (Goodman) Mallicoat, named on her 1959 Tennessee death certificate. No other record has yet been tied to him.",
+        "citations": [
+          {
+            "sourceId": "fs-death-1959-rebecca-mallicote"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sarah-adkins",
+    "names": {
+      "given": "Sarah",
+      "surname": "Adkins",
+      "marriedSurnames": [
+        "Goodman"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "linkConfidence": "verified",
+    "lineage": "hatfield",
+    "generation": 5,
+    "notes": [
+      {
+        "text": "Mother of Rebecca (Goodman) Mallicoat, named on her 1959 Tennessee death certificate. No other record has yet been tied to her.",
+        "citations": [
+          {
+            "sourceId": "fs-death-1959-rebecca-mallicote"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "john-mallicoat",
@@ -7086,7 +7332,7 @@
     },
     "notes": [
       {
-        "text": "Possible father of John Mallicoat. Aaron and Frances appear with a son John, aged 6 months in 1850 and 19 in 1870, which fits John aged 30 in 1880, but no record explicitly ties the 1880 John to Aaron. Another John Malicote, 35, lived in District 1 in 1870.",
+        "text": "Probably the father of John Mallicoat: Aaron and Frances have a son John, 6 months old, in 1850, still in their household in 1860 and aged 19 in 1870, which fits the John, 30, with wife Frony and son Laban in 1880. The John Malicote, 35, with wife Susan, in District 1 in 1870 is a different man. By 1880 Franky headed her own household, so Aaron probably died between 1870 and 1880.",
         "citations": [
           {
             "sourceId": "tngenweb-campbell-1850"
@@ -7096,16 +7342,43 @@
           },
           {
             "sourceId": "tngenweb-campbell-1870"
+          },
+          {
+            "sourceId": "tngenweb-campbell-1880"
+          },
+          {
+            "sourceId": "tngenweb-campbell-1880-franky-mallicoat"
           }
         ]
       },
       {
-        "text": "Earlier Malicoat men in the 1850 census, such as Phillip and Larkin, are not linked to Aaron by any record found."
+        "text": "His own parents are not known. Compiled trees place him under Larkin Rutherford Mallicoat (1795–1880), but no record names Aaron's father, and Phillip Mallicoat's 1850 household on the same census page has no son of Aaron's age.",
+        "citations": [
+          {
+            "sourceId": "tngenweb-campbell-1850"
+          }
+        ]
       }
     ],
     "linkConfidence": "probable",
     "lineage": "hatfield",
-    "generation": 6
+    "generation": 6,
+    "death": {
+      "date": {
+        "year": 1870,
+        "qualifier": "after",
+        "endYear": 1880
+      },
+      "citations": [
+        {
+          "sourceId": "tngenweb-campbell-1870"
+        },
+        {
+          "sourceId": "tngenweb-campbell-1880-franky-mallicoat"
+        }
+      ],
+      "confidence": "probable"
+    }
   },
   {
     "id": "frances-malicoat",
@@ -7131,7 +7404,7 @@
     },
     "notes": [
       {
-        "text": "Possible mother of John Mallicoat and wife of Aaron; listed as Frances in 1850 and 1860 and as Franky in 1870.",
+        "text": "Wife of Aaron and probably the mother of John Mallicoat; listed as Frances in 1850 and 1860 and as Franky in 1870. In 1880 Franky Mallicoat, 59, born in North Carolina, headed her own household with four younger children.",
         "citations": [
           {
             "sourceId": "tngenweb-campbell-1850"
@@ -7141,6 +7414,9 @@
           },
           {
             "sourceId": "tngenweb-campbell-1870"
+          },
+          {
+            "sourceId": "tngenweb-campbell-1880-franky-mallicoat"
           }
         ]
       }
@@ -7264,8 +7540,11 @@
         ]
       },
       {
-        "text": "Find a Grave names her parents as Richard C. \"Mack\" Butler (1855–1947) and Isabell Vann, a possible source of the name Mack. Not verified.",
+        "text": "Her father was Richard C. \"Mack\" Butler (November 4, 1855–May 19, 1947) of Scott County, TN, buried at Coffey Cemetery, Oneida, whose memorial lists her as his child; he married Isabell Vann in 1877. His nickname may explain her son's name, Mack. His own parents are unproven, and the Find a Grave memorial of Mack B. Butler (1855–1947), who died in Texas, belongs to a different man and is not used here.",
         "citations": [
+          {
+            "sourceId": "fg-richard-c-mack-butler"
+          },
           {
             "sourceId": "fg-minnie-hatfield"
           }
@@ -7362,6 +7641,14 @@
             "sourceId": "fs-census-1870-joseph-hatfield-jr-tn"
           }
         ]
+      },
+      {
+        "text": "Served as the sixth sheriff of Scott County, TN, from 1874 to 1876, between Milton Terry and Reuben Hurtt. He farmed on Bull Creek and died of smallpox.",
+        "citations": [
+          {
+            "sourceId": "ihoneida-fowler-hatfield"
+          }
+        ]
       }
     ],
     "linkConfidence": "verified",
@@ -7450,24 +7737,20 @@
       ],
       "confidence": "probable"
     },
-    "parentIds": [
-      "george-hatfield",
-      "susan-ellis"
-    ],
     "externalIds": {
       "wikitree": "Hatfield-1804"
     },
     "notes": [
       {
-        "text": "Probably the father of Joseph Fowler Hatfield Jr. The 1920 death certificate of Joseph F. Hatfield names his father as Joseph F. Hatfield Sr., and the 1850 census lists Joseph Jr., 12, with Joseph, 50, and Elizabeth, 49.",
+        "text": "The 1850 Campbell County, TN census lists Joseph, 50, and Elizabeth, 49, both born in Kentucky, with daughters Keziah, 27, and Mary, 25, born in Kentucky, and a son George, 23, born in Tennessee, so the family moved from Kentucky to Tennessee about 1825–1827.",
         "citations": [
           {
-            "sourceId": "wikitree-hatfield-1804"
+            "sourceId": "fs-census-1850-joseph-hatfield-campbell-tn"
           }
         ]
       },
       {
-        "text": "Verified as father of Joseph Fowler Hatfield Jr. via Joseph Jr.'s 1920 Tennessee death certificate and the 1850 Campbell County and 1860 Scott County, TN censuses (parent link to George Hatfield and Susan Ellis remains Possible only).",
+        "text": "Verified as father of Joseph Fowler Hatfield Jr. by Joseph Jr.'s 1920 Tennessee death certificate and the 1850 Campbell County and 1860 Scott County, TN censuses.",
         "citations": [
           {
             "sourceId": "fs-death-1920-joseph-hatfield-jr"
@@ -7477,6 +7760,14 @@
           },
           {
             "sourceId": "fs-census-1860-joseph-hatfield-scott-tn"
+          }
+        ]
+      },
+      {
+        "text": "His own parents are not known. A compiled WikiTree profile made him a son of George Hatfield and Susan Ellis, but their 1793 marriage was in Southampton County, in Tidewater Virginia, and no record ties them to this Kentucky and Tennessee family; the link is disproven and has been removed.",
+        "citations": [
+          {
+            "sourceId": "wikitree-hatfield-1804"
           }
         ]
       }
@@ -7511,18 +7802,27 @@
     },
     "notes": [
       {
-        "text": "Probably the mother of Joseph Fowler Hatfield Jr.; his 1920 death certificate names his mother as Elizabeth Lovett.",
+        "text": "Mother of Joseph Fowler Hatfield Jr.: his 1920 Tennessee death certificate names her as Elizabeth Lovett.",
         "citations": [
+          {
+            "sourceId": "fs-death-1920-joseph-hatfield-jr"
+          },
           {
             "sourceId": "wikitree-hatfield-1804"
           }
         ]
       },
       {
-        "text": "Find a Grave links the parent as \"Elizabeth Lovette Gibson Hatfield\" (1800–1879), a naming inconsistency that is unresolved.",
+        "text": "Find a Grave calls her \"Elizabeth Lovette Gibson Hatfield\" (1800–1879), and The Encyclopedia of Scott County names her Elizabeth Gibson; both conflict with her son's death certificate, which is followed here.",
         "citations": [
           {
             "sourceId": "fg-joseph-fowler-hatfield-jr"
+          },
+          {
+            "sourceId": "ihoneida-fowler-hatfield"
+          },
+          {
+            "sourceId": "fs-death-1920-joseph-hatfield-jr"
           }
         ]
       },
@@ -7538,59 +7838,6 @@
     "linkConfidence": "verified",
     "lineage": "hatfield",
     "generation": 6
-  },
-  {
-    "id": "george-hatfield",
-    "names": {
-      "given": "George",
-      "surname": "Hatfield"
-    },
-    "sex": "male",
-    "living": false,
-    "birth": {
-      "date": {
-        "year": 1770,
-        "qualifier": "about"
-      }
-    },
-    "notes": [
-      {
-        "text": "Possible father of Joseph Fowler Hatfield Sr., per an unsourced WikiTree entry. Not traced further. No evidence connects this Campbell and Scott County Hatfield family to the Hatfield–McCoy families.",
-        "citations": [
-          {
-            "sourceId": "wikitree-hatfield-1804"
-          }
-        ]
-      }
-    ],
-    "linkConfidence": "probable",
-    "lineage": "hatfield",
-    "generation": 7
-  },
-  {
-    "id": "susan-ellis",
-    "names": {
-      "given": "Susan",
-      "surname": "Ellis",
-      "marriedSurnames": [
-        "Hatfield"
-      ]
-    },
-    "sex": "female",
-    "living": false,
-    "notes": [
-      {
-        "text": "Possible mother of Joseph Fowler Hatfield Sr. and wife of George Hatfield, per an unsourced WikiTree entry.",
-        "citations": [
-          {
-            "sourceId": "wikitree-hatfield-1804"
-          }
-        ]
-      }
-    ],
-    "linkConfidence": "probable",
-    "lineage": "hatfield",
-    "generation": 7
   },
   {
     "id": "james-epson-hall",
