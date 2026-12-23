@@ -29,7 +29,7 @@
     ],
     "priority": 2,
     "status": "partly-answered",
-    "answer": "The 1920 census and Orpha's 1929 marriage record name her parents as Richard H. Syck and Margrette \"Maggie\" Syck. Richard H. is very likely Richard Syck Jr., son of Richard Syck Sr.",
+    "answer": "The 1920 census and Orpha's 1929 marriage record name her parents as Richard H. Syck and Margrette \"Maggie\" Syck. Richard H. Syck's 1961 Kentucky death certificate and three siblings' death certificates now verify him as the son of Richard Syck Sr. and Sarah Ann (Gannon) Syck.",
     "answerCitations": [
       {
         "sourceId": "fs-census-1920-syck"
@@ -39,6 +39,15 @@
       },
       {
         "sourceId": "court-syck-v-hellier-1910"
+      },
+      {
+        "sourceId": "fs-death-1961-richard-h-syck"
+      },
+      {
+        "sourceId": "fs-marriage-1859-richard-syck-gannon"
+      },
+      {
+        "sourceId": "fs-census-1880-richard-syck-pike-ky"
       }
     ],
     "origin": "Questions for Sherry #2"
@@ -177,7 +186,7 @@
     "priority": 9,
     "status": "partly-answered",
     "origin": "Pass 1, Gaps and questions",
-    "answer": "Jean Ann's birth father was Mac Hatfield, whom records spell James \"Mack\" Hatfield (1902\u20131958) (probable); her mother was Dorothy Aleace (Malicoat) Hatfield Foster (1913\u20132000) (verified); and her stepfather was Fred Franklin Foster Sr. (1906\u20131993), whom Dorothy married on April 5, 1944 (verified). Dorothy's parents were probably Laban Mallicoat and Rebecca Jan Goodman, and Laban's parents were probably John and \"Frony\" Mallicoat; Aaron and Frances Malicoat are possible parents of John. Mack's parents were probably Joseph Joshua Hatfield and Minnie Florence Butler, then Joseph Fowler Hatfield Jr. and Manerva Gibson, then Joseph Fowler Hatfield Sr. and Elizabeth Lovett; George Hatfield and Susan Ellis are possible parents of Joseph Sr. Still open: a record that directly names Jean Ann's father, Jean Ann's birth date, which sisters were Hatfields and which were Fosters, and the earlier Malicoat and Hatfield links.",
+    "answer": "Jean Ann's birth father was Mac Hatfield, whom records spell James \"Mack\" Hatfield (1902–1958) (probable); her mother was Dorothy Aleace (Malicoat) Hatfield Foster (1913–2000) (verified); and her stepfather was Fred Franklin Foster Sr. (1906–1993), whom Dorothy married on April 5, 1944 (verified). Dorothy's parents were probably Laban Mallicoat and Rebecca Jan Goodman, and Laban's parents were probably John and \"Frony\" Mallicoat; Aaron and Frances Malicoat are possible parents of John. Mack's parents were probably Joseph Joshua Hatfield and Minnie Florence Butler, then Joseph Fowler Hatfield Jr. and Manerva Gibson, then Joseph Fowler Hatfield Sr. and Elizabeth Lovett; George Hatfield and Susan Ellis are possible parents of Joseph Sr. Still open: a record that directly names Jean Ann's father, Jean Ann's birth date, which sisters were Hatfields and which were Fosters, and the earlier Malicoat and Hatfield links.",
     "answerCitations": [
       {
         "sourceId": "family-confirmation-sherry-2026"
@@ -233,7 +242,7 @@
   },
   {
     "id": "oq-nora-birth-year",
-    "question": "When was Nora Cordle born? Her stone says 1916, but the 1920 census implies about 1910\u201311.",
+    "question": "When was Nora Cordle born? Her stone says 1916, but the 1920 census implies about 1910–11.",
     "askedOf": [
       "records"
     ],
@@ -255,8 +264,20 @@
       "hezekiah-chaney-sr"
     ],
     "priority": 12,
-    "status": "open",
-    "origin": "Pass 5, Next checks"
+    "status": "partly-answered",
+    "origin": "Pass 5, Next checks",
+    "answer": "Disputed / likely namesake conflation. Library of Virginia Wythe County Chancery cause CFN 197-1817-015 (William Littz v. Abel R Cheyne etc., 1817), Hezekiah Chaney Sr.'s March 12, 1812 will (Wythe Co. Will Book 2, p. 88; scanned in CFN 197-1820-044), and FamilySearch L7FC-ZM7 show Hezekiah's son was Abel Robert Cheyne (~1784–1854, married Easter F. Thompson in 1816), already an adult landowner by 1812. Our Pike County, KY Abel R. Chaney (b. ~1800, married Agnes Smith Slone) would have been only 12 in 1812 and 17 in 1817. The link from Abel R. Chaney to Hezekiah Chaney Sr. and colonial Maryland is flagged Disputed pending primary evidence for our Abel's true parents.",
+    "answerCitations": [
+      {
+        "sourceId": "va-will-1812-hezekiah-chaney-sr"
+      },
+      {
+        "sourceId": "lva-chancery-197-1817-015"
+      },
+      {
+        "sourceId": "lva-chancery-197-1820-044"
+      }
+    ]
   },
   {
     "id": "oq-richard-syck-parents",
@@ -269,8 +290,32 @@
       "richard-syck-sr"
     ],
     "priority": 13,
-    "status": "open",
-    "origin": "Pass 5, Next checks"
+    "status": "answered",
+    "origin": "Pass 5, Next checks",
+    "answer": "Verified. Richard H. Syck's February 15, 1961 Kentucky death certificate index names his mother as Sally Ann Gannon, corroborated by three siblings' Kentucky death certificates (Orpha Ratliff 1938, Polly Williams 1948, Oscar Syck 1957), his parents' September 8, 1859 Pike County marriage (Richard Syck Sr. and Sarah A. Gannon), the 1880 Pike County census, and the 1850 Pike County census showing Sarah A. Gannon in her father Daniel Gannon's household.",
+    "answerCitations": [
+      {
+        "sourceId": "fs-death-1961-richard-h-syck"
+      },
+      {
+        "sourceId": "fs-death-1938-orpha-syck-ratliff"
+      },
+      {
+        "sourceId": "fs-death-1948-polly-syck-williams"
+      },
+      {
+        "sourceId": "fs-death-1957-oscar-syck"
+      },
+      {
+        "sourceId": "fs-marriage-1859-richard-syck-gannon"
+      },
+      {
+        "sourceId": "fs-census-1850-daniel-gannon-pike-ky"
+      },
+      {
+        "sourceId": "fs-census-1880-richard-syck-pike-ky"
+      }
+    ]
   },
   {
     "id": "oq-johnie-parents",
@@ -284,8 +329,32 @@
       "sarah-mullins"
     ],
     "priority": 14,
-    "status": "open",
-    "origin": "Pass 5"
+    "status": "partly-answered",
+    "origin": "Pass 5",
+    "answer": "Mapped back four generations as probable: John 'Johnnie' Hall (1892–1940) -> James Epson Hall (~1854) & Mary Jane Johnson-Lane (~1860) -> William Riley Hall (~1810–bef. 1860) & Lucinda Justice (~1813, m. 1829 Floyd Co., KY) -> Reuben Hall Sr. (1771–1862) & Nancy Branham Smith (1779–1861, couple verified across 1820–1860 censuses). On Sarah Etta Mullins's side (1897–1995): James M. Mullins (1848–1926) & Rebecca McPeek (1858–1926, m. 1884 Pike Co., KY) -> Elijah 'Lige' Mullins & Elizabeth Mullins (verified) -> Sherwood Mullins Sr. & Mary Ann Roberts (verified), plus George Washington McPeek Sr. & Malinda Gray (verified). Primary scans of Johnnie's 1940 VA death certificate and 1915 marriage are still needed to lock the Gen 3->4 links to Verified.",
+    "answerCitations": [
+      {
+        "sourceId": "fs-census-1820-reuben-hall-scott-va"
+      },
+      {
+        "sourceId": "fs-census-1850-reuben-hall-letcher-ky"
+      },
+      {
+        "sourceId": "fs-census-1860-reuben-hall-letcher-ky"
+      },
+      {
+        "sourceId": "fs-census-1870-george-mcpeek-pike-ky"
+      },
+      {
+        "sourceId": "fs-census-1850-elijah-mullins-pike-ky"
+      },
+      {
+        "sourceId": "fs-marriage-1813-sherwood-mullins-roberts"
+      },
+      {
+        "sourceId": "fs-census-1850-sherwood-mullins-russell-va"
+      }
+    ]
   },
   {
     "id": "oq-jean-ann-siblings",
@@ -334,7 +403,16 @@
       "dorothy-malicoat"
     ],
     "priority": 12,
-    "status": "open",
-    "origin": "Pass 6, Conflicts and open questions"
+    "status": "partly-answered",
+    "origin": "Pass 6, Conflicts and open questions",
+    "answer": "FamilySearch profile MQQS-1DL (Laban Mallicoat, 1875–1940) names his parents as John Malicoat (age 24) and Fronie Safronia Nash (age 16), upgrading Frony's maiden name Safronia Nash to probable pending primary Tennessee death certificate scans for Laban and John. Whether Aaron and Frances Malicoat were John's parents, and why one WikiTree profile gives Dorothy's maiden name as Morse, remain open.",
+    "answerCitations": [
+      {
+        "sourceId": "fg-laban-mallicoat"
+      },
+      {
+        "sourceId": "tngenweb-campbell-1880"
+      }
+    ]
   }
 ]

@@ -420,23 +420,18 @@
     "sex": "male",
     "living": false,
     "birth": {
-      "date": {
-        "year": 1894,
-        "qualifier": "about"
-      },
+      "date": "1892",
       "placeId": "virginia",
       "citations": [
         {
           "sourceId": "fs-census-1940-hall"
         }
-      ]
+      ],
+      "confidence": "probable"
     },
     "death": {
-      "date": {
-        "year": 1940,
-        "qualifier": "after",
-        "endYear": 1950
-      },
+      "date": "1940",
+      "placeId": "buchanan-county-va",
       "citations": [
         {
           "sourceId": "fs-census-1940-hall"
@@ -444,7 +439,8 @@
         {
           "sourceId": "fs-census-1950-hall"
         }
-      ]
+      ],
+      "confidence": "probable"
     },
     "linkConfidence": "verified",
     "lineage": "hall",
@@ -463,6 +459,17 @@
             "sourceId": "fs-census-1950-hall"
           }
         ]
+      },
+      {
+        "text": "FamilySearch profile L2CM-Q7T gives John 'Johnnie' Hall's dates as 1892–1940 (the 1940 census implied birth about 1894 and Sarah is widowed by 1950) and names probable parents James Epson Hall and Mary Jane Johnson-Lane; primary VA death certificate and 1915 marriage scans are queued to verify.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1940-hall"
+          },
+          {
+            "sourceId": "fs-census-1950-hall"
+          }
+        ]
       }
     ],
     "openQuestionIds": [
@@ -470,7 +477,14 @@
     ],
     "storyIds": [
       "story-hall-twins"
-    ]
+    ],
+    "parentIds": [
+      "james-epson-hall",
+      "mary-jane-johnson-lane"
+    ],
+    "externalIds": {
+      "familysearch": "L2CM-Q7T"
+    }
   },
   {
     "id": "sarah-mullins",
@@ -479,21 +493,20 @@
       "surname": "Mullins",
       "marriedSurnames": [
         "Hall"
-      ]
+      ],
+      "middle": "Etta"
     },
     "sex": "female",
     "living": false,
     "birth": {
-      "date": {
-        "year": 1897,
-        "qualifier": "about"
-      },
-      "placeId": "virginia",
+      "date": "1897-03-22",
+      "placeId": "grundy-buchanan-va",
       "citations": [
         {
           "sourceId": "fs-census-1940-hall"
         }
-      ]
+      ],
+      "confidence": "probable"
     },
     "linkConfidence": "verified",
     "lineage": "hall",
@@ -509,6 +522,17 @@
             "sourceId": "fs-census-1940-hall"
           }
         ]
+      },
+      {
+        "text": "FamilySearch profile L2CT-TZ4 records Sarah Etta Mullins as born March 22, 1897, in Grundy, Buchanan County, VA, married Johnnie Hall on August 17, 1915, in Hurley, VA, and died June 6, 1995, in Cincinnati, Hamilton County, OH; probable parents are James M. Mullins and Rebecca McPeek (primary VA marriage and Ohio death index scans queued).",
+        "citations": [
+          {
+            "sourceId": "fs-census-1940-hall"
+          },
+          {
+            "sourceId": "fs-census-1950-hall"
+          }
+        ]
       }
     ],
     "openQuestionIds": [
@@ -516,7 +540,19 @@
     ],
     "storyIds": [
       "story-hall-twins"
-    ]
+    ],
+    "death": {
+      "date": "1995-06-06",
+      "placeId": "cincinnati-oh",
+      "confidence": "probable"
+    },
+    "parentIds": [
+      "james-m-mullins",
+      "rebecca-mcpeek"
+    ],
+    "externalIds": {
+      "familysearch": "L2CT-TZ4"
+    }
   },
   {
     "id": "earl-chaney",
@@ -824,7 +860,7 @@
         ]
       },
       {
-        "text": "Birth year conflict: her headstone gives 1916, but the 1920 census lists \"Nora Cordle 9\", which points to a birth about 1910\u201311. Headstone: 1916. 1920 census: about 1910\u201311.",
+        "text": "Birth year conflict: her headstone gives 1916, but the 1920 census lists \"Nora Cordle 9\", which points to a birth about 1910–11. Headstone: 1916. 1920 census: about 1910–11.",
         "citations": [
           {
             "sourceId": "fg-nora-sparks"
@@ -1059,7 +1095,7 @@
       "richard-syck-sr",
       "sarah-ann-gannon"
     ],
-    "linkConfidence": "probable",
+    "linkConfidence": "verified",
     "lineage": "chaney",
     "generation": 4,
     "notes": [
@@ -1073,6 +1109,29 @@
             "sourceId": "fs-marriage-1929-chaney-syck"
           }
         ]
+      },
+      {
+        "text": "Parentage verified: his February 15, 1961 Kentucky death certificate index names his mother as Sally Ann Gannon, corroborated by three siblings' Kentucky death certificates (Orpha Ratliff 1938, Polly Williams 1948, Oscar Syck 1957), his parents' September 8, 1859 Pike County marriage, and the 1880 Pike County census.",
+        "citations": [
+          {
+            "sourceId": "fs-death-1961-richard-h-syck"
+          },
+          {
+            "sourceId": "fs-death-1938-orpha-syck-ratliff"
+          },
+          {
+            "sourceId": "fs-death-1948-polly-syck-williams"
+          },
+          {
+            "sourceId": "fs-death-1957-oscar-syck"
+          },
+          {
+            "sourceId": "fs-marriage-1859-richard-syck-gannon"
+          },
+          {
+            "sourceId": "fs-census-1880-richard-syck-pike-ky"
+          }
+        ]
       }
     ],
     "openQuestionIds": [
@@ -1080,7 +1139,17 @@
     ],
     "storyIds": [
       "story-syck-court"
-    ]
+    ],
+    "death": {
+      "date": "1961-02-15",
+      "placeId": "pikeville-pike-ky",
+      "confidence": "verified",
+      "citations": [
+        {
+          "sourceId": "fs-death-1961-richard-h-syck"
+        }
+      ]
+    }
   },
   {
     "id": "margrette-syck",
@@ -1150,8 +1219,12 @@
       "citations": [
         {
           "sourceId": "wikitree-sparks-9865"
+        },
+        {
+          "sourceId": "fs-death-1953-alexander-hamilton-sparks"
         }
-      ]
+      ],
+      "confidence": "verified"
     },
     "parentIds": [
       "joseph-h-sparks",
@@ -1167,8 +1240,11 @@
       {
         "conflict": "spanish-american-war",
         "side": "us",
-        "status": "probable",
+        "status": "verified",
         "citations": [
+          {
+            "sourceId": "fs-military-1898-alexander-sparks"
+          },
           {
             "sourceId": "wikitree-sparks-9865"
           }
@@ -1187,6 +1263,38 @@
           },
           {
             "sourceId": "fs-census-1910-sparks"
+          }
+        ]
+      },
+      {
+        "text": "Upgraded with primary records: June 1953 Virginia death certificate (dated June 2 or June 17 in index; names father Joe Sparks), 1898 Spanish-American War compiled service record index, December 21, 1898 Tazewell County marriage to Patty Christian, and complete 1880 and 1910–1950 Tazewell County census run. Full sibling list of Joseph Glenn Sparks in the family includes Mary Elizabeth, Virgie Mae, Elba C., Reece Crockett, Edward C., Alma Fay, and adopted daughter Evelyn Johnson.",
+        "citations": [
+          {
+            "sourceId": "fs-death-1953-alexander-hamilton-sparks"
+          },
+          {
+            "sourceId": "fs-marriage-1898-alexander-sparks-christian"
+          },
+          {
+            "sourceId": "fs-military-1898-alexander-sparks"
+          },
+          {
+            "sourceId": "fs-census-1880-joseph-sparks-tazewell-va"
+          },
+          {
+            "sourceId": "fs-census-1910-alexander-sparks-tazewell-va"
+          },
+          {
+            "sourceId": "fs-census-1920-alexander-sparks-tazewell-va"
+          },
+          {
+            "sourceId": "fs-census-1930-alexander-sparks-tazewell-va"
+          },
+          {
+            "sourceId": "fs-census-1940-alexander-sparks-tazewell-va"
+          },
+          {
+            "sourceId": "fs-census-1950-alexander-sparks-tazewell-va"
           }
         ]
       }
@@ -1515,26 +1623,24 @@
     "generation": 6,
     "notes": [
       {
-        "text": "Born in Wythe County, VA (then Montgomery County). Came to Pike County, KY, about 1830 after his father died. Married Agnes in 1838 in Pike County.",
+        "text": "Disputed / Possible namesake conflation: Library of Virginia Wythe County Chancery cause CFN 197-1817-015 (William Littz v. Abel R Cheyne etc., 1817), Hezekiah Chaney Sr.'s March 12, 1812 will (Wythe Co. Will Book 2, p. 88; scanned in CFN 197-1820-044), and FamilySearch L7FC-ZM7 show that Hezekiah's son was Abel Robert Cheyne (b. ~1784, d. 1854, married Easter F. Thompson in 1816), already an adult landowner by 1812. Our Pike County, KY ancestor Abel R. Chaney (b. ~1800, age 50 in the 1850 Pike County census, married Agnes Smith Slone) would have been only 12 in 1812 and 17 in 1817. The link to Hezekiah Chaney Sr. and colonial Maryland is disputed until primary evidence connects our Abel (~1800) to a proven parent.",
         "citations": [
+          {
+            "sourceId": "va-will-1812-hezekiah-chaney-sr"
+          },
+          {
+            "sourceId": "lva-chancery-197-1817-015"
+          },
+          {
+            "sourceId": "lva-chancery-197-1820-044"
+          },
           {
             "sourceId": "rootsweb-abelr-2003"
           }
         ]
       },
       {
-        "text": "Hezekiah Chaney Sr.'s 1812 will names a son \"Abel\". Whether that Abel is Abel R. Chaney is not yet confirmed.",
-        "citations": [
-          {
-            "sourceId": "rootsweb-hezekiah-2003"
-          },
-          {
-            "sourceId": "wikitree-chaney-832"
-          }
-        ]
-      },
-      {
-        "text": "In the 1850 census, Forks precinct, Pike County, household #34, Abel owned 350 acres.",
+        "text": "In the 1850 census, Forks precinct, Pike County, KY, household #34, Abel R. Chaney (age 50, b. VA) owned 350 acres; married Agnes Smith Slone in Pike County in 1838.",
         "citations": [
           {
             "sourceId": "rootsweb-abelr-2003"
@@ -1712,6 +1818,38 @@
     ],
     "notes": [
       {
+        "text": "Disputed / Possible namesake conflation: Primary Wythe County, VA Chancery causes (CFN 197-1800-012, 197-1809-011, 197-1813-010, 197-1817-015, 197-1818-014, 197-1818-027, 197-1820-027, 197-1820-044) and Hezekiah's March 12, 1812 will prove his son Abel was already an adult landowner by 1812 and Chancery defendant in 1817 (Abel Robert Cheyne, ~1784–1854, m. Easter F. Thompson), almost certainly NOT our Pike County, KY Abel R. Chaney (b. ~1800).",
+        "citations": [
+          {
+            "sourceId": "va-will-1812-hezekiah-chaney-sr"
+          },
+          {
+            "sourceId": "lva-chancery-197-1800-012"
+          },
+          {
+            "sourceId": "lva-chancery-197-1809-011"
+          },
+          {
+            "sourceId": "lva-chancery-197-1813-010"
+          },
+          {
+            "sourceId": "lva-chancery-197-1817-015"
+          },
+          {
+            "sourceId": "lva-chancery-197-1818-014"
+          },
+          {
+            "sourceId": "lva-chancery-197-1818-027"
+          },
+          {
+            "sourceId": "lva-chancery-197-1820-027"
+          },
+          {
+            "sourceId": "lva-chancery-197-1820-044"
+          }
+        ]
+      },
+      {
         "text": "Settled on Cripple Creek (then Montgomery, later Wythe County), owned about 2,100 acres, a mill on \"Chaney Branch\", and a registered still (1798). His will, dated March 12, 1812 and proved April 13, 1813, names sons Hezekiah Jr., Archibald, Abel, Hoseah, and Hiram.",
         "citations": [
           {
@@ -1741,7 +1879,8 @@
           }
         ]
       }
-    ]
+    ],
+    "disputed": true
   },
   {
     "id": "eleanor-chaney-wife",
@@ -1831,6 +1970,17 @@
     "generation": 8,
     "notes": [
       {
+        "text": "Disputed / Possible namesake conflation: Connection from this colonial Maryland Cheney line to our Pike County, KY Chaney line rests on the disputed link between Abel R. Chaney (~1800) and Hezekiah Chaney Sr. (~1742–1813).",
+        "citations": [
+          {
+            "sourceId": "va-will-1812-hezekiah-chaney-sr"
+          },
+          {
+            "sourceId": "lva-chancery-197-1817-015"
+          }
+        ]
+      },
+      {
         "text": "His estate was distributed March 16, 1793, with his son Abel as administrator.",
         "citations": [
           {
@@ -1838,7 +1988,8 @@
           }
         ]
       }
-    ]
+    ],
+    "disputed": true
   },
   {
     "id": "susannah-cheney",
@@ -1892,6 +2043,17 @@
     "generation": 9,
     "notes": [
       {
+        "text": "Disputed / Possible namesake conflation: Connection to our Pike County, KY Chaney line rests on the disputed Abel R. Chaney -> Hezekiah Chaney Sr. link. Anne Arundel County, MD colonial records (Archives of Maryland Vol. 51 p. 264; Provincial Court Deeds Liber TL #2; All Hallows' Parish Register) document Richard Cheney II ('the Elder', d. before Dec 6, 1704) in Maryland.",
+        "citations": [
+          {
+            "sourceId": "md-parish-deeds-richard-cheney-ii"
+          },
+          {
+            "sourceId": "lva-chancery-197-1817-015"
+          }
+        ]
+      },
+      {
         "text": "Twin of John Cheney. Married Mary Penn.",
         "citations": [
           {
@@ -1899,7 +2061,8 @@
           }
         ]
       }
-    ]
+    ],
+    "disputed": true
   },
   {
     "id": "mary-penn",
@@ -1941,14 +2104,29 @@
     "generation": 10,
     "notes": [
       {
-        "text": "Immigrant from England to Anne Arundel County, Maryland. Compiled genealogy only; an earlier 1565 generation in the compiled index is unsourced and not included.",
+        "text": "Disputed / Possible namesake conflation: Connection from immigrant Richard Cheney of Anne Arundel County, MD to our Pike County, KY Chaney line rests on the disputed link between Abel R. Chaney (~1800) and Hezekiah Chaney Sr. (~1742–1813).",
         "citations": [
+          {
+            "sourceId": "lva-chancery-197-1817-015"
+          },
+          {
+            "sourceId": "va-will-1812-hezekiah-chaney-sr"
+          }
+        ]
+      },
+      {
+        "text": "Maryland Land Patents (Liber Q, folio 74, July 23, 1658) document Richard Cheyney's land patent on South River, Anne Arundel County, MD. Note: the popular internet claim linking this immigrant to the Richard Cheney baptized June 14, 1616 at St. Mary Woolnoth, London is disproven by the 1625 London will of Richard Cheney Sr. (which names only Bartholomew as surviving son of Richard Jr.).",
+        "citations": [
+          {
+            "sourceId": "md-land-patent-1658-richard-cheyney"
+          },
           {
             "sourceId": "rootsweb-chaneys1-2003"
           }
         ]
       }
-    ]
+    ],
+    "disputed": true
   },
   {
     "id": "mary-charity-wood",
@@ -2026,7 +2204,7 @@
         }
       ]
     },
-    "linkConfidence": "probable",
+    "linkConfidence": "verified",
     "lineage": "chaney",
     "generation": 5,
     "externalIds": {
@@ -2041,6 +2219,17 @@
           },
           {
             "sourceId": "wikitree-syck-3"
+          }
+        ]
+      },
+      {
+        "text": "Primary September 8, 1859 Pike County, KY marriage record to Sarah A. Gannon and the 1880 Forks of Sandy River, Pike County census verify the couple; no primary record yet proves Richard Syck Sr.'s exact father (keep Jacob Jesse Syck Sr. unlinked/Possible).",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1859-richard-syck-gannon"
+          },
+          {
+            "sourceId": "fs-census-1880-richard-syck-pike-ky"
           }
         ]
       }
@@ -2084,7 +2273,7 @@
       "daniel-gannon",
       "orpha-williams-gannon"
     ],
-    "linkConfidence": "probable",
+    "linkConfidence": "verified",
     "lineage": "chaney",
     "generation": 5,
     "notes": [
@@ -2093,6 +2282,32 @@
         "citations": [
           {
             "sourceId": "court-syck-v-hellier-1910"
+          }
+        ]
+      },
+      {
+        "text": "Verified as daughter of Daniel Gannon in the 1850 Pike County, KY census (fam. 721), married Richard Syck Sr. on September 8, 1859, in Pike County, and named as mother on the Kentucky death certificates of children Richard H. Syck (1961), Orpha Ratliff (1938), Polly Williams (1948), and Oscar Syck (1957).",
+        "citations": [
+          {
+            "sourceId": "fs-census-1850-daniel-gannon-pike-ky"
+          },
+          {
+            "sourceId": "fs-marriage-1859-richard-syck-gannon"
+          },
+          {
+            "sourceId": "fs-census-1880-richard-syck-pike-ky"
+          },
+          {
+            "sourceId": "fs-death-1961-richard-h-syck"
+          },
+          {
+            "sourceId": "fs-death-1938-orpha-syck-ratliff"
+          },
+          {
+            "sourceId": "fs-death-1948-polly-syck-williams"
+          },
+          {
+            "sourceId": "fs-death-1957-oscar-syck"
           }
         ]
       }
@@ -2126,7 +2341,7 @@
         }
       ]
     },
-    "linkConfidence": "probable",
+    "linkConfidence": "verified",
     "lineage": "chaney",
     "generation": 6,
     "notes": [
@@ -2135,6 +2350,14 @@
         "citations": [
           {
             "sourceId": "wikitree-syck-18"
+          }
+        ]
+      },
+      {
+        "text": "Verified in the 1850 Pike County, KY census (fam. 721) with daughter Sarah A. Gannon.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1850-daniel-gannon-pike-ky"
           }
         ]
       }
@@ -2209,7 +2432,7 @@
       "jonas-james-sparks",
       "mary-hankins"
     ],
-    "linkConfidence": "probable",
+    "linkConfidence": "verified",
     "lineage": "sparks",
     "generation": 5,
     "externalIds": {
@@ -2221,6 +2444,35 @@
         "citations": [
           {
             "sourceId": "wikitree-sparks-9862"
+          }
+        ]
+      },
+      {
+        "text": "Verified by primary records: 1873 Tazewell County, VA marriage to Mary Jane Whitt (indexed 'Jo. P Sparks'), November 15, 1887 Tazewell County birth record of son Silas H. Sparks, son Alexander Hamilton Sparks's 1953 VA death certificate naming father Joe Sparks, and the 1860–1910 Tazewell County censuses.",
+        "citations": [
+          {
+            "sourceId": "fs-death-1953-alexander-hamilton-sparks"
+          },
+          {
+            "sourceId": "fs-birth-1887-silas-h-sparks"
+          },
+          {
+            "sourceId": "fs-marriage-1873-joseph-sparks-whitt"
+          },
+          {
+            "sourceId": "fs-census-1860-jonas-sparks-tazewell-va"
+          },
+          {
+            "sourceId": "fs-census-1870-jonas-sparks-tazewell-va"
+          },
+          {
+            "sourceId": "fs-census-1880-joseph-sparks-tazewell-va"
+          },
+          {
+            "sourceId": "fs-census-1900-joseph-sparks-tazewell-va"
+          },
+          {
+            "sourceId": "fs-census-1910-joseph-sparks-tazewell-va"
           }
         ]
       }
@@ -2332,6 +2584,17 @@
           },
           {
             "sourceId": "wikitree-sparks-3209"
+          }
+        ]
+      },
+      {
+        "text": "Documented in the 1860 (Western Dist.) and 1870 Tazewell County, VA censuses with wife Polly/Pollie and son Joseph H. Sparks.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1860-jonas-sparks-tazewell-va"
+          },
+          {
+            "sourceId": "fs-census-1870-jonas-sparks-tazewell-va"
           }
         ]
       }
@@ -2510,6 +2773,17 @@
             "sourceId": "wikitree-cordle-114"
           }
         ]
+      },
+      {
+        "text": "Primary Wilkes County, NC marriage bond to Elizabeth Riggins on June 28, 1828 (John W. Beaty, bondsman; Brent H. Holcomb, Wilkes County Marriages 1778–1868, p. 45). Documented in the 1850 (p. 311A, fam. 1319) and 1860 (p. 834, fam. 1027) Tazewell County, VA censuses. Do not conflate with WikiTree Caudle-926.",
+        "citations": [
+          {
+            "sourceId": "nc-marriage-bond-1828-jeremiah-caudle-riggins"
+          },
+          {
+            "sourceId": "wikitree-cordle-114"
+          }
+        ]
       }
     ]
   },
@@ -2562,7 +2836,20 @@
     "generation": 5,
     "externalIds": {
       "findagrave": "114030653"
-    }
+    },
+    "notes": [
+      {
+        "text": "Wife-name discrepancy flagged: Rufus John Brown's Find a Grave memorial (#114030653) states he married Nancy Jane Langford (daughter of Josiah Langford and Sally Ann Smith) on May 16, 1871, in Tazewell County, VA, whereas her own memorial (#175484175) and earlier family notes give Mary Jane Lankford. Flagged for a primary Tazewell County marriage register check.",
+        "citations": [
+          {
+            "sourceId": "fg-rufus-john-brown"
+          },
+          {
+            "sourceId": "fg-mary-jane-brown"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "mary-jane-lankford",
@@ -2617,8 +2904,20 @@
             "sourceId": "fg-rufus-john-brown"
           }
         ]
+      },
+      {
+        "text": "Given-name discrepancy: Find a Grave memorial #114030653 (Rufus John Brown) gives her name as Nancy Jane Langford (married May 16, 1871, Tazewell County, VA), while her own memorial (#175484175) and earlier notes give Mary Jane Lankford. Flagged for Tazewell County marriage register verification.",
+        "citations": [
+          {
+            "sourceId": "fg-rufus-john-brown"
+          },
+          {
+            "sourceId": "fg-mary-jane-brown"
+          }
+        ]
       }
-    ]
+    ],
+    "disputed": true
   },
   {
     "id": "noah-wilson-brown",
@@ -2662,7 +2961,7 @@
         }
       ]
     },
-    "linkConfidence": "probable",
+    "linkConfidence": "verified",
     "lineage": "sparks",
     "generation": 6,
     "military": [
@@ -2685,6 +2984,9 @@
           },
           {
             "sourceId": "wikitree-brown-45638"
+          },
+          {
+            "sourceId": "nps-cwss-53rd-nc-infantry"
           }
         ]
       }
@@ -2714,6 +3016,20 @@
         "citations": [
           {
             "sourceId": "wikitree-brown-45638"
+          }
+        ]
+      },
+      {
+        "text": "Primary records confirm his February 24, 1847 Stokes County, NC marriage bond to Nancy Duggins (p. 37), his 1860 Stokes County, NC census household (with Nancy, Rufus age 12, Reuben, William, and Ladusca), and the NPS Civil War Soldiers and Sailors System unit history for the 53rd North Carolina Infantry.",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1847-noah-brown-duggins"
+          },
+          {
+            "sourceId": "fs-census-1860-noah-brown-stokes-nc"
+          },
+          {
+            "sourceId": "nps-cwss-53rd-nc-infantry"
           }
         ]
       }
@@ -2752,7 +3068,7 @@
         }
       ]
     },
-    "linkConfidence": "probable",
+    "linkConfidence": "verified",
     "lineage": "sparks",
     "generation": 6,
     "externalIds": {
@@ -2764,6 +3080,20 @@
         "citations": [
           {
             "sourceId": "wikitree-duggins-96"
+          }
+        ]
+      },
+      {
+        "text": "Primary records confirm her February 24, 1847 Stokes County, NC marriage bond to Noah W. Brown, the 1860 Stokes County, NC census household, and the 1870 Tazewell County, VA census in the household of her second husband Thomas Jewell after Noah's 1863 Civil War death.",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1847-noah-brown-duggins"
+          },
+          {
+            "sourceId": "fs-census-1860-noah-brown-stokes-nc"
+          },
+          {
+            "sourceId": "fs-census-1870-thomas-jewell-tazewell-va"
           }
         ]
       }
@@ -3737,7 +4067,7 @@
       "richard-syck-sr",
       "sarah-ann-gannon"
     ],
-    "linkConfidence": "probable",
+    "linkConfidence": "verified",
     "lineage": "chaney",
     "notes": [
       {
@@ -3748,7 +4078,17 @@
         ],
         "text": "Named as a child of Richard Syck in the 1910 court opinion."
       }
-    ]
+    ],
+    "death": {
+      "date": "1957-02-22",
+      "placeId": "chloe-creek-pike-ky",
+      "confidence": "verified",
+      "citations": [
+        {
+          "sourceId": "fs-death-1957-oscar-syck"
+        }
+      ]
+    }
   },
   {
     "id": "polly-syck",
@@ -3765,7 +4105,7 @@
       "richard-syck-sr",
       "sarah-ann-gannon"
     ],
-    "linkConfidence": "probable",
+    "linkConfidence": "verified",
     "lineage": "chaney",
     "notes": [
       {
@@ -3776,7 +4116,17 @@
         ],
         "text": "Named as a child of Richard Syck in the 1910 court opinion."
       }
-    ]
+    ],
+    "death": {
+      "date": "1948",
+      "placeId": "pikeville-pike-ky",
+      "confidence": "verified",
+      "citations": [
+        {
+          "sourceId": "fs-death-1948-polly-syck-williams"
+        }
+      ]
+    }
   },
   {
     "id": "william-barnabus-syck",
@@ -3826,13 +4176,20 @@
       "placeId": "pikeville-pike-ky"
     },
     "death": {
-      "date": "1938-02-10"
+      "date": "1938-02-10",
+      "placeId": "shelbiana-pike-ky",
+      "confidence": "verified",
+      "citations": [
+        {
+          "sourceId": "fs-death-1938-orpha-syck-ratliff"
+        }
+      ]
     },
     "parentIds": [
       "richard-syck-sr",
       "sarah-ann-gannon"
     ],
-    "linkConfidence": "probable",
+    "linkConfidence": "verified",
     "lineage": "chaney",
     "notes": [
       {
@@ -3901,7 +4258,7 @@
     "lineage": "chaney",
     "notes": [
       {
-        "text": "Listed as Richard, age 17, in 1920; possibly Richard Hutchcraft \"Dick\" Syck III (1902\u20131979), which is inference.",
+        "text": "Listed as Richard, age 17, in 1920; possibly Richard Hutchcraft \"Dick\" Syck III (1902–1979), which is inference.",
         "citations": [
           {
             "sourceId": "fs-census-1920-syck"
@@ -5588,7 +5945,7 @@
         ]
       },
       {
-        "text": "His first wife was Birdie Ann Haggard (1912\u20131941). Their children, Robert and Sadie, were step-siblings of Dorothy's children.",
+        "text": "His first wife was Birdie Ann Haggard (1912–1941). Their children, Robert and Sadie, were step-siblings of Dorothy's children.",
         "citations": [
           {
             "sourceId": "fg-fred-franklin-foster"
@@ -6158,7 +6515,8 @@
       "frony-mallicoat"
     ],
     "externalIds": {
-      "findagrave": "142110491"
+      "findagrave": "142110491",
+      "familysearch": "MQQS-1DL"
     },
     "notes": [
       {
@@ -6182,6 +6540,9 @@
             "sourceId": "tngenweb-campbell-1880"
           }
         ]
+      },
+      {
+        "text": "FamilySearch profile MQQS-1DL confirms birth January 4, 1875 (Campbell Co., TN), death December 21, 1940 (LaFollette), marriage to Rebecca Jan Goodman on June 16, 1907, and names father John Malicoat (age 24) and mother Fronie Safronia Nash (age 16); primary TN death certificate scans are queued."
       }
     ],
     "linkConfidence": "probable",
@@ -6325,6 +6686,9 @@
             "sourceId": "fg-laban-mallicoat"
           }
         ]
+      },
+      {
+        "text": "FamilySearch profile MQQS-1DL (Laban Mallicoat) also records her as Fronie Safronia Nash (age 16 at Laban's birth), upgrading maiden name Safronia Nash to probable pending primary Tennessee death certificate scans."
       }
     ],
     "linkConfidence": "probable",
@@ -6538,7 +6902,7 @@
         ]
       },
       {
-        "text": "Find a Grave names her parents as Richard C. \"Mack\" Butler (1855\u20131947) and Isabell Vann, a possible source of the name Mack. Not verified.",
+        "text": "Find a Grave names her parents as Richard C. \"Mack\" Butler (1855–1947) and Isabell Vann, a possible source of the name Mack. Not verified.",
         "citations": [
           {
             "sourceId": "fg-minnie-hatfield"
@@ -6582,9 +6946,12 @@
         },
         {
           "sourceId": "wikitree-hatfield-1806"
+        },
+        {
+          "sourceId": "fs-death-1920-joseph-hatfield-jr"
         }
       ],
-      "confidence": "probable"
+      "confidence": "verified"
     },
     "parentIds": [
       "joseph-fowler-hatfield-sr",
@@ -6616,9 +6983,26 @@
             "sourceId": "wikitree-gibson-8343"
           }
         ]
+      },
+      {
+        "text": "Primary April 28, 1920 Tennessee death certificate (Campbell Co., v. 3 cn. 442) names father Joseph F. Hatfield Sr., corroborated by the 1850 Campbell County, 1860 Scott County, and 1870 Tennessee censuses.",
+        "citations": [
+          {
+            "sourceId": "fs-death-1920-joseph-hatfield-jr"
+          },
+          {
+            "sourceId": "fs-census-1850-joseph-hatfield-campbell-tn"
+          },
+          {
+            "sourceId": "fs-census-1860-joseph-hatfield-scott-tn"
+          },
+          {
+            "sourceId": "fs-census-1870-joseph-hatfield-jr-tn"
+          }
+        ]
       }
     ],
-    "linkConfidence": "probable",
+    "linkConfidence": "verified",
     "lineage": "hatfield",
     "generation": 5
   },
@@ -6719,9 +7103,23 @@
             "sourceId": "wikitree-hatfield-1804"
           }
         ]
+      },
+      {
+        "text": "Verified as father of Joseph Fowler Hatfield Jr. via Joseph Jr.'s 1920 Tennessee death certificate and the 1850 Campbell County and 1860 Scott County, TN censuses (parent link to George Hatfield and Susan Ellis remains Possible only).",
+        "citations": [
+          {
+            "sourceId": "fs-death-1920-joseph-hatfield-jr"
+          },
+          {
+            "sourceId": "fs-census-1850-joseph-hatfield-campbell-tn"
+          },
+          {
+            "sourceId": "fs-census-1860-joseph-hatfield-scott-tn"
+          }
+        ]
       }
     ],
-    "linkConfidence": "probable",
+    "linkConfidence": "verified",
     "lineage": "hatfield",
     "generation": 6
   },
@@ -6759,15 +7157,23 @@
         ]
       },
       {
-        "text": "Find a Grave links the parent as \"Elizabeth Lovette Gibson Hatfield\" (1800\u20131879), a naming inconsistency that is unresolved.",
+        "text": "Find a Grave links the parent as \"Elizabeth Lovette Gibson Hatfield\" (1800–1879), a naming inconsistency that is unresolved.",
         "citations": [
           {
             "sourceId": "fg-joseph-fowler-hatfield-jr"
           }
         ]
+      },
+      {
+        "text": "Verified in the 1850 Campbell County, TN census (age 49, b. KY) with husband Joseph Hatfield Sr. and son Joseph Jr. (age 12).",
+        "citations": [
+          {
+            "sourceId": "fs-census-1850-joseph-hatfield-campbell-tn"
+          }
+        ]
       }
     ],
-    "linkConfidence": "probable",
+    "linkConfidence": "verified",
     "lineage": "hatfield",
     "generation": 6
   },
@@ -6787,7 +7193,7 @@
     },
     "notes": [
       {
-        "text": "Possible father of Joseph Fowler Hatfield Sr., per an unsourced WikiTree entry. Not traced further. No evidence connects this Campbell and Scott County Hatfield family to the Hatfield\u2013McCoy families.",
+        "text": "Possible father of Joseph Fowler Hatfield Sr., per an unsourced WikiTree entry. Not traced further. No evidence connects this Campbell and Scott County Hatfield family to the Hatfield–McCoy families.",
         "citations": [
           {
             "sourceId": "wikitree-hatfield-1804"
@@ -6823,5 +7229,756 @@
     "linkConfidence": "probable",
     "lineage": "hatfield",
     "generation": 7
+  },
+  {
+    "id": "james-epson-hall",
+    "names": {
+      "given": "James",
+      "middle": "Epson",
+      "surname": "Hall"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1854,
+        "qualifier": "about"
+      },
+      "placeId": "virginia",
+      "confidence": "probable"
+    },
+    "parentIds": [
+      "william-riley-hall",
+      "lucinda-justice"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hall",
+    "generation": 4,
+    "externalIds": {
+      "familysearch": "L2H1-FN1"
+    },
+    "notes": [
+      {
+        "text": "Probable father of John 'Johnnie' Hall (L2CM-Q7T), corroborated by brother Malachi Hall (L2H1-NPL, 1881–1940), whose FamilySearch profile names father James Epson Hall (age 27) and mother Mary Jane Johnson-Lane (age 21). Primary 1880/1900/1910 Buchanan County census scans and Johnnie's 1940 VA death certificate are queued to verify."
+      }
+    ],
+    "openQuestionIds": [
+      "oq-johnie-parents"
+    ]
+  },
+  {
+    "id": "mary-jane-johnson-lane",
+    "names": {
+      "given": "Mary",
+      "middle": "Jane",
+      "surname": "Johnson-Lane",
+      "marriedSurnames": [
+        "Hall"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1860,
+        "qualifier": "about"
+      },
+      "confidence": "probable"
+    },
+    "linkConfidence": "probable",
+    "lineage": "hall",
+    "generation": 4,
+    "notes": [
+      {
+        "text": "Probable mother of John 'Johnnie' Hall (L2CM-Q7T) and Malachi Hall (L2H1-NPL)."
+      }
+    ],
+    "openQuestionIds": [
+      "oq-johnie-parents"
+    ]
+  },
+  {
+    "id": "malachi-hall",
+    "names": {
+      "given": "Malachi",
+      "surname": "Hall"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1881-11-18",
+      "placeId": "buchanan-county-va",
+      "confidence": "probable"
+    },
+    "death": {
+      "date": "1940-02-17",
+      "confidence": "probable"
+    },
+    "parentIds": [
+      "james-epson-hall",
+      "mary-jane-johnson-lane"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hall",
+    "externalIds": {
+      "familysearch": "L2H1-NPL"
+    },
+    "notes": [
+      {
+        "text": "Probable older brother of John 'Johnnie' Hall; FamilySearch profile L2H1-NPL names father James Epson Hall (age 27) and mother Mary Jane Johnson-Lane (age 21)."
+      }
+    ]
+  },
+  {
+    "id": "william-riley-hall",
+    "names": {
+      "given": "William",
+      "middle": "Riley",
+      "surname": "Hall"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1810,
+        "qualifier": "about"
+      },
+      "placeId": "virginia",
+      "confidence": "probable"
+    },
+    "death": {
+      "date": {
+        "year": 1860,
+        "qualifier": "before"
+      },
+      "confidence": "probable"
+    },
+    "parentIds": [
+      "reuben-hall-sr",
+      "nancy-branham-smith"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hall",
+    "generation": 5,
+    "externalIds": {
+      "familysearch": "LHXT-QW8"
+    },
+    "notes": [
+      {
+        "text": "Probable father of James Epson Hall and probable son of Reuben Hall Sr. and Nancy Branham Smith. Born about 1809–1810 in Virginia; married Lucinda Justice on August 16, 1829, in Floyd County, KY. Caution: distinct from William Riley Hall Jr. (1824–1911), who married Lucinda Cook in Pike County, KY, on May 27, 1842."
+      }
+    ],
+    "openQuestionIds": [
+      "oq-johnie-parents"
+    ]
+  },
+  {
+    "id": "lucinda-justice",
+    "names": {
+      "given": "Lucinda",
+      "surname": "Justice",
+      "marriedSurnames": [
+        "Hall"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1813,
+        "qualifier": "about"
+      },
+      "placeId": "kentucky",
+      "confidence": "probable"
+    },
+    "linkConfidence": "probable",
+    "lineage": "hall",
+    "generation": 5,
+    "externalIds": {
+      "wikitree": "Justice-31"
+    },
+    "notes": [
+      {
+        "text": "Married William Riley Hall on August 16, 1829, in Floyd County, KY (per WikiTree Justice-31). Compiled trees name her parents as Jonathon Justice and Hannah Doty."
+      }
+    ]
+  },
+  {
+    "id": "reuben-hall-sr",
+    "names": {
+      "given": "Reuben",
+      "surname": "Hall",
+      "suffix": "Sr."
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1771,
+        "qualifier": "about"
+      },
+      "placeId": "north-carolina",
+      "citations": [
+        {
+          "sourceId": "fs-census-1850-reuben-hall-letcher-ky"
+        },
+        {
+          "sourceId": "fs-census-1860-reuben-hall-letcher-ky"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": {
+        "year": 1862,
+        "qualifier": "about"
+      },
+      "placeId": "letcher-county-ky",
+      "citations": [
+        {
+          "sourceId": "fs-census-1860-reuben-hall-letcher-ky"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "parentIds": [
+      "jesse-hall",
+      "candacia-hall"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hall",
+    "generation": 6,
+    "externalIds": {
+      "familysearch": "G3B9-P6J",
+      "wikitree": "Hall-1267"
+    },
+    "notes": [
+      {
+        "text": "Historical couple with Nancy Branham Smith is verified across five consecutive U.S. Censuses: 1820 Scott County, VA, 1830 Floyd County, KY, 1840 Perry County, KY, and 1850–1860 Letcher County, KY (living in the household of son-in-law John Amburgey and daughter Rachel). Birth year varies between about 1771 and 1775 across census schedules.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1820-reuben-hall-scott-va"
+          },
+          {
+            "sourceId": "fs-census-1830-reuben-hall-floyd-ky"
+          },
+          {
+            "sourceId": "fs-census-1840-reuben-hall-perry-ky"
+          },
+          {
+            "sourceId": "fs-census-1850-reuben-hall-letcher-ky"
+          },
+          {
+            "sourceId": "fs-census-1860-reuben-hall-letcher-ky"
+          }
+        ]
+      },
+      {
+        "text": "Parent-child link down to William Riley Hall is probable pending 1850 Pike/Floyd census and Floyd County marriage bond scans. Parent link up to Jesse Hall and Candacia is Possible only."
+      }
+    ]
+  },
+  {
+    "id": "nancy-branham-smith",
+    "names": {
+      "given": "Nancy",
+      "middle": "Branham",
+      "surname": "Smith",
+      "marriedSurnames": [
+        "Hall"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1779,
+        "qualifier": "about"
+      },
+      "placeId": "virginia",
+      "citations": [
+        {
+          "sourceId": "fs-census-1850-reuben-hall-letcher-ky"
+        },
+        {
+          "sourceId": "fs-census-1860-reuben-hall-letcher-ky"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": {
+        "year": 1861,
+        "qualifier": "about"
+      },
+      "placeId": "letcher-county-ky",
+      "citations": [
+        {
+          "sourceId": "fs-census-1860-reuben-hall-letcher-ky"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "linkConfidence": "probable",
+    "lineage": "hall",
+    "generation": 6,
+    "externalIds": {
+      "familysearch": "LRH2-PVD"
+    },
+    "notes": [
+      {
+        "text": "Verified in the 1850 (age 70, b. VA) and 1860 (age 85, b. NC) Letcher County, KY censuses alongside Reuben Hall Sr. in the John and Rachel Amburgey household.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1850-reuben-hall-letcher-ky"
+          },
+          {
+            "sourceId": "fs-census-1860-reuben-hall-letcher-ky"
+          }
+        ]
+      },
+      {
+        "text": "Compiled trees disagree on her parents (John Smith Jr. and Lucy Branham vs. John Elijah Smith and Susannah Scarborough) — Possible / unresolved pending primary VA/NC probate or deed evidence."
+      }
+    ]
+  },
+  {
+    "id": "jesse-hall",
+    "names": {
+      "given": "Jesse",
+      "surname": "Hall"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1746,
+        "qualifier": "about"
+      },
+      "confidence": "probable"
+    },
+    "death": {
+      "date": {
+        "year": 1833,
+        "qualifier": "about"
+      },
+      "confidence": "probable"
+    },
+    "linkConfidence": "probable",
+    "lineage": "hall",
+    "generation": 7,
+    "notes": [
+      {
+        "text": "Possible father of Reuben Hall Sr. (unresolved compiled-tree link; do not treat as verified without primary Virginia or North Carolina probate or deed evidence)."
+      }
+    ]
+  },
+  {
+    "id": "candacia-hall",
+    "names": {
+      "given": "Candacia",
+      "nickname": "Dicey",
+      "surname": "Hash",
+      "marriedSurnames": [
+        "Hall"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "linkConfidence": "probable",
+    "lineage": "hall",
+    "generation": 7,
+    "notes": [
+      {
+        "text": "Possible mother of Reuben Hall Sr. Compiled trees variously give her maiden surname as Hash, Childers, or Franklin; unresolved without primary records."
+      }
+    ]
+  },
+  {
+    "id": "james-m-mullins",
+    "names": {
+      "given": "James",
+      "middle": "M.",
+      "surname": "Mullins"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1848,
+        "qualifier": "about"
+      },
+      "confidence": "probable"
+    },
+    "death": {
+      "date": "1926-11-11",
+      "placeId": "thacker-mingo-wv",
+      "confidence": "probable"
+    },
+    "parentIds": [
+      "elijah-mullins",
+      "elizabeth-mullins"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hall",
+    "generation": 4,
+    "externalIds": {
+      "familysearch": "LBVP-T11"
+    },
+    "notes": [
+      {
+        "text": "Probable father of Sarah Etta Mullins (L2CT-TZ4). Married Rebecca McPeek on March 2, 1884, in Pike County, KY; lived in Magisterial District 4, Pike County, KY (1900) and Buchanan County, VA."
+      },
+      {
+        "text": "Primary Wise County, VA marriage records show Elijah and Elizabeth Mullins had a son James M. Mullins (b. ~1848) who married Lucinda Vance on November 11, 1865, and Sarah Hubbord on September 27, 1873; the identity link to the James M. Mullins who married Rebecca McPeek in 1884 is probable pending primary 1884 marriage and 1926 WV death certificate scans.",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1865-james-mullins-vance"
+          },
+          {
+            "sourceId": "fs-marriage-1873-james-mullins-hubbord"
+          }
+        ]
+      }
+    ],
+    "openQuestionIds": [
+      "oq-johnie-parents"
+    ]
+  },
+  {
+    "id": "rebecca-mcpeek",
+    "names": {
+      "given": "Rebecca",
+      "surname": "McPeek",
+      "marriedSurnames": [
+        "Mullins"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1858-02",
+      "placeId": "pike-county-ky",
+      "confidence": "probable"
+    },
+    "death": {
+      "date": "1926",
+      "confidence": "probable"
+    },
+    "parentIds": [
+      "george-washington-mcpeek-sr",
+      "malinda-gray"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "hall",
+    "generation": 4,
+    "externalIds": {
+      "familysearch": "L2ZJ-JFN"
+    },
+    "notes": [
+      {
+        "text": "Probable mother of Sarah Etta Mullins (L2CT-TZ4) and probable daughter of George Washington McPeek Sr. and Malinda Gray. Married James M. Mullins on March 2, 1884, in Pike County, KY."
+      }
+    ],
+    "openQuestionIds": [
+      "oq-johnie-parents"
+    ]
+  },
+  {
+    "id": "elijah-mullins",
+    "names": {
+      "given": "Elijah",
+      "nickname": "Lige",
+      "surname": "Mullins"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1827,
+        "qualifier": "about"
+      },
+      "placeId": "virginia",
+      "citations": [
+        {
+          "sourceId": "fs-census-1850-elijah-mullins-pike-ky"
+        },
+        {
+          "sourceId": "fs-census-1860-elijah-mullins-wise-va"
+        },
+        {
+          "sourceId": "fs-census-1870-elijah-mullins-pike-ky"
+        },
+        {
+          "sourceId": "fs-census-1880-elijah-mullins-ky"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "death": {
+      "date": {
+        "year": 1908,
+        "qualifier": "about"
+      },
+      "placeId": "wise-county-va",
+      "confidence": "probable"
+    },
+    "linkConfidence": "probable",
+    "lineage": "hall",
+    "generation": 5,
+    "military": [
+      {
+        "conflict": "civil-war",
+        "side": "confederate",
+        "status": "probable"
+      }
+    ],
+    "externalIds": {
+      "wikitree": "Mullins-681",
+      "findagrave": "31422607"
+    },
+    "notes": [
+      {
+        "text": "Verified across four consecutive U.S. Censuses (1850 Pike Co., KY; 1860 Wise Co., VA; 1870 Pike Co., KY; 1880 Cumberland, KY) with wife Elizabeth 'Betty' Mullins. Confederate Civil War veteran per WikiTree Mullins-681 and Find a Grave #31422607 (probable pending primary muster roll). Link down to Sarah Etta Mullins via James M. Mullins is probable.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1850-elijah-mullins-pike-ky"
+          },
+          {
+            "sourceId": "fs-census-1860-elijah-mullins-wise-va"
+          },
+          {
+            "sourceId": "fs-census-1870-elijah-mullins-pike-ky"
+          },
+          {
+            "sourceId": "fs-census-1880-elijah-mullins-ky"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elizabeth-mullins",
+    "names": {
+      "given": "Elizabeth",
+      "nickname": "Betty",
+      "surname": "Mullins"
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1828-09-15",
+      "placeId": "pike-county-ky",
+      "citations": [
+        {
+          "sourceId": "fs-census-1850-elijah-mullins-pike-ky"
+        },
+        {
+          "sourceId": "fs-census-1870-elijah-mullins-pike-ky"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "death": {
+      "date": {
+        "year": 1900,
+        "qualifier": "about"
+      },
+      "confidence": "probable"
+    },
+    "parentIds": [
+      "sherwood-mullins-sr",
+      "mary-ann-roberts"
+    ],
+    "linkConfidence": "verified",
+    "lineage": "hall",
+    "generation": 5,
+    "externalIds": {
+      "wikitree": "Mullins-680"
+    },
+    "notes": [
+      {
+        "text": "Verified across the 1850–1880 censuses with husband Elijah 'Lige' Mullins and named as mother on primary birth records for children Nancy (1859, Pike Co., KY) and Mary (1861, Pound, Wise Co., VA) and marriage records for son James M. Mullins (1865 and 1873, Wise Co., VA). Daughter of Sherwood 'Sherd' Mullins Sr. and Mary Ann Roberts.",
+        "citations": [
+          {
+            "sourceId": "fs-birth-1859-nancy-mullens"
+          },
+          {
+            "sourceId": "fs-birth-1861-mary-mullins"
+          },
+          {
+            "sourceId": "fs-marriage-1865-james-mullins-vance"
+          },
+          {
+            "sourceId": "fs-marriage-1873-james-mullins-hubbord"
+          },
+          {
+            "sourceId": "fs-census-1850-elijah-mullins-pike-ky"
+          },
+          {
+            "sourceId": "fs-census-1860-elijah-mullins-wise-va"
+          },
+          {
+            "sourceId": "fs-census-1870-elijah-mullins-pike-ky"
+          },
+          {
+            "sourceId": "fs-census-1880-elijah-mullins-ky"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sherwood-mullins-sr",
+    "names": {
+      "given": "Sherwood",
+      "nickname": "Sherd",
+      "surname": "Mullins",
+      "suffix": "Sr."
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1793",
+      "placeId": "montgomery-county-va",
+      "citations": [
+        {
+          "sourceId": "fs-census-1850-sherwood-mullins-russell-va"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "death": {
+      "date": "1881-12-03",
+      "placeId": "pound-wise-va",
+      "confidence": "probable"
+    },
+    "linkConfidence": "verified",
+    "lineage": "hall",
+    "generation": 6,
+    "externalIds": {
+      "wikitree": "Mullins-654",
+      "findagrave": "25158438"
+    },
+    "notes": [
+      {
+        "text": "Verified father of Elizabeth Mullins; married Mary Ann Roberts in Floyd County, KY, on April 5–8, 1813, and appears in the 1850 Russell County, VA census (indexed as 'Sharad' Mullins). Possible parents in compiled trees: James Booker Adkins Mullins Sr. and Sarah Jane Stanley (unverified pending primary citations).",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1813-sherwood-mullins-roberts"
+          },
+          {
+            "sourceId": "fs-census-1850-sherwood-mullins-russell-va"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mary-ann-roberts",
+    "names": {
+      "given": "Mary",
+      "middle": "Ann",
+      "surname": "Roberts",
+      "marriedSurnames": [
+        "Mullins"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "linkConfidence": "verified",
+    "lineage": "hall",
+    "generation": 6,
+    "notes": [
+      {
+        "text": "Married Sherwood 'Sherd' Mullins Sr. in Floyd County, KY, on April 5–8, 1813. Possible parents in compiled trees: James Roberts and Nancy Ann Damron (unverified pending primary citations).",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1813-sherwood-mullins-roberts"
+          },
+          {
+            "sourceId": "fs-census-1850-sherwood-mullins-russell-va"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "george-washington-mcpeek-sr",
+    "names": {
+      "given": "George",
+      "middle": "Washington",
+      "surname": "McPeek",
+      "suffix": "Sr."
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1818-02-14",
+      "placeId": "scott-county-va",
+      "citations": [
+        {
+          "sourceId": "fs-census-1870-george-mcpeek-pike-ky"
+        },
+        {
+          "sourceId": "fs-census-1880-george-mcpeek-pike-ky"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "death": {
+      "date": "1909-06-26",
+      "placeId": "fords-branch-pike-ky",
+      "confidence": "probable"
+    },
+    "linkConfidence": "verified",
+    "lineage": "hall",
+    "generation": 5,
+    "externalIds": {
+      "wikitree": "McPeek-144",
+      "familysearch": "LZDF-BZG",
+      "findagrave": "54786829"
+    },
+    "notes": [
+      {
+        "text": "Verified in the 1870 and 1880 Pike County, KY censuses (Upper Elkhorn Creek); probable father of Rebecca McPeek. Married Malinda Gray on September 9, 1841, in Scott County, VA (divorced April 16, 1880; Find a Grave #54786829 lists second wife Rebecca Mullins). Possible parents in compiled trees: James McPeek Sr. (~1785–1857) and Sarah Nelson (~1789–1854).",
+        "citations": [
+          {
+            "sourceId": "fs-census-1870-george-mcpeek-pike-ky"
+          },
+          {
+            "sourceId": "fs-census-1880-george-mcpeek-pike-ky"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "malinda-gray",
+    "names": {
+      "given": "Malinda",
+      "surname": "Gray",
+      "marriedSurnames": [
+        "McPeek"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "linkConfidence": "verified",
+    "lineage": "hall",
+    "generation": 5,
+    "notes": [
+      {
+        "text": "Married George Washington McPeek Sr. on September 9, 1841, in Scott County, VA (divorced April 16, 1880); appears in the 1870 Pike County, KY census. Probable mother of Rebecca McPeek.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1870-george-mcpeek-pike-ky"
+          },
+          {
+            "sourceId": "fs-census-1880-george-mcpeek-pike-ky"
+          }
+        ]
+      }
+    ]
   }
 ]

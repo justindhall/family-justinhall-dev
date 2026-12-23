@@ -675,5 +675,135 @@
     "lat": 36.3106,
     "lng": -84.1424,
     "historicalNote": "Near Jacksboro; burial place of Charles Edward Foster."
+  },
+  {
+    "id": "grundy-buchanan-va",
+    "name": "Grundy",
+    "county": "Buchanan County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "town",
+    "lat": 37.2784,
+    "lng": -82.0993
+  },
+  {
+    "id": "cincinnati-oh",
+    "name": "Cincinnati",
+    "county": "Hamilton County",
+    "state": "OH",
+    "country": "USA",
+    "kind": "town",
+    "lat": 39.1031,
+    "lng": -84.512
+  },
+  {
+    "id": "scott-county-va",
+    "name": "Scott County",
+    "county": "Scott County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "county",
+    "lat": 36.7145,
+    "lng": -82.6001
+  },
+  {
+    "id": "floyd-county-ky",
+    "name": "Floyd County",
+    "county": "Floyd County",
+    "state": "KY",
+    "country": "USA",
+    "kind": "county",
+    "lat": 37.5546,
+    "lng": -82.7471
+  },
+  {
+    "id": "perry-county-ky",
+    "name": "Perry County",
+    "county": "Perry County",
+    "state": "KY",
+    "country": "USA",
+    "kind": "county",
+    "lat": 37.2432,
+    "lng": -83.2266
+  },
+  {
+    "id": "letcher-county-ky",
+    "name": "Letcher County",
+    "county": "Letcher County",
+    "state": "KY",
+    "country": "USA",
+    "kind": "county",
+    "lat": 37.1225,
+    "lng": -82.852
+  },
+  {
+    "id": "thacker-mingo-wv",
+    "name": "Thacker",
+    "county": "Mingo County",
+    "state": "WV",
+    "country": "USA",
+    "kind": "town",
+    "lat": 37.6009,
+    "lng": -82.1268
+  },
+  {
+    "id": "wise-county-va",
+    "name": "Wise County",
+    "county": "Wise County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "county",
+    "lat": 36.9737,
+    "lng": -82.6203
+  },
+  {
+    "id": "pound-wise-va",
+    "name": "Pound",
+    "county": "Wise County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "town",
+    "lat": 37.1234,
+    "lng": -82.6015
+  },
+  {
+    "id": "fords-branch-pike-ky",
+    "name": "Fords Branch",
+    "county": "Pike County",
+    "state": "KY",
+    "country": "USA",
+    "kind": "town",
+    "lat": 37.3926,
+    "lng": -82.5238
+  },
+  {
+    "id": "shelbiana-pike-ky",
+    "name": "Shelbiana",
+    "county": "Pike County",
+    "state": "KY",
+    "country": "USA",
+    "kind": "town",
+    "lat": 37.4193,
+    "lng": -82.4871
+  },
+  {
+    "id": "chloe-creek-pike-ky",
+    "name": "Chloe Creek",
+    "county": "Pike County",
+    "state": "KY",
+    "country": "USA",
+    "kind": "region",
+    "lat": 37.4543,
+    "lng": -82.4957
+  },
+  {
+    "id": "jeffersonville-tazewell-va",
+    "name": "Jeffersonville",
+    "county": "Tazewell County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "town",
+    "lat": 37.1148,
+    "lng": -81.519
   }
 ]
