@@ -8,7 +8,7 @@
     },
     {
       "id": "hall",
-      "label": "Hall (incl. Mullins)",
+      "label": "Hall (incl. Mullins, McPeek, Justice, Roberts, Gray)",
       "side": "paternal"
     },
     {
@@ -27,5 +27,5 @@
       "side": "maternal"
     }
   ],
-  "lastUpdated": "2026-12-22"
+  "lastUpdated": "2026-12-23"
 }
