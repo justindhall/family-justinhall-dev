@@ -74,7 +74,7 @@ export function formatDate(
     return `before ${core}`;
   }
   if (parts.qualifier === "after") {
-    if (parts.endYear !== undefined) return `after ${parts.year}, before ${parts.endYear}`;
+    if (parts.endYear !== undefined) return `between ${parts.year} and ${parts.endYear}`;
     return `after ${core}`;
   }
   return core;
