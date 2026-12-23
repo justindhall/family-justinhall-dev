@@ -19,6 +19,48 @@ import {
   type FanSlice,
 } from "./treeGeometry";
 
+const UNKNOWN_LABEL_WIDTH = 47;
+const UNKNOWN_LABEL_HEIGHT = 13;
+const UNKNOWN_LABEL_PAD = 4;
+
+function unknownLabelFitsSlice(
+  slice: FanSlice,
+  cx: number,
+  cy: number,
+  px: number,
+  py: number,
+  rotateDeg: number,
+): boolean {
+  const rad = (rotateDeg * Math.PI) / 180;
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+  const hw = UNKNOWN_LABEL_WIDTH / 2;
+  const hh = UNKNOWN_LABEL_HEIGHT / 2;
+  const corners: [number, number][] = [
+    [-hw, -hh],
+    [hw, -hh],
+    [hw, hh],
+    [-hw, hh],
+  ];
+  for (const [dx, dy] of corners) {
+    const x = px + dx * cos - dy * sin;
+    const y = py + dx * sin + dy * cos;
+    const rx = x - cx;
+    const ry = y - cy;
+    const radius = Math.hypot(rx, ry);
+    if (radius < slice.innerR + UNKNOWN_LABEL_PAD || radius > slice.outerR - UNKNOWN_LABEL_PAD) {
+      return false;
+    }
+    let angle = Math.atan2(ry, rx);
+    if (angle < 0) angle += Math.PI * 2;
+    const angularPad = UNKNOWN_LABEL_PAD / radius;
+    if (angle < slice.startAngle + angularPad || angle > slice.endAngle - angularPad) {
+      return false;
+    }
+  }
+  return true;
+}
+
 export function FanChart({
   maxGen,
   zoom,
@@ -26,7 +68,6 @@ export function FanChart({
   highlightId,
   onHover,
   onSelect,
-  onSelectQuestion,
 }: {
   maxGen: number;
   zoom: number;
@@ -34,7 +75,6 @@ export function FanChart({
   highlightId?: string;
   onHover: (id: string | undefined) => void;
   onSelect: (id: string) => void;
-  onSelectQuestion: (id: string) => void;
 }) {
   const nodes = useMemo(() => buildAncestorTree(), []);
   const deep = maxAncestorGeneration(nodes);
@@ -94,7 +134,7 @@ export function FanChart({
           return (
             <g
               key={key}
-              className={`fan-slice ${dimmed ? "is-dimmed" : ""} ${onPath ? "is-path" : ""}`}
+              className={`fan-slice ${slice.kind === "unknown" ? "is-unknown" : ""} ${dimmed ? "is-dimmed" : ""} ${onPath ? "is-path" : ""}`}
               style={{ opacity: dimmed ? 0.45 : 1 }}
               onMouseEnter={(e) => {
                 if (id) {
@@ -112,10 +152,6 @@ export function FanChart({
                 setTooltip(null);
               }}
               onClick={() => {
-                if (slice.kind === "unknown") {
-                  if (slice.questionId) onSelectQuestion(slice.questionId);
-                  return;
-                }
                 if (id) onSelect(id);
               }}
             >
@@ -160,9 +196,7 @@ export function FanChart({
                 <title>
                   {isPerson
                     ? `${displayName(slice.person!)} · ${formatLifespan(slice.person!)}`
-                    : slice.questionId
-                      ? "?"
-                      : "Unknown"}
+                    : "Unknown"}
                 </title>
               </path>
             </g>
@@ -189,10 +223,20 @@ function SliceLabel({
   color: string;
 }) {
   if (slice.kind === "unknown") {
+    if (tier === "overview" && slice.generation > 3) return null;
     const mid = midAngle(slice.startAngle, slice.endAngle);
     const r = (slice.innerR + slice.outerR) / 2;
     const p = polar(cx, cy, r, mid);
-    const text = slice.questionId ? "?" : "Unknown";
+    const sweep = slice.endAngle - slice.startAngle;
+    const arcLen = sweep * r;
+    const thickness = slice.outerR - slice.innerR;
+    const isTop = Math.abs(mid - (Math.PI * 3) / 2) < 0.45;
+    const angleDeg = ((mid * 180) / Math.PI + 90) % 360;
+    const rotate = isTop ? 0 : angleDeg > 90 && angleDeg < 270 ? angleDeg + 180 : angleDeg;
+    const fitsAlongArc =
+      arcLen >= UNKNOWN_LABEL_WIDTH + UNKNOWN_LABEL_PAD &&
+      thickness >= UNKNOWN_LABEL_HEIGHT + UNKNOWN_LABEL_PAD;
+    if (!fitsAlongArc || !unknownLabelFitsSlice(slice, cx, cy, p.x, p.y, rotate)) return null;
     return (
       <text
         x={p.x}
@@ -200,11 +244,12 @@ function SliceLabel({
         textAnchor="middle"
         dominantBaseline="middle"
         fill="#8A847A"
-        fontSize={slice.questionId ? 14 : 10}
+        fontSize={10}
         fontFamily="var(--font-serif)"
+        transform={rotate ? `rotate(${rotate} ${p.x} ${p.y})` : undefined}
         style={{ pointerEvents: "none" }}
       >
-        {text}
+        Unknown
       </text>
     );
   }
@@ -295,7 +340,7 @@ function FanTooltip({
   if (slice.kind === "unknown") {
     return (
       <div className="fan-tooltip" style={{ left: x, top: y }}>
-        {slice.questionId ? "Still a question" : "Unknown"}
+        Unknown
       </div>
     );
   }

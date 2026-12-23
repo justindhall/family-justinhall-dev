@@ -7,6 +7,10 @@ function isDocumentAnchor(hash: string): boolean {
   return raw.startsWith("fn-");
 }
 
+function isRemovedRoute(hash: string): boolean {
+  return /^#?\/?questions(?:[/?]|$)/.test(hash);
+}
+
 export function useHashRoute() {
   const [route, setRoute] = useState<RouteState>(() =>
     typeof window === "undefined" ? { view: "tree" } : parseHash(window.location.hash),
@@ -14,11 +18,18 @@ export function useHashRoute() {
 
   useEffect(() => {
     const onHash = () => {
-      if (isDocumentAnchor(window.location.hash)) return;
-      setRoute(parseHash(window.location.hash));
+      const hash = window.location.hash;
+      if (isDocumentAnchor(hash)) return;
+      if (isRemovedRoute(hash)) {
+        setRoute({ view: "tree" });
+        navigate({ view: "tree" }, true);
+        return;
+      }
+      setRoute(parseHash(hash));
     };
     window.addEventListener("hashchange", onHash);
-    if (!window.location.hash || window.location.hash === "#") {
+    const hash = window.location.hash;
+    if (!hash || hash === "#" || isRemovedRoute(hash)) {
       navigate({ view: "tree" }, true);
     }
     return () => window.removeEventListener("hashchange", onHash);

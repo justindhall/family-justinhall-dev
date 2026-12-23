@@ -12,7 +12,6 @@ import { TreeView } from "./components/tree/TreeView";
 import { TimelineView } from "./components/timeline/TimelineView";
 import { PlacesView } from "./components/places/PlacesView";
 import { SummaryView } from "./components/summary/SummaryView";
-import { QuestionsView } from "./components/questions/QuestionsView";
 import type { ChartKind, DrawerTab, EventType, GenLimit, LineageId, ViewId } from "./types";
 import "./styles/shell.css";
 import "./styles/search.css";
@@ -72,7 +71,6 @@ export function App() {
         drawerTab: undefined,
         placeId: undefined,
         chapterId: undefined,
-        questionId: undefined,
         chart: view === "tree" ? chart : undefined,
         gens: view === "tree" ? gens : undefined,
       });
@@ -113,9 +111,6 @@ export function App() {
             onChartChange={(c) => setRouteState((prev) => ({ ...prev, view: "tree", chart: c }))}
             onGensChange={(g) => setRouteState((prev) => ({ ...prev, view: "tree", gens: g }))}
             onSelectPerson={(id) => openPerson(id)}
-            onSelectQuestion={(id) =>
-              setRouteState({ view: "questions", questionId: id, personId: undefined })
-            }
           />
         ) : null}
         {route.view === "timeline" ? (
@@ -145,17 +140,7 @@ export function App() {
           <SummaryView
             chapterId={route.chapterId}
             onSelectPerson={(id) => openPerson(id)}
-            onOpenQuestions={() => changeView("questions")}
             onExport={onExport}
-          />
-        ) : null}
-        {route.view === "questions" ? (
-          <QuestionsView
-            questionId={route.questionId}
-            onSelectPerson={(id) => openPerson(id)}
-            onSelectQuestion={(id) =>
-              setRouteState((prev) => ({ ...prev, view: "questions", questionId: id }))
-            }
           />
         ) : null}
       </main>
@@ -175,9 +160,6 @@ export function App() {
               chart,
               gens,
             })
-          }
-          onOpenQuestion={(id) =>
-            setRouteState({ view: "questions", questionId: id, personId: undefined })
           }
         />
       ) : null}

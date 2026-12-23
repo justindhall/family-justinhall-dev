@@ -117,10 +117,6 @@
     break-inside: auto;
   }
 
-  .summary-chapter.is-questions {
-    break-before: page;
-  }
-
   .summary-chapter .chapter-kicker,
   .summary-chapter h2 {
     break-after: avoid;

@@ -8,7 +8,7 @@ import type {
   ViewId,
 } from "../types";
 
-const VIEWS = new Set<ViewId>(["tree", "timeline", "places", "summary", "questions"]);
+const VIEWS = new Set<ViewId>(["tree", "timeline", "places", "summary"]);
 const TABS = new Set<DrawerTab>(["story", "family", "sources", "notes"]);
 
 function parseQuery(qs: string): URLSearchParams {
@@ -68,7 +68,6 @@ export function parseHash(hash: string): RouteState {
       drawerTab: tab && TABS.has(tab as DrawerTab) ? (tab as DrawerTab) : "story",
       placeId: q.get("place") ?? undefined,
       chapterId: q.get("chapter") ?? undefined,
-      questionId: q.get("question") ?? undefined,
     };
   }
 
@@ -89,15 +88,6 @@ export function parseHash(hash: string): RouteState {
       ...base,
       view: "summary",
       chapterId: segments[1],
-      personId: q.get("person") ?? undefined,
-    };
-  }
-
-  if (head === "questions") {
-    return {
-      ...base,
-      view: "questions",
-      questionId: segments[1],
       personId: q.get("person") ?? undefined,
     };
   }
@@ -129,7 +119,6 @@ export function buildHash(state: RouteState): string {
     appendSharedQuery(q, state);
     if (state.placeId) q.set("place", state.placeId);
     if (state.chapterId) q.set("chapter", state.chapterId);
-    if (state.questionId) q.set("question", state.questionId);
   } else if (state.view === "tree") {
     appendSharedQuery(q, state);
     path = q.toString() ? "/tree" : "/";
@@ -140,8 +129,6 @@ export function buildHash(state: RouteState): string {
     path = state.placeId ? `/places/${state.placeId}` : "/places";
   } else if (state.view === "summary") {
     path = state.chapterId ? `/summary/${state.chapterId}` : "/summary";
-  } else if (state.view === "questions") {
-    path = state.questionId ? `/questions/${state.questionId}` : "/questions";
   }
 
   const qs = q.toString();

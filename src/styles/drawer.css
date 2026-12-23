@@ -332,34 +332,10 @@
   line-height: 22px;
 }
 
-.qmark {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 1px solid var(--ink-2);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  flex-shrink: 0;
-}
-
 .text-link {
   color: var(--link);
   text-decoration: underline;
   font-size: 13px;
-}
-
-.question-row {
-  width: 100%;
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm);
-  margin-bottom: 8px;
 }
 
 .media-row {

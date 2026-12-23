@@ -1,15 +1,13 @@
-import { openQuestionCount } from "../../data";
 import { useIsMobile } from "../../hooks/useMediaQuery";
 import type { ViewId } from "../../types";
 
-type NavIconName = "tree" | "time" | "place" | "book" | "q";
+type NavIconName = "tree" | "time" | "place" | "book";
 
 const ITEMS: { id: ViewId; label: string; short: string; icon: NavIconName }[] = [
   { id: "tree", label: "Tree", short: "Tree", icon: "tree" },
   { id: "timeline", label: "Timeline", short: "Timeline", icon: "time" },
   { id: "places", label: "Places", short: "Places", icon: "place" },
   { id: "summary", label: "Summary", short: "Summary", icon: "book" },
-  { id: "questions", label: "Open Questions", short: "Questions", icon: "q" },
 ];
 
 export function BottomNav({
@@ -49,9 +47,6 @@ export function BottomNav({
           onClick={() => onChange(item.id)}
         >
           {item.label}
-          {item.id === "questions" ? (
-            <span className="nav-count">{openQuestionCount}</span>
-          ) : null}
         </button>
       ))}
     </nav>
@@ -100,19 +95,6 @@ function NavIcon({ name }: { name: NavIconName }) {
             stroke="currentColor"
             strokeWidth="1.4"
           />
-        </svg>
-      );
-    case "q":
-      return (
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
-          <circle cx="10" cy="10" r="6.5" stroke="currentColor" strokeWidth="1.4" />
-          <path
-            d="M8.2 7.8a2 2 0 1 1 2.6 2.4c-.6.3-.9.7-.9 1.3"
-            stroke="currentColor"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-          />
-          <circle cx="10" cy="13.8" r="0.8" fill="currentColor" />
         </svg>
       );
     default: {

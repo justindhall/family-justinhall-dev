@@ -1,13 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import {
-  events,
-  openQuestions,
-  personById,
-  placeById,
-  sourceById,
-  stories,
-  unions,
-} from "../../data";
+import { events, personById, placeById, sourceById, stories, unions } from "../../data";
 import { formatDate, formatLifespan, yearOf } from "../../lib/dates";
 import { displayName } from "../../lib/names";
 import { militaryTag } from "../../lib/military";
@@ -25,7 +17,6 @@ export function PersonDrawer({
   onClose,
   onSelectPerson,
   onShowInTree,
-  onOpenQuestion,
 }: {
   personId: string;
   tab: DrawerTab;
@@ -33,7 +24,6 @@ export function PersonDrawer({
   onClose: () => void;
   onSelectPerson: (id: string) => void;
   onShowInTree: (id: string) => void;
-  onOpenQuestion: (id: string) => void;
 }) {
   const mobile = useIsMobile();
   const person = personById.get(personId);
@@ -136,16 +126,10 @@ export function PersonDrawer({
         </div>
 
         <div className="drawer-body">
-          {tab === "story" ? (
-            <StoryTab person={person} onSelectPerson={onSelectPerson} onOpenQuestion={onOpenQuestion} />
-          ) : null}
-          {tab === "family" ? (
-            <FamilyTab person={person} onSelectPerson={onSelectPerson} onOpenQuestion={onOpenQuestion} />
-          ) : null}
+          {tab === "story" ? <StoryTab person={person} /> : null}
+          {tab === "family" ? <FamilyTab person={person} onSelectPerson={onSelectPerson} /> : null}
           {tab === "sources" ? <SourcesTab person={person} /> : null}
-          {tab === "notes" ? (
-            <NotesTab person={person} onOpenQuestion={onOpenQuestion} />
-          ) : null}
+          {tab === "notes" ? <NotesTab person={person} /> : null}
         </div>
       </aside>
     </>
@@ -206,15 +190,7 @@ function StoryBio({ story }: { story: Story }) {
   );
 }
 
-function StoryTab({
-  person,
-  onSelectPerson,
-  onOpenQuestion,
-}: {
-  person: Person;
-  onSelectPerson: (id: string) => void;
-  onOpenQuestion: (id: string) => void;
-}) {
+function StoryTab({ person }: { person: Person }) {
   const bios = (person.storyIds ?? [])
     .map((id) => stories.find((s) => s.id === id))
     .filter(Boolean);
@@ -263,7 +239,7 @@ function StoryTab({
         </ol>
       </section>
 
-      <EvidenceCallouts person={person} onOpenQuestion={onOpenQuestion} onSelectPerson={onSelectPerson} />
+      <EvidenceCallouts person={person} />
     </div>
   );
 }
@@ -311,11 +287,9 @@ function buildLifeEvents(person: Person) {
 function FamilyTab({
   person,
   onSelectPerson,
-  onOpenQuestion,
 }: {
   person: Person;
   onSelectPerson: (id: string) => void;
-  onOpenQuestion: (id: string) => void;
 }) {
   const groups = getFamilyGroups(person.id);
   const sections: { title: string; rows: typeof groups.parents }[] = [
@@ -356,17 +330,13 @@ function FamilyTab({
                       <span className="chevron">›</span>
                     </button>
                   ) : (
-                    <button
-                      type="button"
-                      className="family-row unknown"
-                      onClick={() => row.unknownQuestionId && onOpenQuestion(row.unknownQuestionId)}
-                    >
+                    <div className="family-row unknown">
                       <span className="avatar-unknown">?</span>
                       <span className="family-meta">
                         <strong>Unknown</strong>
-                        <span>{row.unknownQuestionId ? "Still a question" : "Parent"}</span>
+                        <span>Parent</span>
                       </span>
-                    </button>
+                    </div>
                   )}
                 </li>
               ))}
@@ -430,97 +400,38 @@ function SourcesTab({ person }: { person: Person }) {
   );
 }
 
-function NotesTab({
-  person,
-  onOpenQuestion,
-}: {
-  person: Person;
-  onOpenQuestion: (id: string) => void;
-}) {
-  const qs = (person.openQuestionIds ?? [])
-    .map((id) => openQuestions.find((q) => q.id === id))
-    .filter(Boolean);
-
-  if (!(person.notes ?? []).length && qs.length === 0 && !person.disputed) {
+function NotesTab({ person }: { person: Person }) {
+  if (!(person.notes ?? []).length && !person.disputed) {
     return <p className="empty-notes">No research notes yet.</p>;
   }
 
   return (
     <div className="notes-tab">
-      <EvidenceCallouts person={person} onOpenQuestion={onOpenQuestion} onSelectPerson={() => undefined} />
+      <EvidenceCallouts person={person} />
       {(person.notes ?? []).map((n, i) => (
         <div key={i} className="note-block">
           <p>{n.text}</p>
         </div>
       ))}
-      {qs.map((q) => (
-        <button key={q!.id} type="button" className="question-row" onClick={() => onOpenQuestion(q!.id)}>
-          <span className={`badge ${q!.status === "answered" ? "verified" : q!.status === "partly-answered" ? "probable" : ""}`}>
-            {q!.status === "answered" ? "Answered" : q!.status === "partly-answered" ? "Partly answered" : "Open"}
-          </span>
-          <span>{q!.question}</span>
-        </button>
-      ))}
     </div>
   );
 }
 
-function EvidenceCallouts({
-  person,
-  onOpenQuestion,
-}: {
-  person: Person;
-  onOpenQuestion: (id: string) => void;
-  onSelectPerson: (id: string) => void;
-}) {
-  const linkedQs = (person.openQuestionIds ?? [])
-    .map((id) => openQuestions.find((q) => q.id === id))
-    .filter((q) => q && (q.status === "open" || q.status === "partly-answered"));
-
+function EvidenceCallouts({ person }: { person: Person }) {
+  if (!person.disputed) return null;
   return (
-    <>
-      {person.disputed ? (
-        <aside className="callout conflict">
-          <header>
-            <span className="flag">⚑</span>
-            <div>
-              <h4>Records disagree</h4>
-              <p className="caption">Conflicting evidence for this person</p>
-            </div>
-          </header>
-          <p className="callout-body">
-            {(person.notes ?? [])[0]?.text ?? "Sources give different accounts of this relationship or identity."}
-          </p>
-        </aside>
-      ) : null}
-      {linkedQs.map((q) => (
-        <aside key={q!.id} className="callout question">
-          <header>
-            <span className="qmark">?</span>
-            <div>
-              <h4>Still a question</h4>
-            </div>
-          </header>
-          <p className="callout-body">{q!.question}</p>
-          <div className="callout-footer">
-            <span className={`badge ${q!.status === "partly-answered" ? "probable" : ""}`}>
-              {q!.status === "partly-answered" ? "Partly answered" : "Open"}
-            </span>
-            <span className="asked">
-              Asked of {q!.askedOf.map((a) => (a === "records" ? "record research" : a[0]!.toUpperCase() + a.slice(1))).join(", ")}
-            </span>
-          </div>
-          {q!.status === "partly-answered" && q!.answer ? (
-            <p className="partial">
-              <strong>What we know so far</strong> {q!.answer}
-            </p>
-          ) : null}
-          <button type="button" className="text-link" onClick={() => onOpenQuestion(q!.id)}>
-            View question
-          </button>
-        </aside>
-      ))}
-    </>
+    <aside className="callout conflict">
+      <header>
+        <span className="flag">⚑</span>
+        <div>
+          <h4>Records disagree</h4>
+          <p className="caption">Conflicting evidence for this person</p>
+        </div>
+      </header>
+      <p className="callout-body">
+        {(person.notes ?? [])[0]?.text ?? "Sources give different accounts of this relationship or identity."}
+      </p>
+    </aside>
   );
 }
 
