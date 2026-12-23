@@ -20,7 +20,8 @@ export interface FanSlice {
 }
 
 export function ringThickness(generation: number): number {
-  if (generation <= 0) return 48;
+  // Larger gen-0 hub so "Justin Hall" reads cleanly in the center semi-circle.
+  if (generation <= 0) return 58;
   return generation <= 2 ? 72 : 64;
 }
 

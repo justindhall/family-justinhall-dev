@@ -89,6 +89,13 @@ async function run() {
     await page.goto(base + "#/", { waitUntil: "networkidle" });
     await page.waitForTimeout(800);
     await checkPage(page, `${name} tree`);
+    const treeSvgText = await page.locator(".fan-chart").innerText().catch(() => "");
+    const treeHtml = await page.locator(".fan-chart").innerHTML();
+    if (!/Justin Hall/i.test(treeHtml) && !/Justin Hall/i.test(treeSvgText)) {
+      // SVG text may not appear in innerText in all engines — check tspans
+      const hasJustin = await page.locator(".fan-chart text", { hasText: /Justin/i }).count();
+      if (hasJustin === 0) errors.push("Fan chart missing Justin Hall hub label");
+    }
     await page.screenshot({ path: join(artifacts, "desktop-tree.png"), fullPage: false });
 
     // Search Syck
@@ -129,9 +136,16 @@ async function run() {
     // Places
     await page.goto(base + "#/places", { waitUntil: "networkidle" });
     await page.waitForSelector(".leaflet-container", { timeout: 8000 });
-    await page.waitForTimeout(1000);
+    await page.waitForTimeout(1500);
+    const placesText = await page.locator("body").innerText();
+    if (/API KEY REQUIRED/i.test(placesText)) errors.push("Places: Carto API key watermark visible");
     const arcsBtn = page.locator(".context-controls button", { hasText: /Migration arcs/i });
     if ((await arcsBtn.count()) === 0) errors.push("Places: Migration arcs control missing");
+    // Chrome must stay above the map
+    const titleBox = await page.locator(".title-pill").boundingBox();
+    const navBox = await page.locator(".bottom-nav").boundingBox();
+    if (!titleBox || titleBox.y > 80) errors.push("Places: title pill not visible above map");
+    if (!navBox) errors.push("Places: bottom nav missing above map");
     await page.screenshot({ path: join(artifacts, "desktop-places.png"), fullPage: false });
 
     // Summary
@@ -141,6 +155,11 @@ async function run() {
     if (!/Jonathan H\.\s*Chaney/i.test(sum) || !/Noah Wilson Brown/i.test(sum)) {
       errors.push("Summary missing Civil War ancestors");
     }
+    if (/\*\*Verified\*\*|\*\*Probable\*\*|\*\*Disputed\*\*/.test(sum)) {
+      errors.push("Summary still shows literal markdown asterisks");
+    }
+    const strongCount = await page.locator(".summary-chapter strong").count();
+    if (strongCount < 1) errors.push("Summary missing rendered <strong> for Verified/Probable/Disputed");
     await page.screenshot({ path: join(artifacts, "desktop-summary.png"), fullPage: false });
 
     // Open Questions

@@ -32,15 +32,18 @@ export function TreeView({
   const deep = maxAncestorGeneration(nodes);
   const maxGen = gens === "all" ? deep : Math.min(gens, deep);
 
-  const [zoom, setZoom] = useState(mobile ? 0.85 : 1);
-  const [pan, setPan] = useState({ x: 0, y: 0 });
+  // Desktop fan defaults larger/higher so the chart fills the viewport generously.
+  const defaultZoom = mobile ? 0.9 : effectiveChart === "fan" ? 1.22 : 1;
+  const defaultPan = mobile ? { x: 0, y: 0 } : effectiveChart === "fan" ? { x: 0, y: -36 } : { x: 0, y: 0 };
+  const [zoom, setZoom] = useState(defaultZoom);
+  const [pan, setPan] = useState(defaultPan);
   const drag = useRef<{ x: number; y: number; px: number; py: number } | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
 
   const recenter = useCallback(() => {
-    setPan({ x: 0, y: 0 });
-    setZoom(mobile ? 0.85 : 1);
-  }, [mobile]);
+    setPan(mobile ? { x: 0, y: 0 } : effectiveChart === "fan" ? { x: 0, y: -36 } : { x: 0, y: 0 });
+    setZoom(mobile ? 0.9 : effectiveChart === "fan" ? 1.22 : 1);
+  }, [mobile, effectiveChart]);
 
   useEffect(() => {
     // Initial framing: gens 0-6 desktop, 0-4 mobile implied by default gens in App

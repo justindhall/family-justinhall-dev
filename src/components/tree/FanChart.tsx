@@ -41,10 +41,11 @@ export function FanChart({
   const gen = Math.min(maxGen, deep);
   const slices = useMemo(() => buildFanSlices(nodes, gen), [nodes, gen]);
   const R = outerRadiusForGen(gen);
-  const width = R * 2 + 80;
-  const height = R + 80;
+  // Generous framing: less empty top margin, hub sits cleanly above the bottom chrome.
+  const width = R * 2 + 48;
+  const height = R + 56;
   const cx = width / 2;
-  const cy = height - 24;
+  const cy = height - 16;
 
   const [hoverId, setHoverId] = useState<string | undefined>();
   const [tooltip, setTooltip] = useState<{
@@ -218,6 +219,32 @@ function SliceLabel({
     );
   }
   if (!slice.person) return null;
+
+  // Generation-0 hub: always show "Justin Hall" centered in the semi-circle (never clipped by arc-length math).
+  if (slice.generation === 0) {
+    const hubY = cy - slice.outerR * 0.42;
+    const lines = [shortName(slice.person), formatChartYears(slice.person)].filter(Boolean);
+    return (
+      <text
+        x={cx}
+        y={hubY}
+        textAnchor="middle"
+        dominantBaseline="middle"
+        fill={color}
+        fontSize={14}
+        fontFamily="var(--font-serif)"
+        fontWeight={500}
+        style={{ pointerEvents: "none" }}
+      >
+        {lines.map((ln, i) => (
+          <tspan key={i} x={cx} dy={i === 0 ? (lines.length > 1 ? "-0.4em" : 0) : "1.2em"}>
+            {ln}
+          </tspan>
+        ))}
+      </text>
+    );
+  }
+
   if (tier === "overview" && slice.generation > 3) return null;
 
   const mid = midAngle(slice.startAngle, slice.endAngle);
@@ -227,7 +254,7 @@ function SliceLabel({
   const arcLen = sweep * r;
   const isTop = Math.abs(mid - (Math.PI * 3) / 2) < 0.45;
   const angleDeg = ((mid * 180) / Math.PI + 90) % 360;
-  const rotate = isTop || slice.generation === 0 ? 0 : angleDeg > 90 && angleDeg < 270 ? angleDeg + 180 : angleDeg;
+  const rotate = isTop ? 0 : angleDeg > 90 && angleDeg < 270 ? angleDeg + 180 : angleDeg;
 
   let label = "";
   if (tier === "overview") {
@@ -245,7 +272,7 @@ function SliceLabel({
   const fitted = lines.map((ln) => (ln.length > maxChars ? "" : ln)).filter(Boolean);
   if (fitted.length === 0) return null;
 
-  const fontSize = slice.generation === 0 ? 13 : slice.generation <= 2 ? 11 : 9;
+  const fontSize = slice.generation <= 2 ? 11 : 9;
 
   return (
     <text
@@ -260,7 +287,7 @@ function SliceLabel({
       style={{ pointerEvents: "none" }}
     >
       {fitted.map((ln, i) => (
-        <tspan key={i} x={p.x} dy={i === 0 ? fitted.length > 1 ? "-0.35em" : 0 : "1.15em"}>
+        <tspan key={i} x={p.x} dy={i === 0 ? (fitted.length > 1 ? "-0.35em" : 0) : "1.15em"}>
           {ln}
         </tspan>
       ))}

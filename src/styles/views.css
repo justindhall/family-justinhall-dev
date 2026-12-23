@@ -1,16 +1,41 @@
 .places-view {
   position: absolute;
   inset: 0;
+  isolation: isolate;
+  z-index: 0;
 }
 
 .places-map {
   position: absolute;
   inset: 0;
+  isolation: isolate;
+  z-index: 0;
 }
 
 .places-map .leaflet-container {
   font: inherit;
   background: #f4f1ea;
+  z-index: 0;
+}
+
+/* Soft archival tint so OSM tiles match the warm cream canvas — no API key. */
+.places-map .leaflet-tile-pane {
+  filter: grayscale(82%) brightness(1.07) contrast(0.86) sepia(14%);
+}
+
+.places-map .leaflet-control-container .leaflet-bottom.leaflet-right {
+  bottom: 72px;
+  right: 12px;
+}
+
+.places-map .leaflet-control-attribution {
+  font-size: 11px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent) !important;
+  color: var(--ink-3);
+}
+
+.places-view .context-controls {
+  z-index: 35;
 }
 
 .place-cluster span {

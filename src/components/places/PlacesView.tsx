@@ -1,5 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
-import { MapContainer, TileLayer, CircleMarker, Marker, Pane, Polyline, Tooltip, useMap } from "react-leaflet";
+import {
+  MapContainer,
+  TileLayer,
+  CircleMarker,
+  Marker,
+  Pane,
+  Polyline,
+  Tooltip,
+  ZoomControl,
+  useMap,
+} from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { events, people, personById, placeById, places } from "../../data";
@@ -176,11 +186,14 @@ export function PlacesView({
           zoom={5}
           style={{ height: "100%", width: "100%", background: "#F4F1EA" }}
           scrollWheelZoom
+          zoomControl={false}
+          attributionControl
         >
           <TileLayer
-            attribution='&copy; <a href="https://carto.com/">CARTO</a> · OpenStreetMap'
-            url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
+          <ZoomControl position="bottomright" />
           <FitBounds places={places} />
           <Pane name="arcs" style={{ zIndex: 350 }}>
             {arcsOn &&

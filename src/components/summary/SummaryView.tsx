@@ -212,15 +212,43 @@ function renderParagraphs(
   ));
 }
 
+/** Render inline `**bold**` / `*italic*` markdown plus plain text. */
+function renderInlineMarkdown(text: string, keyBase: number): { nodes: ReactNode[]; nextKey: number } {
+  const nodes: ReactNode[] = [];
+  let key = keyBase;
+  const re = /\*\*([^*]+)\*\*|\*([^*]+)\*/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text))) {
+    if (m.index > last) nodes.push(text.slice(last, m.index));
+    if (m[1] !== undefined) {
+      nodes.push(<strong key={key++}>{m[1]}</strong>);
+    } else if (m[2] !== undefined) {
+      nodes.push(<em key={key++}>{m[2]}</em>);
+    }
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) nodes.push(text.slice(last));
+  return { nodes, nextKey: key };
+}
+
 function linkify(
   para: string,
   names: { name: string; id: string }[],
   onSelectPerson: (id: string) => void,
 ) {
-  // Replace citation markers and person names
+  // Replace citation markers, person names, then inline markdown on leftover text.
   const parts: ReactNode[] = [];
   let remaining = para;
   let key = 0;
+
+  const pushText = (text: string) => {
+    if (!text) return;
+    const { nodes, nextKey } = renderInlineMarkdown(text, key);
+    key = nextKey;
+    for (const n of nodes) parts.push(n);
+  };
+
   while (remaining.length) {
     const cite = remaining.match(/⟦(\d+)⟧/);
     let nextName: { index: number; name: string; id: string } | null = null;
@@ -233,11 +261,11 @@ function linkify(
     const citeIdx = cite?.index ?? -1;
     const nameIdx = nextName?.index ?? -1;
     if (citeIdx < 0 && nameIdx < 0) {
-      parts.push(remaining);
+      pushText(remaining);
       break;
     }
     if (citeIdx >= 0 && (nameIdx < 0 || citeIdx <= nameIdx)) {
-      if (citeIdx > 0) parts.push(remaining.slice(0, citeIdx));
+      if (citeIdx > 0) pushText(remaining.slice(0, citeIdx));
       const n = Number(cite![1]);
       parts.push(
         <sup key={key++}>
@@ -246,7 +274,7 @@ function linkify(
       );
       remaining = remaining.slice(citeIdx + cite![0].length);
     } else if (nextName) {
-      if (nextName.index > 0) parts.push(remaining.slice(0, nextName.index));
+      if (nextName.index > 0) pushText(remaining.slice(0, nextName.index));
       parts.push(
         <button key={key++} type="button" className="person-link" onClick={() => onSelectPerson(nextName!.id)}>
           {nextName.name}

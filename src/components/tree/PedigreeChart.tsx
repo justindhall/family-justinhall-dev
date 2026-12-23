@@ -201,7 +201,12 @@ function PedigreeNode({
         strokeDasharray={person.linkConfidence === "probable" ? "3 3" : undefined}
       />
       {person.disputed ? (
-        <polygon points="8,8 18,8 13,16" fill="#7A3326" />
+        <polygon
+          className="pedigree-disputed-notch"
+          points={`${COL_W - 42},6 ${COL_W - 32},6 ${COL_W - 37},15`}
+          fill="#7A3326"
+          style={{ pointerEvents: "none" }}
+        />
       ) : null}
       <text x={12} y={22} fill={color} fontSize={13} fontFamily="var(--font-serif)">
         {shortName(person)}
