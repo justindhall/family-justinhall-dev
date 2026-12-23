@@ -87,6 +87,65 @@ async function checkUnknownSlots(page, label, selector, expectUnknown) {
   if (expectUnknown && !texts.includes("Unknown")) errors.push(`${label}: no "Unknown" parent slots rendered`);
 }
 
+async function checkFanUnknownSlices(page, label) {
+  const report = await page.evaluate(() => {
+    const slices = [...document.querySelectorAll(".fan-chart .fan-slice")];
+    const unknownCursors = new Set();
+    const personCursors = new Set();
+    const labels = [];
+    let unknownSlices = 0;
+    let missingTitle = 0;
+
+    for (const g of slices) {
+      const unknownPath = g.querySelector("path.unknown-slice");
+      const cursor = getComputedStyle(g).cursor;
+      if (unknownPath) {
+        unknownSlices += 1;
+        unknownCursors.add(cursor);
+        const title = g.querySelector("title")?.textContent?.trim();
+        if (title !== "Unknown") missingTitle += 1;
+        const text = g.querySelector("text");
+        if (text?.textContent?.trim() === "Unknown") {
+          labels.push(text.getBoundingClientRect());
+        }
+      } else {
+        personCursors.add(cursor);
+      }
+    }
+
+    let overlapPairs = 0;
+    for (let i = 0; i < labels.length; i++) {
+      for (let j = i + 1; j < labels.length; j++) {
+        const a = labels[i];
+        const b = labels[j];
+        if (a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1) {
+          overlapPairs += 1;
+        }
+      }
+    }
+
+    return {
+      unknownSlices,
+      visibleUnknownLabels: labels.length,
+      missingTitle,
+      overlapPairs,
+      unknownCursors: [...unknownCursors],
+      personCursors: [...personCursors],
+    };
+  });
+
+  if (report.unknownSlices === 0) errors.push(`${label}: no unknown fan slices rendered`);
+  if (report.visibleUnknownLabels === 0) errors.push(`${label}: no visible "Unknown" fan labels`);
+  if (report.missingTitle) errors.push(`${label}: ${report.missingTitle} unknown slice(s) missing the Unknown title`);
+  if (report.overlapPairs) errors.push(`${label}: ${report.overlapPairs} overlapping "Unknown" fan label pair(s)`);
+  if (report.unknownCursors.some((c) => c === "pointer")) {
+    errors.push(`${label}: unknown fan slices still use cursor pointer (${report.unknownCursors.join(", ")})`);
+  }
+  if (report.personCursors.some((c) => c !== "pointer")) {
+    errors.push(`${label}: person fan slices lost cursor pointer (${report.personCursors.join(", ")})`);
+  }
+}
+
 async function checkRemovedRoute(page, label, base, hash, fresh) {
   if (fresh) {
     await page.goto("about:blank");
@@ -163,6 +222,7 @@ async function run() {
     }
     await checkNav(page, `${name} nav`, ".bottom-nav");
     await checkUnknownSlots(page, `${name} fan`, ".fan-chart", true);
+    await checkFanUnknownSlices(page, `${name} fan`);
     await checkNoQuestionUi(page, `${name} tree`);
     await page.screenshot({ path: join(artifacts, "desktop-tree.png"), fullPage: false });
 
