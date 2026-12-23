@@ -2258,7 +2258,16 @@
       "mary-jane-johnson-lane"
     ],
     "type": "marriage",
-    "confidence": "probable",
+    "confidence": "verified",
+    "start": {
+      "date": "1876-05-16",
+      "placeId": "buchanan-county-va",
+      "citations": [
+        {
+          "sourceId": "fs-marriage-1876-james-hall-mary-jane-lane"
+        }
+      ]
+    },
     "children": [
       {
         "personId": "malachi-hall",
@@ -2271,7 +2280,12 @@
         "confidence": "probable"
       }
     ],
-    "disputed": true
+    "disputed": true,
+    "citations": [
+      {
+        "sourceId": "fs-marriage-1876-james-hall-mary-jane-lane"
+      }
+    ]
   },
   {
     "id": "u-william-riley-lucinda-hall",

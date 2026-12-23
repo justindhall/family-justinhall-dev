@@ -7184,10 +7184,15 @@
     "living": false,
     "birth": {
       "date": {
-        "year": 1854,
+        "year": 1856,
         "qualifier": "about"
       },
-      "placeId": "virginia",
+      "placeId": "buchanan-county-va",
+      "citations": [
+        {
+          "sourceId": "fs-marriage-1876-james-hall-mary-jane-lane"
+        }
+      ],
       "confidence": "probable"
     },
     "parentIds": [
@@ -7202,7 +7207,24 @@
     },
     "notes": [
       {
-        "text": "Probable father of John 'Johnnie' Hall (L2CM-Q7T), corroborated by brother Malachi Hall (L2H1-NPL, 1881–1940), whose FamilySearch profile names father James Epson Hall (age 27) and mother Mary Jane Johnson-Lane (age 21). Primary 1880/1900/1910 Buchanan County census scans and Johnnie's 1940 VA death certificate are queued to verify."
+        "text": "Probable father of John 'Johnnie' Hall (L2CM-Q7T), corroborated by brother Malachi Hall (L2H1-NPL, 1881–1940), whose FamilySearch profile names father James Epson Hall and mother Mary Jane Johnson-Lane. On May 16, 1876, James E. Hall, 20, single, born and living in Buchanan County, parents \"Deceased\", married Mary J. Lane, 18, daughter of Hiram Lane; the minister was Hiram Hall. His parentage from William Riley Hall and Lucinda Justice stays probable. His 1880 and 1910 census households, Lydia Hall's 1888 birth entry and Giles Hall's 1954 death certificate have been collected but not yet compared.",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1876-james-hall-mary-jane-lane"
+          },
+          {
+            "sourceId": "fs-census-1880-james-epson-hall"
+          },
+          {
+            "sourceId": "fs-census-1910-james-epson-hall"
+          },
+          {
+            "sourceId": "fs-birth-1888-lydia-hall"
+          },
+          {
+            "sourceId": "fs-death-1954-giles-hall"
+          }
+        ]
       },
       {
         "text": "Disputed wife identity: records name James E. / Epson Hall's wife as Mary J. (May 15, 1882 birth entry for John H. Hall) and as Kate Mounts (1933 West Virginia death record of Perry Hall, naming Epson Hall and Kate Mounts; also Kate/Katy Hall on the November 22, 1892 birth entry for John Hall and Johnnie's 1915 marriage index). Both readings are kept; the women are not merged.",
@@ -7255,7 +7277,15 @@
         "year": 1860,
         "qualifier": "about"
       },
-      "confidence": "probable"
+      "confidence": "probable",
+      "citations": [
+        {
+          "sourceId": "fs-census-1870-hiram-lane-buchanan-va"
+        },
+        {
+          "sourceId": "fs-census-1900-james-epson-hall"
+        }
+      ]
     },
     "linkConfidence": "probable",
     "lineage": "hall",
@@ -7296,6 +7326,31 @@
           },
           {
             "sourceId": "fs-birth-1892-john-hall"
+          }
+        ]
+      },
+      {
+        "text": "Mary J. Lane, 10, is in the 1870 Grundy, Buchanan County household of Hiram Lane, 27, born in Kentucky, and Lorrena Lane, 34, with Jefferson, Almena, Cisive and Isah Lane; Justice households are enumerated on the same page. Hiram was only about 16 or 17 when she was born, so she may have been Lorrena's daughter by an earlier partner; Lorrena's maiden name is not known. On May 16, 1876, Mary J. Lane, 18, married James E. Hall, with Hiram Lane named as her parent.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1870-hiram-lane-buchanan-va"
+          },
+          {
+            "sourceId": "fs-marriage-1876-james-hall-mary-jane-lane"
+          }
+        ]
+      },
+      {
+        "text": "The 1900 census of Knox District lists Mary J. Hall, 40, in James E. Hall's household with John, 8, and Perry, 4. That contradicts the idea that Mary J. Lane died and James remarried a Kate Mounts before John's 1892 birth, yet the 1892 birth entry and three sons' death records name the mother Kate, Kattie or Kathrine Mounts. Whether Mary J. Lane and Kate Mounts were one woman is unresolved, and they are kept unmerged. The 1844 Tazewell chancery suit in which David Mounts gave a deposition names no Mounts kin and no Hall, Lane or Justice, so it does not bear on the question.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1900-james-epson-hall"
+          },
+          {
+            "sourceId": "fs-birth-1892-john-hall"
+          },
+          {
+            "sourceId": "lva-chancery-185-1844-005"
           }
         ]
       }
@@ -7359,6 +7414,17 @@
             "sourceId": "fs-birth-1892-john-hall"
           }
         ]
+      },
+      {
+        "text": "Married Nancy Stacy on February 28, 1902, in Buchanan County, VA; his 1920 Buchanan County census household has been collected.",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1902-malachi-hall"
+          },
+          {
+            "sourceId": "fs-census-1920-malachi-hall"
+          }
+        ]
       }
     ],
     "disputed": true
@@ -7405,6 +7471,9 @@
             "sourceId": "fs-marriage-1829-william-hall-lucinda-justice"
           }
         ]
+      },
+      {
+        "text": "Compiled trees give Reuben Hall Sr. a separate son, Riley William Hall (born about 1806), who married Jane Cook in Pike County, KY, on September 1, 1825; he is not the William Hall who married Lucinda Justice in 1829."
       }
     ],
     "openQuestionIds": [
@@ -7442,6 +7511,14 @@
         "citations": [
           {
             "sourceId": "fs-marriage-1829-william-hall-lucinda-justice"
+          }
+        ]
+      },
+      {
+        "text": "Her death date is unknown. FamilySearch tree profile LT84-L9L dates her 1813–1880, but no census household for William and Lucinda has been found, and the 1876 marriage record of James E. Hall, probably her son, gives his parents as \"Deceased\".",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1876-james-hall-mary-jane-lane"
           }
         ]
       }
@@ -7527,6 +7604,31 @@
             "sourceId": "fs-marriage-1829-william-hall-lucinda-justice"
           }
         ]
+      },
+      {
+        "text": "In Floyd County, KY by 1820: on October 2, 1820, Jeremiah Collier sold Reuben Hall a tract on Robinson Creek, a branch of Shelby Creek, for $200, nine years before his son William's marriage there.",
+        "citations": [
+          {
+            "sourceId": "annals-floyd-county-ky"
+          }
+        ]
+      },
+      {
+        "text": "Collateral line: compiled trees make Reuben's eldest son Samuel Hall (about 1798–1885, married Spicy Rhea) the father of Henry Hall (1820–1895) of Dickenson County, VA. Henry's 1879 will and the partition of his lands (Dickenson County chancery cause 051-1897-009), with the related suits 051-1898-015 and 051-1910-015, document that branch; it is not a direct line of this tree.",
+        "citations": [
+          {
+            "sourceId": "lva-chancery-051-1897-009"
+          },
+          {
+            "sourceId": "lva-chancery-051-1898-015"
+          },
+          {
+            "sourceId": "lva-chancery-051-1910-015"
+          }
+        ]
+      },
+      {
+        "text": "No Y-DNA kit in the FamilyTreeDNA Hall project names Reuben Hall Sr. as its earliest paternal ancestor; the only \"Reuben Hall\" kit there belongs to an unrelated Maryland line. The claim that Reuben's male line is Adkins rests on his compiled placement as a son of Jesse Hall and is unproven."
       }
     ]
   },
@@ -7594,6 +7696,14 @@
       },
       {
         "text": "Susannah Scarborough is chronologically unlikely as her mother, because Susannah married John Elijah Smith in 1787, after Nancy was born. WikiTree researchers suggest a first wife, Lucy Branham, as the mother; unproven."
+      },
+      {
+        "text": "Lucy Branham is not shown to be a daughter of David Branham Sr. of Floyd County, KY. David died intestate: William Branham was appointed administrator of his estate on January 24, 1825, so the compiled statement that he left a will is wrong. A David Branham's wife was Elizabeth in 1818, and a David Branham consented in 1821 to his daughter Nancy's marriage to John Damron (a different Nancy), but no Floyd County record through 1826 names a Lucy Branham. The idea that Lucy was the first wife of John Elijah Smith rests on a WikiTree comment citing a Kentucky death record of a son, Reuben Smith, that has not been found. DAR's record for David Branham (A107021) now warns that his credited service fell after the Revolution, so it is not used here.",
+        "citations": [
+          {
+            "sourceId": "annals-floyd-county-ky"
+          }
+        ]
       }
     ]
   },
@@ -7627,9 +7737,12 @@
         "text": "Possible father of Reuben Hall Sr. (unresolved compiled-tree link; do not treat as verified without primary Virginia or North Carolina probate or deed evidence)."
       },
       {
-        "text": "DAR and WikiTree research concludes this Jesse Hall was not the Revolutionary War pensioner Jesse Hall of Wilkes County, NC. A WikiTree note says Hall FTDNA project results place his male line in an Adkins cluster; this is unverified."
+        "text": "DAR and WikiTree research concludes this Jesse Hall was not the Revolutionary War pensioner Jesse Hall of Wilkes County, NC. WikiTree says Hall FTDNA project results show this Jesse was patrilineally an Adkins, but FamilyTreeDNA kits attributed to a Jesse Hall born about 1746 carry two different terminal SNPs (I-FT344905 and I-FTD55962), which places them in a cluster without identifying a father. The Adkins origin is unproven."
       }
-    ]
+    ],
+    "externalIds": {
+      "wikitree": "Hall-1210"
+    }
   },
   {
     "id": "candacia-hall",
@@ -7948,6 +8061,17 @@
             "sourceId": "fg-booker-mullins-adkins"
           }
         ]
+      },
+      {
+        "text": "Floyd County, KY records also show Booker Mullins appointed surveyor of a road on October 23, 1809, with Spencer Adkins to help keep it repaired; buying 200 acres on Shelby Creek from William James Mayo, guardian of the heirs of William Morgan, on January 29, 1818; and selling 100 acres on Shelby Creek to James W. Little on February 15, 1821. A bond of April 16, 1821, for \"Booker Mullins and Polley Johnson\" may record a later marriage; if it is the same man, it conflicts with the statement that he married only once. FamilyTreeDNA Mullins project results confirm that his male line is not Mullins, and his descendants' Big Y-700 results fall in the Adkins I-Z45261 group.",
+        "citations": [
+          {
+            "sourceId": "annals-floyd-county-ky"
+          },
+          {
+            "sourceId": "fg-booker-mullins-adkins"
+          }
+        ]
       }
     ]
   },
@@ -8227,13 +8351,79 @@
     "generation": 6,
     "notes": [
       {
-        "text": "Verified father of Lucinda (Justice) Hall: the clerk's certificate on the Floyd County, KY marriage license of August 15, 1829, records that William Hall produced the necessary certificate from his father Reubin Hall and Simeon Justice, \"the father of the said Lucinda Justice\", consenting to the marriage. Simeon's own parentage is not established. Compiled trees (yeahpot.com, Geni, WikiTree) that make Lucinda the daughter of Jonathan Justice and Hannah (Doty) Justice are contradicted by this certificate unless Simeon is later proved to be their son.",
+        "text": "Verified father of Lucinda (Justice) Hall: the clerk's certificate on the Floyd County, KY marriage license of August 15, 1829, records that William Hall produced the necessary certificate from his father Reubin Hall and Simeon Justice, \"the father of the said Lucinda Justice\", consenting to the marriage. Compiled trees (yeahpot.com, Geni, WikiTree) that make Lucinda the daughter of Jonathan Justice and Hannah (Doty) Justice are contradicted by this certificate; Jonathan Justice, Hannah Doty, her father Azariah Doty (DAR A033359) and John Justice (pension W9092) are not Lucinda's ancestors.",
         "citations": [
           {
             "sourceId": "fs-marriage-1829-william-hall-lucinda-justice"
           }
         ]
+      },
+      {
+        "text": "Still living in 1860: the census of Buchanan County, VA lists Simeon Justice, 83, in the household of James R. Justice, 34, born in Kentucky, whom compiled accounts identify as his son. This sets his birth at about 1777 and disproves the suggestion that he died before 1850. A Simeon Justice is also indexed in Tazewell County, VA in 1840.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1860-simeon-justice-buchanan-va"
+          },
+          {
+            "sourceId": "fs-census-1840-simeon-justice-tazewell-va"
+          }
+        ]
+      },
+      {
+        "text": "His wife Keziah Justice died November 23, 1855. The Tazewell County, VA death register (line 86) names the informant as \"Samuel M. Smyth\", son-in-law: Samuel M. Smith (FamilySearch LZBQ-KNQ), husband of Simeon and Keziah's daughter Mary Jane \"Polly\" Justus. Compiled accounts make Keziah a daughter of Richard Salisbury and Polly Milton of Pittsylvania County, VA, which is probable; Richard's Revolutionary War service is not proved, and his identification with a Connecticut veteran of the same name is contradicted by the Salisbury family's own research.",
+        "citations": [
+          {
+            "sourceId": "fs-death-1855-keziah-justice"
+          }
+        ]
+      },
+      {
+        "text": "Floyd County, KY records separate three men named Simeon Justice. This Simeon bought 70 acres on the Left Fork of Beaver Creek from David Morgan on February 10, 1809, and road orders pair him with Jacob Saunders and William Salisbury on Beaver Creek. The Revolutionary War pensioner Simeon Justice (W7946), recorded as \"Simeon Justice, preacher\", is a different man, as is Simeon Turley Justice of Grapevine Creek.",
+        "citations": [
+          {
+            "sourceId": "annals-floyd-county-ky"
+          }
+        ]
+      },
+      {
+        "text": "Probably the orphan Simeon of Pittsylvania County, VA: Order Book 9, p. 230 (February 17, 1800), as quoted in a compiled Justice family history, records that John and Simeon Justice, orphans of Simeon Justice deceased, chose William Justice as guardian in place of Thomas Turley. That fits a son of Simeon Justice Sr. (died 1783) and Elizabeth Turley, but no record yet ties the orphan to this Simeon. The May 4, 1780 grant to a Simeon Justice of 210 acres on Harping Creek, Halifax County, names no wife or heirs.",
+        "citations": [
+          {
+            "sourceId": "justice-first-families-eastern-ky"
+          },
+          {
+            "sourceId": "lva-grant-1780-simeon-justice-harping-creek"
+          }
+        ]
       }
-    ]
+    ],
+    "birth": {
+      "date": {
+        "year": 1777,
+        "qualifier": "about"
+      },
+      "citations": [
+        {
+          "sourceId": "fs-census-1860-simeon-justice-buchanan-va"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": {
+        "year": 1860,
+        "qualifier": "after"
+      },
+      "citations": [
+        {
+          "sourceId": "fs-census-1860-simeon-justice-buchanan-va"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "externalIds": {
+      "familysearch": "GPSM-7Y6",
+      "wikitree": "Justice-68"
+    }
   }
 ]
