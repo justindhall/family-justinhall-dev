@@ -1320,6 +1320,37 @@
     ]
   },
   {
+    "id": "u-crockett-elizabeth-christian",
+    "partnerIds": [
+      "crockett-christian",
+      "elizabeth-christian"
+    ],
+    "type": "marriage",
+    "children": [
+      {
+        "personId": "pattie-christian",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1898-alexander-sparks-christian"
+          },
+          {
+            "sourceId": "lva-chancery-185-1909-026"
+          }
+        ]
+      }
+    ],
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fs-marriage-1898-alexander-sparks-christian"
+      },
+      {
+        "sourceId": "lva-chancery-185-1909-026"
+      }
+    ]
+  },
+  {
     "id": "u-joseph-h-mary-jane-sparks",
     "partnerIds": [
       "joseph-h-sparks",
@@ -1431,7 +1462,15 @@
     "type": "marriage",
     "start": {
       "date": "1896-11-05",
-      "placeId": "tazewell-county-va"
+      "placeId": "tazewell-county-va",
+      "citations": [
+        {
+          "sourceId": "fg-louella-cordle"
+        },
+        {
+          "sourceId": "tcmi-marriage-1896-cordle-brown"
+        }
+      ]
     },
     "children": [
       {
@@ -1491,6 +1530,9 @@
       },
       {
         "sourceId": "fg-nora-sparks"
+      },
+      {
+        "sourceId": "tcmi-marriage-1896-cordle-brown"
       }
     ]
   },
@@ -1526,7 +1568,15 @@
       },
       {
         "personId": "james-skid-cordle",
-        "confidence": "probable"
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "tcmi-marriage-1896-cordle-brown"
+          },
+          {
+            "sourceId": "fg-louella-cordle"
+          }
+        ]
       },
       {
         "personId": "martha-j-cordle",
@@ -1560,6 +1610,9 @@
       },
       {
         "sourceId": "fg-louella-cordle"
+      },
+      {
+        "sourceId": "tcmi-marriage-1896-cordle-brown"
       }
     ]
   },
@@ -1648,6 +1701,9 @@
           },
           {
             "sourceId": "fg-mary-jane-brown"
+          },
+          {
+            "sourceId": "tcmi-marriage-1896-cordle-brown"
           }
         ]
       },
@@ -1729,16 +1785,27 @@
     "type": "marriage",
     "start": {
       "date": "1868-10-02",
-      "placeId": "cove-creek-tazewell-va"
+      "placeId": "cove-creek-tazewell-va",
+      "citations": [
+        {
+          "sourceId": "fs-marriage-1868-thomas-jewell-nancy-brown"
+        },
+        {
+          "sourceId": "wikitree-duggins-96"
+        }
+      ]
     },
     "order": 2,
-    "confidence": "probable",
+    "confidence": "verified",
     "citations": [
       {
         "sourceId": "wikitree-duggins-96"
       },
       {
         "sourceId": "fs-census-1870-thomas-jewell-tazewell-va"
+      },
+      {
+        "sourceId": "fs-marriage-1868-thomas-jewell-nancy-brown"
       }
     ]
   },

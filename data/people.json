@@ -1609,6 +1609,87 @@
             "sourceId": "lva-chancery-185-1870-008"
           }
         ]
+      },
+      {
+        "text": "The 1909 chancery suit over the Indian Creek land of her father, Crockett Christian, names his children as Maude (wife of William J. Sparks), Patty Sparks, Hannah and Daniel B. Christian, and his widow Elizabeth as having since married James P. Whitt.",
+        "citations": [
+          {
+            "sourceId": "lva-chancery-185-1909-026"
+          }
+        ]
+      }
+    ],
+    "parentIds": [
+      "crockett-christian",
+      "elizabeth-christian"
+    ]
+  },
+  {
+    "id": "crockett-christian",
+    "names": {
+      "given": "Crockett",
+      "surname": "Christian"
+    },
+    "sex": "male",
+    "living": false,
+    "death": {
+      "date": {
+        "year": 1890,
+        "qualifier": "after",
+        "endYear": 1900
+      },
+      "citations": [
+        {
+          "sourceId": "lva-chancery-185-1909-026"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "linkConfidence": "verified",
+    "lineage": "sparks",
+    "generation": 5,
+    "notes": [
+      {
+        "text": "Father of Pattie (Christian) Sparks, named with his wife Bettie on her December 21, 1898 marriage record. He bought 160 acres on the main fork of Indian Creek, Tazewell County, VA, on February 4, 1890, and died without a will before about 1900, when his daughter Maude was the wife of William J. Sparks. The 1909 suit over the land names his children Maude, Patty, Hannah and Daniel B.",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1898-alexander-sparks-christian"
+          },
+          {
+            "sourceId": "lva-chancery-185-1909-026"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elizabeth-christian",
+    "names": {
+      "given": "Elizabeth",
+      "nickname": "Bettie",
+      "surname": "",
+      "marriedSurnames": [
+        "Christian",
+        "Whitt"
+      ],
+      "display": "Elizabeth \"Bettie\" Christian"
+    },
+    "sex": "female",
+    "living": false,
+    "linkConfidence": "verified",
+    "lineage": "sparks",
+    "generation": 5,
+    "notes": [
+      {
+        "text": "Mother of Pattie (Christian) Sparks, named as Bettie on her 1898 marriage record. Her maiden name is not known. After Crockett Christian died she married James P. Whitt.",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1898-alexander-sparks-christian"
+          },
+          {
+            "sourceId": "lva-chancery-185-1909-026"
+          }
+        ]
       }
     ]
   },
@@ -1647,6 +1728,17 @@
       {
         "text": "Age 23 at his 1896 marriage and 46 in 1920. Coal miner in 1920 in the Maiden Spring district, Tazewell County.",
         "citations": [
+          {
+            "sourceId": "fg-louella-cordle"
+          }
+        ]
+      },
+      {
+        "text": "The transcribed Tazewell County marriage register (Vol. 3, p. 121, line 170) records James Skid Cordle, 23, son of C. C. and Margaret Cordle, marrying Luella Brown, 21, daughter of Rufus J. Brown and Nancy Jane Langford, on November 4, 1896. Louella's memorial gives November 5; the date is left as November 5 until the register image is seen.",
+        "citations": [
+          {
+            "sourceId": "tcmi-marriage-1896-cordle-brown"
+          },
           {
             "sourceId": "fg-louella-cordle"
           }
@@ -2455,6 +2547,40 @@
             "sourceId": "wikitree-whitt-2030"
           }
         ]
+      },
+      {
+        "text": "Her father, Archibald Whitt, was one of the nine children of Milburn Whitt Sr., who died without a will in 1863; Archibald was a complainant in the 1866 suit over Milburn's estate and by 1877 administrator of his brother Milburn Whitt Jr. Her mother, Hannah D. Brewster (1829–1915), was a daughter of Andrew Perry Brewster and Mary \"Polly\" Pruett and a sister of Ebenezer Brewster (1827–1900). The families intermarried three times: Archibald married Hannah D. Brewster; his sister Hannah Whitt married Ebenezer Brewster in 1844 and died between June 1864 and January 30, 1865; and his sister Elizabeth (Whitt) Christian had married Bird L. Brewster by 1877.",
+        "citations": [
+          {
+            "sourceId": "lva-chancery-185-1866-020"
+          },
+          {
+            "sourceId": "lva-chancery-185-1878-012"
+          },
+          {
+            "sourceId": "lva-chancery-185-1881-028"
+          },
+          {
+            "sourceId": "fs-census-1850-andrew-brewster-tazewell-va"
+          },
+          {
+            "sourceId": "wikitree-whitt-2030"
+          }
+        ]
+      },
+      {
+        "text": "Thomas L. Whitt, killed in 1862 without a will, was Milburn Whitt Sr.'s brother and so her great-uncle; the 1868–1874 suit over his Temperance Hall lot in Jeffersonville names Milburn's heirs among his. Those heirs included four Brewster infants, Andrew, Mahala, Rawley W. and William, children of Ebenezer and the late Hannah (Whitt) Brewster and so her double first cousins. Two Ebenezer Brewsters lived in Baptist Valley in 1860: Ebenezer, 33, with Hannah, her uncle; and Ebenezer, 19, with Elizabeth, a son of James Morgan Brewster and Rachel Lockhart, who is the \"Ebb Brewster\" whose land adjoined the Asberry tract on Kents Ridge in 1900.",
+        "citations": [
+          {
+            "sourceId": "lva-chancery-185-1874-047"
+          },
+          {
+            "sourceId": "census-1860-tazewell-baptist-valley-brewster"
+          },
+          {
+            "sourceId": "lva-chancery-185-1900-069"
+          }
+        ]
       }
     ]
   },
@@ -2627,13 +2753,45 @@
       "surname": "Asbury",
       "marriedSurnames": [
         "Cordle"
-      ]
+      ],
+      "nickname": "Maggie"
     },
     "sex": "female",
     "living": false,
     "linkConfidence": "probable",
     "lineage": "sparks",
-    "generation": 5
+    "generation": 5,
+    "birth": {
+      "date": "1849",
+      "citations": [
+        {
+          "sourceId": "fg-charles-campbell-cordle"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": "1919",
+      "citations": [
+        {
+          "sourceId": "fg-charles-campbell-cordle"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "notes": [
+      {
+        "text": "Her husband's memorial lists her as Margaret S. \"Maggie\" Asbury Cordle (1849–1919). She is not the Margaret Asberry (born 1856) who was a daughter of F. K. Asberry and Patsey Harrison; that Margaret married Milburn Whitt. Her own parents are not known.",
+        "citations": [
+          {
+            "sourceId": "fg-charles-campbell-cordle"
+          },
+          {
+            "sourceId": "lva-chancery-185-1900-069"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "isom-skidmore-cordle",
@@ -2646,14 +2804,15 @@
     "living": false,
     "birth": {
       "date": {
-        "year": 1834,
+        "year": 1818,
         "qualifier": "about"
       },
       "citations": [
         {
-          "sourceId": "wikitree-caudell-108"
+          "sourceId": "ctssites-1880-tazewell-ed90b"
         }
-      ]
+      ],
+      "confidence": "probable"
     },
     "parentIds": [
       "jeremiah-cordle",
@@ -2672,10 +2831,27 @@
         ]
       },
       {
-        "text": "Harman's Annals of Tazewell County (p. 240) lists \"Caudill, Skid, shot at Moorefield\" in Company C, 16th Regiment Virginia Cavalry. Identification with Isom Skidmore Cordle is probable.",
+        "text": "Harman's Annals of Tazewell County (p. 240) lists \"Caudill, Skid, shot at Moorefield\" in Company C, 16th Regiment Virginia Cavalry. Identification with Isom Skidmore Cordle is probable; if he is the same man, he survived the wound, since he was living in 1880.",
         "citations": [
           {
             "sourceId": "harman-annals-tazewell-1922"
+          },
+          {
+            "sourceId": "ctssites-1880-tazewell-ed90b"
+          }
+        ]
+      },
+      {
+        "text": "The 1880 census of Maiden Spring District, Tazewell County, lists Isam S. Cordle, 62, a farmer born in Virginia, next to William (28) and Thomas (25) Cordle. That places his birth about 1818, not the compiled 1834, which would have made him about 13 when his son Campbell was born in 1847. A birth about 1818 is ten years before Jeremiah Cordle's 1828 marriage bond with Elizabeth Riggins, so she may have been Jeremiah's second wife and not Isom's mother; his parentage is marked disputed.",
+        "citations": [
+          {
+            "sourceId": "ctssites-1880-tazewell-ed90b"
+          },
+          {
+            "sourceId": "nc-marriage-bond-1828-jeremiah-caudle-riggins"
+          },
+          {
+            "sourceId": "wikitree-caudell-108"
           }
         ]
       }
@@ -2692,7 +2868,20 @@
           }
         ]
       }
-    ]
+    ],
+    "death": {
+      "date": {
+        "year": 1880,
+        "qualifier": "after"
+      },
+      "citations": [
+        {
+          "sourceId": "ctssites-1880-tazewell-ed90b"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "disputed": true
   },
   {
     "id": "elizabeth-remines",
@@ -3066,6 +3255,9 @@
         "citations": [
           {
             "sourceId": "wikitree-duggins-96"
+          },
+          {
+            "sourceId": "fs-marriage-1868-thomas-jewell-nancy-brown"
           }
         ]
       },
@@ -3086,6 +3278,20 @@
       {
         "text": "Her visually verified Virginia death certificate (no. 30142) records her as Nancy Brown, widow of N. W. Brown, born July 26, 1830, in N.C., died December 12, 1920, in the Maiden Spring district of Tazewell County, VA, aged 90 years, 4 months, 16 days. Her father and mother are both \"Not known\"; the informant was C. T. Vance. She was buried at Smith Grave Yard on December 14, 1920. The certificate uses her first married surname, Brown, not Jewell.",
         "citations": [
+          {
+            "sourceId": "fs-death-1920-nancy-jane-brown"
+          }
+        ]
+      },
+      {
+        "text": "Her age is inconsistent: 48 on her 1868 marriage register and 49 in the 1870 census, both pointing to about 1820, against July 26, 1830 on her death certificate. The 1868 register names her parents as \"J. & M. Dudkin\", possibly a form of Duggins; her death certificate gives both as \"Not known\".",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1868-thomas-jewell-nancy-brown"
+          },
+          {
+            "sourceId": "fs-census-1870-thomas-jewell-tazewell-va"
+          },
           {
             "sourceId": "fs-death-1920-nancy-jane-brown"
           }
@@ -3112,6 +3318,23 @@
         "citations": [
           {
             "sourceId": "wikitree-duggins-96"
+          },
+          {
+            "sourceId": "fs-marriage-1868-thomas-jewell-nancy-brown"
+          }
+        ]
+      },
+      {
+        "text": "The October 2, 1868 Tazewell County marriage register names his parents as \"S. & Nancy Jewell\": Solomon Jewell (about 1793–about 1865) and Nancy (Davis) Jewell of Patrick County, VA. WikiTree gives his birth as about 1812 in Patrick County, but the 1870 census gives his age as 50, so no birth date is recorded here.",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1868-thomas-jewell-nancy-brown"
+          },
+          {
+            "sourceId": "wikitree-jewel-63"
+          },
+          {
+            "sourceId": "fs-census-1870-thomas-jewell-tazewell-va"
           }
         ]
       }
@@ -3145,6 +3368,14 @@
         "citations": [
           {
             "sourceId": "fs-marriage-1853-josiah-lankford-sally-smith"
+          }
+        ]
+      },
+      {
+        "text": "Compiled family research makes him Josiah D. Lankford (born about 1832), son of James Lankford (born about 1810, Stokes County, NC; married 1829) and his wife Ruey, and a grandson of Wesley Lankford. This is probable, not proven; a published Stokes County family history names no children for the Revolutionary patriot William Lankford (1744–1830), so the line back to him is not established.",
+        "citations": [
+          {
+            "sourceId": "genealogy-com-lankford-1494"
           }
         ]
       }
