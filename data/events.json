@@ -978,5 +978,81 @@
         "sourceId": "obit-betty-lou-call-2009"
       }
     ]
+  },
+  {
+    "id": "ev-mack-dorothy-married",
+    "type": "marriage",
+    "personIds": [
+      "mac-hatfield",
+      "dorothy-malicoat"
+    ],
+    "title": "James \"Mack\" Hatfield and Dorothy Malicoat married",
+    "date": "1931-10-17",
+    "placeId": "campbell-county-tn",
+    "highlight": false,
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "wikitree-hatfield-2131"
+      },
+      {
+        "sourceId": "fg-james-mack-hatfield"
+      }
+    ]
+  },
+  {
+    "id": "ev-fred-dorothy-married",
+    "type": "marriage",
+    "personIds": [
+      "fred-foster",
+      "dorothy-malicoat"
+    ],
+    "title": "Fred Foster and Dorothy (Malicoat) Hatfield married",
+    "date": "1944-04-05",
+    "description": "Both gravestones record the marriage date.",
+    "highlight": false,
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fg-dorothy-foster"
+      },
+      {
+        "sourceId": "fg-fred-franklin-foster"
+      }
+    ]
+  },
+  {
+    "id": "ev-mack-hatfield-died",
+    "type": "death",
+    "personIds": [
+      "mac-hatfield"
+    ],
+    "title": "James \"Mack\" Hatfield died in Jacksboro, TN",
+    "date": "1958-04-27",
+    "placeId": "jacksboro-campbell-tn",
+    "highlight": false,
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "wikitree-hatfield-2131"
+      }
+    ]
+  },
+  {
+    "id": "ev-dorothy-foster-died",
+    "type": "death",
+    "personIds": [
+      "dorothy-malicoat"
+    ],
+    "title": "Dorothy (Malicoat) Foster died in Knoxville, TN",
+    "date": "2000-06-08",
+    "placeId": "knoxville-tn",
+    "highlight": false,
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "fg-dorothy-foster"
+      }
+    ]
   }
 ]

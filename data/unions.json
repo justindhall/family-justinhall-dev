@@ -1720,11 +1720,41 @@
     "order": 1,
     "children": [
       {
+        "personId": "joseph-layburne-hatfield",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "fg-joseph-layburne-hatfield"
+          },
+          {
+            "sourceId": "fg-dorothy-foster"
+          },
+          {
+            "sourceId": "fg-james-mack-hatfield"
+          }
+        ]
+      },
+      {
+        "personId": "ralph-hatfield",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "obit-paul-edward-cross-2012"
+          }
+        ]
+      },
+      {
         "personId": "jean-ann-hatfield",
         "confidence": "verified",
         "citations": [
           {
             "sourceId": "family-confirmation-sherry-2026"
+          },
+          {
+            "sourceId": "obit-charles-edward-foster-2011"
+          },
+          {
+            "sourceId": "obit-paul-edward-cross-2012"
           }
         ]
       }
@@ -1733,8 +1763,29 @@
     "citations": [
       {
         "sourceId": "family-confirmation-sherry-2026"
+      },
+      {
+        "sourceId": "fg-james-mack-hatfield"
+      },
+      {
+        "sourceId": "fg-dorothy-foster"
+      },
+      {
+        "sourceId": "wikitree-hatfield-2131"
       }
-    ]
+    ],
+    "start": {
+      "date": "1931-10-17",
+      "placeId": "campbell-county-tn",
+      "citations": [
+        {
+          "sourceId": "wikitree-hatfield-2131"
+        },
+        {
+          "sourceId": "fg-james-mack-hatfield"
+        }
+      ]
+    }
   },
   {
     "id": "u-fred-dorothy-foster",
@@ -1748,6 +1799,405 @@
     "citations": [
       {
         "sourceId": "family-confirmation-sherry-2026"
+      },
+      {
+        "sourceId": "fg-dorothy-foster"
+      },
+      {
+        "sourceId": "fg-fred-franklin-foster"
+      },
+      {
+        "sourceId": "obit-fred-foster-jr-2020"
+      }
+    ],
+    "start": {
+      "date": "1944-04-05",
+      "citations": [
+        {
+          "sourceId": "fg-dorothy-foster"
+        },
+        {
+          "sourceId": "fg-fred-franklin-foster"
+        }
+      ]
+    },
+    "children": [
+      {
+        "personId": "fred-franklin-foster-jr",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "obit-fred-foster-jr-2020"
+          }
+        ]
+      },
+      {
+        "personId": "charles-edward-foster",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "obit-charles-edward-foster-2011"
+          },
+          {
+            "sourceId": "fg-dorothy-foster"
+          },
+          {
+            "sourceId": "fg-fred-franklin-foster"
+          }
+        ]
+      },
+      {
+        "personId": "gayle-cross",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "obit-paul-edward-cross-2012"
+          },
+          {
+            "sourceId": "fg-gayle-cross"
+          }
+        ]
+      },
+      {
+        "personId": "arnold-lee-foster",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "fg-dorothy-foster"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u-dorothy-father-unknown",
+    "partnerIds": [
+      "dorothy-malicoat"
+    ],
+    "type": "unknown",
+    "children": [
+      {
+        "personId": "jane-brown",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "obit-charles-edward-foster-2011"
+          },
+          {
+            "sourceId": "obit-paul-edward-cross-2012"
+          }
+        ]
+      },
+      {
+        "personId": "eudena-horton",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "obit-charles-edward-foster-2011"
+          },
+          {
+            "sourceId": "obit-paul-edward-cross-2012"
+          }
+        ]
+      },
+      {
+        "personId": "sharon-sharp",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "obit-charles-edward-foster-2011"
+          },
+          {
+            "sourceId": "obit-paul-edward-cross-2012"
+          }
+        ]
+      }
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "obit-charles-edward-foster-2011"
+      },
+      {
+        "sourceId": "obit-paul-edward-cross-2012"
+      }
+    ]
+  },
+  {
+    "id": "u-fred-birdie-foster",
+    "partnerIds": [
+      "fred-foster",
+      "birdie-ann-haggard"
+    ],
+    "type": "marriage",
+    "order": 1,
+    "children": [
+      {
+        "personId": "robert-donald-foster",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "obit-robert-foster-sr-2020"
+          }
+        ]
+      },
+      {
+        "personId": "sadie-louise-foster",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "fg-fred-franklin-foster"
+          }
+        ]
+      }
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "fg-fred-franklin-foster"
+      },
+      {
+        "sourceId": "obit-robert-foster-sr-2020"
+      }
+    ]
+  },
+  {
+    "id": "u-laban-rebecca-mallicoat",
+    "partnerIds": [
+      "laban-mallicoat",
+      "rebecca-jan-goodman"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "1907",
+      "citations": [
+        {
+          "sourceId": "fg-laban-mallicoat"
+        }
+      ]
+    },
+    "children": [
+      {
+        "personId": "dorothy-malicoat",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "fg-dorothy-foster"
+          },
+          {
+            "sourceId": "fg-laban-mallicoat"
+          }
+        ]
+      }
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "fg-laban-mallicoat"
+      },
+      {
+        "sourceId": "fg-dorothy-foster"
+      }
+    ]
+  },
+  {
+    "id": "u-john-frony-mallicoat",
+    "partnerIds": [
+      "john-mallicoat",
+      "frony-mallicoat"
+    ],
+    "type": "marriage",
+    "children": [
+      {
+        "personId": "laban-mallicoat",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "tngenweb-campbell-1880"
+          },
+          {
+            "sourceId": "fg-laban-mallicoat"
+          }
+        ]
+      }
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "tngenweb-campbell-1880"
+      },
+      {
+        "sourceId": "fg-laban-mallicoat"
+      }
+    ]
+  },
+  {
+    "id": "u-aaron-frances-malicoat",
+    "partnerIds": [
+      "aaron-malicoat",
+      "frances-malicoat"
+    ],
+    "type": "marriage",
+    "children": [
+      {
+        "personId": "john-mallicoat",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "tngenweb-campbell-1850"
+          },
+          {
+            "sourceId": "tngenweb-campbell-1860"
+          },
+          {
+            "sourceId": "tngenweb-campbell-1870"
+          }
+        ]
+      }
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "tngenweb-campbell-1850"
+      },
+      {
+        "sourceId": "tngenweb-campbell-1860"
+      },
+      {
+        "sourceId": "tngenweb-campbell-1870"
+      }
+    ]
+  },
+  {
+    "id": "u-joseph-joshua-minnie-hatfield",
+    "partnerIds": [
+      "joseph-joshua-hatfield",
+      "minnie-florence-butler"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "1900-12-26",
+      "placeId": "scott-county-tn",
+      "citations": [
+        {
+          "sourceId": "wikitree-hatfield-1816"
+        }
+      ]
+    },
+    "children": [
+      {
+        "personId": "mac-hatfield",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "fg-james-mack-hatfield"
+          },
+          {
+            "sourceId": "fg-minnie-hatfield"
+          },
+          {
+            "sourceId": "wikitree-hatfield-1816"
+          }
+        ]
+      }
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "wikitree-hatfield-1816"
+      },
+      {
+        "sourceId": "fg-minnie-hatfield"
+      }
+    ]
+  },
+  {
+    "id": "u-joseph-fowler-jr-manerva-hatfield",
+    "partnerIds": [
+      "joseph-fowler-hatfield-jr",
+      "manerva-gibson"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "1861-05-12",
+      "placeId": "scott-county-tn",
+      "citations": [
+        {
+          "sourceId": "wikitree-hatfield-1806"
+        }
+      ]
+    },
+    "children": [
+      {
+        "personId": "joseph-joshua-hatfield",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "wikitree-hatfield-1816"
+          },
+          {
+            "sourceId": "wikitree-hatfield-1806"
+          }
+        ]
+      }
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "wikitree-hatfield-1806"
+      },
+      {
+        "sourceId": "wikitree-gibson-8343"
+      }
+    ]
+  },
+  {
+    "id": "u-joseph-fowler-sr-elizabeth-hatfield",
+    "partnerIds": [
+      "joseph-fowler-hatfield-sr",
+      "elizabeth-lovett"
+    ],
+    "type": "marriage",
+    "children": [
+      {
+        "personId": "joseph-fowler-hatfield-jr",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "wikitree-hatfield-1804"
+          }
+        ]
+      }
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "wikitree-hatfield-1804"
+      }
+    ]
+  },
+  {
+    "id": "u-george-susan-hatfield",
+    "partnerIds": [
+      "george-hatfield",
+      "susan-ellis"
+    ],
+    "type": "unknown",
+    "children": [
+      {
+        "personId": "joseph-fowler-hatfield-sr",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "wikitree-hatfield-1804"
+          }
+        ]
+      }
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "wikitree-hatfield-1804"
       }
     ]
   }
