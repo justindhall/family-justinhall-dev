@@ -219,13 +219,19 @@
     "generation": 2,
     "notes": [
       {
-        "text": "Born in LaFollette, Campbell County, Tennessee, in 1937, per family records, and died in 2024. No public record has been found for her yet.",
+        "text": "Born in 1937 in LaFollette, Campbell County, Tennessee, per family records, and died in 2024. Visually verified in two federal censuses in LaFollette: as Jean Ann Hatfield (daughter, age 2) in Dorothy Hatfield's 1940 household (consistent with a post-April 1937 birth) and as Jean Ann Hatfield (age 12, listed as Daughter rather than stepdaughter) in Fred and Dorothy Foster's 1950 household.",
         "citations": [
           {
             "sourceId": "family-records-justin"
           },
           {
             "sourceId": "family-confirmation-2026"
+          },
+          {
+            "sourceId": "fs-census-1940-dorothy-hatfield-lafollette-tn"
+          },
+          {
+            "sourceId": "fs-census-1950-fred-foster-lafollette-tn"
           }
         ]
       },
@@ -430,44 +436,92 @@
       "confidence": "probable"
     },
     "death": {
-      "date": "1940",
-      "placeId": "buchanan-county-va",
+      "date": "1940-07-21",
+      "placeId": "hurley-buchanan-va",
       "citations": [
         {
-          "sourceId": "fs-census-1940-hall"
-        },
-        {
-          "sourceId": "fs-census-1950-hall"
+          "sourceId": "fs-death-1940-johnnie-hall"
         }
       ],
-      "confidence": "probable"
+      "confidence": "verified"
     },
     "linkConfidence": "verified",
     "lineage": "hall",
     "generation": 3,
     "notes": [
       {
-        "text": "Named \"Johnny\" in his son Dewey's obituary. Present as head of household in 1940; Sarah is widowed in 1950.",
+        "text": "Named \"Johnny\" in his son Dewey's obituary and \"Johnnie Hall\" on his visually verified July 21, 1940 Virginia death certificate (Hurley, Knox Magisterial District, Buchanan County, VA; age about 49, occupation W.P.A., informant wife Mrs. Sarah Hall, buried July 22, 1940). Present with Sarah in the 1920, 1930, and 1940 Buchanan County censuses; Sarah is widowed in 1950.",
         "citations": [
           {
-            "sourceId": "obit-dewey-hall-2016"
+            "sourceId": "fs-death-1940-johnnie-hall"
+          },
+          {
+            "sourceId": "fs-census-1920-johnie-hall-buchanan-va"
+          },
+          {
+            "sourceId": "fs-census-1930-johnnie-hall-buchanan-va"
           },
           {
             "sourceId": "fs-census-1940-hall"
           },
           {
             "sourceId": "fs-census-1950-hall"
+          },
+          {
+            "sourceId": "obit-dewey-hall-2016"
           }
         ]
       },
       {
-        "text": "FamilySearch profile L2CM-Q7T gives John 'Johnnie' Hall's dates as 1892–1940 (the 1940 census implied birth about 1894 and Sarah is widowed by 1950) and names probable parents James Epson Hall and Mary Jane Johnson-Lane; primary VA death certificate and 1915 marriage scans are queued to verify.",
+        "text": "Mother-name discrepancy flagged: Johnnie's 1940 VA death certificate names his parents as Elphing Hall (phonetic for Epson?) and Kathrine Mounts (indexed 'Maunts'), whereas his August 17, 1915 Hurley marriage index (6ZHY-N4SV, image 403 affiliate-restricted; bride mis-indexed as 'Sarah Davis') names J.e. Hall & Katy Hall, and FamilySearch profile L2HH-2CH names James Epson Hall's wife as Mary Jane Johnson-Lane (alternate names 'Catherine or Katy' / 'Katy Hall'). Whether 'Mounts' was an informant error by widow Sarah or indicates a distinct mother needs further Buchanan County birth/deed checking.",
         "citations": [
           {
-            "sourceId": "fs-census-1940-hall"
+            "sourceId": "fs-death-1940-johnnie-hall"
           },
           {
-            "sourceId": "fs-census-1950-hall"
+            "sourceId": "fs-marriage-1915-john-hall-sarah-mullins"
+          }
+        ]
+      },
+      {
+        "text": "Pass 9 evidence keeps two readings open. Supporting Kate Mounts: Johnnie's 1940 death certificate names his parents as Elphing Hall and Kathrine Mounts, and the 1933 West Virginia death record of Perry Hall names Perry's parents as Epson Hall and Kate Mounts. Supporting Mary J.: the May 15, 1882 Buchanan County birth register entry for John H. Hall names his parents as James E. Hall and Mary J. Hall. FamilySearch also indexes a separate John Hall born November 22, 1892 in Buchanan County to Jas E. Hall and Kate Hall. Whether Mary J. and Kate were one woman or two wives, and which John is our Johnnie, is unresolved; Mary J. Lane and Kate Mounts are not merged.",
+        "citations": [
+          {
+            "sourceId": "fs-death-1940-johnnie-hall"
+          },
+          {
+            "sourceId": "fs-death-1933-perry-hall-wv"
+          },
+          {
+            "sourceId": "fs-birth-1882-john-h-hall"
+          },
+          {
+            "sourceId": "fs-birth-1892-john-hall"
+          },
+          {
+            "sourceId": "fs-marriage-1915-john-hall-sarah-mullins"
+          }
+        ]
+      },
+      {
+        "text": "His 1940 death certificate gives his burial place on July 22, 1940 as \"[Gue]sses Fork Cem\", Guesses Fork Cemetery in Hurley, Buchanan County, VA.",
+        "citations": [
+          {
+            "sourceId": "fs-death-1940-johnnie-hall"
+          },
+          {
+            "sourceId": "fg-hurley-cemetery-guesses-fork"
+          }
+        ]
+      },
+      {
+        "text": "Slice 3: the November 22, 1892 Buchanan County birth register (image 7, line 60) names the parents of John Hall as Jas E. Hall and Kate Hall, and Malachi Hall's February 17, 1940 death certificate names Epson Hall and Kattie Mounts. Three brothers' death records (Johnnie 1940, Perry 1933, Malachi 1940) and the 1892 birth entry now name Kate, Kattie or Kathrine Mounts/Hall; only the May 15, 1882 birth entry names Mary J. Hall. Kept disputed; Mary J. Lane and Kate Mounts are not merged.",
+        "citations": [
+          {
+            "sourceId": "fs-birth-1892-john-hall"
+          },
+          {
+            "sourceId": "fs-death-1940-malachi-hall"
           }
         ]
       }
@@ -484,7 +538,11 @@
     ],
     "externalIds": {
       "familysearch": "L2CM-Q7T"
-    }
+    },
+    "occupation": [
+      "W.P.A. worker"
+    ],
+    "disputed": true
   },
   {
     "id": "sarah-mullins",
@@ -503,6 +561,9 @@
       "placeId": "grundy-buchanan-va",
       "citations": [
         {
+          "sourceId": "fs-death-1995-sarah-etta-hall"
+        },
+        {
           "sourceId": "fs-census-1940-hall"
         }
       ],
@@ -513,19 +574,34 @@
     "generation": 3,
     "notes": [
       {
-        "text": "Maiden name Mullins comes from her son Dewey's published obituary, and her birth year matches the census.",
+        "text": "Maiden name Mullins comes from her son Dewey's obituary, her 1995 Ohio death index (Sara E. Hall, died June 6, 1995, Cincinnati, OH, age 98, born March 22, 1897, father Mullins, mother McPeak), and the 1930 Buchanan County census (which includes mother-in-law Becky Mullins, 65, KY).",
         "citations": [
           {
-            "sourceId": "obit-dewey-hall-2016"
+            "sourceId": "fs-death-1995-sarah-etta-hall"
           },
           {
-            "sourceId": "fs-census-1940-hall"
+            "sourceId": "fs-census-1930-johnnie-hall-buchanan-va"
+          },
+          {
+            "sourceId": "obit-dewey-hall-2016"
           }
         ]
       },
       {
-        "text": "FamilySearch profile L2CT-TZ4 records Sarah Etta Mullins as born March 22, 1897, in Grundy, Buchanan County, VA, married Johnnie Hall on August 17, 1915, in Hurley, VA, and died June 6, 1995, in Cincinnati, Hamilton County, OH; probable parents are James M. Mullins and Rebecca McPeek (primary VA marriage and Ohio death index scans queued).",
+        "text": "Married John Hall on August 17, 1915, in Hurley, Buchanan County, VA (index 6ZHY-N4SV mis-indexes bride as 'Sarah Davis', age 18, parents James Mullins & Rebecca Mullins; image restricted). Documented in the 1920, 1930, 1940, and 1950 Buchanan County censuses and as informant on Johnnie's 1940 VA death certificate.",
         "citations": [
+          {
+            "sourceId": "fs-marriage-1915-john-hall-sarah-mullins"
+          },
+          {
+            "sourceId": "fs-death-1940-johnnie-hall"
+          },
+          {
+            "sourceId": "fs-census-1920-johnie-hall-buchanan-va"
+          },
+          {
+            "sourceId": "fs-census-1930-johnnie-hall-buchanan-va"
+          },
           {
             "sourceId": "fs-census-1940-hall"
           },
@@ -544,7 +620,12 @@
     "death": {
       "date": "1995-06-06",
       "placeId": "cincinnati-oh",
-      "confidence": "probable"
+      "citations": [
+        {
+          "sourceId": "fs-death-1995-sarah-etta-hall"
+        }
+      ],
+      "confidence": "verified"
     },
     "parentIds": [
       "james-m-mullins",
@@ -590,17 +671,18 @@
     },
     "parentIds": [
       "jonathan-christopher-chaney",
-      "watie-mcclanahan"
+      "caroline-elswick"
     ],
     "linkConfidence": "verified",
-    "disputed": true,
+    "disputed": false,
     "lineage": "chaney",
     "generation": 3,
     "occupation": [
       "Retired coal miner"
     ],
     "externalIds": {
-      "findagrave": "278271440"
+      "findagrave": "278271440",
+      "familysearch": "KZJZ-2CR"
     },
     "notes": [
       {
@@ -623,35 +705,21 @@
         ]
       },
       {
-        "text": "Mother uncertain. His 1987 death notice calls Edna Goins his \"half sister\" and Stella Beavins his \"stepsister\", which suggests Earl and Edna had different mothers. Find a Grave links Edna to both Jonathan and Watie.",
-        "citations": [
-          {
-            "sourceId": "notice-earl-chaney-1987"
-          },
-          {
-            "sourceId": "fg-edna-goins"
-          }
-        ]
-      },
-      {
-        "text": "Watie is shown as his mother as the probable candidate, marked disputed. Maggie (Blackburn), Jonathan's first wife, was still married to him in 1900 but remarried in August 1902, before Earl's birth in 1904.",
-        "citations": [
-          {
-            "sourceId": "rootsweb-john-chaney"
-          },
-          {
-            "sourceId": "wikitree-blackburn-6734"
-          }
-        ]
-      },
-      {
         "text": "Not the same person as other Earl Chaneys checked and excluded from this tree."
+      },
+      {
+        "text": "Mother: Caroline Elswick. In Chaney v. Chaney, 300 Ky. 382 (May 22, 1945), the Kentucky Court of Appeals stated that Earl's mother died seized of real property in Virginia, survived by her husband J. C. Chaney and three infant children, Fred, Earl and Thelma, and that Earl's step-mother testified about his 1928 trade with his father. FamilySearch identifies Caroline Elswick (1877-1910) as that mother. Watie (McClanahan) Chaney was Earl's stepmother.",
+        "citations": [
+          {
+            "sourceId": "court-chaney-v-chaney-1945"
+          },
+          {
+            "sourceId": "fs-profile-caroline-elswick"
+          }
+        ]
       }
     ],
-    "openQuestionIds": [
-      "oq-earl-mother",
-      "oq-edna-half-sister"
-    ],
+    "openQuestionIds": [],
     "storyIds": [
       "story-chaney-millard",
       "story-earl-mother",
@@ -814,28 +882,33 @@
     "sex": "female",
     "living": false,
     "birth": {
-      "date": "1916",
+      "date": "1910-08-13",
+      "placeId": "tazewell-county-va",
       "citations": [
         {
-          "sourceId": "fg-nora-sparks"
+          "sourceId": "fs-death-1955-nora-sparks"
+        },
+        {
+          "sourceId": "fg-louella-cordle"
         }
       ],
-      "confidence": "probable"
+      "confidence": "verified"
     },
     "death": {
-      "date": "1955",
+      "date": "1955-08-26",
+      "placeId": "richlands-tazewell-va",
       "citations": [
         {
-          "sourceId": "fg-nora-sparks"
+          "sourceId": "fs-death-1955-nora-sparks"
         }
       ],
-      "confidence": "probable"
+      "confidence": "verified"
     },
     "burial": {
-      "placeId": "keen-cemetery-richlands-va",
+      "placeId": "cordle-cemetery-raven-va",
       "citations": [
         {
-          "sourceId": "fg-nora-sparks"
+          "sourceId": "fs-death-1955-nora-sparks"
         }
       ]
     },
@@ -844,11 +917,12 @@
       "louella-rebecca-brown"
     ],
     "linkConfidence": "verified",
-    "disputed": true,
+    "disputed": false,
     "lineage": "sparks",
     "generation": 3,
     "externalIds": {
-      "findagrave": "154217378"
+      "findagrave": "154217378",
+      "familysearch": "LKWB-YSS"
     },
     "notes": [
       {
@@ -860,19 +934,27 @@
         ]
       },
       {
-        "text": "Birth year conflict: her headstone gives 1916, but the 1920 census lists \"Nora Cordle 9\", which points to a birth about 1910–11. Headstone: 1916. 1920 census: about 1910–11.",
+        "text": "Her 1955 Virginia death certificate (State File No. 21658) gives her birth as August 13, 1910, in Tazewell County, VA, and her death as August 26, 1955, at home in Richlands. She was buried August 28, 1955, at Cordle Cemetery. The certificate was received by the local registrar on September 12, 1955, which is a filing date, not the date of death. The cause is written \"Undetermined natural\"; the red \"7954\" beside it is the ICD-6 classification code, not the year 1954. Informant: Joe G. Sparks.",
+        "citations": [
+          {
+            "sourceId": "fs-death-1955-nora-sparks"
+          }
+        ]
+      },
+      {
+        "text": "Her headstone and Find a Grave memorial give 1916-1955 and place her at Keen Cemetery. The 1916 birth year is contradicted by the death certificate and by the 1920 census, which lists \"Nora Cordle 9\"; the burial place on the death certificate is Cordle Cemetery, Richlands.",
         "citations": [
           {
             "sourceId": "fg-nora-sparks"
           },
           {
             "sourceId": "fg-louella-cordle"
+          },
+          {
+            "sourceId": "fs-death-1955-nora-sparks"
           }
         ]
       }
-    ],
-    "openQuestionIds": [
-      "oq-nora-birth-year"
     ],
     "storyIds": [
       "story-cordle-household"
@@ -981,24 +1063,13 @@
       ]
     },
     "linkConfidence": "verified",
-    "disputed": true,
+    "disputed": false,
     "lineage": "chaney",
     "generation": 4,
     "externalIds": {
       "findagrave": "306963533"
     },
     "notes": [
-      {
-        "text": "Verified as Jonathan Christopher Chaney's wife. Probable as Earl's mother: her memorial links only Edna as a child, and Earl's memorial names only his father.",
-        "citations": [
-          {
-            "sourceId": "fg-watie-chaney"
-          },
-          {
-            "sourceId": "fg-earl-chaney"
-          }
-        ]
-      },
       {
         "text": "RootsWeb calls her \"Wattie McClanahan Damron\" in 1920, indicating an earlier marriage to a Damron, and gives her birth year as 1875; Find a Grave gives March 25, 1882.",
         "citations": [
@@ -1009,11 +1080,29 @@
             "sourceId": "fg-watie-chaney"
           }
         ]
+      },
+      {
+        "text": "Wife of Jonathan Christopher Chaney and Earl's stepmother, not his mother. Chaney v. Chaney (1945) records that Earl's mother died leaving Fred, Earl and Thelma, and that Earl's step-mother testified; Watie was the later wife and the mother of Edna.",
+        "citations": [
+          {
+            "sourceId": "court-chaney-v-chaney-1945"
+          },
+          {
+            "sourceId": "fg-watie-chaney"
+          }
+        ]
+      },
+      {
+        "text": "The Kentucky death index (certificate no. 16656; image unavailable) records Watie Chaney, died July 25, 1966, in Louisville, Jefferson County, KY, born 1882 in Buchanan, Virginia, father Dorsey McClanahan, mother Mary Louise Ratchiff (indexed spelling of Ratcliff).",
+        "citations": [
+          {
+            "sourceId": "fs-death-1966-watie-chaney-index"
+          }
+        ]
       }
     ],
     "openQuestionIds": [
-      "oq-watie-parents",
-      "oq-earl-mother"
+      "oq-watie-parents"
     ],
     "storyIds": [
       "story-chaney-millard",
@@ -1080,16 +1169,14 @@
     "sex": "male",
     "living": false,
     "birth": {
-      "date": {
-        "year": 1873,
-        "qualifier": "about"
-      },
-      "placeId": "kentucky",
+      "date": "1871-09-20",
+      "placeId": "pikeville-pike-ky",
       "citations": [
         {
-          "sourceId": "fs-census-1920-syck"
+          "sourceId": "fs-death-1961-richard-h-syck"
         }
-      ]
+      ],
+      "confidence": "verified"
     },
     "parentIds": [
       "richard-syck-sr",
@@ -1111,7 +1198,7 @@
         ]
       },
       {
-        "text": "Parentage verified: his February 15, 1961 Kentucky death certificate index names his mother as Sally Ann Gannon, corroborated by three siblings' Kentucky death certificates (Orpha Ratliff 1938, Polly Williams 1948, Oscar Syck 1957), his parents' September 8, 1859 Pike County marriage, and the 1880 Pike County census.",
+        "text": "Visually verified delayed Kentucky death certificate (File No. 61 29248, stamped DELAY): born September 20, 1871, in Pikeville, KY; died February 15, 1961, in Pikeville (age 89, widowed, retired lumberman, non-veteran; cause pneumonia due to stroke, ICD 334X); father Dick Syck, mother Sally Ann Gannon; informant daughter Fannie Call; buried February 19, 1961, at Potter Cemetery, Yeager, KY. Parentage is further corroborated by three siblings' KY death certificates (Orpha Ratliff 1938, Polly Williams 1948, Oscar Syck 1957), his parents' September 8, 1859 Pike County marriage, and the 1880 Pike County census.",
         "citations": [
           {
             "sourceId": "fs-death-1961-richard-h-syck"
@@ -1149,14 +1236,28 @@
           "sourceId": "fs-death-1961-richard-h-syck"
         }
       ]
-    }
+    },
+    "burial": {
+      "placeId": "potter-cemetery-yeager-ky",
+      "citations": [
+        {
+          "sourceId": "fs-death-1961-richard-h-syck"
+        }
+      ]
+    },
+    "occupation": [
+      "Retired lumberman"
+    ]
   },
   {
     "id": "margrette-syck",
     "names": {
       "given": "Margrette",
-      "surname": "Syck",
-      "nickname": "Maggie"
+      "surname": "Ramsey",
+      "nickname": "Maggie",
+      "marriedSurnames": [
+        "Syck"
+      ]
     },
     "sex": "female",
     "living": false,
@@ -1189,6 +1290,17 @@
             "sourceId": "court-syck-v-hellier-1910"
           }
         ]
+      },
+      {
+        "text": "Her maiden name was Ramsey: records of her children Fannie May (Syck) Call and Richard Hutchcraft Syck III name their mother as Margaret or Maggie Ramsey."
+      },
+      {
+        "text": "The Pike County, KY marriage bond of March 5, 1895, and register record her marriage to Richard Syck on March 6, 1895, at Russ Ramseys. She is recorded as Maggie Ramsey, age 18, first marriage, born Pike Co., Ky.; the groom was 23, a coal digger and farmer, and the surety was Dan Syck. The birthplace of the bride's father is written \"unknown\".",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1895-richard-syck-maggie-ramsey"
+          }
+        ]
       }
     ],
     "storyIds": [
@@ -1209,9 +1321,13 @@
       "placeId": "tazewell-county-va",
       "citations": [
         {
+          "sourceId": "fs-death-1953-alexander-hamilton-sparks"
+        },
+        {
           "sourceId": "wikitree-sparks-9865"
         }
-      ]
+      ],
+      "confidence": "verified"
     },
     "death": {
       "date": "1953-06-02",
@@ -1267,7 +1383,7 @@
         ]
       },
       {
-        "text": "Upgraded with primary records: June 1953 Virginia death certificate (dated June 2 or June 17 in index; names father Joe Sparks), 1898 Spanish-American War compiled service record index, December 21, 1898 Tazewell County marriage to Patty Christian, and complete 1880 and 1910–1950 Tazewell County census run. Full sibling list of Joseph Glenn Sparks in the family includes Mary Elizabeth, Virgie Mae, Elba C., Reece Crockett, Edward C., Alma Fay, and adopted daughter Evelyn Johnson.",
+        "text": "Visually verified Virginia death certificate (State File No. 15179): exact DOB September 29, 1878 (Tazewell Co., VA); died June 2, 1953, at Mattie Williams Hospital, Richlands, VA (usual residence Seaboard, Tazewell Co., VA; age 74y 8m 4d); married (wife Patty Christian), carpenter; father Joe Sparks, mother Mary Whitt; informant Reece Sparks (Jewell Ridge, VA); cause cerebral vascular accident (ICD 331); buried June 4, 1953, at Clinch Valley Memorial Cemetery, Richlands, VA. Also documented by the 1898 Spanish-American War compiled service index, December 21, 1898 Tazewell County marriage to Pattie Christian, and complete 1880 and 1910–1950 Tazewell County census run.",
         "citations": [
           {
             "sourceId": "fs-death-1953-alexander-hamilton-sparks"
@@ -1298,7 +1414,15 @@
           }
         ]
       }
-    ]
+    ],
+    "burial": {
+      "placeId": "clinch-valley-memorial-richlands-va",
+      "citations": [
+        {
+          "sourceId": "fs-death-1953-alexander-hamilton-sparks"
+        }
+      ]
+    }
   },
   {
     "id": "pattie-christian",
@@ -1323,15 +1447,29 @@
         }
       ]
     },
-    "linkConfidence": "probable",
+    "linkConfidence": "verified",
     "lineage": "sparks",
     "generation": 4,
     "notes": [
       {
-        "text": "Maiden name Christian is probable, from WikiTree.",
+        "text": "Verified by her December 21, 1898 Tazewell County, VA marriage record to A. H. Sparks (age 17, naming parents Crockett & Bettie Christian) and by Alexander Hamilton Sparks's 1953 VA death certificate (naming wife Patty Christian).",
         "citations": [
           {
+            "sourceId": "fs-marriage-1898-alexander-sparks-christian"
+          },
+          {
+            "sourceId": "fs-death-1953-alexander-hamilton-sparks"
+          },
+          {
             "sourceId": "wikitree-sparks-9865"
+          }
+        ]
+      },
+      {
+        "text": "Related Tazewell County Chancery context: LVA CFN 185-1870-008 (John Yost v. Admr of Luther Christian etc., 1870) documents Christian family land on Indian Creek (Luther Christian's 1/11th share of 927 acres inherited from father David Christian) and a debt owed to Joseph Sparks.",
+        "citations": [
+          {
+            "sourceId": "lva-chancery-185-1870-008"
           }
         ]
       }
@@ -1598,7 +1736,6 @@
     "living": false,
     "birth": {
       "date": "1800",
-      "placeId": "wythe-county-va",
       "citations": [
         {
           "sourceId": "rootsweb-abelr-2003"
@@ -1614,17 +1751,20 @@
         }
       ]
     },
-    "parentIds": [
-      "hezekiah-chaney-sr"
-    ],
     "linkConfidence": "probable",
     "disputed": true,
     "lineage": "chaney",
     "generation": 6,
     "notes": [
       {
-        "text": "Disputed / Possible namesake conflation: Library of Virginia Wythe County Chancery cause CFN 197-1817-015 (William Littz v. Abel R Cheyne etc., 1817), Hezekiah Chaney Sr.'s March 12, 1812 will (Wythe Co. Will Book 2, p. 88; scanned in CFN 197-1820-044), and FamilySearch L7FC-ZM7 show that Hezekiah's son was Abel Robert Cheyne (b. ~1784, d. 1854, married Easter F. Thompson in 1816), already an adult landowner by 1812. Our Pike County, KY ancestor Abel R. Chaney (b. ~1800, age 50 in the 1850 Pike County census, married Agnes Smith Slone) would have been only 12 in 1812 and 17 in 1817. The link to Hezekiah Chaney Sr. and colonial Maryland is disputed until primary evidence connects our Abel (~1800) to a proven parent.",
+        "text": "Parents unknown. Compiled trees made him a son of Hezekiah Chaney Sr. of Wythe County, VA, but that is a namesake conflation: Hezekiah's son was Capt. Abel R. Cheyne (about 1785-September 13, 1854), who left Wythe County after 1814, married Easter Frances Thompson in 1816, lived in Monroe County, TN, and died there of cholera in 1854. The Pike County Abel (about 1800-1875) married Agnes Smith Slone and lived in Pike County. The parent link to Hezekiah has therefore been removed, and the Wythe County and colonial Maryland Cheney line above Hezekiah is no longer connected to this tree. He may have been a younger kinsman of the Wythe County family, but that is unproven.",
         "citations": [
+          {
+            "sourceId": "mystery-solved-ports-chaney"
+          },
+          {
+            "sourceId": "fs-census-1850-abel-chaney-monroe-tn"
+          },
           {
             "sourceId": "va-will-1812-hezekiah-chaney-sr"
           },
@@ -1635,7 +1775,7 @@
             "sourceId": "lva-chancery-197-1820-044"
           },
           {
-            "sourceId": "rootsweb-abelr-2003"
+            "sourceId": "fs-profile-abel-r-cheyne"
           }
         ]
       },
@@ -1644,6 +1784,14 @@
         "citations": [
           {
             "sourceId": "rootsweb-abelr-2003"
+          }
+        ]
+      },
+      {
+        "text": "The detached Wythe County records include eight Virginia Land Office grants to Hezekiah Cheney (spelled Chenia, Chinia, Chinea and Chiney) in Montgomery and Wythe counties, 1787-1802, and six Tazewell County chancery suits downloaded in Pass 9 concern the Sparks, Whitt, Christian, Hankins and Mounts families.",
+        "citations": [
+          {
+            "sourceId": "va-land-grants-hezekiah-cheney"
           }
         ]
       }
@@ -1764,421 +1912,6 @@
     ]
   },
   {
-    "id": "hezekiah-chaney-sr",
-    "names": {
-      "given": "Hezekiah",
-      "surname": "Chaney",
-      "suffix": "Sr."
-    },
-    "sex": "male",
-    "living": false,
-    "birth": {
-      "date": {
-        "year": 1742,
-        "qualifier": "about"
-      },
-      "placeId": "anne-arundel-county-md",
-      "citations": [
-        {
-          "sourceId": "rootsweb-hezekiah-2003"
-        }
-      ]
-    },
-    "death": {
-      "date": "1813-02",
-      "placeId": "wythe-county-va",
-      "citations": [
-        {
-          "sourceId": "rootsweb-hezekiah-2003"
-        }
-      ]
-    },
-    "parentIds": [
-      "richard-cheney-jr",
-      "susannah-cheney"
-    ],
-    "linkConfidence": "probable",
-    "lineage": "chaney",
-    "generation": 7,
-    "military": [
-      {
-        "conflict": "other",
-        "unit": "Montgomery County, VA militia, Capt. James Newell's Company",
-        "enlisted": "1781-04-05",
-        "status": "disputed",
-        "citations": [
-          {
-            "sourceId": "rootsweb-hezekiah-2003"
-          },
-          {
-            "sourceId": "wikitree-chaney-832"
-          }
-        ]
-      }
-    ],
-    "notes": [
-      {
-        "text": "Disputed / Possible namesake conflation: Primary Wythe County, VA Chancery causes (CFN 197-1800-012, 197-1809-011, 197-1813-010, 197-1817-015, 197-1818-014, 197-1818-027, 197-1820-027, 197-1820-044) and Hezekiah's March 12, 1812 will prove his son Abel was already an adult landowner by 1812 and Chancery defendant in 1817 (Abel Robert Cheyne, ~1784–1854, m. Easter F. Thompson), almost certainly NOT our Pike County, KY Abel R. Chaney (b. ~1800).",
-        "citations": [
-          {
-            "sourceId": "va-will-1812-hezekiah-chaney-sr"
-          },
-          {
-            "sourceId": "lva-chancery-197-1800-012"
-          },
-          {
-            "sourceId": "lva-chancery-197-1809-011"
-          },
-          {
-            "sourceId": "lva-chancery-197-1813-010"
-          },
-          {
-            "sourceId": "lva-chancery-197-1817-015"
-          },
-          {
-            "sourceId": "lva-chancery-197-1818-014"
-          },
-          {
-            "sourceId": "lva-chancery-197-1818-027"
-          },
-          {
-            "sourceId": "lva-chancery-197-1820-027"
-          },
-          {
-            "sourceId": "lva-chancery-197-1820-044"
-          }
-        ]
-      },
-      {
-        "text": "Settled on Cripple Creek (then Montgomery, later Wythe County), owned about 2,100 acres, a mill on \"Chaney Branch\", and a registered still (1798). His will, dated March 12, 1812 and proved April 13, 1813, names sons Hezekiah Jr., Archibald, Abel, Hoseah, and Hiram.",
-        "citations": [
-          {
-            "sourceId": "rootsweb-hezekiah-2003"
-          },
-          {
-            "sourceId": "wikitree-chaney-832"
-          }
-        ]
-      },
-      {
-        "text": "Revolutionary War service is disputed: RootsWeb and an old DAR entry claim militia service in 1781, but DAR has since refuted the ancestor entry.",
-        "citations": [
-          {
-            "sourceId": "rootsweb-hezekiah-2003"
-          },
-          {
-            "sourceId": "wikitree-chaney-832"
-          }
-        ]
-      },
-      {
-        "text": "Named as a son in the 1793 estate distribution of Richard Cheney Jr.",
-        "citations": [
-          {
-            "sourceId": "rootsweb-richard-jr-2003"
-          }
-        ]
-      }
-    ],
-    "disputed": true
-  },
-  {
-    "id": "eleanor-chaney-wife",
-    "names": {
-      "given": "Eleanor",
-      "surname": "",
-      "marriedSurnames": [
-        "Chaney"
-      ],
-      "display": "Eleanor"
-    },
-    "sex": "female",
-    "living": false,
-    "linkConfidence": "probable",
-    "lineage": "chaney",
-    "notes": [
-      {
-        "text": "First wife of Hezekiah Chaney Sr. Which of his wives was Abel's mother is not recorded.",
-        "citations": [
-          {
-            "sourceId": "rootsweb-hezekiah-2003"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "jane-chaney-wife",
-    "names": {
-      "given": "Jane",
-      "surname": "",
-      "marriedSurnames": [
-        "Chaney"
-      ],
-      "display": "Jane"
-    },
-    "sex": "female",
-    "living": false,
-    "linkConfidence": "probable",
-    "lineage": "chaney",
-    "notes": [
-      {
-        "text": "Wife of Hezekiah Chaney Sr. Which of his wives was Abel's mother is not recorded.",
-        "citations": [
-          {
-            "sourceId": "rootsweb-hezekiah-2003"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "richard-cheney-jr",
-    "names": {
-      "given": "Richard",
-      "surname": "Cheney",
-      "nickname": "the Younger Jr."
-    },
-    "sex": "male",
-    "living": false,
-    "birth": {
-      "date": "1721",
-      "placeId": "anne-arundel-county-md",
-      "citations": [
-        {
-          "sourceId": "rootsweb-richard-jr-2003"
-        }
-      ]
-    },
-    "death": {
-      "date": {
-        "year": 1793,
-        "qualifier": "before"
-      },
-      "citations": [
-        {
-          "sourceId": "rootsweb-richard-jr-2003"
-        }
-      ]
-    },
-    "parentIds": [
-      "richard-cheney-younger",
-      "mary-penn"
-    ],
-    "linkConfidence": "probable",
-    "lineage": "chaney",
-    "generation": 8,
-    "notes": [
-      {
-        "text": "Disputed / Possible namesake conflation: Connection from this colonial Maryland Cheney line to our Pike County, KY Chaney line rests on the disputed link between Abel R. Chaney (~1800) and Hezekiah Chaney Sr. (~1742–1813).",
-        "citations": [
-          {
-            "sourceId": "va-will-1812-hezekiah-chaney-sr"
-          },
-          {
-            "sourceId": "lva-chancery-197-1817-015"
-          }
-        ]
-      },
-      {
-        "text": "His estate was distributed March 16, 1793, with his son Abel as administrator.",
-        "citations": [
-          {
-            "sourceId": "rootsweb-richard-jr-2003"
-          }
-        ]
-      }
-    ],
-    "disputed": true
-  },
-  {
-    "id": "susannah-cheney",
-    "names": {
-      "given": "Susannah",
-      "surname": "",
-      "marriedSurnames": [
-        "Cheney"
-      ],
-      "display": "Susannah"
-    },
-    "sex": "female",
-    "living": false,
-    "linkConfidence": "probable",
-    "lineage": "chaney",
-    "generation": 8,
-    "notes": [
-      {
-        "text": "Wife of Richard Cheney the Younger Jr.",
-        "citations": [
-          {
-            "sourceId": "rootsweb-richard-jr-2003"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "richard-cheney-younger",
-    "names": {
-      "given": "Richard",
-      "surname": "Cheney",
-      "nickname": "the Younger"
-    },
-    "sex": "male",
-    "living": false,
-    "birth": {
-      "date": "1684",
-      "placeId": "maryland",
-      "citations": [
-        {
-          "sourceId": "rootsweb-chaneys1-2003"
-        }
-      ]
-    },
-    "parentIds": [
-      "richard-cheney-immigrant"
-    ],
-    "linkConfidence": "probable",
-    "lineage": "chaney",
-    "generation": 9,
-    "notes": [
-      {
-        "text": "Disputed / Possible namesake conflation: Connection to our Pike County, KY Chaney line rests on the disputed Abel R. Chaney -> Hezekiah Chaney Sr. link. Anne Arundel County, MD colonial records (Archives of Maryland Vol. 51 p. 264; Provincial Court Deeds Liber TL #2; All Hallows' Parish Register) document Richard Cheney II ('the Elder', d. before Dec 6, 1704) in Maryland.",
-        "citations": [
-          {
-            "sourceId": "md-parish-deeds-richard-cheney-ii"
-          },
-          {
-            "sourceId": "lva-chancery-197-1817-015"
-          }
-        ]
-      },
-      {
-        "text": "Twin of John Cheney. Married Mary Penn.",
-        "citations": [
-          {
-            "sourceId": "rootsweb-chaneys1-2003"
-          }
-        ]
-      }
-    ],
-    "disputed": true
-  },
-  {
-    "id": "mary-penn",
-    "names": {
-      "given": "Mary",
-      "surname": "Penn",
-      "marriedSurnames": [
-        "Cheney"
-      ]
-    },
-    "sex": "female",
-    "living": false,
-    "linkConfidence": "probable",
-    "lineage": "chaney",
-    "generation": 9
-  },
-  {
-    "id": "richard-cheney-immigrant",
-    "names": {
-      "given": "Richard",
-      "surname": "Cheney"
-    },
-    "sex": "male",
-    "living": false,
-    "birth": {
-      "date": {
-        "year": 1630,
-        "qualifier": "about"
-      },
-      "placeId": "england",
-      "citations": [
-        {
-          "sourceId": "rootsweb-chaneys1-2003"
-        }
-      ]
-    },
-    "linkConfidence": "probable",
-    "lineage": "chaney",
-    "generation": 10,
-    "notes": [
-      {
-        "text": "Disputed / Possible namesake conflation: Connection from immigrant Richard Cheney of Anne Arundel County, MD to our Pike County, KY Chaney line rests on the disputed link between Abel R. Chaney (~1800) and Hezekiah Chaney Sr. (~1742–1813).",
-        "citations": [
-          {
-            "sourceId": "lva-chancery-197-1817-015"
-          },
-          {
-            "sourceId": "va-will-1812-hezekiah-chaney-sr"
-          }
-        ]
-      },
-      {
-        "text": "Maryland Land Patents (Liber Q, folio 74, July 23, 1658) document Richard Cheyney's land patent on South River, Anne Arundel County, MD. Note: the popular internet claim linking this immigrant to the Richard Cheney baptized June 14, 1616 at St. Mary Woolnoth, London is disproven by the 1625 London will of Richard Cheney Sr. (which names only Bartholomew as surviving son of Richard Jr.).",
-        "citations": [
-          {
-            "sourceId": "md-land-patent-1658-richard-cheyney"
-          },
-          {
-            "sourceId": "rootsweb-chaneys1-2003"
-          }
-        ]
-      }
-    ],
-    "disputed": true
-  },
-  {
-    "id": "mary-charity-wood",
-    "names": {
-      "given": "Mary Charity",
-      "surname": "Wood",
-      "marriedSurnames": [
-        "Cheney"
-      ]
-    },
-    "sex": "female",
-    "living": false,
-    "linkConfidence": "probable",
-    "lineage": "chaney",
-    "generation": 10,
-    "notes": [
-      {
-        "text": "Wife of the immigrant Richard Cheney. Which wife was the mother of Richard the Younger is not recorded.",
-        "citations": [
-          {
-            "sourceId": "rootsweb-chaneys1-2003"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "elinor-pindall",
-    "names": {
-      "given": "Elinor",
-      "surname": "Pindall",
-      "marriedSurnames": [
-        "Cheney"
-      ]
-    },
-    "sex": "female",
-    "living": false,
-    "linkConfidence": "probable",
-    "lineage": "chaney",
-    "generation": 10,
-    "notes": [
-      {
-        "text": "Wife of the immigrant Richard Cheney. Which wife was the mother of Richard the Younger is not recorded.",
-        "citations": [
-          {
-            "sourceId": "rootsweb-chaneys1-2003"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "id": "richard-syck-sr",
     "names": {
       "given": "Richard",
@@ -2230,6 +1963,20 @@
           },
           {
             "sourceId": "fs-census-1880-richard-syck-pike-ky"
+          }
+        ]
+      },
+      {
+        "text": "Kentucky Court of Appeals opinions Syck v. Hellier (1910) and Hellier v. Syck (1912) state that Richard Syck died in 1891, leaving widow Sallie A. Syck and five children: Oscar, Polly Williams (wife of James Williams), Richard Jr. (wife Maggie), W. B. (wife Ella) and Orpha Ratliff (husband R. H. Ratliff). Waller v. Syck (1912) concerns the public road on Chloe Creek.",
+        "citations": [
+          {
+            "sourceId": "court-syck-v-hellier-1910"
+          },
+          {
+            "sourceId": "court-hellier-v-syck-1912"
+          },
+          {
+            "sourceId": "court-waller-v-syck-1912"
           }
         ]
       }
@@ -2361,6 +2108,10 @@
           }
         ]
       }
+    ],
+    "parentIds": [
+      "william-gannon-sr",
+      "elizabeth-trammel"
     ]
   },
   {
@@ -2597,6 +2348,14 @@
             "sourceId": "fs-census-1870-jonas-sparks-tazewell-va"
           }
         ]
+      },
+      {
+        "text": "Tazewell County Chancery context: LVA CFN 185-1859-007 (Exrs of James C. Spotts v. William Asbury etc., 1859) documents earlier Sparks–Hankins–Asbury ties in Tazewell County, showing that Joseph Sparks and William Hankins married sisters Lavice and Hannah Asbury.",
+        "citations": [
+          {
+            "sourceId": "lva-chancery-185-1859-007"
+          }
+        ]
       }
     ]
   },
@@ -2613,7 +2372,17 @@
     "living": false,
     "linkConfidence": "probable",
     "lineage": "sparks",
-    "generation": 6
+    "generation": 6,
+    "notes": [
+      {
+        "text": "Tazewell County Chancery cause CFN 185-1859-007 (1859) documents broader Sparks–Hankins–Asbury family ties in Tazewell County (Joseph Sparks and William Hankins married sisters Lavice and Hannah Asbury).",
+        "citations": [
+          {
+            "sourceId": "lva-chancery-185-1859-007"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "campbell-charles-cordle",
@@ -2711,6 +2480,27 @@
         "citations": [
           {
             "sourceId": "wikitree-caudell-108"
+          }
+        ]
+      },
+      {
+        "text": "Harman's Annals of Tazewell County (p. 240) lists \"Caudill, Skid, shot at Moorefield\" in Company C, 16th Regiment Virginia Cavalry. Identification with Isom Skidmore Cordle is probable.",
+        "citations": [
+          {
+            "sourceId": "harman-annals-tazewell-1922"
+          }
+        ]
+      }
+    ],
+    "military": [
+      {
+        "conflict": "civil-war",
+        "side": "confederate",
+        "unit": "Company C, 16th Regiment Virginia Cavalry (Capt. Jonathan Hankins)",
+        "status": "probable",
+        "citations": [
+          {
+            "sourceId": "harman-annals-tazewell-1922"
           }
         ]
       }
@@ -2839,8 +2629,11 @@
     },
     "notes": [
       {
-        "text": "Wife-name discrepancy flagged: Rufus John Brown's Find a Grave memorial (#114030653) states he married Nancy Jane Langford (daughter of Josiah Langford and Sally Ann Smith) on May 16, 1871, in Tazewell County, VA, whereas her own memorial (#175484175) and earlier family notes give Mary Jane Lankford. Flagged for a primary Tazewell County marriage register check.",
+        "text": "Wife-name discrepancy resolved by primary records: both the Tazewell County, VA marriage register (D6MB-D8W2) and marriage license (6884-FMWP) record his May 16, 1871 marriage (officiant Wm. P. Kendrick) as Rufus J. Brown (23, farmer, b. Stokes Co., NC; parents Noah & Nancy) to Nancy J. Langford (17, b. Stokes Co., NC; parents Josiah & Sally) — confirming the spelling Langford (not Lankford) and corroborating Rufus's Find a Grave memorial (#114030653). Her own Find a Grave memorial (#175484175) and earlier family notes gave 'Mary Jane Lankford'.",
         "citations": [
+          {
+            "sourceId": "fs-marriage-1871-rufus-brown-nancy-langford"
+          },
           {
             "sourceId": "fg-rufus-john-brown"
           },
@@ -2854,8 +2647,8 @@
   {
     "id": "mary-jane-lankford",
     "names": {
-      "given": "Mary Jane",
-      "surname": "Lankford",
+      "given": "Nancy Jane",
+      "surname": "Langford",
       "marriedSurnames": [
         "Brown"
       ]
@@ -2898,26 +2691,25 @@
     },
     "notes": [
       {
-        "text": "Surname also spelled Langford.",
+        "text": "Recorded as Nancy J. Langford (age 17, born Stokes County, NC; parents Josiah & Sally) on both the original May 16, 1871 Tazewell County, VA marriage register (D6MB-D8W2) and marriage license (6884-FMWP) to Rufus J. Brown — resolving the Langford vs. Lankford spelling discrepancy and corroborating Rufus's Find a Grave memorial (#114030653).",
         "citations": [
+          {
+            "sourceId": "fs-marriage-1871-rufus-brown-nancy-langford"
+          },
           {
             "sourceId": "fg-rufus-john-brown"
           }
         ]
       },
       {
-        "text": "Given-name discrepancy: Find a Grave memorial #114030653 (Rufus John Brown) gives her name as Nancy Jane Langford (married May 16, 1871, Tazewell County, VA), while her own memorial (#175484175) and earlier notes give Mary Jane Lankford. Flagged for Tazewell County marriage register verification.",
+        "text": "Her own Find a Grave memorial (#175484175) and earlier family notes give her name as 'Mary Jane Lankford' (dates May 29, 1850 – April 2, 1926, buried Shreve Cemetery, Tazewell County, VA).",
         "citations": [
-          {
-            "sourceId": "fg-rufus-john-brown"
-          },
           {
             "sourceId": "fg-mary-jane-brown"
           }
         ]
       }
-    ],
-    "disputed": true
+    ]
   },
   {
     "id": "noah-wilson-brown",
@@ -3056,6 +2848,9 @@
       "citations": [
         {
           "sourceId": "wikitree-duggins-96"
+        },
+        {
+          "sourceId": "fs-death-1920-nancy-jane-brown"
         }
       ]
     },
@@ -3065,6 +2860,9 @@
       "citations": [
         {
           "sourceId": "wikitree-duggins-96"
+        },
+        {
+          "sourceId": "fs-death-1920-nancy-jane-brown"
         }
       ]
     },
@@ -3094,6 +2892,14 @@
           },
           {
             "sourceId": "fs-census-1870-thomas-jewell-tazewell-va"
+          }
+        ]
+      },
+      {
+        "text": "Her visually verified Virginia death certificate (no. 30142) records her as Nancy Brown, widow of N. W. Brown, born July 26, 1830, in N.C., died December 12, 1920, in the Maiden Spring district of Tazewell County, VA, aged 90 years, 4 months, 16 days. Her father and mother are both \"Not known\"; the informant was C. T. Vance. She was buried at Smith Grave Yard on December 14, 1920. The certificate uses her first married surname, Brown, not Jewell.",
+        "citations": [
+          {
+            "sourceId": "fs-death-1920-nancy-jane-brown"
           }
         ]
       }
@@ -3131,15 +2937,26 @@
     },
     "sex": "male",
     "living": false,
-    "linkConfidence": "probable",
+    "linkConfidence": "verified",
     "lineage": "sparks",
     "generation": 6,
     "notes": [
       {
-        "text": "Named as Mary Jane Lankford's father in Rufus John Brown's memorial biography.",
+        "text": "Verified as father of Nancy J. Langford ('Josiah & Sally') on her May 16, 1871 Tazewell County, VA marriage register and license to Rufus J. Brown, corroborating Rufus's Find a Grave memorial biography.",
         "citations": [
           {
+            "sourceId": "fs-marriage-1871-rufus-brown-nancy-langford"
+          },
+          {
             "sourceId": "fg-rufus-john-brown"
+          }
+        ]
+      },
+      {
+        "text": "The Stokes County, NC marriage bond and license, both dated July 30, 1853, record the marriage of Josiah Lankford and Sally Ann Smith; William (Wm) Lankford was bondsman. The 1853 bond spells the surname Lankford, while the 1871 Tazewell marriage records of their daughter spell it Langford.",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1853-josiah-lankford-sally-smith"
           }
         ]
       }
@@ -3158,7 +2975,17 @@
     "living": false,
     "linkConfidence": "probable",
     "lineage": "sparks",
-    "generation": 6
+    "generation": 6,
+    "notes": [
+      {
+        "text": "Named Sally Ann Smith on the Stokes County, NC marriage bond and license of July 30, 1853, for her marriage to Josiah Lankford.",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1853-josiah-lankford-sally-smith"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "bobbi-stone",
@@ -3646,7 +3473,8 @@
       "date": "1922"
     },
     "parentIds": [
-      "jonathan-christopher-chaney"
+      "jonathan-christopher-chaney",
+      "caroline-elswick"
     ],
     "linkConfidence": "probable",
     "lineage": "chaney",
@@ -3655,13 +3483,13 @@
     },
     "notes": [
       {
-        "text": "Born during Jonathan's first marriage, so he may be a son of Maggie (Blackburn). Mother not confirmed.",
+        "text": "Child of Jonathan Christopher Chaney and Caroline Elswick. Chaney v. Chaney (1945) names Fred, Earl and Thelma as the three infant children of J. C. Chaney and his deceased wife, who died owning land in Virginia. Fred died in 1922, before reaching maturity, leaving Earl and Thelma as his heirs.",
         "citations": [
           {
-            "sourceId": "fg-jonathan-christopher-chaney"
+            "sourceId": "court-chaney-v-chaney-1945"
           },
           {
-            "sourceId": "rootsweb-john-chaney"
+            "sourceId": "fg-jonathan-christopher-chaney"
           }
         ]
       }
@@ -3686,7 +3514,8 @@
       "date": "1939"
     },
     "parentIds": [
-      "jonathan-christopher-chaney"
+      "jonathan-christopher-chaney",
+      "caroline-elswick"
     ],
     "linkConfidence": "probable",
     "lineage": "chaney",
@@ -3695,13 +3524,13 @@
     },
     "notes": [
       {
-        "text": "Listed as a sibling of Earl on Earl's memorial. Mother not confirmed.",
+        "text": "Child of Jonathan Christopher Chaney and Caroline Elswick. Chaney v. Chaney (1945) names Fred, Earl and Thelma as the three infant children of J. C. Chaney and his deceased wife, who died owning land in Virginia.",
         "citations": [
           {
-            "sourceId": "fg-earl-chaney"
+            "sourceId": "court-chaney-v-chaney-1945"
           },
           {
-            "sourceId": "fg-thelma-ratliff"
+            "sourceId": "fg-jonathan-christopher-chaney"
           }
         ]
       }
@@ -3714,7 +3543,8 @@
       "surname": "Chaney",
       "marriedSurnames": [
         "Goins"
-      ]
+      ],
+      "middle": "C."
     },
     "sex": "female",
     "living": false,
@@ -3729,27 +3559,29 @@
       "watie-mcclanahan"
     ],
     "linkConfidence": "probable",
-    "disputed": true,
+    "disputed": false,
     "lineage": "chaney",
     "externalIds": {
       "findagrave": "306963950"
     },
     "notes": [
       {
-        "text": "Earl's 1987 death notice calls Edna Goins of Williamson, WV, his \"half sister\". Find a Grave links Edna as a child of both Jonathan and Watie. Both versions are kept.",
+        "text": "Daughter of Jonathan Christopher Chaney and Watie (McClanahan) Chaney. A Virginia birth record indexed by FamilySearch (1911) names her parents as Johnathan C Chaney and Wattie McClanahan, and the attached FamilySearch profile gives 1911-1991, while Find a Grave gives 1912-1991. Because Caroline Elswick, mother of Fred, Earl and Thelma, died in 1910, Edna was Earl's half-sister, as his 1987 death notice says.",
         "citations": [
+          {
+            "sourceId": "fs-birth-1911-edna-chaney"
+          },
+          {
+            "sourceId": "fg-edna-goins"
+          },
           {
             "sourceId": "notice-earl-chaney-1987"
           },
           {
-            "sourceId": "fg-edna-goins"
+            "sourceId": "court-chaney-v-chaney-1945"
           }
         ]
       }
-    ],
-    "openQuestionIds": [
-      "oq-edna-half-sister",
-      "oq-earl-mother"
     ],
     "storyIds": [
       "story-earl-mother"
@@ -5531,51 +5363,12 @@
     ]
   },
   {
-    "id": "benny-hall",
-    "names": {
-      "given": "Benny",
-      "surname": "Hall"
-    },
-    "sex": "male",
-    "living": false,
-    "birth": {
-      "date": {
-        "year": 1939,
-        "qualifier": "about"
-      },
-      "placeId": "virginia",
-      "citations": [
-        {
-          "sourceId": "fs-census-1940-hall"
-        }
-      ]
-    },
-    "parentIds": [
-      "johnie-hall",
-      "sarah-mullins"
-    ],
-    "linkConfidence": "verified",
-    "lineage": "hall",
-    "notes": [
-      {
-        "text": "Listed as Benny, age 1, in 1940. Living status unknown; marked not living because no record confirms he is living.",
-        "citations": [
-          {
-            "sourceId": "fs-census-1940-hall"
-          },
-          {
-            "sourceId": "fs-census-1950-hall"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "id": "jack-b-hall",
     "names": {
       "given": "Jack",
+      "middle": "Bennie",
       "surname": "Hall",
-      "middle": "B."
+      "nickname": "Benny"
     },
     "sex": "male",
     "living": false,
@@ -5588,8 +5381,12 @@
       "citations": [
         {
           "sourceId": "fs-census-1940-hall"
+        },
+        {
+          "sourceId": "obit-jack-bennie-hall-1994"
         }
-      ]
+      ],
+      "confidence": "probable"
     },
     "parentIds": [
       "johnie-hall",
@@ -5599,17 +5396,32 @@
     "lineage": "hall",
     "notes": [
       {
-        "text": "Listed as Jack B., age 11, in 1950. Living status unknown; marked not living because no record confirms he is living.",
+        "text": "Merged from two entries, \"Benny\" (age 1 in the 1940 census) and \"Jack B.\" (age 11 in the 1950 census), which are the same son of Johnnie and Sarah Hall. The Charlotte Observer of April 2, 1994 ran an obituary for Mr. Jack Bennie Hall, age 55, of Charlotte, NC, a native of Hurley, VA.",
         "citations": [
           {
             "sourceId": "fs-census-1940-hall"
           },
           {
             "sourceId": "fs-census-1950-hall"
+          },
+          {
+            "sourceId": "obit-jack-bennie-hall-1994"
           }
         ]
+      },
+      {
+        "text": "The exact death date is not given in the obituary listing seen so far; only the year 1994 is recorded."
       }
-    ]
+    ],
+    "death": {
+      "date": "1994",
+      "citations": [
+        {
+          "sourceId": "obit-jack-bennie-hall-1994"
+        }
+      ],
+      "confidence": "probable"
+    }
   },
   {
     "id": "dewey-e-hall",
@@ -5696,35 +5508,13 @@
     "generation": 3,
     "notes": [
       {
-        "text": "Birth father of Jean Ann (Hatfield) Hall, named \"Mac\" (M-A-C) by the family.",
-        "citations": [
-          {
-            "sourceId": "family-confirmation-sherry-2026"
-          }
-        ]
-      },
-      {
-        "text": "Records identify Dorothy's first husband as James \"Mack\" Hatfield, married in 1931. That he is the family's \"Mac\" is probable: same spouse, same county as Jean Ann's birthplace, and a matching nickname. No record found so far names Jean Ann's father directly.",
-        "citations": [
-          {
-            "sourceId": "fg-james-mack-hatfield"
-          },
-          {
-            "sourceId": "fg-dorothy-foster"
-          },
-          {
-            "sourceId": "wikitree-hatfield-2131"
-          }
-        ]
-      },
-      {
-        "text": "The family spells the name \"Mac\"; every record found spells it \"Mack\". Treat them as the same name.",
+        "text": "Birth father of Jean Ann (Hatfield) Hall, named \"Mac\" (M-A-C) by the family; every primary record found spells the nickname \"Mack\". Married Dorothy Malicoat on October 17, 1931, in Campbell County, TN.",
         "citations": [
           {
             "sourceId": "family-confirmation-sherry-2026"
           },
           {
-            "sourceId": "wikitree-hatfield-2131"
+            "sourceId": "fs-marriage-1931-mack-hatfield-dorothy-malicoat"
           },
           {
             "sourceId": "fg-james-mack-hatfield"
@@ -5732,33 +5522,36 @@
         ]
       },
       {
-        "text": "Born February 13, 1902, per Find a Grave. The WikiTree profile title gives 1903, a minor conflict. Died April 27, 1958, in Jacksboro, Tennessee, and was buried at Oak Grove Missionary Baptist Church Cemetery, Rocky Top (formerly Coal Creek).",
+        "text": "Primary 1958 Tennessee death certificate (State File No. 58-09021, visually verified) resolves the 1902 vs. 1903 birth-year conflict: born February 13, 1903, in Campbell County, TN (age 55 at death), died April 27, 1958, in Jacksboro, Campbell County, TN (Dead on Arrival at Hospital, ICD 420.1, arteriosclerotic heart disease), divorced, coal miner, non-veteran, buried May 1, 1958, at Oak Grove Cemetery, Lake City (now Rocky Top), TN.",
         "citations": [
           {
-            "sourceId": "fg-james-mack-hatfield"
-          },
-          {
-            "sourceId": "wikitree-hatfield-2131"
+            "sourceId": "fs-death-1958-mack-hatfield"
           }
         ]
       },
       {
-        "text": "His parents were probably Joseph Joshua \"Joe\" Hatfield and Minnie Florence (Butler) Hatfield.",
+        "text": "Parents verified as Joseph Hatfield and Minnie Butler by both his 1958 Tennessee death certificate and the 1920 Campbell County, TN census (age 17 in the household of Joseph J. and Minnie H. Hatfield).",
         "citations": [
           {
-            "sourceId": "fg-james-mack-hatfield"
+            "sourceId": "fs-death-1958-mack-hatfield"
+          },
+          {
+            "sourceId": "fs-census-1920-joseph-hatfield-campbell-tn"
           },
           {
             "sourceId": "fg-minnie-hatfield"
-          },
-          {
-            "sourceId": "wikitree-hatfield-1816"
           }
         ]
       },
       {
-        "text": "Find a Grave lists \"Ohio County Marriage Records\" among his Ancestry record sets. It is unclear whether this is a later marriage or a namesake.",
+        "text": "The informant on his 1958 death certificate was Mary M. Hatfield, matching the August 23, 1950 Marion County, OH marriage record of bride Mary M. Hatfield (25) naming parents James Mack Hatfield and Marie Emory (FamilySearch 94RW-LGH records Marie Emory as his first wife, married February 17, 1923, in Campbell County, TN). This explains the Ohio county marriage record reference on Find a Grave.",
         "citations": [
+          {
+            "sourceId": "fs-death-1958-mack-hatfield"
+          },
+          {
+            "sourceId": "fs-marriage-1950-mary-hatfield-goeke-oh"
+          },
           {
             "sourceId": "fg-james-mack-hatfield"
           }
@@ -5770,26 +5563,41 @@
       "oq-mack-hatfield-records"
     ],
     "birth": {
-      "date": "1902-02-13",
+      "date": "1903-02-13",
+      "placeId": "campbell-county-tn",
       "citations": [
         {
-          "sourceId": "fg-james-mack-hatfield"
+          "sourceId": "fs-death-1958-mack-hatfield"
+        },
+        {
+          "sourceId": "wikitree-hatfield-2131"
         }
       ],
-      "confidence": "probable"
+      "confidence": "verified"
     },
     "death": {
       "date": "1958-04-27",
       "placeId": "jacksboro-campbell-tn",
       "citations": [
         {
+          "sourceId": "fs-death-1958-mack-hatfield"
+        },
+        {
           "sourceId": "wikitree-hatfield-2131"
         }
       ],
-      "confidence": "probable"
+      "confidence": "verified"
     },
     "burial": {
-      "placeId": "oak-grove-cemetery-rocky-top-tn"
+      "placeId": "oak-grove-cemetery-rocky-top-tn",
+      "citations": [
+        {
+          "sourceId": "fs-death-1958-mack-hatfield"
+        },
+        {
+          "sourceId": "fg-james-mack-hatfield"
+        }
+      ]
     },
     "parentIds": [
       "joseph-joshua-hatfield",
@@ -5797,8 +5605,12 @@
     ],
     "externalIds": {
       "findagrave": "27520373",
-      "wikitree": "Hatfield-2131"
-    }
+      "wikitree": "Hatfield-2131",
+      "familysearch": "94RW-LGH"
+    },
+    "occupation": [
+      "Coal miner"
+    ]
   },
   {
     "id": "dorothy-malicoat",
@@ -5818,29 +5630,38 @@
     "generation": 3,
     "notes": [
       {
-        "text": "Mother of Jean Ann (Hatfield) Hall (verified). First married Mac Hatfield, and later married Fred Foster, Jean Ann's stepfather.",
+        "text": "Mother of Jean Ann (Hatfield) Hall (verified). Married James \"Mack\" Hatfield on October 17, 1931, in Campbell County, TN, and later married Fred Franklin Foster Sr., Jean Ann's stepfather (gravestones record April 5, 1944; no indexed 1944 marriage record found on FamilySearch for TN or Walker Co., GA).",
         "citations": [
           {
             "sourceId": "family-confirmation-sherry-2026"
+          },
+          {
+            "sourceId": "fs-marriage-1931-mack-hatfield-dorothy-malicoat"
           },
           {
             "sourceId": "obit-charles-edward-foster-2011"
           },
           {
             "sourceId": "obit-paul-edward-cross-2012"
-          }
-        ]
-      },
-      {
-        "text": "Dorothy Aleace (Malicoat) Hatfield Foster, born May 20, 1913, in Campbell County, Tennessee, died June 8, 2000, in Knoxville, and was buried at Davis Chapel Community Baptist Church Cemetery near LaFollette. The middle name Aleace appears only on her Find a Grave memorial.",
-        "citations": [
+          },
           {
             "sourceId": "fg-dorothy-foster"
           }
         ]
       },
       {
-        "text": "Her maiden name is spelled Malicoat by the family and in Fred Foster Jr.'s 2020 obituary, and Mallicote on her Find a Grave memorial. Her parents were probably Laban Mallicoat and Rebecca Jan Goodman, per linked Find a Grave memorials; no certificate has been read yet.",
+        "text": "Visually verified in the 1940 LaFollette, Campbell County, TN census as Dorothy Hatfield (26, Head, married, Mack absent, owned home) with children Joe Al (7), Minnie Jane (6), Ralph (3), and Jean Ann (2), and mother Rebecca Mallicoat (84, widowed) on the next line; and in the 1950 LaFollette census with husband Fred Foster (43) and their blended household.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1940-dorothy-hatfield-lafollette-tn"
+          },
+          {
+            "sourceId": "fs-census-1950-fred-foster-lafollette-tn"
+          }
+        ]
+      },
+      {
+        "text": "Dorothy Aleace (Malicoat) Hatfield Foster, born May 20, 1913, in Campbell County, Tennessee, died June 8, 2000, in Knoxville, and was buried at Davis Chapel Community Baptist Church Cemetery near LaFollette. Her maiden name is spelled Malicoat by the family and in Fred Foster Jr.'s 2020 obituary, and Mallicote on Find a Grave; her parents were probably Laban Mallicoat and Rebecca Jan Goodman.",
         "citations": [
           {
             "sourceId": "family-confirmation-sherry-2026"
@@ -5857,10 +5678,21 @@
         ]
       },
       {
-        "text": "One WikiTree profile calls her \"Dorothy Aleace (Morse) Foster\", which conflicts with Malicoat/Mallicote. It may be a WikiTree error or an unknown earlier married name; unresolved.",
+        "text": "WikiTree \"Morse\" mystery resolved: one WikiTree profile calls her \"Dorothy Aleace (Morse) Foster\" because an erroneous merge on FamilySearch profile LYDG-HZ2 set Ernest Monroe Morse Jr. and Julia Ellen Hicks as Preferred parents while her actual probable parents Laban Mallicoat and Rebecca Jan Goodman sit as non-preferred parents.",
         "citations": [
           {
             "sourceId": "wikitree-hatfield-2131"
+          },
+          {
+            "sourceId": "fg-laban-mallicoat"
+          }
+        ]
+      },
+      {
+        "text": "Unverified clue: a FamilySearch Collaborate note (May 19, 2025) claims Dorothy was born to Earnest M. Morse Jr. and Julia Ellen Hicks in 1913 and was later adopted by Laban Mallicoat and Rebecca Jane Goodman. No adoption record has been found, and her parents remain Laban and Rebecca as probable.",
+        "citations": [
+          {
+            "sourceId": "fs-collaborate-dorothy-adoption-2025"
           }
         ]
       }
@@ -5902,7 +5734,8 @@
       "rebecca-jan-goodman"
     ],
     "externalIds": {
-      "findagrave": "14335424"
+      "findagrave": "14335424",
+      "familysearch": "LYDG-HZ2"
     }
   },
   {
@@ -5952,6 +5785,14 @@
           },
           {
             "sourceId": "obit-robert-foster-sr-2020"
+          }
+        ]
+      },
+      {
+        "text": "Documented as head of household (age 43) with wife Dorothy (36) and their blended children in the 1950 LaFollette, Campbell County, TN census. FamilySearch also indexes his earlier December 25, 1926 Kentucky marriage to Birdie Davenport (Q2DD-N515); no indexed 1944 Rossville, GA marriage to Dorothy has been found on FamilySearch.",
+        "citations": [
+          {
+            "sourceId": "fs-census-1950-fred-foster-lafollette-tn"
           }
         ]
       }
@@ -6067,10 +5908,16 @@
     ],
     "notes": [
       {
-        "text": "Listed as a brother, \"of Ohio\", in a 2012 obituary. His Hatfield surname suggests he was a son of Mack and Dorothy, which is possible but not confirmed.",
+        "text": "Listed as a brother, \"of Ohio\", in a 2012 obituary, and documented as a young son in Dorothy Hatfield's 1940 LaFollette census household and in Fred and Dorothy Foster's 1950 household, supporting that he was a Hatfield child.",
         "citations": [
           {
             "sourceId": "obit-paul-edward-cross-2012"
+          },
+          {
+            "sourceId": "fs-census-1940-dorothy-hatfield-lafollette-tn"
+          },
+          {
+            "sourceId": "fs-census-1950-fred-foster-lafollette-tn"
           }
         ]
       },
@@ -6091,17 +5938,24 @@
     "sex": "female",
     "living": true,
     "parentIds": [
+      "mac-hatfield",
       "dorothy-malicoat"
     ],
     "notes": [
       {
-        "text": "Sister of Jean Ann, listed in obituaries of Dorothy's Foster children. Whether her father was Mack Hatfield or Fred Foster is not yet known.",
+        "text": "Sister of Jean Ann, listed in obituaries of Dorothy's Foster children. A daughter \"Minnie Jane\" appears in Dorothy Hatfield's 1940 LaFollette census household and \"Jane\" appears in Fred and Dorothy Foster's 1950 household, strongly supporting that she was a Hatfield child.",
         "citations": [
           {
             "sourceId": "obit-charles-edward-foster-2011"
           },
           {
             "sourceId": "obit-paul-edward-cross-2012"
+          },
+          {
+            "sourceId": "fs-census-1940-dorothy-hatfield-lafollette-tn"
+          },
+          {
+            "sourceId": "fs-census-1950-fred-foster-lafollette-tn"
           }
         ]
       },
@@ -6115,6 +5969,17 @@
       },
       {
         "text": "Living status not confirmed; shown as living for privacy, with no birth details beyond a year."
+      },
+      {
+        "text": "Hatfield child of Mack Hatfield and Dorothy: Charles Edward Foster's 2011 obituary lists \"Jane Brown\" among the blended family, and the 1940 census shows Minnie Jane in Dorothy Hatfield's household.",
+        "citations": [
+          {
+            "sourceId": "obit-charles-edward-foster-2011"
+          },
+          {
+            "sourceId": "fs-census-1940-dorothy-hatfield-lafollette-tn"
+          }
+        ]
       }
     ],
     "linkConfidence": "probable",
@@ -6133,22 +5998,37 @@
     "sex": "female",
     "living": true,
     "parentIds": [
-      "dorothy-malicoat"
+      "fred-foster",
+      "birdie-ann-haggard"
     ],
     "notes": [
       {
-        "text": "Sister of Jean Ann, listed in obituaries of Dorothy's Foster children. Whether her father was Mack Hatfield or Fred Foster is not yet known.",
+        "text": "Sister of Jean Ann, listed in obituaries of Dorothy's Foster children. Appears as a daughter in Fred and Dorothy Foster's 1950 LaFollette census household (not listed in Dorothy Hatfield's 1940 household); whether her father was Mack Hatfield or Fred Foster is not yet confirmed.",
         "citations": [
           {
             "sourceId": "obit-charles-edward-foster-2011"
           },
           {
             "sourceId": "obit-paul-edward-cross-2012"
+          },
+          {
+            "sourceId": "fs-census-1950-fred-foster-lafollette-tn"
           }
         ]
       },
       {
         "text": "Living status not confirmed; shown as living for privacy, with no birth details beyond a year."
+      },
+      {
+        "text": "Daughter of Fred Foster and his first wife Birdie Ann Haggard, born before Birdie's death in 1941; Jean Ann's step-sister. Based on Charles Edward Foster's 2011 obituary and the 1950 census.",
+        "citations": [
+          {
+            "sourceId": "obit-charles-edward-foster-2011"
+          },
+          {
+            "sourceId": "fs-census-1950-fred-foster-lafollette-tn"
+          }
+        ]
       }
     ],
     "linkConfidence": "probable",
@@ -6167,22 +6047,34 @@
     "sex": "female",
     "living": true,
     "parentIds": [
+      "fred-foster",
       "dorothy-malicoat"
     ],
     "notes": [
       {
-        "text": "Sister of Jean Ann, listed in obituaries of Dorothy's Foster children. Whether her father was Mack Hatfield or Fred Foster is not yet known.",
+        "text": "Sister of Jean Ann, listed in obituaries of Dorothy's Foster children. Does not appear in the 1940 or 1950 LaFollette census households (possibly born after April 1950, which would make her a Foster half-sister, not yet confirmed).",
         "citations": [
           {
             "sourceId": "obit-charles-edward-foster-2011"
           },
           {
             "sourceId": "obit-paul-edward-cross-2012"
+          },
+          {
+            "sourceId": "fs-census-1950-fred-foster-lafollette-tn"
           }
         ]
       },
       {
         "text": "Living status not confirmed; shown as living for privacy, with no birth details beyond a year."
+      },
+      {
+        "text": "Daughter of Fred and Dorothy Foster, born after the April 1950 census; listed as \"Sharon & Ronnie Sharp\" in Charles Edward Foster's 2011 obituary.",
+        "citations": [
+          {
+            "sourceId": "obit-charles-edward-foster-2011"
+          }
+        ]
       }
     ],
     "linkConfidence": "probable",
@@ -6307,13 +6199,16 @@
     },
     "notes": [
       {
-        "text": "Probably a daughter of Fred and Dorothy Foster, and so a half-sister of Jean Ann; she was born in 1948, after their 1944 marriage. Married Paul Edward Cross.",
+        "text": "Probably a daughter of Fred and Dorothy Foster, and so a half-sister of Jean Ann; she was born in 1948, after their 1944 marriage, and appears as \"Dorthy G.\" in Fred and Dorothy Foster's 1950 LaFollette census household. Married Paul Edward Cross.",
         "citations": [
           {
             "sourceId": "obit-paul-edward-cross-2012"
           },
           {
             "sourceId": "fg-gayle-cross"
+          },
+          {
+            "sourceId": "fs-census-1950-fred-foster-lafollette-tn"
           }
         ]
       },
@@ -6335,7 +6230,17 @@
     "sex": "male",
     "living": false,
     "birth": {
-      "date": "1949"
+      "date": "1949-07",
+      "placeId": "lafollette-campbell-tn",
+      "citations": [
+        {
+          "sourceId": "fs-census-1950-fred-foster-lafollette-tn"
+        },
+        {
+          "sourceId": "fg-dorothy-foster"
+        }
+      ],
+      "confidence": "probable"
     },
     "death": {
       "date": "1952"
@@ -6346,8 +6251,11 @@
     ],
     "notes": [
       {
-        "text": "Probably a son of Fred and Dorothy Foster, and so a half-brother of Jean Ann. He died young.",
+        "text": "Son of Fred and Dorothy Foster (half-brother of Jean Ann), visually verified as an infant born July 1949 in Fred and Dorothy Foster's 1950 LaFollette, Campbell County, TN census household. He died young in 1952.",
         "citations": [
+          {
+            "sourceId": "fs-census-1950-fred-foster-lafollette-tn"
+          },
           {
             "sourceId": "fg-dorothy-foster"
           }
@@ -6495,16 +6403,23 @@
     },
     "death": {
       "date": "1940-12-21",
+      "placeId": "lafollette-campbell-tn",
       "citations": [
+        {
+          "sourceId": "fs-death-1940-laban-mallicoat"
+        },
         {
           "sourceId": "fg-laban-mallicoat"
         }
       ],
-      "confidence": "probable"
+      "confidence": "verified"
     },
     "burial": {
       "placeId": "sharp-cemetery-lafollette-tn",
       "citations": [
+        {
+          "sourceId": "fs-death-1940-laban-mallicoat"
+        },
         {
           "sourceId": "fg-laban-mallicoat"
         }
@@ -6543,11 +6458,23 @@
       },
       {
         "text": "FamilySearch profile MQQS-1DL confirms birth January 4, 1875 (Campbell Co., TN), death December 21, 1940 (LaFollette), marriage to Rebecca Jan Goodman on June 16, 1907, and names father John Malicoat (age 24) and mother Fronie Safronia Nash (age 16); primary TN death certificate scans are queued."
+      },
+      {
+        "text": "His 1940 Tennessee death certificate (State File No. 29260), recorded as Labe Mallicoat, gives his death as December 21, 1940, age 65, birthplace Campbell County, TN; wife Rebecca Mallicoat, age 53; occupation (former) miner, night watchman at Stetson Shirt Co.; father John Mallicoat, mother Froda Nash; informant Mrs. Lula Lancaster; cause intestinal tuberculosis; burial December 22, 1940, Sharp Cemetery.",
+        "citations": [
+          {
+            "sourceId": "fs-death-1940-laban-mallicoat"
+          }
+        ]
       }
     ],
     "linkConfidence": "probable",
     "lineage": "hatfield",
-    "generation": 4
+    "generation": 4,
+    "occupation": [
+      "Miner (former)",
+      "Night watchman, Stetson Shirt Co."
+    ]
   },
   {
     "id": "rebecca-jan-goodman",
@@ -6589,6 +6516,14 @@
           },
           {
             "sourceId": "fg-rebecca-mallicoat"
+          }
+        ]
+      },
+      {
+        "text": "Laban's 1940 Tennessee death certificate gives his wife Rebecca's age as 53, consistent with her 1887 birth and contradicting the 1940 census index entry of age 84.",
+        "citations": [
+          {
+            "sourceId": "fs-death-1940-laban-mallicoat"
           }
         ]
       }
@@ -6689,6 +6624,14 @@
       },
       {
         "text": "FamilySearch profile MQQS-1DL (Laban Mallicoat) also records her as Fronie Safronia Nash (age 16 at Laban's birth), upgrading maiden name Safronia Nash to probable pending primary Tennessee death certificate scans."
+      },
+      {
+        "text": "Laban's 1940 Tennessee death certificate names his mother as Froda Nash, supporting the Nash maiden name.",
+        "citations": [
+          {
+            "sourceId": "fs-death-1940-laban-mallicoat"
+          }
+        ]
       }
     ],
     "linkConfidence": "probable",
@@ -7260,11 +7203,40 @@
     "notes": [
       {
         "text": "Probable father of John 'Johnnie' Hall (L2CM-Q7T), corroborated by brother Malachi Hall (L2H1-NPL, 1881–1940), whose FamilySearch profile names father James Epson Hall (age 27) and mother Mary Jane Johnson-Lane (age 21). Primary 1880/1900/1910 Buchanan County census scans and Johnnie's 1940 VA death certificate are queued to verify."
+      },
+      {
+        "text": "Disputed wife identity: records name James E. / Epson Hall's wife as Mary J. (May 15, 1882 birth entry for John H. Hall) and as Kate Mounts (1933 West Virginia death record of Perry Hall, naming Epson Hall and Kate Mounts; also Kate/Katy Hall on the November 22, 1892 birth entry for John Hall and Johnnie's 1915 marriage index). Both readings are kept; the women are not merged.",
+        "citations": [
+          {
+            "sourceId": "fs-birth-1882-john-h-hall"
+          },
+          {
+            "sourceId": "fs-death-1933-perry-hall-wv"
+          },
+          {
+            "sourceId": "fs-birth-1892-john-hall"
+          },
+          {
+            "sourceId": "fs-marriage-1915-john-hall-sarah-mullins"
+          }
+        ]
+      },
+      {
+        "text": "Slice 3: Malachi Hall's February 17, 1940 Virginia death certificate names his parents as Epson Hall and Kattie Mounts, and the November 22, 1892 birth register line for John Hall names Jas E. Hall and Kate Hall. Dispute kept open; not merged.",
+        "citations": [
+          {
+            "sourceId": "fs-death-1940-malachi-hall"
+          },
+          {
+            "sourceId": "fs-birth-1892-john-hall"
+          }
+        ]
       }
     ],
     "openQuestionIds": [
       "oq-johnie-parents"
-    ]
+    ],
+    "disputed": true
   },
   {
     "id": "mary-jane-johnson-lane",
@@ -7290,12 +7262,51 @@
     "generation": 4,
     "notes": [
       {
-        "text": "Probable mother of John 'Johnnie' Hall (L2CM-Q7T) and Malachi Hall (L2H1-NPL)."
+        "text": "Probable mother of John 'Johnnie' Hall (L2CM-Q7T) and Malachi Hall (L2H1-NPL); FamilySearch profile L2HH-2CH lists alternate names 'Catherine or Katy' and 'Katy Hall' (matching 'Katy Hall' on Johnnie's 1915 marriage index).",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1915-john-hall-sarah-mullins"
+          }
+        ]
+      },
+      {
+        "text": "Discrepancy flagged: Johnnie Hall's visually verified 1940 Virginia death certificate (informant wife Sarah Hall) lists his mother's maiden name as 'Kathrine Mounts' (indexed 'Maunts'), conflicting with the Johnson-Lane surname on FamilySearch L2HH-2CH. Needs Buchanan County birth or deed verification.",
+        "citations": [
+          {
+            "sourceId": "fs-death-1940-johnnie-hall"
+          }
+        ]
+      },
+      {
+        "text": "Pass 9: the May 15, 1882 Buchanan County birth entry for John H. Hall names the mother as Mary J. Hall, while the Perry Hall 1933 death record names Epson Hall's wife as Kate Mounts. Kept disputed; not merged with Kate Mounts.",
+        "citations": [
+          {
+            "sourceId": "fs-birth-1882-john-h-hall"
+          },
+          {
+            "sourceId": "fs-death-1933-perry-hall-wv"
+          }
+        ]
+      },
+      {
+        "text": "Slice 3: Malachi Hall's February 17, 1940 Virginia death certificate names his mother as Kattie Mounts, and the November 22, 1892 birth register names Kate Hall. Kept disputed; not merged with Kate Mounts.",
+        "citations": [
+          {
+            "sourceId": "fs-death-1940-malachi-hall"
+          },
+          {
+            "sourceId": "fs-birth-1892-john-hall"
+          }
+        ]
       }
     ],
     "openQuestionIds": [
       "oq-johnie-parents"
-    ]
+    ],
+    "externalIds": {
+      "familysearch": "L2HH-2CH"
+    },
+    "disputed": true
   },
   {
     "id": "malachi-hall",
@@ -7312,7 +7323,12 @@
     },
     "death": {
       "date": "1940-02-17",
-      "confidence": "probable"
+      "confidence": "probable",
+      "citations": [
+        {
+          "sourceId": "fs-death-1940-malachi-hall"
+        }
+      ]
     },
     "parentIds": [
       "james-epson-hall",
@@ -7326,8 +7342,26 @@
     "notes": [
       {
         "text": "Probable older brother of John 'Johnnie' Hall; FamilySearch profile L2H1-NPL names father James Epson Hall (age 27) and mother Mary Jane Johnson-Lane (age 21)."
+      },
+      {
+        "text": "Malachi's visually verified February 17, 1940 Virginia death certificate (State File No. 4125) names his father as Epson Hall (born Buchanan Co., Virginia) and his mother as Kattie Mounts (born Buchanan Co., Va.); informant his wife Nancy Hall. This is the third brother's death record naming the mother as Mounts, after Johnnie's 1940 certificate (Kathrine Mounts) and Perry's 1933 record (Kate Mounts), and agrees with the November 22, 1892 birth entry naming Kate Hall. The dispute with Mary J. Lane stays open and the women are not merged.",
+        "citations": [
+          {
+            "sourceId": "fs-death-1940-malachi-hall"
+          },
+          {
+            "sourceId": "fs-death-1940-johnnie-hall"
+          },
+          {
+            "sourceId": "fs-death-1933-perry-hall-wv"
+          },
+          {
+            "sourceId": "fs-birth-1892-john-hall"
+          }
+        ]
       }
-    ]
+    ],
+    "disputed": true
   },
   {
     "id": "william-riley-hall",
@@ -7365,7 +7399,12 @@
     },
     "notes": [
       {
-        "text": "Probable father of James Epson Hall and probable son of Reuben Hall Sr. and Nancy Branham Smith. Born about 1809–1810 in Virginia; married Lucinda Justice on August 16, 1829, in Floyd County, KY. Caution: distinct from William Riley Hall Jr. (1824–1911), who married Lucinda Cook in Pike County, KY, on May 27, 1842."
+        "text": "Son of Reuben (Reubin) Hall: the clerk's certificate on the Floyd County, KY marriage license of August 15, 1829, for William Hall and Lucinda Justice records that William produced the necessary certificate from \"his father Reubin Hall\" consenting to the marriage. The certificate shows William was Reubin's son, but it does not say which William, and it does not name his mother; his identity with William Riley Hall and the link to Nancy Branham Smith stay probable. Married Lucinda Justice in Floyd County, KY (license August 15, 1829; return August 16, 1829). Caution: distinct from William Riley Hall Jr. (1824-1911), who married Lucinda Cook in Pike County, KY, on May 27, 1842.",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1829-william-hall-lucinda-justice"
+          }
+        ]
       }
     ],
     "openQuestionIds": [
@@ -7391,7 +7430,7 @@
       "placeId": "kentucky",
       "confidence": "probable"
     },
-    "linkConfidence": "probable",
+    "linkConfidence": "verified",
     "lineage": "hall",
     "generation": 5,
     "externalIds": {
@@ -7399,8 +7438,16 @@
     },
     "notes": [
       {
-        "text": "Married William Riley Hall on August 16, 1829, in Floyd County, KY (per WikiTree Justice-31). Compiled trees name her parents as Jonathon Justice and Hannah Doty."
+        "text": "Married William Hall (recorded in the family as William Riley Hall) in Floyd County, KY; the license is dated August 15, 1829, and the minister's return is dated August 16, 1829. The clerk's certificate on the license names Simeon Justice as \"the father of the said Lucinda Justice\". Compiled trees that name Jonathon Justice and Hannah Doty as her parents are contradicted by that certificate.",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1829-william-hall-lucinda-justice"
+          }
+        ]
       }
+    ],
+    "parentIds": [
+      "simeon-justice"
     ]
   },
   {
@@ -7474,7 +7521,12 @@
         ]
       },
       {
-        "text": "Parent-child link down to William Riley Hall is probable pending 1850 Pike/Floyd census and Floyd County marriage bond scans. Parent link up to Jesse Hall and Candacia is Possible only."
+        "text": "Parent-child link down to William Riley Hall: the August 15, 1829 Floyd County, KY clerk's certificate for the marriage of William Hall and Lucinda Justice names \"his father Reubin Hall\", which shows Reubin was the father of a William Hall who married in 1829; that this William is William Riley Hall remains probable. Parent link up to Jesse Hall and Candacia is Possible only.",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1829-william-hall-lucinda-justice"
+          }
+        ]
       }
     ]
   },
@@ -7539,6 +7591,9 @@
       },
       {
         "text": "Compiled trees disagree on her parents (John Smith Jr. and Lucy Branham vs. John Elijah Smith and Susannah Scarborough) — Possible / unresolved pending primary VA/NC probate or deed evidence."
+      },
+      {
+        "text": "Susannah Scarborough is chronologically unlikely as her mother, because Susannah married John Elijah Smith in 1787, after Nancy was born. WikiTree researchers suggest a first wife, Lucy Branham, as the mother; unproven."
       }
     ]
   },
@@ -7570,6 +7625,9 @@
     "notes": [
       {
         "text": "Possible father of Reuben Hall Sr. (unresolved compiled-tree link; do not treat as verified without primary Virginia or North Carolina probate or deed evidence)."
+      },
+      {
+        "text": "DAR and WikiTree research concludes this Jesse Hall was not the Revolutionary War pensioner Jesse Hall of Wilkes County, NC. A WikiTree note says Hall FTDNA project results place his male line in an Adkins cluster; this is unverified."
       }
     ]
   },
@@ -7754,6 +7812,14 @@
             "sourceId": "fs-census-1880-elijah-mullins-ky"
           }
         ]
+      },
+      {
+        "text": "His Find a Grave memorial records the military inscription \"PVT Co A 7 BTN CALV Confederate States of America\" (Company A, 7th Battalion Confederate Cavalry, Prentice's). A Fold3 entry lists a Union Elijah Mullins in Kentucky in 1863, which may be a namesake. His parents are unknown.",
+        "citations": [
+          {
+            "sourceId": "fg-elijah-mullins"
+          }
+        ]
       }
     ]
   },
@@ -7871,6 +7937,17 @@
             "sourceId": "fs-census-1850-sherwood-mullins-russell-va"
           }
         ]
+      },
+      {
+        "text": "A Floyd County, KY parental consent dated March 29, 1813, signed by Booker Mullins and James Roberts, allowed Sherwood Mullins and Mary Roberts to marry (married April 5-8, 1813). Booker \"Old Booker\" Mullins Sr. (about 1768-about 1864) had no middle name \"James\" and married once, to Sarah (surname unknown). Y-DNA results and a January 3, 1936 letter from Lemuel G. Mullins indicate Booker was biologically an Adkins, probably the son of Sherwood Adkins, raised by his Mullins grandparents.",
+        "citations": [
+          {
+            "sourceId": "floyd-ky-consent-1813-mullins-roberts"
+          },
+          {
+            "sourceId": "fg-booker-mullins-adkins"
+          }
+        ]
       }
     ]
   },
@@ -7976,6 +8053,184 @@
           },
           {
             "sourceId": "fs-census-1880-george-mcpeek-pike-ky"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "caroline-elswick",
+    "names": {
+      "given": "Caroline",
+      "surname": "Elswick",
+      "marriedSurnames": [
+        "Chaney"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1877-06-16",
+      "placeId": "buchanan-county-va",
+      "citations": [
+        {
+          "sourceId": "fs-profile-caroline-elswick"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": "1910-04-11",
+      "placeId": "buchanan-county-va",
+      "citations": [
+        {
+          "sourceId": "fs-profile-caroline-elswick"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "linkConfidence": "verified",
+    "lineage": "chaney",
+    "generation": 4,
+    "externalIds": {
+      "familysearch": "K8QV-C42"
+    },
+    "notes": [
+      {
+        "text": "Second wife of Jonathan Christopher Chaney (married July 18, 1901, per FamilySearch) and mother of Fred, Earl and Thelma. In Chaney v. Chaney (1945) the Kentucky Court of Appeals found that Earl's mother died seized of land in Virginia, survived by her husband J. C. Chaney and three infant children, Fred, Earl and Thelma, and that Earl's step-mother testified in the case.",
+        "citations": [
+          {
+            "sourceId": "court-chaney-v-chaney-1945"
+          },
+          {
+            "sourceId": "fs-profile-caroline-elswick"
+          }
+        ]
+      },
+      {
+        "text": "Her parents are not yet identified."
+      }
+    ]
+  },
+  {
+    "id": "ella-chaney",
+    "names": {
+      "given": "Ella",
+      "surname": "Chaney"
+    },
+    "sex": "female",
+    "living": false,
+    "parentIds": [
+      "jonathan-h-chaney",
+      "isabella-jane-raines"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "notes": [
+      {
+        "text": "Named in Chaney v. Chaney (1945) as Earl Chaney's aunt, sued by Earl over a one-sixth interest in land conveyed to her in 1934. Shown as a probable sister of Jonathan Christopher Chaney; the opinion does not say whether she was his sister or his sister-in-law.",
+        "citations": [
+          {
+            "sourceId": "court-chaney-v-chaney-1945"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "william-gannon-sr",
+    "names": {
+      "given": "William",
+      "surname": "Gannon",
+      "suffix": "Sr."
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1758-02-01",
+      "citations": [
+        {
+          "sourceId": "revwar-s32259-william-gannon"
+        }
+      ],
+      "confidence": "verified"
+    },
+    "death": {
+      "date": "1844-10-27"
+    },
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 7,
+    "military": [
+      {
+        "conflict": "other",
+        "side": "us",
+        "unit": "North Carolina militia (Capt. Peter O'Neal, Capt. William Cole, Col. Matthew Locke)",
+        "rank": "Private",
+        "status": "verified",
+        "citations": [
+          {
+            "sourceId": "revwar-s32259-william-gannon"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "text": "Revolutionary War pensioner S32259. In his sworn 1832 application in Edgar County, IL, he said he was born in Ireland on February 1, 1758, came from Ireland to Salisbury District, NC, and fought at Camden, Cowan's Ford, Guilford Courthouse, Hobkirk's Hill and Eutaw Springs. He later lived in Rockingham County, NC, Floyd (later Pike) County, KY, and from 1826 Edgar County, IL.",
+        "citations": [
+          {
+            "sourceId": "revwar-s32259-william-gannon"
+          }
+        ]
+      },
+      {
+        "text": "Probable father of Daniel Gannon (1794-1877), from compiled accounts. A Find a Grave claim that he was born in Belfast to named parents is not supported by his own pension statement."
+      }
+    ]
+  },
+  {
+    "id": "elizabeth-trammel",
+    "names": {
+      "given": "Elizabeth",
+      "nickname": "Betsy",
+      "surname": "Trammel",
+      "marriedSurnames": [
+        "Gannon"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1769,
+        "qualifier": "about"
+      }
+    },
+    "death": {
+      "date": "1845-10-05"
+    },
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 7
+  },
+  {
+    "id": "simeon-justice",
+    "names": {
+      "given": "Simeon",
+      "surname": "Justice"
+    },
+    "sex": "male",
+    "living": false,
+    "linkConfidence": "verified",
+    "lineage": "hall",
+    "generation": 6,
+    "notes": [
+      {
+        "text": "Verified father of Lucinda (Justice) Hall: the clerk's certificate on the Floyd County, KY marriage license of August 15, 1829, records that William Hall produced the necessary certificate from his father Reubin Hall and Simeon Justice, \"the father of the said Lucinda Justice\", consenting to the marriage. Simeon's own parentage is not established. Compiled trees (yeahpot.com, Geni, WikiTree) that make Lucinda the daughter of Jonathan Justice and Hannah (Doty) Justice are contradicted by this certificate unless Simeon is later proved to be their son.",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1829-william-hall-lucinda-justice"
           }
         ]
       }

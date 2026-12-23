@@ -1,42 +1,14 @@
 [
   {
-    "id": "ev-colonial-cheneys",
-    "type": "birth",
-    "personIds": [
-      "richard-cheney-immigrant"
-    ],
-    "title": "Colonial Maryland Cheneys",
-    "date": {
-      "year": 1630,
-      "qualifier": "about"
-    },
-    "placeId": "england",
-    "description": "Compiled genealogy traces a colonial Cheney line to Richard Cheney, who patented land on South River, Anne Arundel County, Maryland, on July 23, 1658. Connection to our Pike County, KY Chaney line is disputed (possible namesake conflation at Abel R. Chaney), and the 1616 St. Mary Woolnoth, London baptism claim is disproven by a 1625 London will.",
-    "highlight": true,
-    "citations": [
-      {
-        "sourceId": "rootsweb-chaneys1-2003"
-      },
-      {
-        "sourceId": "md-land-patent-1658-richard-cheyney"
-      },
-      {
-        "sourceId": "lva-chancery-197-1817-015"
-      }
-    ],
-    "confidence": "probable"
-  },
-  {
     "id": "ev-hezekiah-will",
     "type": "other",
     "personIds": [
-      "hezekiah-chaney-sr",
       "abel-r-chaney"
     ],
-    "title": "Hezekiah Chaney's will in Wythe County, VA",
+    "title": "Hezekiah Chaney's will and the Abel namesake conflation",
     "date": "1812-03-12",
     "placeId": "wythe-county-va",
-    "description": "Hezekiah Chaney Sr.'s March 12, 1812 will (Wythe Co. Will Book 2, p. 88; scanned in LVA Chancery CFN 197-1820-044) and LVA Chancery CFN 197-1817-015 show his son Abel was an adult landowner by 1812 (Abel Robert Cheyne, ~1784–1854), making the link to our Pike County Abel R. Chaney (~1800) disputed / likely namesake conflation. Hezekiah's Revolutionary War claim is also disputed.",
+    "description": "Hezekiah Chaney Sr.'s March 12, 1812 will (Wythe Co. Will Book 2, p. 88) names his son Abel, an adult landowner. That son was Capt. Abel R. Cheyne (about 1785-1854), who later lived and died in Monroe County, TN, and was not Pike County, KY Abel R. Chaney (about 1800-1875). The link from the Pike County Abel to Hezekiah has been removed as a namesake conflation. Hezekiah's Revolutionary War claim is also disputed.",
     "highlight": true,
     "citations": [
       {
@@ -53,6 +25,12 @@
       },
       {
         "sourceId": "lva-chancery-197-1820-044"
+      },
+      {
+        "sourceId": "mystery-solved-ports-chaney"
+      },
+      {
+        "sourceId": "fs-census-1850-abel-chaney-monroe-tn"
       }
     ],
     "confidence": "probable"
@@ -69,9 +47,9 @@
       "qualifier": "about"
     },
     "placeId": "pike-county-ky",
-    "fromPlaceId": "wythe-county-va",
+    "fromPlaceId": "virginia",
     "toPlaceId": "pike-county-ky",
-    "description": "Abel R. Chaney came to Pike County about 1830, after his father's death.",
+    "description": "Compiled accounts say Abel R. Chaney, born about 1800 in Virginia, came to Pike County about 1830. Earlier wording placed his origin in Wythe County and tied the move to the death of Hezekiah Chaney Sr., which rested on the now-removed namesake link.",
     "highlight": true,
     "citations": [
       {
@@ -427,40 +405,6 @@
         "sourceId": "obit-bobby-chaney-2024"
       }
     ]
-  },
-  {
-    "id": "mig-cheney-england-md",
-    "type": "migration",
-    "personIds": [
-      "richard-cheney-immigrant"
-    ],
-    "title": "Richard Cheney emigrates from England to Anne Arundel County, MD",
-    "fromPlaceId": "england",
-    "toPlaceId": "anne-arundel-county-md",
-    "highlight": false,
-    "citations": [
-      {
-        "sourceId": "rootsweb-chaneys1-2003"
-      }
-    ],
-    "confidence": "probable"
-  },
-  {
-    "id": "mig-chaney-md-wythe",
-    "type": "migration",
-    "personIds": [
-      "hezekiah-chaney-sr"
-    ],
-    "title": "Hezekiah Chaney Sr. settles in Wythe County, VA",
-    "fromPlaceId": "anne-arundel-county-md",
-    "toPlaceId": "wythe-county-va",
-    "highlight": false,
-    "citations": [
-      {
-        "sourceId": "rootsweb-hezekiah-2003"
-      }
-    ],
-    "confidence": "probable"
   },
   {
     "id": "mig-chaney-millard-big-rock",
@@ -1030,13 +974,16 @@
     "date": "1931-10-17",
     "placeId": "campbell-county-tn",
     "highlight": false,
-    "confidence": "probable",
+    "confidence": "verified",
     "citations": [
       {
         "sourceId": "wikitree-hatfield-2131"
       },
       {
         "sourceId": "fg-james-mack-hatfield"
+      },
+      {
+        "sourceId": "fs-marriage-1931-mack-hatfield-dorothy-malicoat"
       }
     ]
   },
@@ -1071,10 +1018,13 @@
     "date": "1958-04-27",
     "placeId": "jacksboro-campbell-tn",
     "highlight": false,
-    "confidence": "probable",
+    "confidence": "verified",
     "citations": [
       {
         "sourceId": "wikitree-hatfield-2131"
+      },
+      {
+        "sourceId": "fs-death-1958-mack-hatfield"
       }
     ]
   },
@@ -1142,11 +1092,32 @@
     "date": "1915-08-17",
     "placeId": "hurley-buchanan-va",
     "description": "Probable marriage date and place from FamilySearch L2CT-TZ4; primary Virginia marriage scan queued.",
-    "confidence": "probable",
+    "confidence": "verified",
     "citations": [
       {
         "sourceId": "fs-census-1940-hall"
+      },
+      {
+        "sourceId": "fs-marriage-1915-john-hall-sarah-mullins"
       }
     ]
+  },
+  {
+    "id": "ev-william-lucinda-marriage-1829",
+    "type": "marriage",
+    "personIds": [
+      "william-riley-hall",
+      "lucinda-justice"
+    ],
+    "title": "William Hall marries Lucinda Justice, with consent of Reubin Hall and Simeon Justice",
+    "date": "1829-08-16",
+    "placeId": "floyd-county-ky",
+    "description": "Floyd County, KY license dated August 15, 1829. The clerk's certificate records consent from William's father Reubin Hall and from Simeon Justice, father of Lucinda. The minister's return is dated August 16, 1829.",
+    "citations": [
+      {
+        "sourceId": "fs-marriage-1829-william-hall-lucinda-justice"
+      }
+    ],
+    "confidence": "verified"
   }
 ]

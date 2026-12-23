@@ -204,21 +204,6 @@
         ]
       },
       {
-        "personId": "benny-hall",
-        "confidence": "verified",
-        "citations": [
-          {
-            "sourceId": "fs-census-1940-hall"
-          },
-          {
-            "sourceId": "fs-census-1950-hall"
-          },
-          {
-            "sourceId": "obit-dewey-hall-2016"
-          }
-        ]
-      },
-      {
         "personId": "jack-b-hall",
         "confidence": "verified",
         "citations": [
@@ -230,6 +215,9 @@
           },
           {
             "sourceId": "obit-dewey-hall-2016"
+          },
+          {
+            "sourceId": "obit-jack-bennie-hall-1994"
           }
         ]
       }
@@ -244,11 +232,19 @@
       },
       {
         "sourceId": "obit-dewey-hall-2016"
+      },
+      {
+        "sourceId": "fs-marriage-1915-john-hall-sarah-mullins"
       }
     ],
     "start": {
       "date": "1915-08-17",
-      "placeId": "hurley-buchanan-va"
+      "placeId": "hurley-buchanan-va",
+      "citations": [
+        {
+          "sourceId": "fs-marriage-1915-john-hall-sarah-mullins"
+        }
+      ]
     }
   },
   {
@@ -600,29 +596,54 @@
     ]
   },
   {
-    "id": "u-jonathan-c-chaney-unknown",
+    "id": "u-jonathan-c-chaney-caroline-elswick",
     "partnerIds": [
-      "jonathan-christopher-chaney"
+      "jonathan-christopher-chaney",
+      "caroline-elswick"
     ],
-    "type": "unknown",
+    "type": "marriage",
     "children": [
       {
         "personId": "fred-chaney",
-        "confidence": "probable"
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "court-chaney-v-chaney-1945"
+          }
+        ]
       },
       {
         "personId": "thelma-m-chaney",
-        "confidence": "probable"
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "court-chaney-v-chaney-1945"
+          }
+        ]
+      },
+      {
+        "personId": "earl-chaney",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "court-chaney-v-chaney-1945"
+          }
+        ]
       }
     ],
     "order": 2,
     "confidence": "probable",
-    "disputed": true,
     "citations": [
       {
-        "sourceId": "fg-jonathan-christopher-chaney"
+        "sourceId": "court-chaney-v-chaney-1945"
+      },
+      {
+        "sourceId": "fs-profile-caroline-elswick"
       }
-    ]
+    ],
+    "start": {
+      "date": "1901-07-18"
+    }
   },
   {
     "id": "u-jonathan-c-chaney-watie",
@@ -639,23 +660,21 @@
     },
     "children": [
       {
-        "personId": "earl-chaney",
-        "confidence": "probable"
-      },
-      {
         "personId": "edna-chaney",
         "confidence": "probable"
       }
     ],
     "order": 3,
     "confidence": "probable",
-    "disputed": true,
     "citations": [
       {
         "sourceId": "fg-watie-chaney"
       },
       {
-        "sourceId": "rootsweb-john-chaney"
+        "sourceId": "fs-birth-1911-edna-chaney"
+      },
+      {
+        "sourceId": "court-chaney-v-chaney-1945"
       },
       {
         "sourceId": "notice-earl-chaney-1987"
@@ -741,6 +760,15 @@
       {
         "personId": "cynthia-chaney",
         "confidence": "probable"
+      },
+      {
+        "personId": "ella-chaney",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "court-chaney-v-chaney-1945"
+          }
+        ]
       }
     ],
     "confidence": "probable",
@@ -839,155 +867,6 @@
     ]
   },
   {
-    "id": "u-hezekiah-eleanor",
-    "partnerIds": [
-      "hezekiah-chaney-sr",
-      "eleanor-chaney-wife"
-    ],
-    "type": "marriage",
-    "order": 1,
-    "confidence": "probable",
-    "citations": [
-      {
-        "sourceId": "rootsweb-hezekiah-2003"
-      }
-    ]
-  },
-  {
-    "id": "u-hezekiah-jane",
-    "partnerIds": [
-      "hezekiah-chaney-sr",
-      "jane-chaney-wife"
-    ],
-    "type": "marriage",
-    "order": 2,
-    "confidence": "probable",
-    "citations": [
-      {
-        "sourceId": "rootsweb-hezekiah-2003"
-      }
-    ]
-  },
-  {
-    "id": "u-hezekiah-children",
-    "partnerIds": [
-      "hezekiah-chaney-sr"
-    ],
-    "type": "unknown",
-    "children": [
-      {
-        "personId": "abel-r-chaney",
-        "confidence": "probable"
-      }
-    ],
-    "confidence": "probable",
-    "disputed": true,
-    "citations": [
-      {
-        "sourceId": "rootsweb-hezekiah-2003"
-      },
-      {
-        "sourceId": "wikitree-chaney-832"
-      },
-      {
-        "sourceId": "va-will-1812-hezekiah-chaney-sr"
-      },
-      {
-        "sourceId": "lva-chancery-197-1817-015"
-      },
-      {
-        "sourceId": "lva-chancery-197-1820-044"
-      }
-    ]
-  },
-  {
-    "id": "u-richard-jr-susannah",
-    "partnerIds": [
-      "richard-cheney-jr",
-      "susannah-cheney"
-    ],
-    "type": "marriage",
-    "children": [
-      {
-        "personId": "hezekiah-chaney-sr",
-        "confidence": "probable"
-      }
-    ],
-    "confidence": "probable",
-    "citations": [
-      {
-        "sourceId": "rootsweb-richard-jr-2003"
-      }
-    ]
-  },
-  {
-    "id": "u-richard-younger-mary-penn",
-    "partnerIds": [
-      "richard-cheney-younger",
-      "mary-penn"
-    ],
-    "type": "marriage",
-    "children": [
-      {
-        "personId": "richard-cheney-jr",
-        "confidence": "probable"
-      }
-    ],
-    "confidence": "probable",
-    "citations": [
-      {
-        "sourceId": "rootsweb-chaneys1-2003"
-      }
-    ]
-  },
-  {
-    "id": "u-richard-immigrant-mary-wood",
-    "partnerIds": [
-      "richard-cheney-immigrant",
-      "mary-charity-wood"
-    ],
-    "type": "marriage",
-    "confidence": "probable",
-    "citations": [
-      {
-        "sourceId": "rootsweb-chaneys1-2003"
-      }
-    ]
-  },
-  {
-    "id": "u-richard-immigrant-elinor-pindall",
-    "partnerIds": [
-      "richard-cheney-immigrant",
-      "elinor-pindall"
-    ],
-    "type": "marriage",
-    "confidence": "probable",
-    "citations": [
-      {
-        "sourceId": "rootsweb-chaneys1-2003"
-      }
-    ]
-  },
-  {
-    "id": "u-richard-immigrant-children",
-    "partnerIds": [
-      "richard-cheney-immigrant"
-    ],
-    "type": "unknown",
-    "children": [
-      {
-        "personId": "richard-cheney-younger",
-        "confidence": "probable"
-      }
-    ],
-    "confidence": "probable",
-    "citations": [
-      {
-        "sourceId": "rootsweb-chaneys1-2003"
-      }
-    ]
-  },
-  {
     "id": "u-richard-h-margrette-syck",
     "partnerIds": [
       "richard-h-syck",
@@ -1035,8 +914,20 @@
       },
       {
         "sourceId": "fs-marriage-1929-chaney-syck"
+      },
+      {
+        "sourceId": "fs-marriage-1895-richard-syck-maggie-ramsey"
       }
-    ]
+    ],
+    "start": {
+      "date": "1895-03-06",
+      "placeId": "pike-county-ky",
+      "citations": [
+        {
+          "sourceId": "fs-marriage-1895-richard-syck-maggie-ramsey"
+        }
+      ]
+    }
   },
   {
     "id": "u-richard-sr-sarah-syck",
@@ -1715,7 +1606,13 @@
     ],
     "type": "marriage",
     "start": {
-      "date": "1871"
+      "date": "1871-05-16",
+      "placeId": "tazewell-county-va",
+      "citations": [
+        {
+          "sourceId": "fs-marriage-1871-rufus-brown-nancy-langford"
+        }
+      ]
     },
     "children": [
       {
@@ -1750,6 +1647,9 @@
       },
       {
         "sourceId": "fg-mary-jane-brown"
+      },
+      {
+        "sourceId": "fs-marriage-1871-rufus-brown-nancy-langford"
       }
     ]
   },
@@ -1835,12 +1735,24 @@
         "confidence": "probable"
       }
     ],
-    "confidence": "probable",
+    "confidence": "verified",
     "citations": [
       {
         "sourceId": "fg-rufus-john-brown"
+      },
+      {
+        "sourceId": "fs-marriage-1853-josiah-lankford-sally-smith"
       }
-    ]
+    ],
+    "start": {
+      "date": "1853-07-30",
+      "placeId": "stokes-county-nc",
+      "citations": [
+        {
+          "sourceId": "fs-marriage-1853-josiah-lankford-sally-smith"
+        }
+      ]
+    }
   },
   {
     "id": "u-mac-dorothy-hatfield",
@@ -1889,6 +1801,19 @@
             "sourceId": "obit-paul-edward-cross-2012"
           }
         ]
+      },
+      {
+        "personId": "jane-brown",
+        "relation": "biological",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "obit-charles-edward-foster-2011"
+          },
+          {
+            "sourceId": "fs-census-1940-dorothy-hatfield-lafollette-tn"
+          }
+        ]
       }
     ],
     "confidence": "verified",
@@ -1904,12 +1829,18 @@
       },
       {
         "sourceId": "wikitree-hatfield-2131"
+      },
+      {
+        "sourceId": "fs-marriage-1931-mack-hatfield-dorothy-malicoat"
       }
     ],
     "start": {
       "date": "1931-10-17",
       "placeId": "campbell-county-tn",
       "citations": [
+        {
+          "sourceId": "fs-marriage-1931-mack-hatfield-dorothy-malicoat"
+        },
         {
           "sourceId": "wikitree-hatfield-2131"
         },
@@ -1998,60 +1929,16 @@
             "sourceId": "fg-dorothy-foster"
           }
         ]
-      }
-    ]
-  },
-  {
-    "id": "u-dorothy-father-unknown",
-    "partnerIds": [
-      "dorothy-malicoat"
-    ],
-    "type": "unknown",
-    "children": [
-      {
-        "personId": "jane-brown",
-        "confidence": "probable",
-        "citations": [
-          {
-            "sourceId": "obit-charles-edward-foster-2011"
-          },
-          {
-            "sourceId": "obit-paul-edward-cross-2012"
-          }
-        ]
-      },
-      {
-        "personId": "eudena-horton",
-        "confidence": "probable",
-        "citations": [
-          {
-            "sourceId": "obit-charles-edward-foster-2011"
-          },
-          {
-            "sourceId": "obit-paul-edward-cross-2012"
-          }
-        ]
       },
       {
         "personId": "sharon-sharp",
+        "relation": "biological",
         "confidence": "probable",
         "citations": [
           {
             "sourceId": "obit-charles-edward-foster-2011"
-          },
-          {
-            "sourceId": "obit-paul-edward-cross-2012"
           }
         ]
-      }
-    ],
-    "confidence": "probable",
-    "citations": [
-      {
-        "sourceId": "obit-charles-edward-foster-2011"
-      },
-      {
-        "sourceId": "obit-paul-edward-cross-2012"
       }
     ]
   },
@@ -2079,6 +1966,16 @@
         "citations": [
           {
             "sourceId": "fg-fred-franklin-foster"
+          }
+        ]
+      },
+      {
+        "personId": "eudena-horton",
+        "relation": "biological",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "obit-charles-edward-foster-2011"
           }
         ]
       }
@@ -2373,7 +2270,8 @@
         "relation": "biological",
         "confidence": "probable"
       }
-    ]
+    ],
+    "disputed": true
   },
   {
     "id": "u-william-riley-lucinda-hall",
@@ -2384,14 +2282,24 @@
     "type": "marriage",
     "start": {
       "date": "1829-08-16",
-      "placeId": "floyd-county-ky"
+      "placeId": "floyd-county-ky",
+      "citations": [
+        {
+          "sourceId": "fs-marriage-1829-william-hall-lucinda-justice"
+        }
+      ]
     },
-    "confidence": "probable",
+    "confidence": "verified",
     "children": [
       {
         "personId": "james-epson-hall",
         "relation": "biological",
         "confidence": "probable"
+      }
+    ],
+    "citations": [
+      {
+        "sourceId": "fs-marriage-1829-william-hall-lucinda-justice"
       }
     ]
   },
@@ -2424,7 +2332,12 @@
       {
         "personId": "william-riley-hall",
         "relation": "biological",
-        "confidence": "probable"
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1829-william-hall-lucinda-justice"
+          }
+        ]
       }
     ]
   },
@@ -2587,6 +2500,47 @@
         "personId": "rebecca-mcpeek",
         "relation": "biological",
         "confidence": "probable"
+      }
+    ]
+  },
+  {
+    "id": "u-william-elizabeth-gannon",
+    "partnerIds": [
+      "william-gannon-sr",
+      "elizabeth-trammel"
+    ],
+    "type": "marriage",
+    "children": [
+      {
+        "personId": "daniel-gannon",
+        "relation": "biological",
+        "confidence": "probable"
+      }
+    ],
+    "confidence": "probable"
+  },
+  {
+    "id": "u-simeon-justice",
+    "partnerIds": [
+      "simeon-justice"
+    ],
+    "type": "unknown",
+    "children": [
+      {
+        "personId": "lucinda-justice",
+        "relation": "biological",
+        "confidence": "verified",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1829-william-hall-lucinda-justice"
+          }
+        ]
+      }
+    ],
+    "confidence": "verified",
+    "citations": [
+      {
+        "sourceId": "fs-marriage-1829-william-hall-lucinda-justice"
       }
     ]
   }

@@ -5,7 +5,7 @@
     "body": "Jonathan Christopher Chaney was born in Millard, Pike County, KY, in 1874, and is buried in the family cemetery there. His son Earl was born across the state line in Big Rock, Buchanan County, VA, in 1904.[@fg-jonathan-christopher-chaney][@fg-earl-chaney]",
     "personIds": [
       "jonathan-christopher-chaney",
-      "watie-mcclanahan",
+      "caroline-elswick",
       "earl-chaney"
     ],
     "placeIds": [
@@ -25,17 +25,26 @@
   },
   {
     "id": "story-earl-mother",
-    "title": "Who was Earl's mother?",
-    "body": "Earl's 1987 death notice calls Edna Goins his \"half sister\" and Stella Beavins his \"stepsister\". Find a Grave links Edna to both Jonathan and Watie. Records disagree, and the question is still open.[@notice-earl-chaney-1987][@fg-edna-goins]",
+    "title": "Earl's mother, Caroline Elswick",
+    "body": "Earl's 1987 death notice calls Edna Goins his \"half sister\" and Stella Beavins his \"stepsister\". In *Chaney v. Chaney* (1945), the Kentucky Court of Appeals stated that Earl's mother died owning land in Virginia, survived by her husband J. C. Chaney and three infant children, Fred, Earl and Thelma, and that Earl's step-mother testified in the case. Earl's mother was Caroline Elswick (1877–1910), and Watie (McClanahan) Chaney was his stepmother.[@court-chaney-v-chaney-1945][@fs-profile-caroline-elswick][@notice-earl-chaney-1987][@fg-edna-goins]",
     "personIds": [
       "earl-chaney",
+      "caroline-elswick",
       "edna-chaney",
       "stella-damron",
       "watie-mcclanahan",
-      "maggie-blackburn"
+      "maggie-blackburn",
+      "fred-chaney",
+      "thelma-m-chaney"
     ],
-    "confidence": "probable",
+    "confidence": "verified",
     "citations": [
+      {
+        "sourceId": "court-chaney-v-chaney-1945"
+      },
+      {
+        "sourceId": "fs-profile-caroline-elswick"
+      },
       {
         "sourceId": "notice-earl-chaney-1987"
       },
@@ -86,7 +95,7 @@
   {
     "id": "story-syck-court",
     "title": "The Syck generations and Syck v. Hellier",
-    "body": "A 1910 Kentucky Court of Appeals opinion records that Richard Syck of Pike County died in 1891, leaving his widow Sallie A. Syck and five children, including Richard Syck, Jr., and a later deed names \"Richard Syck and Maggie Syck, his wife\".[@court-syck-v-hellier-1910] Primary vital records now verify that link: Richard H. Syck's 1961 Kentucky death certificate names his mother as Sally Ann Gannon, corroborated by three siblings' death certificates, his parents' 1859 Pike County marriage, and the 1880 Pike County census.[@fs-death-1961-richard-h-syck][@fs-death-1938-orpha-syck-ratliff][@fs-marriage-1859-richard-syck-gannon][@fs-census-1880-richard-syck-pike-ky]",
+    "body": "A 1910 Kentucky Court of Appeals opinion records that Richard Syck of Pike County died in 1891, leaving his widow Sallie A. Syck and five children, including Richard Syck, Jr., and a later deed names \"Richard Syck and Maggie Syck, his wife\".[@court-syck-v-hellier-1910] Primary vital records now verify that link: Richard H. Syck's 1961 Kentucky death certificate names his mother as Sally Ann Gannon, corroborated by three siblings' death certificates, his parents' 1859 Pike County marriage, and the 1880 Pike County census.[@fs-death-1961-richard-h-syck][@fs-death-1938-orpha-syck-ratliff][@fs-marriage-1859-richard-syck-gannon][@fs-census-1880-richard-syck-pike-ky] Two later appeals, *Hellier v. Syck* (1912), which names Polly Williams's husband as James Williams, and *Waller v. Syck* (1912), about the public road on Chloe Creek, also involve the family.[@court-hellier-v-syck-1912][@court-waller-v-syck-1912]",
     "personIds": [
       "richard-syck-sr",
       "sarah-ann-gannon",
@@ -113,6 +122,12 @@
       },
       {
         "sourceId": "fs-census-1880-richard-syck-pike-ky"
+      },
+      {
+        "sourceId": "court-hellier-v-syck-1912"
+      },
+      {
+        "sourceId": "court-waller-v-syck-1912"
       }
     ]
   },
