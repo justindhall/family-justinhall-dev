@@ -1,0 +1,32 @@
+{
+  "name": "family-justinhall-dev",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "prebuild": "node scripts/validate-data.mjs data && node scripts/generate-gedcom.mjs",
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build && node scripts/validate-data.mjs data --dist dist",
+    "preview": "vite preview",
+    "validate": "node scripts/validate-data.mjs data",
+    "verify": "node scripts/verify-playwright.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.2.5",
+    "@fontsource/source-serif-4": "^5.2.6",
+    "leaflet": "^1.9.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-leaflet": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.16",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "playwright": "^1.51.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.2"
+  }
+}

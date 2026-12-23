@@ -1,0 +1,54 @@
+:root {
+  --canvas: #f9f7f2;
+  --canvas-sunk: #f2efe8;
+  --surface: #ffffff;
+  --surface-hover: #f6f3ec;
+  --ink: #1f1d1a;
+  --ink-2: #5b564e;
+  --ink-3: #8a847a;
+  --line: #e6e1d6;
+  --line-strong: #cfc8ba;
+  --tooltip-bg: #1f1d1a;
+  --focus: #2f5d8a;
+  --link: #3e5c3a;
+
+  --verified-bg: #e3ebdd;
+  --verified-fg: #2f4a2c;
+  --probable-bg: #f3e8d2;
+  --probable-fg: #6b4e1e;
+  --disputed-bg: #f1ddd6;
+  --disputed-fg: #7a3326;
+
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-pill: 999px;
+
+  --shadow-float: 0 1px 2px rgba(31, 29, 26, 0.06), 0 6px 20px rgba(31, 29, 26, 0.08);
+  --shadow-drawer: -8px 0 32px rgba(31, 29, 26, 0.1);
+  --shadow-sheet: 0 -8px 32px rgba(31, 29, 26, 0.12);
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --top-safe: env(safe-area-inset-top, 0px);
+  --bottom-safe: env(safe-area-inset-bottom, 0px);
+  --nav-h: 56px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 80ms;
+    --motion-med: 80ms;
+    --motion-slow: 80ms;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --motion-fast: 160ms;
+    --motion-med: 240ms;
+    --motion-slow: 420ms;
+  }
+}

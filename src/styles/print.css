@@ -1,0 +1,198 @@
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.6in;
+  }
+
+  html,
+  body,
+  #root {
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .app-shell {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .no-print,
+  .top-bar,
+  .bottom-nav,
+  .mobile-tab-bar,
+  .context-controls,
+  .tree-legend,
+  .search-modal,
+  .person-drawer,
+  .toast,
+  .tick-tracker,
+  .print-gazette-btn,
+  .gedcom-link,
+  .places-map,
+  .leaflet-container {
+    display: none !important;
+  }
+
+  .view-root {
+    position: static !important;
+    inset: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    height: auto !important;
+  }
+
+  .view-root:not(.is-summary) {
+    display: none !important;
+  }
+
+  .view-root.is-summary {
+    display: block !important;
+  }
+
+  .summary-page {
+    max-width: none !important;
+    padding: 0 !important;
+    color: #000 !important;
+    background: #fff !important;
+  }
+
+  .gazette-masthead {
+    display: block !important;
+    text-align: center;
+    margin-bottom: 0.4in;
+  }
+
+  .gazette-masthead .rules-top,
+  .gazette-masthead .rules-bottom {
+    border-top: 2px solid #1f1d1a;
+    border-bottom: 0.5px solid #1f1d1a;
+    padding: 4px 0;
+  }
+
+  .gazette-kicker {
+    font-family: var(--font-sans);
+    font-size: 9pt;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 6pt 0;
+  }
+
+  .gazette-title {
+    font-family: var(--font-serif);
+    font-size: 40pt;
+    font-weight: 400;
+    margin: 8pt 0;
+  }
+
+  .gazette-dateline {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-sans);
+    font-size: 9pt;
+    border-top: 0.5px solid #1f1d1a;
+    border-bottom: 0.5px solid #1f1d1a;
+    padding: 4pt 0;
+    margin-bottom: 0.25in;
+  }
+
+  .summary-screen-header {
+    display: none !important;
+  }
+
+  .summary-body {
+    column-count: 2;
+    column-gap: 0.35in;
+    column-rule: 0.5pt solid #8a847a;
+    font-family: var(--font-serif);
+    font-size: 10.5pt;
+    line-height: 14.5pt;
+    text-align: justify;
+    hyphens: auto;
+    color: #000 !important;
+  }
+
+  .summary-chapter {
+    break-inside: auto;
+  }
+
+  .summary-chapter.is-questions {
+    break-before: page;
+  }
+
+  .summary-chapter .chapter-kicker,
+  .summary-chapter h2 {
+    break-after: avoid;
+    text-align: center;
+  }
+
+  .summary-chapter .chapter-kicker {
+    font-size: 9pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-style: normal;
+  }
+
+  .summary-chapter h2 {
+    font-family: var(--font-serif);
+    font-size: 18pt;
+    font-weight: 500;
+    margin: 0.1in 0 0.15in;
+  }
+
+  .summary-chapter p:first-of-type::first-letter {
+    font-size: 28pt;
+    float: left;
+    line-height: 0.9;
+    padding-right: 4pt;
+    font-weight: 500;
+  }
+
+  .summary-chapter a {
+    color: #000 !important;
+    text-decoration: none !important;
+  }
+
+  .chapter-footnotes {
+    break-inside: avoid;
+    font-size: 8.5pt;
+    margin-top: 0.2in;
+    padding-top: 0.15in;
+    width: 100%;
+    max-width: 100%;
+    border-top: none;
+  }
+
+  .chapter-footnotes::before {
+    content: "";
+    display: block;
+    width: 1in;
+    border-top: 1px solid #1f1d1a;
+    margin: 0 0 0.1in;
+  }
+
+  .confidence-print {
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  orphans: 3;
+  widows: 3;
+}
+
+@media print and (min-width: 10in) {
+  @page {
+    size: tabloid portrait;
+    margin: 0.75in;
+  }
+
+  .gazette-title {
+    font-size: 54pt;
+  }
+
+  .summary-body {
+    font-size: 11.5pt;
+  }
+}
