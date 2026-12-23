@@ -19,6 +19,10 @@ import {
   type FanSlice,
 } from "./treeGeometry";
 
+const UNKNOWN_LABEL_WIDTH = 47;
+const UNKNOWN_LABEL_HEIGHT = 13;
+const UNKNOWN_LABEL_PAD = 4;
+
 export function FanChart({
   maxGen,
   zoom,
@@ -92,7 +96,7 @@ export function FanChart({
           return (
             <g
               key={key}
-              className={`fan-slice ${dimmed ? "is-dimmed" : ""} ${onPath ? "is-path" : ""}`}
+              className={`fan-slice ${slice.kind === "unknown" ? "is-unknown" : ""} ${dimmed ? "is-dimmed" : ""} ${onPath ? "is-path" : ""}`}
               style={{ opacity: dimmed ? 0.45 : 1 }}
               onMouseEnter={(e) => {
                 if (id) {
@@ -181,9 +185,25 @@ function SliceLabel({
   color: string;
 }) {
   if (slice.kind === "unknown") {
+    if (tier === "overview" && slice.generation > 3) return null;
     const mid = midAngle(slice.startAngle, slice.endAngle);
     const r = (slice.innerR + slice.outerR) / 2;
     const p = polar(cx, cy, r, mid);
+    const sweep = slice.endAngle - slice.startAngle;
+    const arcLen = sweep * r;
+    const thickness = slice.outerR - slice.innerR;
+    const isTop = Math.abs(mid - (Math.PI * 3) / 2) < 0.45;
+    const angleDeg = ((mid * 180) / Math.PI + 90) % 360;
+    const rotate = isTop ? 0 : angleDeg > 90 && angleDeg < 270 ? angleDeg + 180 : angleDeg;
+    const fitsAlongArc =
+      arcLen >= UNKNOWN_LABEL_WIDTH + UNKNOWN_LABEL_PAD &&
+      thickness >= UNKNOWN_LABEL_HEIGHT + UNKNOWN_LABEL_PAD;
+    const fitsHorizontalOnSide =
+      !fitsAlongArc &&
+      Math.abs(Math.cos(mid)) >= 0.65 &&
+      thickness >= UNKNOWN_LABEL_WIDTH + UNKNOWN_LABEL_PAD &&
+      arcLen >= UNKNOWN_LABEL_HEIGHT + UNKNOWN_LABEL_PAD;
+    if (!fitsAlongArc && !fitsHorizontalOnSide) return null;
     return (
       <text
         x={p.x}
@@ -193,6 +213,7 @@ function SliceLabel({
         fill="#8A847A"
         fontSize={10}
         fontFamily="var(--font-serif)"
+        transform={fitsAlongArc && rotate ? `rotate(${rotate} ${p.x} ${p.y})` : undefined}
         style={{ pointerEvents: "none" }}
       >
         Unknown

@@ -49,6 +49,10 @@
   cursor: pointer;
 }
 
+.fan-slice.is-unknown {
+  cursor: default;
+}
+
 .fan-tooltip {
   position: fixed;
   z-index: 60;
