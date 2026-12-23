@@ -173,6 +173,85 @@ async function checkFanUnknownSlices(page, label) {
   }
 }
 
+async function checkFanPersonLabels(page, label) {
+  const report = await page.evaluate(() => {
+    const svg = document.querySelector(".fan-chart svg");
+    if (!svg) return { missing: true, overflowing: [], overlaps: [] };
+    const screenToUser = svg.getScreenCTM().inverse();
+    const items = [];
+    for (const g of document.querySelectorAll(".fan-chart .fan-slice[data-person-id]")) {
+      const text = g.querySelector("text");
+      const path = g.querySelector(":scope > path");
+      if (!text || !path) continue;
+      const bb = text.getBBox();
+      const textToScreen = text.getScreenCTM();
+      const corners = [
+        [bb.x, bb.y],
+        [bb.x + bb.width, bb.y],
+        [bb.x + bb.width, bb.y + bb.height],
+        [bb.x, bb.y + bb.height],
+      ].map(([x, y]) => {
+        const pt = svg.createSVGPoint();
+        pt.x = x;
+        pt.y = y;
+        return pt.matrixTransform(textToScreen).matrixTransform(screenToUser);
+      });
+      const outside = corners.some((pt) => !path.isPointInFill(pt));
+      items.push({
+        id: g.getAttribute("data-person-id"),
+        text: text.textContent?.trim() ?? "",
+        outside,
+        corners,
+      });
+    }
+    const overflowing = items.filter((item) => item.outside).map((item) => item.text || item.id);
+    const overlaps = [];
+    for (let i = 0; i < items.length; i++) {
+      for (let j = i + 1; j < items.length; j++) {
+        const a = items[i].corners;
+        const b = items[j].corners;
+        const separated = a.every((pt) => !pointInQuad(pt, b)) && b.every((pt) => !pointInQuad(pt, a));
+        if (!separated) overlaps.push(`${items[i].text} / ${items[j].text}`);
+      }
+    }
+    return { missing: false, overflowing, overlaps };
+
+    function pointInQuad(pt, quad) {
+      let inside = false;
+      for (let i = 0, j = quad.length - 1; i < quad.length; j = i++) {
+        const xi = quad[i].x;
+        const yi = quad[i].y;
+        const xj = quad[j].x;
+        const yj = quad[j].y;
+        const intersect = yi > pt.y !== yj > pt.y && pt.x < ((xj - xi) * (pt.y - yi)) / (yj - yi + 0.0) + xi;
+        if (intersect) inside = !inside;
+      }
+      return inside;
+    }
+  });
+  if (report.missing) errors.push(`${label}: fan chart missing while checking person labels`);
+  if (report.overflowing.length) {
+    errors.push(`${label}: ${report.overflowing.length} person label(s) spill outside their slice (${report.overflowing.slice(0, 6).join("; ")})`);
+  }
+  if (report.overlaps.length) {
+    errors.push(`${label}: ${report.overlaps.length} overlapping person label pair(s) (${report.overlaps.slice(0, 4).join("; ")})`);
+  }
+}
+
+async function focusOffset(page, personId) {
+  return page.evaluate((id) => {
+    const stage = document.querySelector(".tree-stage");
+    const target = document.querySelector(`[data-person-id="${id}"]`);
+    if (!stage || !target) return null;
+    const stageBox = stage.getBoundingClientRect();
+    const box = target.getBoundingClientRect();
+    return Math.hypot(
+      stageBox.left + stageBox.width / 2 - (box.left + box.width / 2),
+      stageBox.top + stageBox.height / 2 - (box.top + box.height / 2),
+    );
+  }, personId);
+}
+
 async function checkRemovedRoute(page, label, base, hash, fresh) {
   if (fresh) {
     await page.goto("about:blank");
@@ -252,6 +331,7 @@ async function run() {
     await checkNav(page, `${name} nav`, ".bottom-nav");
     await checkUnknownSlots(page, `${name} fan`, ".fan-chart", false);
     await checkFanUnknownSlices(page, `${name} fan`);
+    await checkFanPersonLabels(page, `${name} fan`);
     await checkNoQuestionUi(page, `${name} tree`);
     await page.screenshot({ path: join(artifacts, "desktop-tree.png"), fullPage: false });
     await page.screenshot({ path: join(artifacts, "desktop_tree_fan_all.png"), fullPage: false });
@@ -280,6 +360,19 @@ async function run() {
     });
     if (await page.locator(".person-drawer").count()) {
       await page.locator('.person-drawer [aria-label="Close"]').click();
+    }
+
+    await page.goto(base + "#/tree?chart=fan&gens=all&focus=noah-wilson-brown", { waitUntil: "networkidle" });
+    await page.waitForTimeout(700);
+    const focusOpen = await focusOffset(page, "noah-wilson-brown");
+    if (focusOpen == null || focusOpen > 36) {
+      errors.push(`Desktop fan focus did not center the person (offset ${focusOpen ?? "missing"})`);
+    }
+    await page.locator('.context-controls button[aria-label="Fit"]').click();
+    await page.waitForTimeout(700);
+    const focusFit = await focusOffset(page, "noah-wilson-brown");
+    if (focusFit == null || focusFit > 36) {
+      errors.push(`Desktop fan Fit left the focused person off center (offset ${focusFit ?? "missing"})`);
     }
 
     await page.goto(base + "#/tree?chart=pedigree&gens=4", { waitUntil: "networkidle" });
@@ -471,6 +564,25 @@ async function run() {
     if (printCss.kickerDrop && parseFloat(printCss.kickerDrop) > 20) {
       errors.push(`Print Gazette kicker still has a drop cap (${printCss.kickerDrop})`);
     }
+    const disagreeSplit = await page.evaluate(() => {
+      const items = [...document.querySelectorAll(".disagree-block li")];
+      return items.flatMap((li) => {
+        const name = li.querySelector("button, .person-link");
+        const note = li.querySelector("span");
+        const breakInside = getComputedStyle(li).breakInside;
+        if (!name || !note) return ["missing entry parts"];
+        const nameBox = name.getBoundingClientRect();
+        const noteBox = note.getBoundingClientRect();
+        const split = Math.abs(nameBox.left - noteBox.left) > 48 || noteBox.top + 1 < nameBox.bottom;
+        if (breakInside !== "avoid" || split) {
+          return [`${name.textContent?.trim() || "entry"} breakInside=${breakInside} split=${split}`];
+        }
+        return [];
+      });
+    });
+    if (disagreeSplit.length) {
+      errors.push(`Print Gazette disagree entries split across columns: ${disagreeSplit.join("; ")}`);
+    }
     await page.screenshot({ path: join(artifacts, "print_gazette_page1.png"), fullPage: false });
     await page.emulateMedia({ media: "screen" });
 
@@ -526,6 +638,30 @@ async function run() {
       errors.push(`${name}: tab bar leaves a gap after the last tab`);
     }
     await checkUnknownSlots(page, `${name} pedigree`, ".pedigree-chart", false);
+    const mobileRoot = page.locator('.pedigree-chart [data-person-id="justin-derek-hall"]');
+    const mobileRootBox = await mobileRoot.boundingBox();
+    if (!mobileRootBox) errors.push("Mobile pedigree root card has no box");
+    else await page.mouse.click(mobileRootBox.x + mobileRootBox.width / 2, mobileRootBox.y + mobileRootBox.height / 2);
+    await page.waitForSelector(".fan-preview", { timeout: 5000 }).catch(() => {
+      errors.push("Mobile pedigree tap did not show the preview pill");
+    });
+    const previewBox = await page.locator(".fan-preview").boundingBox();
+    const viewBox = await page.locator(".fan-preview button", { hasText: "View" }).boundingBox();
+    const viewport = page.viewportSize();
+    if (
+      !previewBox ||
+      !viewBox ||
+      !viewport ||
+      previewBox.x < 0 ||
+      previewBox.y < 0 ||
+      previewBox.x + previewBox.width > viewport.width + 1 ||
+      previewBox.y + previewBox.height > viewport.height + 1 ||
+      viewBox.y < 0 ||
+      viewBox.y + viewBox.height > viewport.height + 1
+    ) {
+      errors.push("Mobile pedigree preview pill is not fully inside the phone viewport");
+    }
+    await page.screenshot({ path: join(artifacts, "mobile_pedigree_preview.png"), fullPage: false });
     await checkNoQuestionUi(page, `${name} tree`);
     await page.screenshot({ path: join(artifacts, "mobile-tree.png"), fullPage: false });
 

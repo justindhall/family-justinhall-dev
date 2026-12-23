@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { formatChartYears, formatLifespan } from "../../lib/dates";
 import { generationFill, lightenTowardCanvas, LINEAGE_COLORS } from "../../lib/lineage";
 import { displayName, shortName } from "../../lib/names";
@@ -24,12 +25,14 @@ export function PedigreeChart({
   zoom,
   pan,
   highlightId,
+  previewHost,
   onSelect,
 }: {
   maxGen: number;
   zoom: number;
   pan: { x: number; y: number };
   highlightId?: string;
+  previewHost?: HTMLElement | null;
   onSelect: (id: string) => void;
 }) {
   const mobile = useIsMobile();
@@ -180,19 +183,22 @@ export function PedigreeChart({
           <span>{relationshipToRoot(tip.person.id)}</span>
         </div>
       ) : null}
-      {mobile && preview ? (
-        <div className="fan-preview no-print" role="status">
-          <div>
-            <strong>{displayName(preview)}</strong>
-            <span>
-              {formatLifespan(preview)} · {relationshipToRoot(preview.id)}
-            </span>
-          </div>
-          <button type="button" className="pill is-dark" onClick={() => onSelect(preview.id)}>
-            View
-          </button>
-        </div>
-      ) : null}
+      {mobile && preview && previewHost
+        ? createPortal(
+            <div className="fan-preview no-print" role="status">
+              <div>
+                <strong>{displayName(preview)}</strong>
+                <span>
+                  {formatLifespan(preview)} · {relationshipToRoot(preview.id)}
+                </span>
+              </div>
+              <button type="button" className="pill is-dark" onClick={() => onSelect(preview.id)}>
+                View
+              </button>
+            </div>,
+            previewHost,
+          )
+        : null}
     </div>
   );
 }

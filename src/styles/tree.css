@@ -53,7 +53,9 @@
 }
 
 .tree-stage.is-dragging .fan-chart,
-.tree-stage.is-dragging .pedigree-chart {
+.tree-stage.is-dragging .pedigree-chart,
+.tree-stage.is-fitting .fan-chart,
+.tree-stage.is-fitting .pedigree-chart {
   transition: none;
 }
 
@@ -89,12 +91,19 @@
   box-shadow: var(--shadow-float);
 }
 
+.tree-preview-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 42;
+  pointer-events: none;
+}
+
 .fan-preview {
   position: absolute;
   left: 12px;
   right: 12px;
   bottom: calc(72px + var(--bottom-safe));
-  z-index: 40;
+  z-index: 42;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -104,6 +113,7 @@
   background: var(--surface);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-float);
+  pointer-events: auto;
 }
 
 .fan-preview strong {
@@ -138,5 +148,9 @@
 
   .fan-chart {
     transform-origin: center center;
+  }
+
+  .fan-preview {
+    bottom: calc(120px + var(--bottom-safe));
   }
 }

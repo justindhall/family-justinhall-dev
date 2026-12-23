@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { LINEAGE_COLORS } from "../../lib/lineage";
 import { buildAncestorTree, maxAncestorGeneration } from "../../lib/relationships";
 import { useIsMobile } from "../../hooks/useMediaQuery";
@@ -54,6 +54,10 @@ export function TreeView({
   const [zoom, setZoom] = useState(defaultZoom);
   const [pan, setPan] = useState({ x: defaultPanX, y: defaultPanY });
   const [fitToken, setFitToken] = useState(0);
+  const [focusSettled, setFocusSettled] = useState(0);
+  const [fitting, setFitting] = useState(false);
+  const pendingFocus = useRef(false);
+  const [previewHost, setPreviewHost] = useState<HTMLDivElement | null>(null);
   const [dragging, setDragging] = useState(false);
   const drag = useRef<{
     x: number;
@@ -78,6 +82,7 @@ export function TreeView({
   }, []);
 
   const recenter = useCallback(() => {
+    setFitting(true);
     setPan({ x: defaultPanX, y: defaultPanY });
     setZoom(defaultZoom);
     setFitToken((n) => n + 1);
@@ -87,18 +92,51 @@ export function TreeView({
     recenter();
   }, [chart, gens, recenter]);
 
-  useEffect(() => {
-    if (!safeFocus) return;
+  useLayoutEffect(() => {
+    if (!safeFocus) {
+      pendingFocus.current = false;
+      return;
+    }
+    pendingFocus.current = true;
+    setFitting(true);
+  }, [safeFocus, chart, gens, fitToken]);
+
+  useLayoutEffect(() => {
+    if (!safeFocus || !pendingFocus.current || !fitting) return;
+    if (zoom < 1.1) {
+      setZoom(1.1);
+      return;
+    }
     const stage = stageRef.current;
     const target = stage?.querySelector<SVGElement>(`[data-person-id="${safeFocus}"]`);
-    if (!stage || !target) return;
+    if (!stage || !target) {
+      pendingFocus.current = false;
+      setFocusSettled((n) => n + 1);
+      return;
+    }
     const stageBox = stage.getBoundingClientRect();
     const box = target.getBoundingClientRect();
     const dx = stageBox.left + stageBox.width / 2 - (box.left + box.width / 2);
     const dy = stageBox.top + stageBox.height / 2 - (box.top + box.height / 2);
+    pendingFocus.current = false;
+    setFocusSettled((n) => n + 1);
+    if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
     setPan((prev) => ({ x: prev.x + dx, y: prev.y + dy }));
-    setZoom((z) => Math.max(z, 1.1));
-  }, [safeFocus, chart, gens, fitToken]);
+  }, [safeFocus, chart, gens, fitToken, fitting, zoom]);
+
+  useEffect(() => {
+    if (!fitting) return;
+    let inner = 0;
+    const outer = window.requestAnimationFrame(() => {
+      inner = window.requestAnimationFrame(() => {
+        if (!pendingFocus.current) setFitting(false);
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(outer);
+      window.cancelAnimationFrame(inner);
+    };
+  }, [fitting, pan.x, pan.y, zoom, fitToken, focusSettled]);
 
   useEffect(() => {
     const el = stageRef.current;
@@ -176,7 +214,7 @@ export function TreeView({
     <div className="tree-view">
       <h1 className="sr-only">Family tree</h1>
       <div
-        className={`tree-stage ${chart === "pedigree" ? "is-pedigree" : "is-fan"} ${dragging ? "is-dragging" : ""}`}
+        className={`tree-stage ${chart === "pedigree" ? "is-pedigree" : "is-fan"} ${dragging ? "is-dragging" : ""} ${fitting ? "is-fitting" : ""}`}
         ref={stageRef}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -190,6 +228,7 @@ export function TreeView({
             zoom={zoom}
             pan={pan}
             highlightId={activeHighlight}
+            previewHost={previewHost}
             onSelect={onSelectPerson}
           />
         ) : (
@@ -198,10 +237,12 @@ export function TreeView({
             zoom={zoom}
             pan={pan}
             highlightId={activeHighlight}
+            previewHost={previewHost}
             onSelect={onSelectPerson}
           />
         )}
       </div>
+      <div className="tree-preview-layer" ref={setPreviewHost} />
 
       {!mobile ? (
         <div className="tree-legend no-print" aria-label="Legend">

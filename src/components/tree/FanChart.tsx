@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { formatChartYears, formatLifespan } from "../../lib/dates";
 import { generationFill, lightenTowardCanvas, LINEAGE_COLORS } from "../../lib/lineage";
 import { displayName, shortName } from "../../lib/names";
@@ -156,6 +157,12 @@ function visibleUnknownKeys(
   return keys;
 }
 
+const LABEL_CHAR_EM = 0.62;
+
+function estimateLabelWidth(text: string, fontSize: number): number {
+  return text.length * fontSize * LABEL_CHAR_EM;
+}
+
 function fitName(person: NonNullable<FanSlice["person"]>, maxChars: number, preferFull: boolean): string {
   const candidates = preferFull
     ? [displayName(person), shortName(person), person.names.surname, person.names.given]
@@ -170,17 +177,33 @@ function fitName(person: NonNullable<FanSlice["person"]>, maxChars: number, pref
   return "";
 }
 
+function fitLabelText(
+  person: NonNullable<FanSlice["person"]>,
+  along: number,
+  fontSize: number,
+  preferFull: boolean,
+): string {
+  const maxChars = Math.max(3, Math.floor(along / (fontSize * LABEL_CHAR_EM)));
+  let name = fitName(person, maxChars, preferFull);
+  while (name.length > 2 && estimateLabelWidth(name, fontSize) > along) {
+    name = `${name.replace(/…$/, "").slice(0, -1)}…`;
+  }
+  return name;
+}
+
 export function FanChart({
   maxGen,
   zoom,
   pan,
   highlightId,
+  previewHost,
   onSelect,
 }: {
   maxGen: number;
   zoom: number;
   pan: { x: number; y: number };
   highlightId?: string;
+  previewHost?: HTMLElement | null;
   onSelect: (id: string) => void;
 }) {
   const mobile = useIsMobile();
@@ -293,6 +316,9 @@ export function FanChart({
                   }
                 }}
               >
+                <clipPath id={`fan-label-clip-${slice.generation}-${slice.slot}`}>
+                  <path d={donutPath(cx, cy, slice.innerR, slice.outerR, slice.startAngle, slice.endAngle)} />
+                </clipPath>
                 <path
                   d={donutPath(cx, cy, slice.innerR, slice.outerR, slice.startAngle, slice.endAngle)}
                   fill={fill}
@@ -323,9 +349,9 @@ export function FanChart({
                   cx={cx}
                   cy={cy}
                   tier={zoomTier}
-                  zoom={zoom}
                   color={labelColor}
                   showUnknown={unknownKeys.has(key)}
+                  clipId={`fan-label-clip-${slice.generation}-${slice.slot}`}
                 />
                 <path
                   d={donutPath(cx, cy, slice.innerR, slice.outerR, slice.startAngle, slice.endAngle)}
@@ -344,19 +370,22 @@ export function FanChart({
         </svg>
       </div>
       {tooltip ? <FanTooltip slice={tooltip.slice} x={tooltip.x} y={tooltip.y} /> : null}
-      {mobile && preview?.person ? (
-        <div className="fan-preview no-print" role="status">
-          <div>
-            <strong>{displayName(preview.person)}</strong>
-            <span>
-              {formatLifespan(preview.person)} · {relationshipToRoot(preview.person.id)}
-            </span>
-          </div>
-          <button type="button" className="pill is-dark" onClick={() => onSelect(preview.person!.id)}>
-            View
-          </button>
-        </div>
-      ) : null}
+      {mobile && preview?.person && previewHost
+        ? createPortal(
+            <div className="fan-preview no-print" role="status">
+              <div>
+                <strong>{displayName(preview.person)}</strong>
+                <span>
+                  {formatLifespan(preview.person)} · {relationshipToRoot(preview.person.id)}
+                </span>
+              </div>
+              <button type="button" className="pill is-dark" onClick={() => onSelect(preview.person!.id)}>
+                View
+              </button>
+            </div>,
+            previewHost,
+          )
+        : null}
     </div>
   );
 }
@@ -366,17 +395,17 @@ function SliceLabel({
   cx,
   cy,
   tier,
-  zoom,
   color,
   showUnknown,
+  clipId,
 }: {
   slice: FanSlice;
   cx: number;
   cy: number;
   tier: "overview" | "mid" | "close";
-  zoom: number;
   color: string;
   showUnknown: boolean;
+  clipId: string;
 }) {
   const mid = midAngle(slice.startAngle, slice.endAngle);
   const r = (slice.innerR + slice.outerR) / 2;
@@ -385,7 +414,13 @@ function SliceLabel({
   const arcLen = sweep * r;
   const thickness = slice.outerR - slice.innerR;
   const radial = slice.generation > 0 && arcLen < thickness * 1.1;
-  const visualSpan = (radial ? thickness : arcLen) * Math.max(1, zoom);
+  const narrow = (radial ? Math.min(arcLen, sweep * Math.max(slice.innerR, 1)) : thickness) < 18;
+  const pad = narrow ? 1.5 : 3;
+  const along = Math.max(8, (radial ? thickness : arcLen) - pad * 2);
+  const across = Math.max(
+    6,
+    (radial ? Math.min(arcLen, sweep * Math.max(slice.innerR, 1)) : thickness) - pad * 2,
+  );
   const isTop = Math.abs(mid - (Math.PI * 3) / 2) < 0.45;
   const angleDeg = ((mid * 180) / Math.PI + 90) % 360;
   let rotate = isTop ? 0 : angleDeg > 90 && angleDeg < 270 ? angleDeg + 180 : angleDeg;
@@ -393,6 +428,7 @@ function SliceLabel({
     const radialDeg = (mid * 180) / Math.PI;
     rotate = radialDeg > 90 && radialDeg < 270 ? radialDeg + 180 : radialDeg;
   }
+  const clip = `url(#${clipId})`;
 
   if (slice.kind === "unknown") {
     if (!showUnknown) return null;
@@ -409,6 +445,7 @@ function SliceLabel({
         fontSize={10}
         fontFamily="var(--font-serif)"
         transform={rotate ? `rotate(${rotate} ${p.x} ${p.y})` : undefined}
+        clipPath={clip}
         style={{ pointerEvents: "none" }}
       >
         Unknown
@@ -429,6 +466,7 @@ function SliceLabel({
         fontSize={15}
         fontFamily="var(--font-serif)"
         fontWeight={500}
+        clipPath={clip}
         style={{ pointerEvents: "none" }}
       >
         {shortName(slice.person)}
@@ -438,12 +476,17 @@ function SliceLabel({
 
   if (tier === "overview" && slice.generation > 3 && !radial) return null;
 
-  const maxChars = Math.max(3, Math.floor(visualSpan / (tier === "close" ? 6 : 7)));
-  const name = fitName(slice.person, maxChars, tier === "close");
+  let fontSize = slice.generation <= 2 ? 11 : slice.generation <= 4 ? 9 : 8;
+  while (fontSize > 6.5 && fontSize * 1.12 > across) fontSize -= 0.5;
+  const name = fitLabelText(slice.person, along, fontSize, tier === "close");
   if (!name) return null;
   const years = formatChartYears(slice.person);
-  const lines = years && years.length <= maxChars && tier !== "overview" ? [name, years] : [name];
-  const fontSize = slice.generation <= 2 ? 11 : 9;
+  const showYears =
+    Boolean(years) &&
+    tier !== "overview" &&
+    estimateLabelWidth(years, fontSize) <= along &&
+    fontSize * 2.45 <= across;
+  const lines = showYears ? [name, years] : [name];
 
   return (
     <text
@@ -455,10 +498,11 @@ function SliceLabel({
       fontSize={fontSize}
       fontFamily="var(--font-serif)"
       transform={rotate ? `rotate(${rotate} ${p.x} ${p.y})` : undefined}
+      clipPath={clip}
       style={{ pointerEvents: "none" }}
     >
       {lines.map((ln, i) => (
-        <tspan key={i} x={p.x} dy={i === 0 ? (lines.length > 1 ? "-0.35em" : 0) : "1.15em"}>
+        <tspan key={i} x={p.x} dy={i === 0 ? (lines.length > 1 ? "-0.4em" : 0) : "1.2em"}>
           {ln}
         </tspan>
       ))}
