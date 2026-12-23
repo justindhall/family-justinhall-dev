@@ -47,7 +47,7 @@
     ],
     "priority": 2,
     "status": "partly-answered",
-    "answer": "The 1920 census and Orpha's 1929 marriage record name her parents as Richard H. Syck and Margrette \"Maggie\" Syck. Richard H. Syck's 1961 Kentucky death certificate and three siblings' death certificates now verify him as the son of Richard Syck Sr. and Sarah Ann (Gannon) Syck.",
+    "answer": "The 1920 census and Orpha's 1929 marriage record name her parents as Richard H. Syck and Margrette \"Maggie\" Syck. Richard H. Syck's 1961 Kentucky death certificate and three siblings' death certificates now verify him as the son of Richard Syck Sr. and Sarah Ann (Gannon) Syck. Maggie was probably a daughter of James Wesley \"Wess\" Ramsey and Emeline Austin: her 1895 marriage took place at Wess Ramseys, and her 1941 death certificate names her father as Wesley Ramsey.",
     "answerCitations": [
       {
         "sourceId": "fs-census-1920-syck"
@@ -66,6 +66,12 @@
       },
       {
         "sourceId": "fs-census-1880-richard-syck-pike-ky"
+      },
+      {
+        "sourceId": "fs-marriage-1895-richard-syck-maggie-ramsey"
+      },
+      {
+        "sourceId": "fs-death-1941-margaret-ramsey-syck"
       }
     ],
     "origin": "Questions for Sherry #2"
@@ -210,7 +216,7 @@
     "priority": 9,
     "status": "partly-answered",
     "origin": "Pass 1, Gaps and questions",
-    "answer": "Jean Ann's birth father was Mac Hatfield, whom records spell James \"Mack\" Hatfield (1903–1958, verified by 1958 TN death certificate) (probable); her mother was Dorothy Aleace (Malicoat) Hatfield Foster (1913–2000) (verified); and her stepfather was Fred Franklin Foster Sr. (1906–1993), whom Dorothy married on April 5, 1944 (verified). Dorothy's parents were probably Laban Mallicoat and Rebecca Jan Goodman, and Laban's parents were probably John and \"Frony\" Mallicoat; Aaron and Frances Malicoat are possible parents of John. Mack's parents were probably Joseph Joshua Hatfield and Minnie Florence Butler, then Joseph Fowler Hatfield Jr. and Manerva Gibson, then Joseph Fowler Hatfield Sr. and Elizabeth Lovett; George Hatfield and Susan Ellis are possible parents of Joseph Sr. The sisters are now sorted by Charles Edward Foster's 2011 obituary (see the siblings question). Still open: a record that directly names Jean Ann's father, and the earlier Malicoat and Hatfield links.",
+    "answer": "Jean Ann's birth father was Mac Hatfield, whom records spell James \"Mack\" Hatfield (1903–1958, verified by 1958 TN death certificate) (probable); her mother was Dorothy Aleace (Malicoat) Hatfield Foster (1913–2000) (verified); and her stepfather was Fred Franklin Foster Sr. (1906–1993), whom Dorothy married on April 5, 1944 (verified). Dorothy's parents were probably Laban Mallicoat and Rebecca Jan Goodman, and Laban's parents were probably John and \"Frony\" Mallicoat; Aaron and Frances Malicoat were probably John's parents. Mack's parents were probably Joseph Joshua Hatfield and Minnie Florence Butler, then Joseph Fowler Hatfield Jr. and Manerva Gibson, then Joseph Fowler Hatfield Sr. and Elizabeth Lovett; Joseph Sr.'s parents are unknown; the compiled link to George Hatfield and Susan Ellis is disproven and has been removed. The sisters are now sorted by Charles Edward Foster's 2011 obituary (see the siblings question). Still open: a record that directly names Jean Ann's father, and the earlier Malicoat and Hatfield links. Rebecca (Goodman) Mallicoat's 1959 death certificate names Dorothy Foster as her daughter and Rebecca's parents as James Goodman and Sarah Adkins.",
     "answerCitations": [
       {
         "sourceId": "family-confirmation-sherry-2026"
@@ -259,6 +265,15 @@
       },
       {
         "sourceId": "obit-charles-edward-foster-2011"
+      },
+      {
+        "sourceId": "fs-death-1959-rebecca-mallicote"
+      },
+      {
+        "sourceId": "tngenweb-campbell-1850"
+      },
+      {
+        "sourceId": "tngenweb-campbell-1870"
       }
     ]
   },
@@ -399,7 +414,7 @@
     "priority": 14,
     "status": "partly-answered",
     "origin": "Pass 5",
-    "answer": "Primary records now read for Gen 3: Johnnie Hall's visually verified July 21, 1940 VA death certificate (QVRC-QCGC) names parents Elphing Hall and Kathrine Mounts [indexed Maunts], creating a discrepancy with FamilySearch L2HH-2CH (Mary Jane Johnson-Lane, alt names 'Catherine or Katy' / 'Katy Hall'; the August 17, 1915 marriage index 6ZHY-N4SV names J.e. Hall & Katy Hall, with bride mis-indexed as 'Sarah Davis' and image restricted). Sarah Etta Mullins's parents James Mullins & Rebecca McPeek are backed by the 1915 marriage index, 1930 census (mother-in-law Becky Mullins, 65, KY), and 1995 OH death index (father Mullins, mother McPeak). Earlier Hall/Mullins/McPeek generations remain mapped back four generations as probable/verified. Pass 9 adds conflicting evidence: the 1933 West Virginia death record of Perry Hall names Epson Hall and Kate Mounts as Perry's parents, while the May 15, 1882 Buchanan County birth entry for John H. Hall names James E. Hall and Mary J. Hall, and FamilySearch indexes a separate John Hall born November 22, 1892, to Jas E. Hall and Kate Hall. Slice 3 adds the visually verified November 22, 1892 birth register line (DGS 107833290, image 7, line 60: John Hall, parents Jas E. Hall and Kate Hall) and Malachi Hall's February 17, 1940 Virginia death certificate (father Epson Hall, mother Kattie Mounts, informant Nancy Hall). Three brothers' death records and the 1892 birth entry name the mother as Mounts or Kate Hall; only the 1882 entry names Mary J. Still unresolved; Mary J. Lane and Kate Mounts are not merged. Buchanan County Reel 47 (birth registers 1886–1896) at the Library of Virginia is an offline lead.",
+    "answer": "Primary records now read for Gen 3: Johnnie Hall's visually verified July 21, 1940 VA death certificate (QVRC-QCGC) names parents Elphing Hall and Kathrine Mounts [indexed Maunts], creating a discrepancy with FamilySearch L2HH-2CH (Mary Jane Johnson-Lane, alt names 'Catherine or Katy' / 'Katy Hall'; the August 17, 1915 marriage index 6ZHY-N4SV names J.e. Hall & Katy Hall, with bride mis-indexed as 'Sarah Davis' and image restricted). Sarah Etta Mullins's parents James Mullins & Rebecca McPeek are backed by the 1915 marriage index, 1930 census (mother-in-law Becky Mullins, 65, KY), and 1995 OH death index (father Mullins, mother McPeak). Earlier Hall/Mullins/McPeek generations remain mapped back four generations as probable/verified. Pass 9 adds conflicting evidence: the 1933 West Virginia death record of Perry Hall names Epson Hall and Kate Mounts as Perry's parents, while the May 15, 1882 Buchanan County birth entry for John H. Hall names James E. Hall and Mary J. Hall, and FamilySearch indexes a separate John Hall born November 22, 1892, to Jas E. Hall and Kate Hall. Slice 3 adds the visually verified November 22, 1892 birth register line (DGS 107833290, image 7, line 60: John Hall, parents Jas E. Hall and Kate Hall) and Malachi Hall's February 17, 1940 Virginia death certificate (father Epson Hall, mother Kattie Mounts, informant Nancy Hall). Three brothers' death records and the 1892 birth entry name the mother as Mounts or Kate Hall; only the 1882 entry names Mary J. Still unresolved; Mary J. Lane and Kate Mounts are not merged. Buchanan County Reel 47 (birth registers 1886–1896) at the Library of Virginia is an offline lead. Passes 10–12 add the May 16, 1876 Buchanan County marriage of James E. Hall and Mary J. Lane, daughter of Hiram Lane, and the 1900 census listing Mary J. Hall, 40, in James E. Hall's household with John and Perry, which argues against a remarriage to a Kate Mounts before 1892. The women remain unmerged.",
     "answerCitations": [
       {
         "sourceId": "fs-death-1940-johnnie-hall"
@@ -433,6 +448,12 @@
       },
       {
         "sourceId": "fs-death-1940-malachi-hall"
+      },
+      {
+        "sourceId": "fs-marriage-1876-james-hall-mary-jane-lane"
+      },
+      {
+        "sourceId": "fs-census-1900-james-epson-hall"
       }
     ]
   },
@@ -454,7 +475,7 @@
     "priority": 10,
     "status": "answered",
     "origin": "Pass 6, Conflicts and open questions",
-    "answer": "Resolved by Charles Edward Foster's obituary (Knoxville News Sentinel, June 30–July 1, 2011), which names all twelve children of the blended household. Jane (Brown) and Ralph were Hatfield children of Mack and Dorothy, with Joe and Jean Ann. Eudena (Horton) was a daughter of Fred Foster and his first wife Birdie Ann Haggard, and so Jean Ann's step-sister. Sharon (Sharp) was a daughter of Fred and Dorothy, born after April 1950. No record directly naming Jean Ann's father has been found; the family confirmation stands.",
+    "answer": "Resolved by Charles Edward Foster's obituary (Knoxville News Sentinel, June 30–July 1, 2011), which names the children of the blended household. Jane (Brown) and Ralph were Hatfield children of Mack and Dorothy, with Joe and Jean Ann. Eudena (Horton) was a daughter of Fred Foster and his first wife Birdie Ann Haggard, and so Jean Ann's step-sister. Sharon (Sharp) was a daughter of Fred and Dorothy, born after April 1950. No record directly naming Jean Ann's father has been found; the family confirmation stands. Everette Starlyn Foster (1952–2023), a son of Fred and Dorothy also named in that obituary, makes thirteen; his April 2023 obituary lists Jane Brown and Sadie Louise Atkinson among those who preceded him and Jean Anne Hall among his survivors.",
     "answerCitations": [
       {
         "sourceId": "fs-census-1940-dorothy-hatfield-lafollette-tn"
@@ -464,6 +485,9 @@
       },
       {
         "sourceId": "obit-charles-edward-foster-2011"
+      },
+      {
+        "sourceId": "obit-everette-starlyn-foster-2023"
       }
     ]
   },
@@ -506,7 +530,7 @@
     "priority": 12,
     "status": "partly-answered",
     "origin": "Pass 6, Conflicts and open questions",
-    "answer": "Two parts advanced: (1) FamilySearch profile MQQS-1DL (Laban Mallicoat, 1875–1940) names his parents as John Malicoat and Fronie Safronia Nash (upgrading Safronia Nash to probable pending primary TN death certificates). (2) WikiTree's 'Morse' maiden name for Dorothy is resolved: an erroneous merge on FamilySearch profile LYDG-HZ2 set Ernest Monroe Morse Jr. and Julia Ellen Hicks as Preferred parents while Laban Mallicoat and Rebecca Jan Goodman sit as non-preferred parents. Whether Aaron and Frances Malicoat were John's parents remains open. Pass 9: Laban's 1940 Tennessee death certificate names his mother as Froda (Safronia) Nash, confirming Nash, and gives his wife Rebecca's age as 53. A May 19, 2025 FamilySearch Collaborate note claims Dorothy was born to Earnest M. Morse Jr. and Julia Ellen Hicks and later adopted by Laban and Rebecca; this is an unverified clue.",
+    "answer": "Two parts advanced: (1) FamilySearch profile MQQS-1DL (Laban Mallicoat, 1875–1940) names his parents as John Malicoat and Fronie Safronia Nash (upgrading Safronia Nash to probable pending primary TN death certificates). (2) WikiTree's 'Morse' maiden name for Dorothy is resolved: an erroneous merge on FamilySearch profile LYDG-HZ2 set Ernest Monroe Morse Jr. and Julia Ellen Hicks as Preferred parents while Laban Mallicoat and Rebecca Jan Goodman sit as non-preferred parents. Aaron and Frances Malicoat were probably John's parents: their son John is an infant in 1850 and still in their household in 1860 and, aged 19, in 1870, fitting the John, 30, of 1880. Aaron's own father is unproved; compiled trees name Larkin Rutherford Mallicoat, but no record supports it. Pass 9: Laban's 1940 Tennessee death certificate names his mother as Froda (Safronia) Nash, confirming Nash, and gives his wife Rebecca's age as 53. A May 19, 2025 FamilySearch Collaborate note claims Dorothy was born to Earnest M. Morse Jr. and Julia Ellen Hicks and later adopted by Laban and Rebecca; this is an unverified clue. Dorothy is in Laban and Rebecca's household in the 1920 and 1930 censuses, and Rebecca's 1959 death certificate names her as Rebecca's daughter; no adoption record has been found.",
     "answerCitations": [
       {
         "sourceId": "fg-laban-mallicoat"
@@ -519,6 +543,24 @@
       },
       {
         "sourceId": "fs-collaborate-dorothy-adoption-2025"
+      },
+      {
+        "sourceId": "tngenweb-campbell-1850"
+      },
+      {
+        "sourceId": "tngenweb-campbell-1860"
+      },
+      {
+        "sourceId": "tngenweb-campbell-1870"
+      },
+      {
+        "sourceId": "fs-census-1920-laban-mallicoat"
+      },
+      {
+        "sourceId": "fs-census-1930-laban-mallicote"
+      },
+      {
+        "sourceId": "fs-death-1959-rebecca-mallicote"
       }
     ]
   },
@@ -533,12 +575,15 @@
       "lucinda-justice"
     ],
     "priority": 15,
-    "status": "open",
+    "status": "partly-answered",
     "origin": "Slice 3, FamilySearch primary records",
-    "answer": "The August 15, 1829 Floyd County, KY clerk's certificate names Simeon Justice as Lucinda's father. The compiled claim that Jonathan Justice and Hannah (Doty) Justice were her parents is contradicted by that certificate and has been removed from the tree. Simeon's own parentage is unproved; it would need a record naming Simeon's father.",
+    "answer": "The August 15, 1829 Floyd County, KY clerk's certificate names Simeon Justice as Lucinda's father. The compiled claim that Jonathan Justice and Hannah (Doty) Justice were her parents is contradicted by that certificate and has been removed from the tree. Simeon's own parentage is unproved; it would need a record naming Simeon's father. Pittsylvania County, VA Order Book 9, p. 230 (February 17, 1800), as quoted in a compiled Justice family history, records John and Simeon Justice, orphans of Simeon Justice deceased, choosing a guardian. That probably makes Lucinda's father a son of Simeon Justice Sr. (died 1783) and Elizabeth Turley, but no record yet ties the orphan to him.",
     "answerCitations": [
       {
         "sourceId": "fs-marriage-1829-william-hall-lucinda-justice"
+      },
+      {
+        "sourceId": "justice-first-families-eastern-ky"
       }
     ]
   },
@@ -555,8 +600,13 @@
       "malinda-gray"
     ],
     "priority": 16,
-    "status": "open",
+    "status": "partly-answered",
     "origin": "Slice 3, FamilySearch primary records",
-    "answer": "Not yet read. No scan of a 1915 record for Hannah Brewster Whitt was in the Slice 3 set. The 1901 Buchanan County marriage register image (1:1:686M-8DV5) was reported as restricted by the Library of Virginia; the saved image 80 of 108 is readable but a close look did not clearly show a J. C. Chaney and Carrie Elswick entry. The 1841 Scott County minister's returns image (1:1:XR9X-245, image 42 of 105) shows a FamilySearch \"Limited Access Image\" screen. Caroline's marriage date of July 18, 1901, and the McPeek-Gray marriage of September 9, 1841, still rest on the earlier sources."
+    "answer": "Partly read. The 1901 Buchanan County marriage is now read from its index (1:1:686M-8DVR): Carrie Elswick, 24, and J. C. Chaney, 27, married July 18, 1901, with the bride's parents indexed as Miles and Vig Elswick and the groom's father as Jonathan Chaney; the register image is behind a Library of Virginia access lock. No scan of a 1915 record for Hannah Brewster Whitt has been found. The 1841 Scott County minister's returns image (1:1:XR9X-245, image 42 of 105) shows a FamilySearch \"Limited Access Image\" screen, so the McPeek-Gray marriage of September 9, 1841, still rests on the earlier sources.",
+    "answerCitations": [
+      {
+        "sourceId": "fs-marriage-1901-jc-chaney-carrie-elswick"
+      }
+    ]
   }
 ]
