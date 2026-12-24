@@ -31,8 +31,36 @@
   .print-gazette-btn,
   .gedcom-link,
   .places-map,
-  .leaflet-container {
+  .leaflet-container,
+  .document-reader,
+  .documents-view,
+  .doc-carousel,
+  .timeline-docs,
+  .person-documents,
+  .place-documents {
     display: none !important;
+  }
+
+  .gazette-doc-index {
+    display: block !important;
+    break-before: page;
+    font-family: var(--font-sans);
+    font-size: 8.5pt;
+    color: #000 !important;
+  }
+
+  .gazette-doc-index h2 {
+    font-size: 12pt;
+    margin: 0 0 8pt;
+  }
+
+  .gazette-doc-index ol {
+    margin: 0;
+    padding-left: 1.2em;
+  }
+
+  .gazette-doc-index li {
+    margin: 0 0 3pt;
   }
 
   .view-root {

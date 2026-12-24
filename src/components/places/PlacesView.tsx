@@ -17,6 +17,7 @@ import { formatDate, yearOf } from "../../lib/dates";
 import { displayName } from "../../lib/names";
 import type { LineageId, Place } from "../../types";
 import { useIsMobile } from "../../hooks/useMediaQuery";
+import { PlaceDocuments } from "../documents/DocumentIntegrations";
 
 const ARC_COLORS: Record<LineageId, string> = {
   hall: "#9C8456",
@@ -172,11 +173,15 @@ export function PlacesView({
   onSelectPlace,
   onSelectPerson,
   onClosePlace,
+  onOpenDocument,
+  onSeeAllDocuments,
 }: {
   placeId?: string;
   onSelectPlace: (id: string) => void;
   onSelectPerson: (id: string) => void;
   onClosePlace: () => void;
+  onOpenDocument: (id: string, placeId: string) => void;
+  onSeeAllDocuments: (placeId: string) => void;
 }) {
   const mobile = useIsMobile();
   const [arcsOn, setArcsOn] = useState(() => {
@@ -472,6 +477,11 @@ export function PlacesView({
               );
             })}
           </ul>
+          <PlaceDocuments
+            placeId={selected.id}
+            onOpen={(id) => onOpenDocument(id, selected.id)}
+            onSeeAll={() => onSeeAllDocuments(selected.id)}
+          />
         </aside>
       ) : null}
     </div>

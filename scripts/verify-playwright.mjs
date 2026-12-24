@@ -28,6 +28,9 @@ const MIME = {
   ".json": "application/json",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".webp": "image/webp",
+  ".pdf": "application/pdf",
+  ".txt": "text/plain; charset=utf-8",
   ".woff2": "font/woff2",
   ".ged": "text/plain; charset=utf-8",
   ".map": "application/json",
@@ -62,7 +65,7 @@ async function checkPage(page, label) {
   }
 }
 
-const NAV_LABELS = ["Tree", "Timeline", "Places", "Stories"];
+const NAV_LABELS = ["Tree", "Timeline", "Places", "Documents", "Stories"];
 const QUESTION_UI = /Open Questions?|\bQuestions\b|Still a question|View question|questions that remain/;
 const QUESTION_DOM = 'a[href*="questions"], .questions-view, .question-card, .question-row, .callout.question';
 

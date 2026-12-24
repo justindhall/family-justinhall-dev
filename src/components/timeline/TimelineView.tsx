@@ -5,6 +5,7 @@ import { displayName } from "../../lib/names";
 import { LINEAGE_COLORS } from "../../lib/lineage";
 import type { EventType, LineageId, LifeEvent, Person } from "../../types";
 import { ConfidenceBadge } from "../ui/ConfidenceBadge";
+import { TimelineDocBadge } from "../documents/DocumentIntegrations";
 
 const ERAS: { title: string; start: number; end: number }[] = [
   { title: "Colonial Maryland & Virginia", start: 0, end: 1775 },
@@ -42,11 +43,13 @@ export function TimelineView({
   eventTypes,
   onFiltersChange,
   onSelectPerson,
+  onOpenDocument,
 }: {
   lineageFilters?: LineageId[];
   eventTypes?: EventType[];
   onFiltersChange: (lineage: LineageId[], types: EventType[]) => void;
   onSelectPerson: (id: string) => void;
+  onOpenDocument: (id: string, eventId: string) => void;
 }) {
   const [mode, setMode] = useState<"key" | "all">("key");
   const lineages = lineageFilters ?? [];
@@ -240,6 +243,7 @@ export function TimelineView({
                       })}
                       <ConfidenceBadge confidence={item.confidence} />
                     </div>
+                    <TimelineDocBadge eventId={item.id} onOpen={(docId) => onOpenDocument(docId, item.id)} />
                   </div>
                 </article>
               ))}

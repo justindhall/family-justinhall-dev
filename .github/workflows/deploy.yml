@@ -25,16 +25,29 @@ jobs:
           cache: npm
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Fetch docs-media
+        run: |
+          git fetch --depth=1 origin docs-media
+          mkdir -p _docs-media
+          git archive FETCH_HEAD | tar -x -C _docs-media
+      - name: Verify docs-media hashes
+        run: node scripts/verify-docs-media.mjs _docs-media
       - name: Install dependencies
         run: npm ci
       - name: Validate data
-        run: node scripts/validate-data.mjs data
+        run: node scripts/validate-data.mjs data --docs _docs-media
       - name: Generate GEDCOM
         run: node scripts/generate-gedcom.mjs
+      - name: Build documents index
+        run: node scripts/build-docs-index.mjs
       - name: Typecheck
         run: npm run typecheck
       - name: Build
         run: npx vite build
+      - name: Stage documents into dist/docs
+        env:
+          DOCS_MEDIA_DIR: _docs-media
+        run: node scripts/stage-docs.mjs dist/docs _docs-media
       - name: Validate built output
         run: node scripts/validate-data.mjs data --dist dist
       - name: Upload Pages artifact

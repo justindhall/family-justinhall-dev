@@ -7,3 +7,6 @@ test-results
 .vite
 public/hall-family-tree.ged
 artifacts
+.docs-media
+.docs-index
+_docs-media

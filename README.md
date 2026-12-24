@@ -8,12 +8,15 @@ Public static site for **family.justinhall.dev** — an interactive explorer for
 - Hash routing for GitHub Pages
 - Leaflet (OpenStreetMap) for Places
 - Checked-in JSON under `data/`, validated by `scripts/validate-data.mjs`
+- Documents Archive metadata in `data/documents.json` and `data/transcripts/`; scans live on the orphan `docs-media` branch and are staged into `dist/docs/` at deploy
 
 ## Scripts
 
 ```bash
 npm install
 npm run validate          # schema + privacy checks
+node scripts/validate-data.mjs data --docs .docs-media
+node scripts/build-docs-index.mjs
 npm run typecheck
 npm run build             # validate → GEDCOM → typecheck → vite build → dist privacy scan
 npm run preview
