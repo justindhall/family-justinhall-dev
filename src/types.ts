@@ -203,10 +203,71 @@ export interface Meta {
   lastUpdated: string;
 }
 
-export type ViewId = "tree" | "timeline" | "places" | "summary";
+export type ViewId = "tree" | "timeline" | "places" | "documents" | "summary";
 export type DrawerTab = "story" | "family" | "sources" | "notes";
 export type ChartKind = "fan" | "pedigree";
 export type GenLimit = 4 | 6 | "all";
+
+export type Provenance =
+  | "public-domain-nara"
+  | "lva-chancery"
+  | "familysearch-ark"
+  | "state-vital-record"
+  | "county-court"
+  | "newspaper-archive"
+  | "fold3"
+  | "findagrave"
+  | "wikitree"
+  | "family-supplied"
+  | "other";
+
+export type DisplayMode = "inline-image" | "transcript-and-link" | "link-only";
+
+export type RecordType =
+  | SourceType
+  | "probate"
+  | "land-record"
+  | "pension"
+  | "newspaper"
+  | "book-excerpt"
+  | "photo";
+
+export interface DocumentPage {
+  n: number;
+  label?: string;
+  image?: string;
+  thumb?: string;
+  zoom?: string;
+  pdf?: string;
+  width?: number;
+  height?: number;
+  transcript?: string;
+}
+
+export interface DocumentTranscript {
+  kind: "full" | "partial" | "abstract" | "ocr-raw";
+  path?: string;
+  inline?: string;
+  transcribedBy?: string;
+}
+
+export type DocumentSort = "relevance" | "date-asc" | "date-desc" | "title";
+export type DocumentLayout = "grid" | "list";
+
+export interface DocumentRouteFilters {
+  q?: string;
+  type?: string[];
+  surname?: string[];
+  year?: string;
+  place?: string[];
+  person?: string[];
+  provenance?: string[];
+  transcript?: boolean;
+  image?: boolean;
+  sort?: DocumentSort;
+  layout?: DocumentLayout;
+  line?: string[];
+}
 
 export interface RouteState {
   view: ViewId;
@@ -219,4 +280,9 @@ export interface RouteState {
   focus?: string;
   lineageFilters?: LineageId[];
   eventTypes?: EventType[];
+  documentId?: string;
+  documentPage?: number;
+  documentFrom?: string;
+  documentMissing?: boolean;
+  docs?: DocumentRouteFilters;
 }

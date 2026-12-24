@@ -9,6 +9,9 @@ import { useIsMobile } from "../../hooks/useMediaQuery";
 import type { Citation, DrawerTab, Person, Story } from "../../types";
 import { Avatar } from "../ui/Avatar";
 import { ConfidenceBadge } from "../ui/ConfidenceBadge";
+import { PersonDocuments } from "../documents/DocumentIntegrations";
+import { DocumentThumb } from "../documents/DocumentThumb";
+import { useDocumentsByRef, useDocumentsMeta } from "../../hooks/useDocuments";
 
 function placeLabel(placeId?: string): string | undefined {
   const pl = placeId ? placeById.get(placeId) : undefined;
@@ -27,6 +30,8 @@ export function PersonDrawer({
   onSelectPerson,
   onShowInTree,
   onCopyLink,
+  onOpenDocument,
+  onSeeAllDocuments,
 }: {
   personId: string;
   tab: DrawerTab;
@@ -35,6 +40,8 @@ export function PersonDrawer({
   onSelectPerson: (id: string) => void;
   onShowInTree: (id: string) => void;
   onCopyLink: (ok?: boolean) => void;
+  onOpenDocument: (id: string) => void;
+  onSeeAllDocuments: () => void;
 }) {
   const mobile = useIsMobile();
   const person = personById.get(personId);
@@ -199,9 +206,13 @@ export function PersonDrawer({
         </div>
 
         <div className="drawer-body" ref={bodyRef}>
-          {tab === "story" ? <StoryTab person={person} /> : null}
+          {tab === "story" ? (
+            <StoryTab person={person} onOpenDocument={onOpenDocument} onSeeAllDocuments={onSeeAllDocuments} />
+          ) : null}
           {tab === "family" ? <FamilyTab person={person} onSelectPerson={onSelectPerson} /> : null}
-          {tab === "sources" ? <SourcesTab person={person} /> : null}
+          {tab === "sources" ? (
+            <SourcesTab person={person} onOpenDocument={onOpenDocument} onSeeAllDocuments={onSeeAllDocuments} />
+          ) : null}
           {tab === "notes" ? <NotesTab person={person} /> : null}
         </div>
       </aside>
@@ -278,7 +289,15 @@ function StoryBio({ story }: { story: Story }) {
   );
 }
 
-function StoryTab({ person }: { person: Person }) {
+function StoryTab({
+  person,
+  onOpenDocument,
+  onSeeAllDocuments,
+}: {
+  person: Person;
+  onOpenDocument: (id: string) => void;
+  onSeeAllDocuments: () => void;
+}) {
   const bios = (person.storyIds ?? [])
     .map((id) => stories.find((s) => s.id === id))
     .filter(Boolean);
@@ -326,6 +345,13 @@ function StoryTab({ person }: { person: Person }) {
           ))}
         </ol>
       </section>
+
+      <PersonDocuments
+        personId={person.id}
+        compact
+        onOpen={onOpenDocument}
+        onSeeAll={onSeeAllDocuments}
+      />
 
       <EvidenceCallouts person={person} />
     </div>
@@ -465,9 +491,19 @@ function collectCitations(person: Person): Citation[] {
   return out;
 }
 
-function SourcesTab({ person }: { person: Person }) {
+function SourcesTab({
+  person,
+  onOpenDocument,
+  onSeeAllDocuments,
+}: {
+  person: Person;
+  onOpenDocument: (id: string) => void;
+  onSeeAllDocuments: () => void;
+}) {
   const citations = collectCitations(person);
   const bySource = new Map<string, Citation[]>();
+  const byRef = useDocumentsByRef(true);
+  const { byId } = useDocumentsMeta(true);
   for (const c of citations) {
     const list = bySource.get(c.sourceId) ?? [];
     list.push(c);
@@ -476,25 +512,52 @@ function SourcesTab({ person }: { person: Person }) {
 
   return (
     <div className="sources-tab">
+      <PersonDocuments personId={person.id} onOpen={onOpenDocument} onSeeAll={onSeeAllDocuments} />
       {[...bySource.entries()].map(([id, cits]) => {
         const s = sourceById.get(id);
         if (!s) return null;
         const details = [...new Set(cits.map((c) => [c.locator, c.note].filter(Boolean).join(" · ")).filter(Boolean))];
+        const docId = byRef?.source[id]?.[0];
+        const doc = docId ? byId.get(docId) : undefined;
         return (
-          <article key={id} className="source-card">
-            <span className="source-type">{sourceTypeLabel(s.type)}</span>
-            <h3>{s.title}</h3>
-            <p>{[s.publisher, s.date].filter(Boolean).join(" · ") || "Family record"}</p>
-            {details.map((detail) => (
-              <p key={detail} className="source-detail">
-                {detail}
-              </p>
-            ))}
-            {s.url && s.visibility === "public" ? (
-              <a href={s.url} target="_blank" rel="noreferrer">
-                View source ↗
-              </a>
+          <article key={id} className={`source-card${doc ? " has-document" : ""}`}>
+            {doc ? (
+              <button type="button" className="source-doc-thumb" onClick={() => onOpenDocument(doc.id)} aria-label={`Inspect document: ${doc.title}`}>
+                <DocumentThumb doc={doc} decorative />
+              </button>
             ) : null}
+            <div className="source-card-body">
+              <span className="source-type">{sourceTypeLabel(s.type)}</span>
+              <h3>{s.title}</h3>
+              <p className="source-card-meta">
+                {s.publisher ? <span className="source-card-meta-token">{s.publisher}</span> : null}
+                {s.publisher && s.date ? (
+                  <span className="source-card-meta-sep" aria-hidden="true">
+                    {" "}
+                    ·{" "}
+                  </span>
+                ) : null}
+                {s.date ? <span className="source-card-date">{s.date}</span> : null}
+                {!s.publisher && !s.date ? "Family record" : null}
+              </p>
+              {details.map((detail) => (
+                <p key={detail} className="source-detail">
+                  {detail}
+                </p>
+              ))}
+              <div className="source-card-actions">
+                {doc ? (
+                  <button type="button" className="pill" onClick={() => onOpenDocument(doc.id)}>
+                    Inspect document
+                  </button>
+                ) : null}
+                {s.url && s.visibility === "public" ? (
+                  <a href={s.url} target="_blank" rel="noreferrer">
+                    View source ↗
+                  </a>
+                ) : null}
+              </div>
+            </div>
           </article>
         );
       })}

@@ -4,10 +4,12 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "prebuild": "node scripts/validate-data.mjs data && node scripts/generate-gedcom.mjs",
-    "dev": "vite",
+    "prebuild": "node scripts/validate-data.mjs data && node scripts/generate-gedcom.mjs && node scripts/build-docs-index.mjs",
+    "dev": "node scripts/build-docs-index.mjs && vite",
     "typecheck": "tsc --noEmit",
-    "build": "tsc --noEmit && vite build && node scripts/validate-data.mjs data --dist dist",
+    "build": "tsc --noEmit && vite build",
+    "stage-docs": "node scripts/verify-docs-media.mjs && node scripts/stage-docs.mjs",
+    "build:pages": "npm run build && npm run stage-docs && node scripts/validate-data.mjs data --dist dist",
     "preview": "vite preview",
     "validate": "node scripts/validate-data.mjs data",
     "verify": "node scripts/verify-playwright.mjs"

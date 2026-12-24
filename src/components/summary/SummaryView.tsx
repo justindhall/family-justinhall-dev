@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { meta, people, personById, sortedChapters, sourceById } from "../../data";
 import { parseInlineCitations } from "../../lib/citations";
 import { displayName } from "../../lib/names";
+import { GazetteDocumentIndex } from "../documents/DocumentIntegrations";
+import { useDocumentsByRef } from "../../hooks/useDocuments";
 
 function scrollBehavior(): ScrollBehavior {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
@@ -11,10 +13,12 @@ export function SummaryView({
   chapterId,
   onSelectPerson,
   onExport,
+  onOpenDocument,
 }: {
   chapterId?: string;
   onSelectPerson: (id: string) => void;
   onExport: () => void;
+  onOpenDocument: (id: string) => void;
 }) {
   const [active, setActive] = useState(chapterId ?? sortedChapters[0]?.id);
   const refs = useRef<Record<string, HTMLElement | null>>({});
@@ -101,10 +105,12 @@ export function SummaryView({
             }}
             onSelectPerson={onSelectPerson}
             onExport={onExport}
+            onOpenDocument={onOpenDocument}
             isLast={idx === sortedChapters.length - 1}
           />
         ))}
       </div>
+      <GazetteDocumentIndex />
     </div>
   );
 }
@@ -118,6 +124,7 @@ function ChapterBlock({
   setRef,
   onSelectPerson,
   onExport,
+  onOpenDocument,
   isLast,
 }: {
   id: string;
@@ -128,8 +135,10 @@ function ChapterBlock({
   setRef: (el: HTMLElement | null) => void;
   onSelectPerson: (id: string) => void;
   onExport: () => void;
+  onOpenDocument: (id: string) => void;
   isLast: boolean;
 }) {
+  const byRef = useDocumentsByRef(true);
   const citeMap = useMemo(() => {
     const ids: string[] = [];
     for (const m of body.matchAll(/\[@([a-z0-9-]+)\]/g)) {
@@ -149,18 +158,27 @@ function ChapterBlock({
       </p>
       <h2>{title}</h2>
       <div className="chapter-body">
-        {renderParagraphs(segments, nameIndex, onSelectPerson, id)}
+        {renderParagraphs(segments, nameIndex, onSelectPerson, id, citeMap, byRef, onOpenDocument)}
       </div>
       {id === "overview" ? <DisagreeBlock onSelectPerson={onSelectPerson} /> : null}
       {citeMap.length > 0 ? (
         <ol className="chapter-footnotes">
           {citeMap.map((sid, i) => {
             const s = sourceById.get(sid);
+            const docIds = byRef?.source[sid] ?? [];
             return (
               <li key={sid} id={`fn-${id}-${i + 1}`}>
                 {s?.title ?? sid}
                 {s?.publisher ? ` — ${s.publisher}` : ""}
                 {s?.date ? ` (${s.date})` : ""}
+                {docIds[0] ? (
+                  <>
+                    {" "}
+                    <button type="button" className="text-link no-print" onClick={() => onOpenDocument(docIds[0]!)}>
+                      View document
+                    </button>
+                  </>
+                ) : null}
               </li>
             );
           })}
@@ -191,6 +209,9 @@ function renderParagraphs(
   names: { name: string; id: string }[],
   onSelectPerson: (id: string) => void,
   chapterId: string,
+  citeMap: string[],
+  byRef: { source: Record<string, string[]> } | null,
+  onOpenDocument: (id: string) => void,
 ) {
   const text = segments
     .map((s) => (s.type === "text" ? s.text ?? "" : `⟦${s.n}⟧`))
@@ -198,7 +219,7 @@ function renderParagraphs(
   const paras = text.split(/\n\n+/);
   return paras.map((para, i) => (
     <p key={i}>
-      {linkify(para, names, onSelectPerson, chapterId)}
+      {linkify(para, names, onSelectPerson, chapterId, citeMap, byRef, onOpenDocument)}
     </p>
   ));
 }
@@ -228,6 +249,9 @@ function linkify(
   names: { name: string; id: string }[],
   onSelectPerson: (id: string) => void,
   chapterId: string,
+  citeMap: string[],
+  byRef: { source: Record<string, string[]> } | null,
+  onOpenDocument: (id: string) => void,
 ) {
   // Replace citation markers, person names, then inline markdown on leftover text.
   const parts: ReactNode[] = [];
@@ -260,13 +284,16 @@ function linkify(
       if (citeIdx > 0) pushText(remaining.slice(0, citeIdx));
       const n = Number(cite![1]);
       const fnId = `fn-${chapterId}-${n}`;
+      const sourceId = citeMap[n - 1];
+      const docIds = sourceId ? (byRef?.source[sourceId] ?? []) : [];
       parts.push(
         <sup key={key++}>
           <a
-            href={`#${fnId}`}
+            href={docIds[0] ? `#/documents/${docIds[0]}` : `#${fnId}`}
             onClick={(e) => {
               e.preventDefault();
-              document.getElementById(fnId)?.scrollIntoView({ behavior: scrollBehavior(), block: "nearest" });
+              if (docIds[0]) onOpenDocument(docIds[0]);
+              else document.getElementById(fnId)?.scrollIntoView({ behavior: scrollBehavior(), block: "nearest" });
             }}
           >
             {n}

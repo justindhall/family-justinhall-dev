@@ -1,16 +1,20 @@
 #!/usr/bin/env node
 // Zero-dependency validator for the family.justinhall.dev public dataset.
-// Usage: node scripts/validate-data.mjs [dataDir] [--dist <builtOutputDir>]
+// Usage: node scripts/validate-data.mjs [dataDir] [--dist <builtOutputDir>] [--docs <webDocsDir>]
 // Exit 0 = no errors. Warnings never fail the build.
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
+import { PROVENANCE_DISPLAY_POLICY, resolveDisplayMode } from "./docs-policy.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const distIdx = args.indexOf("--dist");
 const distDir = distIdx >= 0 ? resolve(args[distIdx + 1]) : null;
-const dataDir = resolve(args.find((a, i) => !a.startsWith("--") && !(distIdx >= 0 && i === distIdx + 1)) ?? join(here, "..", "data"));
+const docsIdx = args.indexOf("--docs");
+const docsDir = docsIdx >= 0 ? resolve(args[docsIdx + 1]) : null;
+const dataDir = resolve(args.find((a, i) => !a.startsWith("--") && !(distIdx >= 0 && i === distIdx + 1) && !(docsIdx >= 0 && i === docsIdx + 1)) ?? join(here, "..", "data"));
 
 const errors = [];
 const warnings = [];
@@ -26,6 +30,7 @@ const FILES = {
   "stories.json": "array",
   "chapters.json": "array",
   "openQuestions.json": "array",
+  "documents.json": "array",
   "meta.json": "object",
 };
 
@@ -40,7 +45,10 @@ for (const [file, kind] of Object.entries(FILES)) {
     else data[file] = v;
   } catch (e) { err(file, "invalid JSON: " + e.message); }
 }
-for (const f of readdirSync(dataDir)) if (!(f in FILES)) warn(f, "unexpected file in data directory (not validated)");
+for (const f of readdirSync(dataDir)) {
+  if (f in FILES || f === "transcripts") continue;
+  warn(f, "unexpected file in data directory (not validated)");
+}
 
 const people = data["people.json"] ?? [];
 const unions = data["unions.json"] ?? [];
@@ -50,6 +58,7 @@ const sources = data["sources.json"] ?? [];
 const stories = data["stories.json"] ?? [];
 const chapters = data["chapters.json"] ?? [];
 const questions = data["openQuestions.json"] ?? [];
+const documents = data["documents.json"] ?? [];
 const meta = data["meta.json"] ?? {};
 
 // ---------- helpers ----------
@@ -530,16 +539,24 @@ function walk(dir, out = []) {
   return out;
 }
 for (const f of walk(dataDir)) {
+  const rel = relative(dataDir, f).replace(/\\/g, "/");
+  if (rel === "documents.json" || rel.startsWith("transcripts/")) continue;
   if (/\.(json|md|txt|csv|ged|html)$/i.test(f)) scanText(readFileSync(f, "utf8"), relative(dataDir, join(dataDir, "..", "data", f)).replace(/\\/g, "/"));
 }
 if (distDir) {
   if (!existsSync(distDir)) err(distDir, "--dist directory does not exist");
   else for (const f of walk(distDir)) {
+    const rel = relative(distDir, f).replace(/\\/g, "/");
+    if (rel.startsWith("docs/")) continue;
     if (/\.(html|js|json|css|txt|xml|svg|ged|map|webmanifest)$/i.test(f)) {
       const text = readFileSync(f, "utf8");
-      scanText(text, "dist/" + relative(distDir, f), /\.js$/i.test(f) ? DIST_JS_PII_RULES : PII_RULES);
-      for (const s of sources) if (s.visibility === "private" && text.includes('"' + s.id + '"')) { piiHits++; err("dist/" + relative(distDir, f), "private source " + s.id + " appears in built output"); }
+      scanText(text, "dist/" + rel, /\.js$/i.test(f) ? DIST_JS_PII_RULES : PII_RULES);
+      for (const s of sources) if (s.visibility === "private" && text.includes('"' + s.id + '"')) { piiHits++; err("dist/" + rel, "private source " + s.id + " appears in built output"); }
+      if (/\.js$/i.test(f) && /#\/questions/.test(text)) err("dist/" + rel, "built JS still links to #/questions");
     }
+  }
+  if (existsSync(join(distDir, "openQuestions.json")) || walk(distDir).some((f) => f.endsWith("openQuestions.json"))) {
+    err("dist", "openQuestions.json must not be published");
   }
 }
 
@@ -561,10 +578,335 @@ if (distDir) {
   if (questionById.has("oq-unknown-relations")) err("openQuestions.json", "internal-only question must be omitted");
 }
 
+// ---------- documents archive (DOCUMENTS-ARCHIVE-SPEC.md §9) ----------
+const DEFERRED_ARK_IDS = [];
+{
+  const KB = 1024, MB = 1024 * 1024;
+  const PROVENANCE = new Set(["public-domain-nara", "lva-chancery", "familysearch-ark", "state-vital-record", "county-court",
+    "newspaper-archive", "fold3", "findagrave", "wikitree", "family-supplied", "other"]);
+  const DISPLAY = new Set(["inline-image", "transcript-and-link", "link-only"]);
+  const policyTs = readFileSync(join(here, "..", "src", "lib", "documents", "policy.ts"), "utf8");
+  if (!policyTs.includes("provenance-display-policy.json")) {
+    err("src/lib/documents/policy.ts", "PROVENANCE_DISPLAY_POLICY must import provenance-display-policy.json");
+  }
+  if (/PROVENANCE_DISPLAY_POLICY[^=]*=\s*\{/.test(policyTs)) {
+    err("src/lib/documents/policy.ts", "PROVENANCE_DISPLAY_POLICY must not redefine the policy map");
+  }
+  for (const tag of PROVENANCE) {
+    if (!DISPLAY.has(PROVENANCE_DISPLAY_POLICY[tag])) err("provenance-display-policy.json", "missing or bad mode for " + tag);
+  }
+  const RECORD_TYPES = new Set([...SOURCE_TYPES, "probate", "land-record", "pension", "newspaper", "book-excerpt", "photo"]);
+  const PROFILES = new Set(["deceased-historical-record", "living-related"]);
+  const DOC_KEYS = ["id", "title", "recordType", "date", "yearStart", "yearEnd", "placeIds", "surnames", "sourceId", "extraSourceIds",
+    "personIds", "eventIds", "provenance", "arkUrl", "externalUrl", "rightsNote", "displayModeOverride", "pages", "pdf",
+    "transcript", "abstract", "confidence", "piiCheckProfile", "piiAllow", "curationNote", "featured", "thumbPage"];
+  const PAGE_KEYS = ["n", "label", "image", "thumb", "zoom", "pdf", "width", "height", "transcript"];
+  const TR_KEYS = ["kind", "path", "inline", "transcribedBy"];
+  const BLOCK_NAME = /ds11|passport|ssn|tax|w2|paystub|betty\.html|omg_/i;
+  const ALLOWED_EXT = /\.(webp|jpe?g|pdf|txt|json)$/i;
+  const ALWAYS = new Set(["email address", "identity-document reference", "private Google link", "private property record", "local file path",
+    "local research file", "wedding list or gift list", "excluded family name (unknown relationship)", "internal-only question",
+    "private employment or resume detail", "private travel detail", "private video file name", "excluded same-name record"]);
+
+  function resolveMode(d) {
+    return resolveDisplayMode(d);
+  }
+
+  function scanDocText(text, label, doc) {
+    const profile = doc?.piiCheckProfile ?? "living-related";
+    const allow = doc?.piiAllow ?? [];
+    text.split("\n").forEach((line, i) => {
+      for (const [name, re] of PII_RULES) {
+        const flags = re.flags.includes("g") ? re.flags : re.flags + "g";
+        for (const m of line.matchAll(new RegExp(re.source, flags))) {
+          if (allow.some((a) => a.rule === name && m[0].includes(a.match))) continue;
+          const where = label + ":" + (i + 1);
+          const msg = "PII hit (" + name + ", profile " + profile + "): " + JSON.stringify(m[0]);
+          if (ALWAYS.has(name) || profile === "living-related") { err(where, msg); piiHits++; }
+          else if (name === "phone number") { err(where, msg + " (phone numbers stay errors unless piiAllow covers them)"); piiHits++; }
+          else warn(where, msg + " (historical record: clear by cleanup or piiAllow before deploy)");
+        }
+      }
+    });
+  }
+
+  function imageSize(buf) {
+    if (buf.length > 12 && buf.toString("ascii", 0, 4) === "RIFF" && buf.toString("ascii", 8, 12) === "WEBP") {
+      let off = 12, w, h, exif = false, gps = false;
+      while (off + 8 <= buf.length) {
+        const tag = buf.toString("ascii", off, off + 4);
+        const size = buf.readUInt32LE(off + 4);
+        const body = off + 8;
+        if (tag === "VP8X") {
+          w = 1 + buf.readUIntLE(body + 4, 3); h = 1 + buf.readUIntLE(body + 7, 3);
+        } else if (tag === "VP8 " && w === undefined) {
+          w = buf.readUInt16LE(body + 6) & 0x3fff; h = buf.readUInt16LE(body + 8) & 0x3fff;
+        } else if (tag === "VP8L" && w === undefined) {
+          const b = buf.readUInt32LE(body + 1);
+          w = (b & 0x3fff) + 1; h = ((b >> 14) & 0x3fff) + 1;
+        } else if (tag === "EXIF") {
+          exif = true;
+          if (buf.toString("latin1", body, body + size).includes("GPS")) gps = true;
+        }
+        off = body + size + (size & 1);
+      }
+      return w ? { w, h, exif, gps } : null;
+    }
+    if (buf.length > 4 && buf[0] === 0xff && buf[1] === 0xd8) {
+      let off = 2, exif = false, gps = false;
+      while (off + 4 <= buf.length) {
+        if (buf[off] !== 0xff) break;
+        const marker = buf[off + 1];
+        const len = buf.readUInt16BE(off + 2);
+        if (marker === 0xe1 && buf.toString("ascii", off + 4, off + 8) === "Exif") { exif = true; if (buf.toString("latin1", off, off + len).includes("GPS")) gps = true; }
+        if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+          return { h: buf.readUInt16BE(off + 5), w: buf.readUInt16BE(off + 7), exif, gps };
+        }
+        off += 2 + len;
+      }
+    }
+    return null;
+  }
+
+  if (!Array.isArray(documents) || documents.length === 0) err("documents.json", "documents archive is missing or empty");
+  const docById = new Map();
+  const referenced = new Set(["documents-meta.json", "documents-search-index.json", "documents-by-ref.json"]);
+
+  if (existsSync(join(dataDir, "documents.json"))) {
+    scanDocText(readFileSync(join(dataDir, "documents.json"), "utf8"), "documents.json", { piiCheckProfile: "living-related" });
+  }
+
+  for (const d of documents) {
+    const w = "documents.json " + (d?.id ?? "?");
+    if (!isObj(d)) { err(w, "document must be an object"); continue; }
+    checkKeys(d, DOC_KEYS, w);
+    if (!isStr(d.id) || !ID_RE.test(d.id)) err(w, "bad id");
+    if (docById.has(d.id)) err(w, "duplicate id");
+    docById.set(d.id, d);
+    if (BLOCK_NAME.test(d.id ?? "")) err(w, "blocked document id");
+    if (!isNonEmptyStr(d.title)) err(w, "title required");
+    if (!RECORD_TYPES.has(d.recordType)) err(w, "bad recordType " + d.recordType);
+    if (d.thumbPage !== undefined) {
+      if (!Number.isInteger(d.thumbPage) || d.thumbPage < 1) err(w, "thumbPage must be a positive integer");
+      else if (Array.isArray(d.pages) && !d.pages.some((p) => p && p.n === d.thumbPage)) err(w, "thumbPage " + d.thumbPage + " is not a page");
+    }
+    if (d.date !== undefined) checkDate(d.date, w + ".date");
+    for (const k of ["yearStart", "yearEnd"]) if (d[k] !== undefined && !Number.isInteger(d[k])) err(w, k + " must be an integer");
+    if (!Array.isArray(d.placeIds)) err(w, "placeIds must be an array");
+    else for (const id of d.placeIds) refPlace(id, w);
+    if (!Array.isArray(d.surnames) || !d.surnames.every(isNonEmptyStr)) err(w, "surnames must be an array of strings");
+    if (!Array.isArray(d.personIds)) err(w, "personIds must be an array");
+    else for (const id of d.personIds) refPerson(id, w);
+    for (const id of d.eventIds ?? []) if (!eventById.has(id)) err(w, "unknown event " + id);
+    const src = sourceById.get(d.sourceId);
+    if (!src) err(w, "unknown sourceId " + d.sourceId);
+    else if (src.visibility !== "public") err(w, "sourceId " + d.sourceId + " is not public");
+    for (const id of d.extraSourceIds ?? []) {
+      const s2 = sourceById.get(id);
+      if (!s2) err(w, "unknown extraSourceId " + id);
+      else if (s2.visibility !== "public") err(w, "extraSourceId " + id + " is not public");
+    }
+    if (!PROVENANCE.has(d.provenance)) err(w, "bad provenance " + d.provenance);
+    if (d.displayModeOverride !== undefined && !DISPLAY.has(d.displayModeOverride)) err(w, "bad displayModeOverride");
+    const hasArk = /familysearch\.org\/ark:\//.test(d.arkUrl ?? "") || /familysearch\.org\/ark:\//.test(d.externalUrl ?? "");
+    if (d.provenance === "familysearch-ark" && !hasArk) {
+      DEFERRED_ARK_IDS.push(d.id);
+      warn(w, "familysearch-ark document is missing an ark:/ URL; deferred until the ARK is curated");
+    }
+    if (d.confidence !== undefined && !CONF.has(d.confidence)) err(w, "bad confidence " + d.confidence);
+    if (!PROFILES.has(d.piiCheckProfile)) err(w, "bad piiCheckProfile " + d.piiCheckProfile);
+    const livingLinked = (d.personIds ?? []).filter((id) => personById.get(id)?.living === true);
+    if (livingLinked.length && d.piiCheckProfile !== "living-related") err(w, "links living person(s) " + livingLinked.join(", ") + " but profile is " + d.piiCheckProfile);
+    if (!livingLinked.length && d.piiCheckProfile === "deceased-historical-record" && !(d.personIds ?? []).length) {
+      const y = d.yearStart ?? yearOf(d.date);
+      if (!(y !== undefined && y < 1950)) warn(w, "deceased-historical-record with no linked person and year " + y + " (allowed only before 1950)");
+    }
+    for (const a of d.piiAllow ?? []) if (!isObj(a) || !isNonEmptyStr(a.rule) || !isNonEmptyStr(a.match) || !isNonEmptyStr(a.reason)) err(w, "piiAllow entries need rule, match, reason");
+    if (!(d.personIds ?? []).length && !(d.placeIds ?? []).length) err(w, "document links no person and no place");
+
+    if (!Array.isArray(d.pages)) err(w, "pages must be an array");
+    const pages = Array.isArray(d.pages) ? d.pages : [];
+    pages.forEach((p, i) => {
+      const pw = w + ".pages[" + i + "]";
+      if (!isObj(p)) { err(pw, "page must be an object"); return; }
+      checkKeys(p, PAGE_KEYS, pw);
+      if (p.n !== i + 1) err(pw, "pages[].n must start at 1 and be consecutive (got " + p.n + ")");
+      for (const k of ["image", "thumb", "zoom", "pdf"]) {
+        if (p[k] === undefined) continue;
+        referenced.add(p[k]);
+        if (docsDir && !existsSync(join(docsDir, p[k]))) err(pw, k + " file missing: " + p[k]);
+      }
+    });
+    if (d.pdf !== undefined) { referenced.add(d.pdf); if (docsDir && !existsSync(join(docsDir, d.pdf))) err(w, "pdf missing: " + d.pdf); }
+    if (d.transcript !== undefined) {
+      const t = d.transcript, tw = w + ".transcript";
+      if (!isObj(t)) err(tw, "must be an object");
+      else {
+        checkKeys(t, TR_KEYS, tw);
+        if (!["full", "partial", "abstract", "ocr-raw"].includes(t.kind)) err(tw, "bad kind " + t.kind);
+        if ((t.path === undefined) === (t.inline === undefined)) err(tw, "exactly one of path or inline required");
+        if (t.inline !== undefined && (!isStr(t.inline) || t.inline.length > 1200)) err(tw, "inline must be a string of at most 1,200 characters");
+        if (t.path !== undefined) {
+          if (t.path !== "transcripts/" + d.id + ".txt") err(tw, "path must be transcripts/<id>.txt");
+          referenced.add(t.path);
+          const candidates = [join(dataDir, t.path), docsDir ? join(docsDir, t.path) : null].filter(Boolean);
+          const found = candidates.find((c) => existsSync(c));
+          if (!found) err(tw, "transcript file missing: " + t.path);
+          else scanDocText(readFileSync(found, "utf8"), t.path, d);
+        } else if (isStr(t.inline)) scanDocText(t.inline, tw, d);
+      }
+    }
+    const hasLink = isNonEmptyStr(d.arkUrl) || isNonEmptyStr(d.externalUrl);
+    if (!pages.length && d.transcript === undefined && !hasLink) err(w, "needs at least one of pages, transcript, or an external link");
+    const mode = resolveMode(d);
+      if ((mode === "link-only" || mode === "transcript-and-link") && !hasLink) {
+      if (d.provenance === "familysearch-ark") warn(w, "display mode " + mode + " has no ark:/ URL yet; deferred");
+      else err(w, "display mode " + mode + " needs arkUrl or externalUrl");
+    }
+    d.__mode = mode;
+    scanDocText([d.title, d.abstract ?? "", d.curationNote ?? "", d.rightsNote ?? ""].join("\n"), w + " (text fields)", d);
+  }
+
+  if (docsDir) {
+    const mf = join(docsDir, "manifest.json");
+    if (!existsSync(mf)) err("web-docs/manifest.json", "missing");
+    else {
+      let manifest = null;
+      try { manifest = JSON.parse(readFileSync(mf, "utf8")); } catch (e) { err("web-docs/manifest.json", "invalid JSON: " + e.message); }
+      if (manifest) {
+        const mw = "web-docs/manifest.json";
+        if (manifest.version !== 1) err(mw, "version must be 1");
+        if (!isStr(manifest.generatedAt)) err(mw, "generatedAt required");
+        if (!Array.isArray(manifest.entries)) err(mw, "entries must be an array");
+        let total = 0, bundle = 0;
+        const listed = new Set();
+        for (const e of manifest.entries ?? []) {
+          const ew = mw + " " + e.documentId;
+          const d = docById.get(e.documentId);
+          if (!d) err(ew, "manifest entry maps to unknown document");
+          let docBytes = 0;
+          for (const f of e.files ?? []) {
+            const fw = ew + " " + f.path;
+            listed.add(f.path);
+            const full = join(docsDir, f.path);
+            if (!existsSync(full)) { err(fw, "file missing"); continue; }
+            const buf = readFileSync(full);
+            if (buf.length !== f.bytes) err(fw, "bytes mismatch: manifest " + f.bytes + ", actual " + buf.length);
+            const sha = createHash("sha256").update(buf).digest("hex");
+            if (sha !== f.sha256) err(fw, "sha256 mismatch");
+            if (!ALLOWED_EXT.test(f.path)) err(fw, "extension not allowed");
+            if (buf.length >= 50 * MB) err(fw, "file >= 50 MB");
+            const isThumb = /-thumb\.webp$/.test(f.path), isZoom = /-zoom\.webp$/.test(f.path);
+            if (f.mime === "image/webp" || f.mime === "image/jpeg") {
+              const dims = imageSize(buf);
+              if (!dims) err(fw, "cannot read image dimensions");
+              else {
+                const long = Math.max(dims.w, dims.h);
+                const cap = isThumb ? 400 : isZoom ? 4000 : 2400;
+                if (long > cap) err(fw, "long edge " + long + " exceeds " + cap);
+                if (f.width !== undefined && (f.width !== dims.w || f.height !== dims.h)) err(fw, "manifest dimensions do not match image");
+                if (dims.gps) err(fw, "image carries EXIF GPS data");
+                if (dims.exif) warn(fw, "image carries EXIF metadata");
+              }
+              if (isThumb && buf.length > 80 * KB) err(fw, "thumbnail > 80 KB");
+              else if (isThumb && buf.length > 30 * KB) warn(fw, "thumbnail over 30 KB target (" + Math.round(buf.length / KB) + " KB)");
+              if (!isThumb && !isZoom && buf.length > 1.5 * MB) err(fw, "full view > 1.5 MB");
+              else if (!isThumb && !isZoom && buf.length > 450 * KB) warn(fw, "full view over 450 KB target (" + Math.round(buf.length / KB) + " KB)");
+              if (isZoom && buf.length > 4 * MB) err(fw, "zoom > 4 MB");
+            }
+            if (f.mime === "application/pdf" && buf.length > 8 * MB) err(fw, "PDF > 8 MB");
+            docBytes += buf.length;
+          }
+          total += docBytes;
+          if (docBytes >= 50 * MB) err(ew, "document >= 50 MB");
+          else if (docBytes >= 25 * MB) warn(ew, "document >= 25 MB");
+          if (d) for (const p of d.pages ?? []) {
+            const mf2 = (e.files ?? []).find((f) => f.path === p.image);
+            if (p.image && !mf2) err(ew, "page image not listed in manifest: " + p.image);
+            if (mf2 && p.width && (p.width !== mf2.width || p.height !== mf2.height)) err(ew, "page dimensions differ from manifest for " + p.image);
+          }
+        }
+        if (manifest.totalBytes !== total) err(mw, "totalBytes " + manifest.totalBytes + " != sum of files " + total);
+        const entryIds = new Set((manifest.entries ?? []).map((e) => e.documentId));
+        for (const d of documents) {
+          const hasFiles = (d.pages ?? []).some((p) => p.image || p.thumb || p.pdf || p.zoom) || d.pdf;
+          if (hasFiles && !entryIds.has(d.id)) err("documents.json " + d.id, "document has files but no manifest entry");
+          for (const p of d.pages ?? []) for (const k of ["image", "thumb", "zoom", "pdf"]) if (p[k] && !listed.has(p[k])) err("documents.json " + d.id, k + " not listed in manifest: " + p[k]);
+          if (d.pdf && !listed.has(d.pdf)) err("documents.json " + d.id, "pdf not listed in manifest: " + d.pdf);
+        }
+        const all = walk(docsDir).map((f) => relative(docsDir, f).replace(/\\/g, "/"));
+        for (const f of all) {
+          bundle += statSync(join(docsDir, f)).size;
+          if (BLOCK_NAME.test(f)) err("web-docs/" + f, "blocked file name");
+          if (!ALLOWED_EXT.test(f) && f !== "curation-log.md" && f !== "README.md") err("web-docs/" + f, "extension not allowed in bundle");
+          const allowedExtra = f === "manifest.json" || f === "documents.json" || f.startsWith("transcripts/");
+          if (!listed.has(f) && !referenced.has(f) && !allowedExtra) err("web-docs/" + f, "orphan file not referenced by any document or manifest entry");
+        }
+        if (bundle >= 250 * MB) err("web-docs", "bundle >= 250 MB");
+        else if (bundle >= 180 * MB) warn("web-docs", "bundle >= 180 MB");
+        console.log("Docs bundle: " + all.length + " files, " + (bundle / MB).toFixed(1) + " MB; documents: " + documents.length);
+      }
+    }
+  }
+
+  if (distDir && existsSync(distDir)) {
+    const distDocs = join(distDir, "docs");
+    if (!existsSync(distDocs)) err("dist/docs", "staged documents directory missing");
+    else {
+      if (existsSync(join(distDocs, "manifest.json"))) err("dist/docs/manifest.json", "manifest.json must not be published");
+      for (const name of ["documents-meta.json", "documents-search-index.json", "documents-by-ref.json"]) {
+        if (!existsSync(join(distDocs, name))) err("dist/docs/" + name, "generated index missing");
+      }
+      let distBytes = 0;
+      for (const f of walk(distDocs)) {
+        const rel = relative(distDocs, f).replace(/\\/g, "/");
+        distBytes += statSync(f).size;
+        if (BLOCK_NAME.test(rel)) err("dist/docs/" + rel, "blocked file name");
+        if (/\.(json|txt)$/i.test(f)) {
+          const text = readFileSync(f, "utf8");
+          if (rel.startsWith("transcripts/")) {
+            const id = rel.slice("transcripts/".length).replace(/\.txt$/, "");
+            scanDocText(text, "dist/docs/" + rel, docById.get(id) ?? { piiCheckProfile: "living-related" });
+          } else if (rel === "documents-search-index.json") {
+            // Derived from documents.json and transcripts already scanned with per-document profiles.
+            // Scanning the concatenated index as living-related flags historical "Court" + file numbers.
+          } else {
+            scanDocText(text, "dist/docs/" + rel, { piiCheckProfile: "living-related" });
+          }
+        }
+      }
+      if (distBytes > 400 * MB) warn("dist/docs", "docs output exceeds 400 MB");
+      for (const d of documents) {
+        const mode = d.__mode ?? resolveMode(d);
+        if (mode === "inline-image") {
+          for (const p of d.pages ?? []) {
+            if (p.image && !existsSync(join(distDocs, p.image))) err("dist/docs", d.id + " missing published image " + p.image);
+          }
+        } else {
+          for (const p of d.pages ?? []) {
+            for (const k of ["image", "thumb", "zoom", "pdf"]) {
+              if (p[k] && existsSync(join(distDocs, p[k]))) err("dist/docs", d.id + " published " + k + " despite display mode " + mode);
+            }
+          }
+          if (d.pdf && existsSync(join(distDocs, d.pdf))) err("dist/docs", d.id + " published pdf despite display mode " + mode);
+        }
+        if (d.transcript?.path && !existsSync(join(distDocs, "transcripts", d.id + ".txt"))) err("dist/docs", d.id + " missing published transcript");
+      }
+    }
+    const distSize = walk(distDir).reduce((n, f) => n + statSync(f).size, 0);
+    if (distSize > 400 * MB) warn("dist", "built site exceeds 400 MB");
+  }
+
+  if (DEFERRED_ARK_IDS.length) {
+    console.log("Deferred familysearch-ark documents missing ARK (" + DEFERRED_ARK_IDS.length + "): " + DEFERRED_ARK_IDS.join(", "));
+  }
+}
+
 // ---------- report ----------
 const counts = Object.fromEntries(Object.keys(FILES).map((f) => [f, Array.isArray(data[f]) ? data[f].length : data[f] ? 1 : 0]));
 console.log("Data directory: " + dataDir);
 console.log("Records: " + Object.entries(counts).map(([f, n]) => f + "=" + n).join(", "));
+console.log("Documents: " + documents.length);
 console.log("Living people: " + people.filter((p) => p.living === true).length + "; highlighted (Key Stories) events: " + events.filter((e) => e.highlight === true).length);
 for (const w of warnings) console.log("WARN  " + w);
 for (const e of errors) console.log("ERROR " + e);

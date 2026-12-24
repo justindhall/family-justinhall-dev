@@ -291,6 +291,40 @@
   background: var(--canvas-sunk);
 }
 
+.source-card.has-document {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.source-card-body {
+  min-width: 0;
+}
+
+.source-doc-thumb {
+  width: 64px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xs);
+  background: var(--canvas-sunk);
+  overflow: hidden;
+}
+
+.source-doc-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.source-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
 .source-type {
   font-size: 11px;
   font-weight: 500;
@@ -308,6 +342,17 @@
   margin: 0 0 8px;
   font-size: 13px;
   color: var(--ink-2);
+}
+
+.source-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  white-space: normal;
+}
+
+.source-card-date {
+  white-space: nowrap;
 }
 
 .sources-note,

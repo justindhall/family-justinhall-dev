@@ -1,12 +1,13 @@
 import { useIsMobile } from "../../hooks/useMediaQuery";
 import type { ViewId } from "../../types";
 
-type NavIconName = "tree" | "time" | "place" | "book";
+type NavIconName = "tree" | "time" | "place" | "docs" | "book";
 
 const ITEMS: { id: ViewId; label: string; short: string; icon: NavIconName }[] = [
   { id: "tree", label: "Tree", short: "Tree", icon: "tree" },
   { id: "timeline", label: "Timeline", short: "Timeline", icon: "time" },
   { id: "places", label: "Places", short: "Places", icon: "place" },
+  { id: "documents", label: "Documents", short: "Documents", icon: "docs" },
   { id: "summary", label: "Stories", short: "Stories", icon: "book" },
 ];
 
@@ -82,6 +83,13 @@ function NavIcon({ name }: { name: NavIconName }) {
             strokeWidth="1.4"
           />
           <circle cx="10" cy="9" r="1.6" fill="currentColor" />
+        </svg>
+      );
+    case "docs":
+      return (
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
+          <path d="M6 3.5h6.2L16 7.2V16.5H6V3.5Z" stroke="currentColor" strokeWidth="1.4" />
+          <path d="M12.2 3.5V7.2H16" stroke="currentColor" strokeWidth="1.4" />
         </svg>
       );
     case "book":
