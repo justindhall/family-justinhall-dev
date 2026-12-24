@@ -1,11 +1,13 @@
 #!/usr/bin/env node
-// Zero-dependency validator for the family.justinhall.dev public dataset.
+// Validator for the family.justinhall.dev public dataset. Chart-bio checks bundle src/lib/chartBio.ts with esbuild.
 // Usage: node scripts/validate-data.mjs [dataDir] [--dist <builtOutputDir>] [--docs <webDocsDir>]
 // Exit 0 = no errors. Warnings never fail the build.
-import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, statSync, existsSync, mkdtempSync, writeFileSync } from "node:fs";
 import { join, dirname, resolve, relative } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
+import { tmpdir } from "node:os";
+import { buildSync } from "esbuild";
 import { PROVENANCE_DISPLAY_POLICY, resolveDisplayMode } from "./docs-policy.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -899,6 +901,65 @@ const DEFERRED_ARK_IDS = [];
 
   if (DEFERRED_ARK_IDS.length) {
     console.log("Deferred familysearch-ark documents missing ARK (" + DEFERRED_ARK_IDS.length + "): " + DEFERRED_ARK_IDS.join(", "));
+  }
+}
+
+// ---------- chart bio (TREE-BIO-SPEC) ----------
+{
+  const bundled = buildSync({
+    entryPoints: [join(here, "..", "src", "lib", "chartBio.ts")],
+    bundle: true,
+    write: false,
+    format: "esm",
+    platform: "neutral",
+  });
+  const outfile = join(mkdtempSync(join(tmpdir(), "chart-bio-")), "chartBio.mjs");
+  writeFileSync(outfile, bundled.outputFiles[0].text);
+  const { formatChartBio } = await import(pathToFileURL(outfile).href);
+  const chartData = { events, placeById };
+  const cemeteryNames = places.filter((p) => p.kind === "cemetery").map((p) => p.name).filter(Boolean);
+
+  const bioStrings = (bio) =>
+    [bio.compactPlace, bio.tooltipPlace, bio.shortRole, bio.fullRole, ...(bio.places ?? []).map((p) => p.label)].filter(Boolean);
+
+  for (const p of people) {
+    if (!isObj(p) || !p.id) continue;
+    const bio = formatChartBio(p, chartData);
+    const w = "chartBio " + p.id;
+    if (p.living === true) {
+      if ((bio.places ?? []).length || bio.compactPlace || bio.tooltipPlace || bio.shortRole || bio.fullRole) {
+        err(w, "living person must omit chart place and role");
+      }
+    }
+    for (const text of bioStrings(bio)) {
+      scanText(String(text), w);
+      if (String(text).includes("Unknown place")) err(w, 'bio string contains "Unknown place"');
+      for (const name of cemeteryNames) {
+        if (name && String(text).includes(name)) err(w, "bio string contains cemetery name " + JSON.stringify(name));
+      }
+    }
+  }
+
+  const spot = {
+    "earl-chaney": { compact: "Buchanan Co., VA +4", tooltip: "Lived: Buchanan Co., VA → Pike Co., KY → Tazewell Co., VA → Osceola Co., FL → Levy Co., FL", short: "Retired coal miner" },
+    "ruth-ann-sparks": { compact: "Tazewell Co., VA +2" },
+    "jean-ann-hatfield": { compact: "Campbell Co., TN +2" },
+    "agnes-smith-slone": { compact: "Wythe Co., VA +1" },
+    "george-washington-mcpeek-sr": { compact: "Scott Co., VA +1", tooltip: "Born Scott Co., VA · Died Pike Co., KY" },
+    "noah-wilson-brown": { compact: "Stokes Co., NC +1", short: "CSA" },
+    "mac-hatfield": { compact: "Campbell Co., TN" },
+    "abel-r-chaney": { compact: "Virginia +1", tooltip: "Lived: Virginia → Pike Co., KY" },
+    "isom-skidmore-cordle": { compact: null, full: "CSA · 16th VA Cav." },
+    "jonathan-h-chaney": { compact: "Pike Co., KY", short: "Union", full: "Union · Private, 39th KY Inf." },
+  };
+  for (const [id, expect] of Object.entries(spot)) {
+    const p = personById.get(id);
+    if (!p) { err("chartBio " + id, "spot-check person missing"); continue; }
+    const bio = formatChartBio(p, chartData);
+    if ("compact" in expect && bio.compactPlace !== expect.compact) err("chartBio " + id, "compactPlace " + JSON.stringify(bio.compactPlace) + " != " + JSON.stringify(expect.compact));
+    if (expect.tooltip && bio.tooltipPlace !== expect.tooltip) err("chartBio " + id, "tooltipPlace " + JSON.stringify(bio.tooltipPlace) + " != " + JSON.stringify(expect.tooltip));
+    if (expect.short && bio.shortRole !== expect.short) err("chartBio " + id, "shortRole " + JSON.stringify(bio.shortRole) + " != " + JSON.stringify(expect.short));
+    if (expect.full && bio.fullRole !== expect.full) err("chartBio " + id, "fullRole " + JSON.stringify(bio.fullRole) + " != " + JSON.stringify(expect.full));
   }
 }
 

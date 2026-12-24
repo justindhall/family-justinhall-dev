@@ -1,5 +1,12 @@
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { events, placeById } from "../../data";
+import {
+  barePlace,
+  chartBioAriaSuffix,
+  chartPreviewBio,
+  formatChartBio,
+} from "../../lib/chartBio";
 import { formatChartYears, formatLifespan } from "../../lib/dates";
 import { generationFill, lightenTowardCanvas, LINEAGE_COLORS } from "../../lib/lineage";
 import { displayName, shortName } from "../../lib/names";
@@ -10,14 +17,65 @@ import {
 } from "../../lib/relationships";
 import { useIsMobile } from "../../hooks/useMediaQuery";
 import type { Person } from "../../types";
+import { ChartTooltip } from "./ChartTooltip";
 
 export const PEDIGREE_COL_W = 180;
 const COL_W = PEDIGREE_COL_W;
 const ROW_H = 56;
 const CARD_W = COL_W - 28;
+const LINE3_BUDGET = 132;
+const LINE3_FONT = 10;
+const CHART_BIO_DATA = { events, placeById };
 
 function ellipsize(value: string, max = 19): string {
   return value.length > max ? `${value.slice(0, max - 1)}…` : value;
+}
+
+function estimateLine3Width(text: string): number {
+  return text.length * LINE3_FONT * 0.56;
+}
+
+function fitPedigreeBioLine(
+  compact: string | null,
+  bare: string | null,
+  role: string | null,
+  military: boolean,
+  measure: (text: string) => number,
+): string {
+  const fits = (text: string) => measure(text) <= LINE3_BUDGET;
+  const ellipsizeMeasured = (text: string) => {
+    if (fits(text)) return text;
+    let lo = 1;
+    let hi = Math.max(1, text.length - 1);
+    let best = "…";
+    while (lo <= hi) {
+      const mid = Math.floor((lo + hi) / 2);
+      const candidate = `${text.slice(0, mid)}…`;
+      if (fits(candidate)) {
+        best = candidate;
+        lo = mid + 1;
+      } else {
+        hi = mid - 1;
+      }
+    }
+    return best;
+  };
+  const fitPlace = (place: string) => {
+    if (fits(place)) return place;
+    if (bare && bare !== place && fits(bare)) return bare;
+    return ellipsizeMeasured(bare ?? place);
+  };
+
+  if (!compact && role) return role;
+  if (compact && !role) return fitPlace(compact);
+  if (compact && role) {
+    const combined = `${compact} · ${role}`;
+    if (fits(combined)) return combined;
+    if (!military) return fitPlace(compact);
+    if (bare && fits(`${bare} · ${role}`)) return `${bare} · ${role}`;
+    return role;
+  }
+  return "";
 }
 
 export function PedigreeChart({
@@ -47,7 +105,7 @@ export function PedigreeChart({
   const height = totalRows * ROW_H + 40;
 
   const [hoverId, setHoverId] = useState<string | undefined>();
-  const [tip, setTip] = useState<{ x: number; y: number; person: Person } | null>(null);
+  const [tip, setTip] = useState<{ x: number; y: number; person: Person | null } | null>(null);
   const [preview, setPreview] = useState<Person | null>(null);
   const activeId = hoverId ?? highlightId;
   const activePath = useMemo(() => {
@@ -150,7 +208,18 @@ export function PedigreeChart({
                   strokeWidth={1}
                   strokeDasharray="3 3"
                 />
-                <g transform={`translate(${x}, ${y})`} className="pedigree-unknown" style={{ cursor: "default" }}>
+                <g
+                  transform={`translate(${x}, ${y})`}
+                  className="pedigree-unknown"
+                  style={{ cursor: "default" }}
+                  onMouseEnter={(e) => {
+                    if (!mobile) setTip({ x: e.clientX, y: e.clientY, person: null });
+                  }}
+                  onMouseMove={(e) => {
+                    if (!mobile) setTip({ x: e.clientX, y: e.clientY, person: null });
+                  }}
+                  onMouseLeave={() => setTip(null)}
+                >
                   <rect
                     width={CARD_W}
                     height={ROW_H - 8}
@@ -177,29 +246,118 @@ export function PedigreeChart({
       </svg>
       </div>
       {tip ? (
-        <div className="fan-tooltip" style={{ left: tip.x, top: tip.y }}>
-          <strong>{displayName(tip.person)}</strong>
-          <span>{formatLifespan(tip.person)}</span>
-          <span>{relationshipToRoot(tip.person.id)}</span>
-        </div>
+        <ChartTooltip x={tip.x} y={tip.y}>
+          {tip.person ? <PersonChartTip person={tip.person} /> : "Unknown"}
+        </ChartTooltip>
       ) : null}
       {mobile && preview && previewHost
         ? createPortal(
-            <div className="fan-preview no-print" role="status">
-              <div>
-                <strong>{displayName(preview)}</strong>
-                <span>
-                  {formatLifespan(preview)} · {relationshipToRoot(preview.id)}
-                </span>
-              </div>
-              <button type="button" className="pill is-dark" onClick={() => onSelect(preview.id)}>
-                View
-              </button>
-            </div>,
+            <ChartPreview person={preview} onSelect={() => onSelect(preview.id)} />,
             previewHost,
           )
         : null}
     </div>
+  );
+}
+
+export function PersonChartTip({ person }: { person: Person }) {
+  const bio = formatChartBio(person, CHART_BIO_DATA);
+  return (
+    <>
+      <strong>{displayName(person)}</strong>
+      <span>{formatLifespan(person)}</span>
+      <span>{relationshipToRoot(person.id)}</span>
+      {bio.tooltipPlace ? <span>{bio.tooltipPlace}</span> : null}
+      {bio.fullRole ? <span>{bio.fullRole}</span> : null}
+      <span>
+        {person.linkConfidence === "verified" ? "Verified" : "Probable"}
+        {person.disputed ? " · Disputed" : ""}
+      </span>
+    </>
+  );
+}
+
+export function ChartPreview({ person, onSelect }: { person: Person; onSelect: () => void }) {
+  const bioLine = chartPreviewBio(person, CHART_BIO_DATA);
+  return (
+    <div className="fan-preview no-print" role="status">
+      <div>
+        <strong>{displayName(person)}</strong>
+        <span>
+          {formatLifespan(person)} · {relationshipToRoot(person.id)}
+        </span>
+        {bioLine ? <span className="fan-preview-bio">{bioLine}</span> : null}
+      </div>
+      <button type="button" className="pill is-dark" onClick={onSelect}>
+        View
+      </button>
+    </div>
+  );
+}
+
+export function chartPersonAriaLabel(person: Person): string {
+  const suffix = chartBioAriaSuffix(person, CHART_BIO_DATA);
+  const base = `${displayName(person)} · ${formatLifespan(person)}`;
+  return suffix ? `${base} · ${suffix}` : base;
+}
+
+function PedigreeBioLine({
+  compact,
+  bare,
+  role,
+  military,
+  color,
+}: {
+  compact: string | null;
+  bare: string | null;
+  role: string | null;
+  military: boolean;
+  color: string;
+}) {
+  const ref = useRef<SVGTextElement>(null);
+  const [text, setText] = useState(() =>
+    fitPedigreeBioLine(compact, bare, role, military, estimateLine3Width),
+  );
+
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const measure = (value: string) => {
+      if (!el) return estimateLine3Width(value);
+      const previous = el.textContent;
+      el.textContent = value;
+      const width = el.getComputedTextLength();
+      el.textContent = previous;
+      return width > 0 ? width : estimateLine3Width(value);
+    };
+    const apply = () => {
+      const next = fitPedigreeBioLine(compact, bare, role, military, measure);
+      setText((prev) => (prev === next ? prev : next));
+    };
+    apply();
+    let cancelled = false;
+    void document.fonts.ready.then(() => {
+      if (!cancelled) apply();
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [compact, bare, role, military]);
+
+  if (!text) return null;
+  return (
+    <text
+      ref={ref}
+      className="pedigree-line-3"
+      x={12}
+      y={43.5}
+      fill={color}
+      fontSize={10}
+      fontFamily="var(--font-sans)"
+      fontWeight={500}
+      opacity={0.8}
+    >
+      {text}
+    </text>
   );
 }
 
@@ -225,6 +383,8 @@ function PedigreeNode({
       ? lightenTowardCanvas(generationFill(person.lineage, person.generation ?? 1), 0.35)
       : generationFill(person.lineage, person.generation ?? 1);
   const color = LINEAGE_COLORS[person.lineage].label;
+  const bio = formatChartBio(person, CHART_BIO_DATA);
+  const threeLine = person.living !== true && Boolean(bio.compactPlace || bio.shortRole);
 
   return (
     <g
@@ -233,7 +393,7 @@ function PedigreeNode({
       data-person-id={person.id}
       role="button"
       tabIndex={0}
-      aria-label={`${displayName(person)} · ${formatLifespan(person)}`}
+      aria-label={chartPersonAriaLabel(person)}
       onMouseEnter={(e) => onHover(person.id, { x: e.clientX, y: e.clientY })}
       onMouseMove={(e) => onHover(person.id, { x: e.clientX, y: e.clientY })}
       onMouseLeave={() => onHover(undefined)}
@@ -263,12 +423,32 @@ function PedigreeNode({
           style={{ pointerEvents: "none" }}
         />
       ) : null}
-      <text x={12} y={22} fill={color} fontSize={13} fontFamily="var(--font-serif)">
-        {ellipsize(shortName(person))}
-      </text>
-      <text x={12} y={38} fill={color} fontSize={11} fontFamily="var(--font-sans)" opacity={0.85}>
-        {formatChartYears(person)}
-      </text>
+      {threeLine ? (
+        <>
+          <text x={12} y={20} fill={color} fontSize={13} fontFamily="var(--font-serif)" fontWeight={400}>
+            {ellipsize(shortName(person))}
+          </text>
+          <text x={12} y={32} fill={color} fontSize={10.5} fontFamily="var(--font-sans)" fontWeight={400} opacity={0.85}>
+            {formatChartYears(person)}
+          </text>
+          <PedigreeBioLine
+            compact={bio.compactPlace}
+            bare={barePlace(bio.places)}
+            role={bio.shortRole}
+            military={bio.isMilitaryRole}
+            color={color}
+          />
+        </>
+      ) : (
+        <>
+          <text x={12} y={22} fill={color} fontSize={13} fontFamily="var(--font-serif)">
+            {ellipsize(shortName(person))}
+          </text>
+          <text x={12} y={38} fill={color} fontSize={11} fontFamily="var(--font-sans)" opacity={0.85}>
+            {formatChartYears(person)}
+          </text>
+        </>
+      )}
     </g>
   );
 }
