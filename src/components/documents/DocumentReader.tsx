@@ -80,6 +80,7 @@ export function DocumentReader({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Tab" || !readerRef.current) return;
+      if (document.querySelector(".search-modal")) return;
       const focusable = [
         ...readerRef.current.querySelectorAll<HTMLElement>(
           'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
@@ -136,6 +137,7 @@ export function DocumentReader({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (document.querySelector(".search-modal")) return;
       if (e.key === "ArrowRight") {
         if (e.shiftKey) onNext?.();
         else if (page < doc.pages.length) onPage(page + 1);

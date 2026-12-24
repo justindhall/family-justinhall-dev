@@ -89,6 +89,7 @@ export function DocumentsView({
     sheetRef.current?.querySelector<HTMLElement>('[aria-label="Close"]')?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (!sheetRef.current) return;
+      if (document.querySelector(".search-modal")) return;
       if (e.key === "Escape") {
         e.preventDefault();
         e.stopPropagation();

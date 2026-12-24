@@ -985,6 +985,30 @@ async function run() {
       if (!inReader) readerTabEscape.push(i);
     }
     if (readerTabEscape.length) errors.push("Tab left the desktop document reader");
+    await page.keyboard.press("Control+k");
+    await page.waitForSelector(".search-modal input", { timeout: 5000 });
+    await page.waitForFunction(() => Boolean(document.activeElement?.closest(".search-modal")));
+    const readerSearchTabEscape = [];
+    for (let i = 0; i < 8; i++) {
+      await page.keyboard.press("Tab");
+      const inSearch = await page.evaluate(() => Boolean(document.activeElement?.closest(".search-modal")));
+      if (!inSearch) readerSearchTabEscape.push(i);
+    }
+    if (readerSearchTabEscape.length) errors.push("Tab left search while the document reader was open");
+    const scanTransformBefore = await page.locator(".document-reader img").first().evaluate((el) => getComputedStyle(el).transform).catch(() => "");
+    await page.locator(".search-modal input").fill("");
+    await page.keyboard.type("r");
+    const searchQuery = await page.locator(".search-modal input").inputValue();
+    const scanTransformAfter = await page.locator(".document-reader img").first().evaluate((el) => getComputedStyle(el).transform).catch(() => "");
+    if (searchQuery !== "r") errors.push(`Reader search query became "${searchQuery}"`);
+    if (scanTransformBefore && scanTransformAfter && scanTransformBefore !== scanTransformAfter) {
+      errors.push("Typing in search rotated the document reader");
+    }
+    await page.keyboard.press("Escape");
+    await page.waitForSelector(".search-modal", { state: "detached", timeout: 5000 }).catch(() => {
+      errors.push("Escape did not close search above the document reader");
+    });
+    if (!(await page.locator(".document-reader").count())) errors.push("Escape from search closed the document reader");
     const directPlaceChip = page.locator(".reader-connected div", { has: page.locator("h3", { hasText: "Places" }) }).locator(".person-chip").first();
     if ((await directPlaceChip.count()) === 0) errors.push("1882 reader missing place chip");
     else {
@@ -1444,7 +1468,25 @@ async function run() {
       if (!inSheet) filterTabEscape.push(i);
     }
     if (filterTabEscape.length) errors.push("Tab left the mobile documents filter sheet");
-    await page.locator('.filter-sheet [aria-label="Close"]').click();
+    await page.keyboard.press("Control+k");
+    await page.waitForSelector(".search-modal input", { timeout: 5000 });
+    await page.waitForFunction(() => Boolean(document.activeElement?.closest(".search-modal")));
+    const filterSearchTabEscape = [];
+    for (let i = 0; i < 8; i++) {
+      await page.keyboard.press("Tab");
+      const inSearch = await page.evaluate(() => Boolean(document.activeElement?.closest(".search-modal")));
+      if (!inSearch) filterSearchTabEscape.push(i);
+    }
+    if (filterSearchTabEscape.length) errors.push("Tab left search while the documents filter sheet was open");
+    await page.keyboard.press("Escape");
+    await page.waitForSelector(".search-modal", { state: "detached", timeout: 5000 }).catch(() => {
+      errors.push("Escape did not close search above the documents filter sheet");
+    });
+    if (!(await page.locator(".filter-sheet").count())) errors.push("Escape from search closed the documents filter sheet");
+    await page.keyboard.press("Escape");
+    await page.waitForSelector(".filter-sheet", { state: "detached", timeout: 5000 }).catch(() => {
+      errors.push("Escape did not close the documents filter sheet after search closed");
+    });
 
     await page.goto(base + "#/timeline", { waitUntil: "networkidle" });
     await page.waitForTimeout(500);
