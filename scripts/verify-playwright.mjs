@@ -715,6 +715,8 @@ async function run() {
 
     await page.goto(base + "#/summary", { waitUntil: "networkidle" });
     await page.waitForSelector(".gazette-doc-index", { timeout: 8000, state: "attached" });
+    await page.emulateMedia({ media: "print" });
+    await page.waitForFunction(() => getComputedStyle(document.querySelector(".gazette-doc-index")).display !== "none");
     const gazetteIndex = await page.locator(".gazette-doc-index").innerText();
     if (/VA · Virginia/.test(gazetteIndex)) errors.push("Gazette document index still repeats Virginia after a VA county");
     if (!/Buchanan Co\., VA · Big Rock, VA · Kentucky/.test(gazetteIndex)) {
@@ -723,7 +725,6 @@ async function run() {
     if (!/Monroe County, TN: A\. R\. Chaney household · Census · 1850 · https/.test(gazetteIndex)) {
       errors.push("Gazette document index added a place label to the Monroe County TN census");
     }
-    await page.emulateMedia({ media: "print" });
     await page.waitForTimeout(300);
     const printCss = await page.evaluate(() => {
       const bodyP = document.querySelector(".chapter-body p");
