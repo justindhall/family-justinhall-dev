@@ -174,6 +174,7 @@ export function PedigreeChart({
               y={y}
               dimmed={dimmed}
               onPath={onPath}
+              previewed={preview?.id === n.person.id}
               onHover={(id, point) => {
                 setHoverId(id);
                 if (!mobile && id && point) setTip({ ...point, person: n.person });
@@ -367,6 +368,7 @@ function PedigreeNode({
   y,
   dimmed,
   onPath,
+  previewed,
   onHover,
   onSelect,
 }: {
@@ -375,6 +377,7 @@ function PedigreeNode({
   y: number;
   dimmed: boolean;
   onPath: boolean;
+  previewed: boolean;
   onHover: (id: string | undefined, point?: { x: number; y: number }) => void;
   onSelect: () => void;
 }) {
@@ -388,6 +391,7 @@ function PedigreeNode({
 
   return (
     <g
+      className={`pedigree-card${previewed ? " is-preview" : ""}`}
       transform={`translate(${x}, ${y})`}
       opacity={dimmed ? 0.45 : 1}
       data-person-id={person.id}
@@ -407,6 +411,7 @@ function PedigreeNode({
       style={{ cursor: "pointer" }}
     >
       <rect
+        className="pedigree-card-fill"
         width={CARD_W}
         height={ROW_H - 8}
         rx={8}

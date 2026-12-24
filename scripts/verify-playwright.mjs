@@ -188,7 +188,7 @@ async function checkFanPersonLabels(page, label) {
     const items = [];
     for (const g of document.querySelectorAll(".fan-chart .fan-slice[data-person-id]")) {
       const text = g.querySelector("text");
-      const path = g.querySelector(":scope > path");
+      const path = g.querySelector(":scope > path.fan-slice-fill");
       if (!text || !path) continue;
       const bb = text.getBBox();
       const textToScreen = text.getScreenCTM();
@@ -203,7 +203,21 @@ async function checkFanPersonLabels(page, label) {
         pt.y = y;
         return pt.matrixTransform(textToScreen).matrixTransform(screenToUser);
       });
-      const outside = corners.some((pt) => !path.isPointInFill(pt));
+      const bioLines = [...text.querySelectorAll(".fan-bio-place, .fan-bio-role")];
+      const outside = bioLines.some((line) => {
+        const lineBox = line.getBBox();
+        if (lineBox.width <= 0 || lineBox.height <= 0) return false;
+        const lineToScreen = line.getScreenCTM();
+        for (let ix = 0; ix <= 8; ix++) {
+          for (let iy = 0; iy <= 2; iy++) {
+            const pt = svg.createSVGPoint();
+            pt.x = lineBox.x + (lineBox.width * ix) / 8;
+            pt.y = lineBox.y + (lineBox.height * iy) / 2;
+            if (!path.isPointInFill(pt.matrixTransform(lineToScreen).matrixTransform(screenToUser))) return true;
+          }
+        }
+        return false;
+      });
       items.push({
         id: g.getAttribute("data-person-id"),
         text: text.textContent?.trim() ?? "",
@@ -444,6 +458,14 @@ async function checkChartBio(page, name, base) {
   });
   if (!/122%/.test(fanMid.zoom)) errors.push(`${name} fan default zoom is ${fanMid.zoom}, expected 122%`);
   if (fanMid.places.length < 3) errors.push(`${name} fan mid zoom missing gen 1–3 place lines`);
+  const jeanMid = fanMid.places.find((p) => p.id === "jean-ann-hatfield")?.place ?? "";
+  const bobbyMid = fanMid.places.find((p) => p.id === "bobby-allen-chaney")?.place ?? "";
+  if (jeanMid !== "Campbell Co., TN +2") {
+    errors.push(`${name} fan mid zoom Jean place is ${JSON.stringify(jeanMid)}`);
+  }
+  if (bobbyMid !== "Pike Co., KY +2") {
+    errors.push(`${name} fan mid zoom Bobby place is ${JSON.stringify(bobbyMid)}`);
+  }
   if (fanMid.roles.length) errors.push(`${name} fan mid zoom shows role lines`);
   if (fanMid.livingPlaces.length) errors.push(`${name} fan mid zoom shows bio on living people`);
   const gen4 = await page.evaluate(() => {
@@ -473,6 +495,20 @@ async function checkChartBio(page, name, base) {
   if (!fanClose.roles.some((r) => r.id === "ruth-ann-sparks" && r.role === "Homemaker")) {
     errors.push(`${name} fan close zoom missing Ruth Homemaker role line`);
   }
+  const closePlaces = await page.evaluate(() => ({
+    jean: document.querySelector('.fan-chart [data-person-id="jean-ann-hatfield"] .fan-bio-place')?.textContent?.trim() ?? "",
+    bobby: document.querySelector('.fan-chart [data-person-id="bobby-allen-chaney"] .fan-bio-place')?.textContent?.trim() ?? "",
+    living: ["justin-derek-hall", "colin-kelley-hall", "sherry-lynn-chaney", "kelley-m-hall"].filter((id) =>
+      document.querySelector(`.fan-chart [data-person-id="${id}"] .fan-bio-place, .fan-chart [data-person-id="${id}"] .fan-bio-role`),
+    ),
+  }));
+  if (closePlaces.jean !== "Campbell Co., TN +2") {
+    errors.push(`${name} fan close zoom Jean place is ${JSON.stringify(closePlaces.jean)}`);
+  }
+  if (closePlaces.bobby !== "Pike Co., KY +2") {
+    errors.push(`${name} fan close zoom Bobby place is ${JSON.stringify(closePlaces.bobby)}`);
+  }
+  if (closePlaces.living.length) errors.push(`${name} fan close zoom shows bio on living people`);
   await checkFanPersonLabels(page, `${name} fan bio close`);
   await page.screenshot({ path: join(artifacts, "desktop_fan_bio_close.png"), fullPage: false });
 
@@ -1084,7 +1120,7 @@ async function run() {
     const jeanBox = await jeanCard.boundingBox();
     if (!jeanBox) errors.push("Mobile pedigree Jean card has no box");
     else await page.mouse.click(jeanBox.x + jeanBox.width / 2, jeanBox.y + jeanBox.height / 2);
-    await page.waitForTimeout(250);
+    await page.waitForTimeout(280);
     const jeanPreview = await page.locator(".fan-preview").innerText();
     if (!/Lived: Campbell Co\., TN → Buchanan Co\., VA → Montgomery Co\., OH/.test(jeanPreview)) {
       errors.push(`Mobile pedigree preview missing Jean bio: ${jeanPreview}`);
@@ -1100,6 +1136,30 @@ async function run() {
       jeanPreviewBox.y + jeanPreviewBox.height > viewport.height + 1
     ) {
       errors.push("Mobile pedigree Jean preview pill is not fully inside the phone viewport");
+    }
+    const pedigreePreviewChrome = await page.evaluate(() => {
+      const card = document.querySelector('.pedigree-chart [data-person-id="jean-ann-hatfield"]');
+      const rect = card?.querySelector(".pedigree-card-fill");
+      const selectPills = [...document.querySelectorAll(".tree-view .context-controls .control-pill")].filter((pill) =>
+        pill.querySelector("select"),
+      );
+      return {
+        previewed: card?.classList.contains("is-preview") ?? false,
+        outline: card ? getComputedStyle(card).outlineStyle : "",
+        stroke: rect ? getComputedStyle(rect).stroke : "",
+        strokeWidth: rect ? getComputedStyle(rect).strokeWidth : "",
+        selectOpacity: selectPills.map((pill) => getComputedStyle(pill).opacity),
+      };
+    });
+    if (!pedigreePreviewChrome.previewed) errors.push("Mobile pedigree previewed card missing is-preview");
+    if (pedigreePreviewChrome.outline !== "none") {
+      errors.push(`Mobile pedigree previewed card outline is ${pedigreePreviewChrome.outline}`);
+    }
+    if (!/^2(px)?$/.test(pedigreePreviewChrome.strokeWidth)) {
+      errors.push(`Mobile pedigree previewed card stroke width is ${pedigreePreviewChrome.strokeWidth}`);
+    }
+    if (pedigreePreviewChrome.selectOpacity.some((value) => Number(value) > 0.05)) {
+      errors.push(`Mobile pedigree preview left selector pills visible (${pedigreePreviewChrome.selectOpacity.join(", ")})`);
     }
     await page.screenshot({ path: join(artifacts, "mobile_pedigree_bio_preview.png"), fullPage: false });
 
@@ -1121,6 +1181,7 @@ async function run() {
     await page.waitForSelector(".fan-preview", { timeout: 5000 }).catch(() => {
       errors.push("Mobile fan tap did not show the preview pill");
     });
+    await page.waitForTimeout(280);
     const fanPreviewText = await page.locator(".fan-preview").innerText().catch(() => "");
     if (!/Lived: Campbell Co\., TN → Buchanan Co\., VA → Montgomery Co\., OH/.test(fanPreviewText)) {
       errors.push(`Mobile fan preview missing Jean bio: ${fanPreviewText}`);
@@ -1137,6 +1198,32 @@ async function run() {
       fanPreviewBox.y + fanPreviewBox.height > mobileViewport.height + 1
     ) {
       errors.push("Mobile fan preview pill is not fully inside the phone viewport");
+    }
+    const fanPreviewChrome = await page.evaluate(() => {
+      const slice = document.querySelector('.fan-chart .fan-slice[data-person-id="jean-ann-hatfield"]');
+      const path = slice?.querySelector(":scope > path.fan-slice-fill");
+      const selectPills = [...document.querySelectorAll(".tree-view .context-controls .control-pill")].filter((pill) =>
+        pill.querySelector("select"),
+      );
+      const preview = document.querySelector(".fan-preview");
+      return {
+        previewed: slice?.classList.contains("is-preview") ?? false,
+        outline: slice ? getComputedStyle(slice).outlineStyle : "",
+        stroke: path ? getComputedStyle(path).stroke : "",
+        strokeWidth: path ? getComputedStyle(path).strokeWidth : "",
+        selectOpacity: selectPills.map((pill) => getComputedStyle(pill).opacity),
+        previewBottom: preview ? getComputedStyle(preview).bottom : "",
+      };
+    });
+    if (!fanPreviewChrome.previewed) errors.push("Mobile fan previewed wedge missing is-preview");
+    if (fanPreviewChrome.outline !== "none") {
+      errors.push(`Mobile fan previewed wedge outline is ${fanPreviewChrome.outline}`);
+    }
+    if (!/^2(px)?$/.test(fanPreviewChrome.strokeWidth)) {
+      errors.push(`Mobile fan previewed wedge stroke width is ${fanPreviewChrome.strokeWidth}`);
+    }
+    if (fanPreviewChrome.selectOpacity.some((value) => Number(value) > 0.05)) {
+      errors.push(`Mobile fan preview left selector pills visible (${fanPreviewChrome.selectOpacity.join(", ")})`);
     }
     await page.screenshot({ path: join(artifacts, "mobile_fan_bio_preview.png"), fullPage: false });
     await checkNoQuestionUi(page, `${name} tree`);

@@ -64,6 +64,21 @@
   align-self: flex-start;
 }
 
+.fan-slice,
+.fan-slice:focus,
+.fan-slice:focus-visible,
+.fan-slice path,
+.pedigree-card,
+.pedigree-card:focus,
+.pedigree-card:focus-visible,
+.pedigree-card rect,
+.pedigree-unknown,
+.pedigree-unknown:focus,
+.pedigree-unknown:focus-visible,
+.pedigree-unknown rect {
+  outline: none;
+}
+
 .fan-slice {
   transition: opacity var(--motion-fast) var(--ease);
   cursor: pointer;
@@ -71,6 +86,20 @@
 
 .fan-slice.is-unknown {
   cursor: default;
+}
+
+.fan-slice:focus-visible > .fan-slice-fill,
+.fan-slice.is-preview > .fan-slice-fill {
+  stroke: var(--focus);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.pedigree-card:focus-visible > .pedigree-card-fill,
+.pedigree-card.is-preview > .pedigree-card-fill {
+  stroke: var(--focus);
+  stroke-width: 2;
+  stroke-linejoin: round;
 }
 
 .fan-tooltip {
@@ -167,5 +196,14 @@
 
   .fan-preview {
     bottom: calc(120px + var(--bottom-safe));
+  }
+
+  .tree-view .context-controls .control-pill:has(select) {
+    transition: opacity var(--motion-fast) var(--ease);
+  }
+
+  .tree-view:has(.fan-preview) .context-controls .control-pill:has(select) {
+    opacity: 0;
+    pointer-events: none;
   }
 }

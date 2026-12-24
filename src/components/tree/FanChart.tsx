@@ -174,30 +174,41 @@ function firstLineDy(lineCount: number): string | number {
   return "-1.8em";
 }
 
+function bioLineFitsSlice(
+  line: SVGGraphicsElement,
+  path: SVGGeometryElement,
+  svg: SVGSVGElement,
+  screenToUser: DOMMatrix,
+): boolean {
+  const bb = line.getBBox();
+  if (bb.width <= 0 || bb.height <= 0) return true;
+  const lineCtm = line.getScreenCTM();
+  if (!lineCtm) return true;
+  for (let ix = 0; ix <= 8; ix++) {
+    for (let iy = 0; iy <= 2; iy++) {
+      const pt = svg.createSVGPoint();
+      pt.x = bb.x + (bb.width * ix) / 8;
+      pt.y = bb.y + (bb.height * iy) / 2;
+      const user = pt.matrixTransform(lineCtm).matrixTransform(screenToUser);
+      if (!path.isPointInFill(user)) return false;
+    }
+  }
+  return true;
+}
+
 function labelBoxFitsSlice(text: SVGTextElement): boolean {
   const svg = text.ownerSVGElement;
   const slice = text.closest(".fan-slice");
-  const path = slice?.querySelector(":scope > path");
+  const path = slice?.querySelector(":scope > path.fan-slice-fill");
   if (!svg || !(path instanceof SVGGeometryElement)) return true;
   const svgCtm = svg.getScreenCTM();
-  const textCtm = text.getScreenCTM();
-  if (!svgCtm || !textCtm) return true;
+  if (!svgCtm) return true;
   const screenToUser = svgCtm.inverse();
-  const bb = text.getBBox();
-  const corners: [number, number][] = [
-    [bb.x, bb.y],
-    [bb.x + bb.width, bb.y],
-    [bb.x + bb.width, bb.y + bb.height],
-    [bb.x, bb.y + bb.height],
-  ];
-  for (const [x, y] of corners) {
-    const pt = svg.createSVGPoint();
-    pt.x = x;
-    pt.y = y;
-    const user = pt.matrixTransform(textCtm).matrixTransform(screenToUser);
-    if (!path.isPointInFill(user)) return false;
-  }
-  return true;
+  const bioLines = [...text.querySelectorAll(".fan-bio-place, .fan-bio-role")];
+  if (!bioLines.length) return true;
+  return bioLines.every(
+    (line) => line instanceof SVGGraphicsElement && bioLineFitsSlice(line, path, svg, screenToUser),
+  );
 }
 
 function fitName(person: NonNullable<FanSlice["person"]>, maxChars: number, preferFull: boolean): string {
@@ -261,6 +272,7 @@ export function FanChart({
     slice: FanSlice;
   } | null>(null);
   const [preview, setPreview] = useState<FanSlice | null>(null);
+  const previewId = preview?.person?.id;
   const svgRef = useRef<SVGSVGElement>(null);
 
   const activeId = hoverId ?? highlightId;
@@ -320,7 +332,7 @@ export function FanChart({
             return (
               <g
                 key={key}
-                className={`fan-slice ${slice.kind === "unknown" ? "is-unknown" : ""} ${dimmed ? "is-dimmed" : ""} ${onPath ? "is-path" : ""}`}
+                className={`fan-slice ${slice.kind === "unknown" ? "is-unknown" : ""} ${dimmed ? "is-dimmed" : ""} ${onPath ? "is-path" : ""} ${previewId && previewId === id ? "is-preview" : ""}`}
                 style={{ opacity: dimmed ? 0.45 : 1 }}
                 data-person-id={id}
                 role={id ? "button" : undefined}
@@ -357,7 +369,7 @@ export function FanChart({
                   fill={fill}
                   stroke="#fff"
                   strokeWidth={1}
-                  className={slice.kind === "unknown" ? "unknown-slice" : undefined}
+                  className={`fan-slice-fill${slice.kind === "unknown" ? " unknown-slice" : ""}`}
                   style={
                     slice.kind === "unknown"
                       ? { stroke: "#CFC8BA", strokeDasharray: "4 3", strokeWidth: 1, fill: "transparent" }
