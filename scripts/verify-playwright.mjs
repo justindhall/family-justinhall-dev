@@ -1149,6 +1149,13 @@ async function run() {
         stroke: rect ? getComputedStyle(rect).stroke : "",
         strokeWidth: rect ? getComputedStyle(rect).strokeWidth : "",
         selectOpacity: selectPills.map((pill) => getComputedStyle(pill).opacity),
+        selectVisibility: selectPills.map((pill) => getComputedStyle(pill).visibility),
+        selectFocusable: selectPills.some((pill) => {
+          const select = pill.querySelector("select");
+          if (!(select instanceof HTMLElement)) return false;
+          select.focus();
+          return document.activeElement === select;
+        }),
       };
     });
     if (!pedigreePreviewChrome.previewed) errors.push("Mobile pedigree previewed card missing is-preview");
@@ -1160,6 +1167,12 @@ async function run() {
     }
     if (pedigreePreviewChrome.selectOpacity.some((value) => Number(value) > 0.05)) {
       errors.push(`Mobile pedigree preview left selector pills visible (${pedigreePreviewChrome.selectOpacity.join(", ")})`);
+    }
+    if (pedigreePreviewChrome.selectVisibility.some((value) => value !== "hidden")) {
+      errors.push(`Mobile pedigree preview left selector pills keyboard-visible (${pedigreePreviewChrome.selectVisibility.join(", ")})`);
+    }
+    if (pedigreePreviewChrome.selectFocusable) {
+      errors.push("Mobile pedigree preview left a hidden selector in the tab order");
     }
     await page.screenshot({ path: join(artifacts, "mobile_pedigree_bio_preview.png"), fullPage: false });
 
@@ -1212,6 +1225,13 @@ async function run() {
         stroke: path ? getComputedStyle(path).stroke : "",
         strokeWidth: path ? getComputedStyle(path).strokeWidth : "",
         selectOpacity: selectPills.map((pill) => getComputedStyle(pill).opacity),
+        selectVisibility: selectPills.map((pill) => getComputedStyle(pill).visibility),
+        selectFocusable: selectPills.some((pill) => {
+          const select = pill.querySelector("select");
+          if (!(select instanceof HTMLElement)) return false;
+          select.focus();
+          return document.activeElement === select;
+        }),
         previewBottom: preview ? getComputedStyle(preview).bottom : "",
       };
     });
@@ -1224,6 +1244,12 @@ async function run() {
     }
     if (fanPreviewChrome.selectOpacity.some((value) => Number(value) > 0.05)) {
       errors.push(`Mobile fan preview left selector pills visible (${fanPreviewChrome.selectOpacity.join(", ")})`);
+    }
+    if (fanPreviewChrome.selectVisibility.some((value) => value !== "hidden")) {
+      errors.push(`Mobile fan preview left selector pills keyboard-visible (${fanPreviewChrome.selectVisibility.join(", ")})`);
+    }
+    if (fanPreviewChrome.selectFocusable) {
+      errors.push("Mobile fan preview left a hidden selector in the tab order");
     }
     await page.screenshot({ path: join(artifacts, "mobile_fan_bio_preview.png"), fullPage: false });
     await checkNoQuestionUi(page, `${name} tree`);
