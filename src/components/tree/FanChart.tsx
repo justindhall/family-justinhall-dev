@@ -1,14 +1,17 @@
-import { useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { formatChartYears, formatLifespan } from "../../lib/dates";
+import { events, placeById } from "../../data";
+import { barePlace, formatChartBio } from "../../lib/chartBio";
+import { formatChartYears } from "../../lib/dates";
 import { generationFill, lightenTowardCanvas, LINEAGE_COLORS } from "../../lib/lineage";
 import { displayName, shortName } from "../../lib/names";
 import {
   buildAncestorTree,
   maxAncestorGeneration,
-  relationshipToRoot,
 } from "../../lib/relationships";
 import { useIsMobile } from "../../hooks/useMediaQuery";
+import { ChartTooltip } from "./ChartTooltip";
+import { ChartPreview, chartPersonAriaLabel, PersonChartTip } from "./PedigreeChart";
 import {
   arcPath,
   buildFanSlices,
@@ -158,9 +161,54 @@ function visibleUnknownKeys(
 }
 
 const LABEL_CHAR_EM = 0.62;
+const CHART_BIO_DATA = { events, placeById };
 
 function estimateLabelWidth(text: string, fontSize: number): number {
   return text.length * fontSize * LABEL_CHAR_EM;
+}
+
+function firstLineDy(lineCount: number): string | number {
+  if (lineCount <= 1) return 0;
+  if (lineCount === 2) return "-0.4em";
+  if (lineCount === 3) return "-1.2em";
+  return "-1.8em";
+}
+
+function bioLineFitsSlice(
+  line: SVGGraphicsElement,
+  path: SVGGeometryElement,
+  svg: SVGSVGElement,
+  screenToUser: DOMMatrix,
+): boolean {
+  const bb = line.getBBox();
+  if (bb.width <= 0 || bb.height <= 0) return true;
+  const lineCtm = line.getScreenCTM();
+  if (!lineCtm) return true;
+  for (let ix = 0; ix <= 8; ix++) {
+    for (let iy = 0; iy <= 2; iy++) {
+      const pt = svg.createSVGPoint();
+      pt.x = bb.x + (bb.width * ix) / 8;
+      pt.y = bb.y + (bb.height * iy) / 2;
+      const user = pt.matrixTransform(lineCtm).matrixTransform(screenToUser);
+      if (!path.isPointInFill(user)) return false;
+    }
+  }
+  return true;
+}
+
+function labelBoxFitsSlice(text: SVGTextElement): boolean {
+  const svg = text.ownerSVGElement;
+  const slice = text.closest(".fan-slice");
+  const path = slice?.querySelector(":scope > path.fan-slice-fill");
+  if (!svg || !(path instanceof SVGGeometryElement)) return true;
+  const svgCtm = svg.getScreenCTM();
+  if (!svgCtm) return true;
+  const screenToUser = svgCtm.inverse();
+  const bioLines = [...text.querySelectorAll(".fan-bio-place, .fan-bio-role")];
+  if (!bioLines.length) return true;
+  return bioLines.every(
+    (line) => line instanceof SVGGraphicsElement && bioLineFitsSlice(line, path, svg, screenToUser),
+  );
 }
 
 function fitName(person: NonNullable<FanSlice["person"]>, maxChars: number, preferFull: boolean): string {
@@ -224,6 +272,7 @@ export function FanChart({
     slice: FanSlice;
   } | null>(null);
   const [preview, setPreview] = useState<FanSlice | null>(null);
+  const previewId = preview?.person?.id;
   const svgRef = useRef<SVGSVGElement>(null);
 
   const activeId = hoverId ?? highlightId;
@@ -283,16 +332,12 @@ export function FanChart({
             return (
               <g
                 key={key}
-                className={`fan-slice ${slice.kind === "unknown" ? "is-unknown" : ""} ${dimmed ? "is-dimmed" : ""} ${onPath ? "is-path" : ""}`}
+                className={`fan-slice ${slice.kind === "unknown" ? "is-unknown" : ""} ${dimmed ? "is-dimmed" : ""} ${onPath ? "is-path" : ""} ${previewId && previewId === id ? "is-preview" : ""}`}
                 style={{ opacity: dimmed ? 0.45 : 1 }}
                 data-person-id={id}
                 role={id ? "button" : undefined}
                 tabIndex={id ? 0 : undefined}
-                aria-label={
-                  isPerson
-                    ? `${displayName(slice.person!)} · ${formatLifespan(slice.person!)}`
-                    : undefined
-                }
+                aria-label={isPerson ? chartPersonAriaLabel(slice.person!) : undefined}
                 onMouseEnter={(e) => {
                   if (id) setHoverId(id);
                   if (!mobile) setTooltip({ x: e.clientX, y: e.clientY, slice });
@@ -324,7 +369,7 @@ export function FanChart({
                   fill={fill}
                   stroke="#fff"
                   strokeWidth={1}
-                  className={slice.kind === "unknown" ? "unknown-slice" : undefined}
+                  className={`fan-slice-fill${slice.kind === "unknown" ? " unknown-slice" : ""}`}
                   style={
                     slice.kind === "unknown"
                       ? { stroke: "#CFC8BA", strokeDasharray: "4 3", strokeWidth: 1, fill: "transparent" }
@@ -360,9 +405,7 @@ export function FanChart({
                   stroke="none"
                 >
                   <title>
-                    {isPerson
-                      ? `${displayName(slice.person!)} · ${formatLifespan(slice.person!)}`
-                      : "Unknown"}
+                    {isPerson ? chartPersonAriaLabel(slice.person!) : "Unknown"}
                   </title>
                 </path>
               </g>
@@ -373,17 +416,7 @@ export function FanChart({
       {tooltip ? <FanTooltip slice={tooltip.slice} x={tooltip.x} y={tooltip.y} /> : null}
       {mobile && preview?.person && previewHost
         ? createPortal(
-            <div className="fan-preview no-print" role="status">
-              <div>
-                <strong>{displayName(preview.person)}</strong>
-                <span>
-                  {formatLifespan(preview.person)} · {relationshipToRoot(preview.person.id)}
-                </span>
-              </div>
-              <button type="button" className="pill is-dark" onClick={() => onSelect(preview.person!.id)}>
-                View
-              </button>
-            </div>,
+            <ChartPreview person={preview.person} onSelect={() => onSelect(preview.person!.id)} />,
             previewHost,
           )
         : null}
@@ -481,23 +514,180 @@ function SliceLabel({
     tier !== "overview" &&
     estimateLabelWidth(years, fontSize) <= along &&
     fontSize * 2.45 <= across;
-  const lines = showYears ? [name, years] : [name];
+
+  return (
+    <FanPersonLabel
+      person={slice.person}
+      generation={slice.generation}
+      tier={tier}
+      x={p.x}
+      y={p.y}
+      rotate={rotate}
+      color={color}
+      fontSize={fontSize}
+      along={along}
+      across={across}
+      name={name}
+      years={years}
+      showYears={showYears}
+    />
+  );
+}
+
+function FanPersonLabel({
+  person,
+  generation,
+  tier,
+  x,
+  y,
+  rotate,
+  color,
+  fontSize,
+  along,
+  across,
+  name,
+  years,
+  showYears,
+}: {
+  person: NonNullable<FanSlice["person"]>;
+  generation: number;
+  tier: "overview" | "mid" | "close";
+  x: number;
+  y: number;
+  rotate: number;
+  color: string;
+  fontSize: number;
+  along: number;
+  across: number;
+  name: string;
+  years: string;
+  showYears: boolean;
+}) {
+  const bio = formatChartBio(person, CHART_BIO_DATA);
+  const bioFont = Math.max(6.5, fontSize - 1);
+  const bare = barePlace(bio.places);
+  const textRef = useRef<SVGTextElement>(null);
+
+  const canShowPlace =
+    showYears &&
+    person.living !== true &&
+    tier !== "overview" &&
+    generation >= 1 &&
+    generation <= 3 &&
+    fontSize * 3.65 <= across;
+  const canShowRoleLine4 =
+    tier === "close" &&
+    generation >= 1 &&
+    generation <= 2 &&
+    fontSize * 4.85 <= across;
+  const canShowRoleAsPlace =
+    canShowPlace && !bio.compactPlace && Boolean(bio.shortRole);
+
+  const estimatedPlace =
+    canShowPlace && bio.compactPlace
+      ? bio.compactPlace
+      : canShowRoleAsPlace
+        ? bio.shortRole
+        : null;
+  const estimatedRole =
+    canShowRoleLine4 && bio.shortRole && bio.compactPlace ? bio.shortRole : null;
+  const fitKey = `${person.id}|${along}|${estimatedPlace ?? ""}|${estimatedRole ?? ""}`;
+  const [fit, setFit] = useState({ key: fitKey, place: estimatedPlace, role: estimatedRole });
+  const [fontTick, setFontTick] = useState(0);
+  const placeLine = fit.key === fitKey ? fit.place : estimatedPlace;
+  const roleLine = fit.key === fitKey ? fit.role : estimatedRole;
+
+  useLayoutEffect(() => {
+    let cancelled = false;
+    void document.fonts.ready.then(() => {
+      if (!cancelled) setFontTick((n) => n + 1);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    if (fit.key !== fitKey) {
+      setFit({ key: fitKey, place: estimatedPlace, role: estimatedRole });
+      return;
+    }
+
+    const node = textRef.current?.querySelector(".fan-bio-place, .fan-bio-role");
+    const measureText = (value: string) => {
+      if (!(node instanceof SVGTextContentElement)) return estimateLabelWidth(value, bioFont);
+      const previous = node.textContent;
+      node.textContent = value;
+      const width = node.getComputedTextLength();
+      node.textContent = previous;
+      return width > 0 ? width : estimateLabelWidth(value, bioFont);
+    };
+
+    let nextPlace = fit.place;
+    let nextRole = fit.role;
+    if (nextPlace && measureText(nextPlace) > along) {
+      if (bio.compactPlace && nextPlace === bio.compactPlace && bare && bare !== nextPlace && measureText(bare) <= along) {
+        nextPlace = bare;
+      } else {
+        nextPlace = null;
+      }
+    }
+    if (nextRole) {
+      const roleNode = textRef.current?.querySelector(".fan-bio-role");
+      let roleWidth = estimateLabelWidth(nextRole, bioFont);
+      if (roleNode instanceof SVGTextContentElement) {
+        const previous = roleNode.textContent;
+        roleNode.textContent = nextRole;
+        const width = roleNode.getComputedTextLength();
+        roleNode.textContent = previous;
+        if (width > 0) roleWidth = width;
+      }
+      if (!nextPlace || !bio.compactPlace || roleWidth > along) nextRole = null;
+    }
+
+    const text = textRef.current;
+    if (text && (nextPlace || nextRole) && nextPlace === fit.place && nextRole === fit.role && !labelBoxFitsSlice(text)) {
+      if (nextRole) nextRole = null;
+      else if (bio.compactPlace && nextPlace === bio.compactPlace && bare && bare !== nextPlace) nextPlace = bare;
+      else nextPlace = null;
+    }
+
+    setFit((prev) =>
+      prev.key === fitKey && prev.place === nextPlace && prev.role === nextRole
+        ? prev
+        : { key: fitKey, place: nextPlace, role: nextRole },
+    );
+  }, [along, bare, bio.compactPlace, bio.shortRole, bioFont, estimatedPlace, estimatedRole, fit, fitKey, fontTick]);
+
+  const roleAsPlace = Boolean(placeLine && placeLine === bio.shortRole && !bio.compactPlace);
+  const lines: { text: string; bio?: "place" | "role" }[] = [{ text: name }];
+  if (showYears) lines.push({ text: years });
+  if (placeLine) lines.push({ text: placeLine, bio: roleAsPlace ? "role" : "place" });
+  if (roleLine && placeLine && bio.compactPlace) lines.push({ text: roleLine, bio: "role" });
 
   return (
     <text
-      x={p.x}
-      y={p.y}
+      ref={textRef}
+      x={x}
+      y={y}
       textAnchor="middle"
       dominantBaseline="middle"
       fill={color}
       fontSize={fontSize}
       fontFamily="var(--font-serif)"
-      transform={rotate ? `rotate(${rotate} ${p.x} ${p.y})` : undefined}
+      transform={rotate ? `rotate(${rotate} ${x} ${y})` : undefined}
       style={{ pointerEvents: "none" }}
     >
       {lines.map((ln, i) => (
-        <tspan key={i} x={p.x} dy={i === 0 ? (lines.length > 1 ? "-0.4em" : 0) : "1.2em"}>
-          {ln}
+        <tspan
+          key={`${ln.bio ?? "base"}-${i}`}
+          className={ln.bio === "place" ? "fan-bio-place" : ln.bio === "role" ? "fan-bio-role" : undefined}
+          x={x}
+          dy={i === 0 ? firstLineDy(lines.length) : "1.2em"}
+          fontSize={ln.bio ? bioFont : undefined}
+          opacity={ln.bio ? 0.8 : undefined}
+        >
+          {ln.text}
         </tspan>
       ))}
     </text>
@@ -507,22 +697,15 @@ function SliceLabel({
 function FanTooltip({ slice, x, y }: { slice: FanSlice; x: number; y: number }) {
   if (slice.kind === "unknown") {
     return (
-      <div className="fan-tooltip" style={{ left: x, top: y }}>
+      <ChartTooltip x={x} y={y}>
         Unknown
-      </div>
+      </ChartTooltip>
     );
   }
   if (!slice.person) return null;
-  const p = slice.person;
   return (
-    <div className="fan-tooltip" style={{ left: x, top: y }}>
-      <strong>{displayName(p)}</strong>
-      <span>{formatLifespan(p)}</span>
-      <span>{relationshipToRoot(p.id)}</span>
-      <span>
-        {p.linkConfidence === "verified" ? "Verified" : "Probable"}
-        {p.disputed ? " · Disputed" : ""}
-      </span>
-    </div>
+    <ChartTooltip x={x} y={y}>
+      <PersonChartTip person={slice.person} />
+    </ChartTooltip>
   );
 }

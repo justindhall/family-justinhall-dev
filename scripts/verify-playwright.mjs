@@ -188,7 +188,7 @@ async function checkFanPersonLabels(page, label) {
     const items = [];
     for (const g of document.querySelectorAll(".fan-chart .fan-slice[data-person-id]")) {
       const text = g.querySelector("text");
-      const path = g.querySelector(":scope > path");
+      const path = g.querySelector(":scope > path.fan-slice-fill");
       if (!text || !path) continue;
       const bb = text.getBBox();
       const textToScreen = text.getScreenCTM();
@@ -203,7 +203,21 @@ async function checkFanPersonLabels(page, label) {
         pt.y = y;
         return pt.matrixTransform(textToScreen).matrixTransform(screenToUser);
       });
-      const outside = corners.some((pt) => !path.isPointInFill(pt));
+      const bioLines = [...text.querySelectorAll(".fan-bio-place, .fan-bio-role")];
+      const outside = bioLines.some((line) => {
+        const lineBox = line.getBBox();
+        if (lineBox.width <= 0 || lineBox.height <= 0) return false;
+        const lineToScreen = line.getScreenCTM();
+        for (let ix = 0; ix <= 8; ix++) {
+          for (let iy = 0; iy <= 2; iy++) {
+            const pt = svg.createSVGPoint();
+            pt.x = lineBox.x + (lineBox.width * ix) / 8;
+            pt.y = lineBox.y + (lineBox.height * iy) / 2;
+            if (!path.isPointInFill(pt.matrixTransform(lineToScreen).matrixTransform(screenToUser))) return true;
+          }
+        }
+        return false;
+      });
       items.push({
         id: g.getAttribute("data-person-id"),
         text: text.textContent?.trim() ?? "",
@@ -265,6 +279,263 @@ async function focusOffset(page, personId) {
       stageBox.top + stageBox.height / 2 - (box.top + box.height / 2),
     );
   }, personId);
+}
+
+async function cardTexts(page, personId) {
+  return page.evaluate((id) => {
+    const g = document.querySelector(`.pedigree-chart [data-person-id="${id}"]`);
+    if (!g) return null;
+    return {
+      texts: [...g.querySelectorAll("text")].map((t) => t.textContent?.trim() ?? ""),
+      line3: g.querySelector(".pedigree-line-3")?.textContent?.trim() ?? null,
+      aria: g.getAttribute("aria-label") ?? "",
+      notch: Boolean(g.querySelector(".pedigree-disputed-notch")),
+    };
+  }, personId);
+}
+
+async function hoverPerson(page, selector, personId) {
+  const box = await page.locator(`${selector}[data-person-id="${personId}"]`).boundingBox();
+  if (!box) return null;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.waitForTimeout(200);
+  const tip = page.locator(".fan-tooltip");
+  if ((await tip.count()) === 0) return null;
+  return {
+    text: await tip.innerText(),
+    box: await tip.boundingBox(),
+  };
+}
+
+async function checkTooltipInViewport(page, label, tipBox) {
+  const viewport = page.viewportSize();
+  if (!tipBox || !viewport) {
+    errors.push(`${label}: tooltip box missing`);
+    return;
+  }
+  if (tipBox.x < 8 || tipBox.x + tipBox.width > viewport.width - 8 || tipBox.y < 8) {
+    errors.push(`${label}: tooltip not clamped inside viewport (${JSON.stringify(tipBox)})`);
+  }
+}
+
+async function checkChartBio(page, name, base) {
+  await page.goto(base + "#/tree?chart=pedigree&gens=4", { waitUntil: "networkidle" });
+  await page.waitForTimeout(700);
+  await page.mouse.move(8, 8);
+  const pedigreeCards = {
+    "mac-hatfield": { line3: /Campbell Co\., TN/, living: false },
+    "earl-chaney": { line3: /Buchanan Co\., VA \+4/, living: false },
+    "justin-derek-hall": { living: true },
+    "colin-kelley-hall": { living: true },
+    "sherry-lynn-chaney": { living: true },
+    "kelley-m-hall": { living: true },
+  };
+  for (const [id, expect] of Object.entries(pedigreeCards)) {
+    const card = await cardTexts(page, id);
+    if (!card) {
+      errors.push(`${name} pedigree missing card ${id}`);
+      continue;
+    }
+    if (expect.living) {
+      if (card.line3) errors.push(`${name} living card ${id} shows bio line ${card.line3}`);
+      if (card.texts.length !== 2) errors.push(`${name} living card ${id} is not two lines`);
+      if (!/Living/.test(card.texts[1] ?? "")) errors.push(`${name} living card ${id} missing Living years`);
+    } else if (!card.line3 || !expect.line3.test(card.line3)) {
+      errors.push(`${name} pedigree ${id} line 3 is ${card.line3}`);
+    }
+  }
+  await page.screenshot({ path: join(artifacts, "desktop_pedigree_bio_4gen.png"), fullPage: false });
+
+  await page.goto(base + "#/tree?chart=pedigree&gens=all", { waitUntil: "networkidle" });
+  await page.waitForTimeout(700);
+  for (const [id, pattern] of [
+    ["jonathan-h-chaney", /Pike Co\., KY · Union/],
+    ["noah-wilson-brown", /Stokes Co\., NC \+1 · CSA/],
+    ["isom-skidmore-cordle", /^CSA$/],
+    ["abel-r-chaney", /Virginia \+1/],
+  ]) {
+    const card = await cardTexts(page, id);
+    if (!card) errors.push(`${name} pedigree missing deep card ${id}`);
+    else if (!card.line3 || !pattern.test(card.line3)) errors.push(`${name} pedigree ${id} line 3 is ${card.line3}`);
+    if (id === "abel-r-chaney" && card && !card.notch) errors.push(`${name} Abel card missing disputed notch`);
+    if (id === "isom-skidmore-cordle" && card?.line3 && /Co\.,|Virginia|Kentucky/.test(card.line3)) {
+      errors.push(`${name} Isom card shows a place line`);
+    }
+  }
+  if ((await page.locator(".pedigree-unknown").count()) === 0) {
+    errors.push(`${name} pedigree missing Unknown card`);
+  }
+  await page.goto(base + "#/tree?chart=pedigree&gens=all&focus=noah-wilson-brown", { waitUntil: "networkidle" });
+  await page.waitForTimeout(900);
+  await page.mouse.move(8, 8);
+  await page.screenshot({ path: join(artifacts, "desktop_pedigree_noah_abel.png"), fullPage: false });
+  await page.goto(base + "#/tree?chart=pedigree&gens=all&focus=abel-r-chaney", { waitUntil: "networkidle" });
+  await page.waitForTimeout(900);
+  await page.mouse.move(8, 8);
+  await page.screenshot({ path: join(artifacts, "desktop_pedigree_abel_notch.png"), fullPage: false });
+
+  await page.goto(base + "#/tree?chart=pedigree&gens=all&focus=earl-chaney", { waitUntil: "networkidle" });
+  await page.waitForTimeout(900);
+  const earlTip = await hoverPerson(page, '.pedigree-chart [data-person-id]', "earl-chaney");
+  if (!earlTip || !/Lived: Buchanan Co\., VA → Pike Co\., KY → Tazewell Co\., VA → Osceola Co\., FL → Levy Co\., FL/.test(earlTip.text) || !/Retired coal miner/.test(earlTip.text) || !/Verified/.test(earlTip.text)) {
+    errors.push(`${name} Earl pedigree tooltip mismatch: ${earlTip?.text ?? "missing"}`);
+  }
+  await page.screenshot({ path: join(artifacts, "desktop_pedigree_earl_tooltip.png"), fullPage: false });
+
+  await page.goto(base + "#/tree?chart=pedigree&gens=4", { waitUntil: "networkidle" });
+  await page.waitForTimeout(700);
+  const justinBox = await page.locator('.pedigree-chart [data-person-id="justin-derek-hall"]').boundingBox();
+  if (!justinBox) errors.push(`${name} pedigree Justin card missing for edge tooltip`);
+  else {
+    await page.mouse.move(justinBox.x + 4, justinBox.y + 4);
+    await page.waitForTimeout(200);
+    await checkTooltipInViewport(page, `${name} pedigree left/top-edge tooltip`, await page.locator(".fan-tooltip").boundingBox());
+    await page.screenshot({ path: join(artifacts, "desktop_pedigree_tooltip_edge.png"), fullPage: false });
+  }
+  await page.goto(base + "#/tree?chart=pedigree&gens=all&focus=earl-chaney", { waitUntil: "networkidle" });
+  await page.waitForTimeout(900);
+  const unknownBox = await page.locator(".pedigree-unknown").evaluateAll((nodes) => {
+    const viewport = { width: window.innerWidth, height: window.innerHeight };
+    for (const node of nodes) {
+      const box = node.getBoundingClientRect();
+      if (box.width > 0 && box.x >= 0 && box.y >= 0 && box.x + box.width <= viewport.width && box.y + box.height <= viewport.height) {
+        return { x: box.x, y: box.y, width: box.width, height: box.height };
+      }
+    }
+    return null;
+  });
+  if (!unknownBox) errors.push(`${name} pedigree has no visible Unknown card`);
+  else {
+    await page.mouse.move(unknownBox.x + unknownBox.width / 2, unknownBox.y + unknownBox.height / 2);
+    await page.waitForTimeout(200);
+    const unknownTip = await page.locator(".fan-tooltip").innerText().catch(() => "");
+    if (unknownTip.trim() !== "Unknown") errors.push(`${name} pedigree unknown tooltip is ${JSON.stringify(unknownTip)}`);
+  }
+
+  await page.goto(base + "#/tree?chart=pedigree&gens=all&focus=isom-skidmore-cordle", { waitUntil: "networkidle" });
+  await page.waitForTimeout(900);
+  const isomTip = await hoverPerson(page, '.pedigree-chart [data-person-id]', "isom-skidmore-cordle");
+  if (!isomTip || !/CSA · 16th VA Cav\./.test(isomTip.text) || /Lived:|Born |Died /.test(isomTip.text)) {
+    errors.push(`${name} Isom pedigree tooltip mismatch: ${isomTip?.text ?? "missing"}`);
+  }
+  await page.screenshot({ path: join(artifacts, "desktop_pedigree_isom_tooltip.png"), fullPage: false });
+
+  await page.goto(base + "#/tree?chart=pedigree&gens=all&focus=george-washington-mcpeek-sr", { waitUntil: "networkidle" });
+  await page.waitForTimeout(900);
+  const mcpeekTip = await hoverPerson(page, '.pedigree-chart [data-person-id]', "george-washington-mcpeek-sr");
+  if (!mcpeekTip || !/Born Scott Co\., VA · Died Pike Co\., KY/.test(mcpeekTip.text)) {
+    errors.push(`${name} McPeek pedigree tooltip mismatch: ${mcpeekTip?.text ?? "missing"}`);
+  }
+  await page.screenshot({ path: join(artifacts, "desktop_pedigree_mcpeek_tooltip.png"), fullPage: false });
+
+  await page.goto(base + "#/tree?chart=pedigree&gens=4&focus=justin-derek-hall", { waitUntil: "networkidle" });
+  await page.waitForTimeout(900);
+  const justinTip = await hoverPerson(page, '.pedigree-chart [data-person-id]', "justin-derek-hall");
+  if (!justinTip || !/b\. 1992 · Living/.test(justinTip.text) || /Lived:|Born |Died |Co\.,/.test(justinTip.text)) {
+    errors.push(`${name} Justin pedigree tooltip mismatch: ${justinTip?.text ?? "missing"}`);
+  }
+  await page.goto(base + "#/tree?chart=pedigree&gens=4&focus=kelley-m-hall", { waitUntil: "networkidle" });
+  await page.waitForTimeout(900);
+  const kelleyTip = await hoverPerson(page, '.pedigree-chart [data-person-id]', "kelley-m-hall");
+  if (!kelleyTip || !/b\. 1934 · Living/.test(kelleyTip.text) || /Lived:|Born |Died |Co\.,/.test(kelleyTip.text)) {
+    errors.push(`${name} Kelley pedigree tooltip mismatch: ${kelleyTip?.text ?? "missing"}`);
+  }
+  await page.screenshot({ path: join(artifacts, "desktop_pedigree_living_tooltip.png"), fullPage: false });
+
+  await page.goto(base + "#/tree?chart=fan&gens=4", { waitUntil: "networkidle" });
+  await page.waitForTimeout(900);
+  await page.mouse.move(8, 8);
+  const fanMid = await page.evaluate(() => {
+    const places = [...document.querySelectorAll(".fan-chart .fan-slice[data-person-id]")].flatMap((g) => {
+      const place = g.querySelector(".fan-bio-place")?.textContent?.trim();
+      return place ? [{ id: g.getAttribute("data-person-id"), place }] : [];
+    });
+    const roles = [...document.querySelectorAll(".fan-bio-role")].map((n) => n.textContent?.trim());
+    const livingPlaces = ["justin-derek-hall", "colin-kelley-hall", "sherry-lynn-chaney", "kelley-m-hall"].filter((id) =>
+      document.querySelector(`.fan-chart [data-person-id="${id}"] .fan-bio-place, .fan-chart [data-person-id="${id}"] .fan-bio-role`),
+    );
+    return { zoom: document.querySelector(".zoom-pct")?.textContent ?? "", places, roles, livingPlaces };
+  });
+  if (!/122%/.test(fanMid.zoom)) errors.push(`${name} fan default zoom is ${fanMid.zoom}, expected 122%`);
+  if (fanMid.places.length < 3) errors.push(`${name} fan mid zoom missing gen 1–3 place lines`);
+  const jeanMid = fanMid.places.find((p) => p.id === "jean-ann-hatfield")?.place ?? "";
+  const bobbyMid = fanMid.places.find((p) => p.id === "bobby-allen-chaney")?.place ?? "";
+  if (jeanMid !== "Campbell Co., TN +2") {
+    errors.push(`${name} fan mid zoom Jean place is ${JSON.stringify(jeanMid)}`);
+  }
+  if (bobbyMid !== "Pike Co., KY +2") {
+    errors.push(`${name} fan mid zoom Bobby place is ${JSON.stringify(bobbyMid)}`);
+  }
+  if (fanMid.roles.length) errors.push(`${name} fan mid zoom shows role lines`);
+  if (fanMid.livingPlaces.length) errors.push(`${name} fan mid zoom shows bio on living people`);
+  const gen4 = await page.evaluate(() => {
+    const ids = ["james-epson-hall", "james-m-mullins", "laban-mallicoat", "jonathan-christopher-chaney"];
+    return ids.filter((id) => document.querySelector(`.fan-chart [data-person-id="${id}"] .fan-bio-place, .fan-chart [data-person-id="${id}"] .fan-bio-role`));
+  });
+  if (gen4.length) errors.push(`${name} fan mid zoom shows bio on gen 4+: ${gen4.join(", ")}`);
+  await checkFanPersonLabels(page, `${name} fan bio mid`);
+  await page.screenshot({ path: join(artifacts, "desktop_fan_bio_mid.png"), fullPage: false });
+
+  for (let i = 0; i < 8; i++) {
+    const zoom = parseInt(await page.locator(".zoom-pct").innerText(), 10);
+    if (zoom > 140) break;
+    await page.locator('.context-controls button[aria-label="Zoom in"]').click();
+    await page.waitForTimeout(80);
+  }
+  await page.waitForTimeout(500);
+  await page.mouse.move(8, 8);
+  const fanClose = await page.evaluate(() => ({
+    zoom: document.querySelector(".zoom-pct")?.textContent ?? "",
+    roles: [...document.querySelectorAll(".fan-chart .fan-slice[data-person-id]")].flatMap((g) => {
+      const role = g.querySelector(".fan-bio-role")?.textContent?.trim();
+      return role ? [{ id: g.getAttribute("data-person-id"), role }] : [];
+    }),
+  }));
+  if (parseInt(fanClose.zoom, 10) <= 140) errors.push(`${name} fan close zoom is ${fanClose.zoom}`);
+  if (!fanClose.roles.some((r) => r.id === "ruth-ann-sparks" && r.role === "Homemaker")) {
+    errors.push(`${name} fan close zoom missing Ruth Homemaker role line`);
+  }
+  const closePlaces = await page.evaluate(() => ({
+    jean: document.querySelector('.fan-chart [data-person-id="jean-ann-hatfield"] .fan-bio-place')?.textContent?.trim() ?? "",
+    bobby: document.querySelector('.fan-chart [data-person-id="bobby-allen-chaney"] .fan-bio-place')?.textContent?.trim() ?? "",
+    living: ["justin-derek-hall", "colin-kelley-hall", "sherry-lynn-chaney", "kelley-m-hall"].filter((id) =>
+      document.querySelector(`.fan-chart [data-person-id="${id}"] .fan-bio-place, .fan-chart [data-person-id="${id}"] .fan-bio-role`),
+    ),
+  }));
+  if (closePlaces.jean !== "Campbell Co., TN +2") {
+    errors.push(`${name} fan close zoom Jean place is ${JSON.stringify(closePlaces.jean)}`);
+  }
+  if (closePlaces.bobby !== "Pike Co., KY +2") {
+    errors.push(`${name} fan close zoom Bobby place is ${JSON.stringify(closePlaces.bobby)}`);
+  }
+  if (closePlaces.living.length) errors.push(`${name} fan close zoom shows bio on living people`);
+  await checkFanPersonLabels(page, `${name} fan bio close`);
+  await page.screenshot({ path: join(artifacts, "desktop_fan_bio_close.png"), fullPage: false });
+
+  await page.goto(base + "#/tree?chart=fan&gens=4&focus=earl-chaney", { waitUntil: "networkidle" });
+  await page.waitForTimeout(400);
+  await page.locator('.context-controls button[aria-label="Fit"]').click();
+  await page.waitForTimeout(700);
+  const fanEarl = await hoverPerson(page, '.fan-chart .fan-slice[data-person-id]', "earl-chaney");
+  if (!fanEarl || !/Lived: Buchanan Co\., VA → Pike Co\., KY → Tazewell Co\., VA → Osceola Co\., FL → Levy Co\., FL/.test(fanEarl.text)) {
+    errors.push(`${name} Earl fan tooltip mismatch: ${fanEarl?.text ?? "missing"}`);
+  }
+  await page.screenshot({ path: join(artifacts, "desktop_fan_earl_tooltip.png"), fullPage: false });
+
+  await page.goto(base + "#/tree?chart=fan&gens=all&focus=jonathan-h-chaney", { waitUntil: "networkidle" });
+  await page.waitForTimeout(900);
+  const fanJonathan = await hoverPerson(page, '.fan-chart .fan-slice[data-person-id]', "jonathan-h-chaney");
+  if (!fanJonathan || !/Union · Private, 39th KY Inf\./.test(fanJonathan.text) || !/Pike Co\., KY/.test(fanJonathan.text)) {
+    errors.push(`${name} Jonathan fan tooltip mismatch: ${fanJonathan?.text ?? "missing"}`);
+  }
+  await page.screenshot({ path: join(artifacts, "desktop_fan_jonathan_tooltip.png"), fullPage: false });
+  const hub = await page.locator('.fan-chart .fan-slice[data-person-id="justin-derek-hall"]').boundingBox();
+  if (hub) {
+    await page.mouse.move(hub.x + hub.width / 2, Math.max(10, hub.y + 6));
+    await page.waitForTimeout(200);
+    await checkTooltipInViewport(page, `${name} fan edge tooltip`, await page.locator(".fan-tooltip").boundingBox());
+    await page.screenshot({ path: join(artifacts, "desktop_fan_tooltip_edge.png"), fullPage: false });
+  }
 }
 
 async function checkRemovedRoute(page, label, base, hash, fresh) {
@@ -393,6 +664,9 @@ async function run() {
     await page.goto(base + "#/tree?chart=pedigree&gens=4", { waitUntil: "networkidle" });
     await page.waitForTimeout(600);
     await page.screenshot({ path: join(artifacts, "desktop_tree_pedigree_4gen.png"), fullPage: false });
+    await checkChartBio(page, name, base);
+    await page.goto(base + "#/tree?chart=pedigree&gens=4", { waitUntil: "networkidle" });
+    await page.waitForTimeout(600);
     const pedPerson = page.locator('.pedigree-chart [data-person-id]').first();
     const pedBox = await pedPerson.boundingBox();
     if (!pedBox) errors.push("Desktop Pedigree person card has no box");
@@ -838,6 +1112,120 @@ async function run() {
       errors.push("Mobile pedigree preview pill is not fully inside the phone viewport");
     }
     await page.screenshot({ path: join(artifacts, "mobile_pedigree_preview.png"), fullPage: false });
+    const livingPreview = await page.locator(".fan-preview").innerText();
+    if (/Lived:|Born |Died |Co\.,|Retired|Homemaker|CSA|Union/.test(livingPreview)) {
+      errors.push(`${name} living pedigree preview shows bio text`);
+    }
+    const jeanCard = page.locator('.pedigree-chart [data-person-id="jean-ann-hatfield"]');
+    const jeanBox = await jeanCard.boundingBox();
+    if (!jeanBox) errors.push("Mobile pedigree Jean card has no box");
+    else await page.mouse.click(jeanBox.x + jeanBox.width / 2, jeanBox.y + jeanBox.height / 2);
+    await page.waitForTimeout(280);
+    const jeanPreview = await page.locator(".fan-preview").innerText();
+    if (!/Lived: Campbell Co\., TN → Buchanan Co\., VA → Montgomery Co\., OH/.test(jeanPreview)) {
+      errors.push(`Mobile pedigree preview missing Jean bio: ${jeanPreview}`);
+    }
+    const jeanPreviewBox = await page.locator(".fan-preview").boundingBox();
+    const jeanViewBox = await page.locator(".fan-preview button", { hasText: "View" }).boundingBox();
+    if (
+      !jeanPreviewBox ||
+      !jeanViewBox ||
+      !viewport ||
+      jeanPreviewBox.x < 0 ||
+      jeanViewBox.x + jeanViewBox.width > viewport.width + 1 ||
+      jeanPreviewBox.y + jeanPreviewBox.height > viewport.height + 1
+    ) {
+      errors.push("Mobile pedigree Jean preview pill is not fully inside the phone viewport");
+    }
+    const pedigreePreviewChrome = await page.evaluate(() => {
+      const card = document.querySelector('.pedigree-chart [data-person-id="jean-ann-hatfield"]');
+      const rect = card?.querySelector(".pedigree-card-fill");
+      const selectPills = [...document.querySelectorAll(".tree-view .context-controls .control-pill")].filter((pill) =>
+        pill.querySelector("select"),
+      );
+      return {
+        previewed: card?.classList.contains("is-preview") ?? false,
+        outline: card ? getComputedStyle(card).outlineStyle : "",
+        stroke: rect ? getComputedStyle(rect).stroke : "",
+        strokeWidth: rect ? getComputedStyle(rect).strokeWidth : "",
+        selectOpacity: selectPills.map((pill) => getComputedStyle(pill).opacity),
+      };
+    });
+    if (!pedigreePreviewChrome.previewed) errors.push("Mobile pedigree previewed card missing is-preview");
+    if (pedigreePreviewChrome.outline !== "none") {
+      errors.push(`Mobile pedigree previewed card outline is ${pedigreePreviewChrome.outline}`);
+    }
+    if (!/^2(px)?$/.test(pedigreePreviewChrome.strokeWidth)) {
+      errors.push(`Mobile pedigree previewed card stroke width is ${pedigreePreviewChrome.strokeWidth}`);
+    }
+    if (pedigreePreviewChrome.selectOpacity.some((value) => Number(value) > 0.05)) {
+      errors.push(`Mobile pedigree preview left selector pills visible (${pedigreePreviewChrome.selectOpacity.join(", ")})`);
+    }
+    await page.screenshot({ path: join(artifacts, "mobile_pedigree_bio_preview.png"), fullPage: false });
+
+    await page.goto(base + "#/tree?chart=fan&gens=4", { waitUntil: "networkidle" });
+    await page.waitForTimeout(800);
+    const mobileFanBio = await page.evaluate(() => ({
+      zoom: document.querySelector(".zoom-pct")?.textContent ?? "",
+      places: document.querySelectorAll(".fan-bio-place").length,
+      roles: document.querySelectorAll(".fan-bio-role").length,
+    }));
+    if (mobileFanBio.places || mobileFanBio.roles) {
+      errors.push(`Mobile fan default shows bio lines at ${mobileFanBio.zoom}`);
+    }
+    await page.screenshot({ path: join(artifacts, "mobile_fan_bio_overview.png"), fullPage: false });
+    const jeanSlice = page.locator('.fan-chart .fan-slice[data-person-id="jean-ann-hatfield"]');
+    const jeanSliceBox = await jeanSlice.boundingBox();
+    if (!jeanSliceBox) errors.push("Mobile fan Jean slice has no box");
+    else await page.mouse.click(jeanSliceBox.x + jeanSliceBox.width / 2, jeanSliceBox.y + jeanSliceBox.height / 2);
+    await page.waitForSelector(".fan-preview", { timeout: 5000 }).catch(() => {
+      errors.push("Mobile fan tap did not show the preview pill");
+    });
+    await page.waitForTimeout(280);
+    const fanPreviewText = await page.locator(".fan-preview").innerText().catch(() => "");
+    if (!/Lived: Campbell Co\., TN → Buchanan Co\., VA → Montgomery Co\., OH/.test(fanPreviewText)) {
+      errors.push(`Mobile fan preview missing Jean bio: ${fanPreviewText}`);
+    }
+    const fanPreviewBox = await page.locator(".fan-preview").boundingBox();
+    const fanViewBox = await page.locator(".fan-preview button", { hasText: "View" }).boundingBox();
+    const mobileViewport = page.viewportSize();
+    if (
+      !fanPreviewBox ||
+      !fanViewBox ||
+      !mobileViewport ||
+      fanPreviewBox.x < 0 ||
+      fanViewBox.x + fanViewBox.width > mobileViewport.width + 1 ||
+      fanPreviewBox.y + fanPreviewBox.height > mobileViewport.height + 1
+    ) {
+      errors.push("Mobile fan preview pill is not fully inside the phone viewport");
+    }
+    const fanPreviewChrome = await page.evaluate(() => {
+      const slice = document.querySelector('.fan-chart .fan-slice[data-person-id="jean-ann-hatfield"]');
+      const path = slice?.querySelector(":scope > path.fan-slice-fill");
+      const selectPills = [...document.querySelectorAll(".tree-view .context-controls .control-pill")].filter((pill) =>
+        pill.querySelector("select"),
+      );
+      const preview = document.querySelector(".fan-preview");
+      return {
+        previewed: slice?.classList.contains("is-preview") ?? false,
+        outline: slice ? getComputedStyle(slice).outlineStyle : "",
+        stroke: path ? getComputedStyle(path).stroke : "",
+        strokeWidth: path ? getComputedStyle(path).strokeWidth : "",
+        selectOpacity: selectPills.map((pill) => getComputedStyle(pill).opacity),
+        previewBottom: preview ? getComputedStyle(preview).bottom : "",
+      };
+    });
+    if (!fanPreviewChrome.previewed) errors.push("Mobile fan previewed wedge missing is-preview");
+    if (fanPreviewChrome.outline !== "none") {
+      errors.push(`Mobile fan previewed wedge outline is ${fanPreviewChrome.outline}`);
+    }
+    if (!/^2(px)?$/.test(fanPreviewChrome.strokeWidth)) {
+      errors.push(`Mobile fan previewed wedge stroke width is ${fanPreviewChrome.strokeWidth}`);
+    }
+    if (fanPreviewChrome.selectOpacity.some((value) => Number(value) > 0.05)) {
+      errors.push(`Mobile fan preview left selector pills visible (${fanPreviewChrome.selectOpacity.join(", ")})`);
+    }
+    await page.screenshot({ path: join(artifacts, "mobile_fan_bio_preview.png"), fullPage: false });
     await checkNoQuestionUi(page, `${name} tree`);
     await page.screenshot({ path: join(artifacts, "mobile-tree.png"), fullPage: false });
 

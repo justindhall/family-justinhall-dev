@@ -64,6 +64,21 @@
   align-self: flex-start;
 }
 
+.fan-slice,
+.fan-slice:focus,
+.fan-slice:focus-visible,
+.fan-slice path,
+.pedigree-card,
+.pedigree-card:focus,
+.pedigree-card:focus-visible,
+.pedigree-card rect,
+.pedigree-unknown,
+.pedigree-unknown:focus,
+.pedigree-unknown:focus-visible,
+.pedigree-unknown rect {
+  outline: none;
+}
+
 .fan-slice {
   transition: opacity var(--motion-fast) var(--ease);
   cursor: pointer;
@@ -71,6 +86,20 @@
 
 .fan-slice.is-unknown {
   cursor: default;
+}
+
+.fan-slice:focus-visible > .fan-slice-fill,
+.fan-slice.is-preview > .fan-slice-fill {
+  stroke: var(--focus);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.pedigree-card:focus-visible > .pedigree-card-fill,
+.pedigree-card.is-preview > .pedigree-card-fill {
+  stroke: var(--focus);
+  stroke-width: 2;
+  stroke-linejoin: round;
 }
 
 .fan-tooltip {
@@ -87,8 +116,14 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  white-space: nowrap;
+  white-space: normal;
+  max-width: 260px;
+  width: max-content;
   box-shadow: var(--shadow-float);
+}
+
+.fan-tooltip.is-below {
+  transform: translate(-50%, 16px);
 }
 
 .tree-preview-layer {
@@ -128,6 +163,15 @@
   color: var(--ink-2);
 }
 
+.fan-preview-bio {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
 .fan-tooltip strong {
   font-family: var(--font-serif);
   font-size: 13px;
@@ -152,5 +196,14 @@
 
   .fan-preview {
     bottom: calc(120px + var(--bottom-safe));
+  }
+
+  .tree-view .context-controls .control-pill:has(select) {
+    transition: opacity var(--motion-fast) var(--ease);
+  }
+
+  .tree-view:has(.fan-preview) .context-controls .control-pill:has(select) {
+    opacity: 0;
+    pointer-events: none;
   }
 }
