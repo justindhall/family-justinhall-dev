@@ -48,6 +48,8 @@ export function DocumentReader({
   const [hidePanel, setHidePanel] = useState(false);
   const [transcript, setTranscript] = useState<string | null>(doc.transcript?.inline ?? (doc.hasTranscript ? null : ""));
   const closeRef = useRef<HTMLButtonElement>(null);
+  const readerRef = useRef<HTMLDivElement>(null);
+  const restoreRef = useRef<HTMLElement | null>(null);
   const dragRef = useRef<{ x: number; y: number; panX: number; panY: number; moved: boolean } | null>(null);
   const pinchRef = useRef<{ dist: number; zoom: number } | null>(null);
   const current = doc.pages.find((p) => p.n === page) ?? doc.pages[0];
@@ -62,11 +64,49 @@ export function DocumentReader({
   }, []);
 
   useEffect(() => {
+    restoreRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    return () => {
+      restoreRef.current?.focus();
+    };
+  }, []);
+
+  useEffect(() => {
     closeRef.current?.focus();
     setZoom(1);
     setRotate(0);
     setPan({ x: 0, y: 0 });
   }, [doc.id]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Tab" || !readerRef.current) return;
+      if (document.querySelector(".search-modal")) return;
+      const focusable = [
+        ...readerRef.current.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        ),
+      ].filter((el) => !el.hasAttribute("disabled") && el.getClientRects().length > 0);
+      if (!focusable.length) return;
+      const first = focusable[0]!;
+      const last = focusable[focusable.length - 1]!;
+      const active = document.activeElement;
+      const inside = active instanceof HTMLElement && readerRef.current.contains(active);
+      if (!inside) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+        return;
+      }
+      if (e.shiftKey && active === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [doc.id, hidePanel, pane, split, mobile]);
 
   useEffect(() => {
     setPan({ x: 0, y: 0 });
@@ -97,6 +137,7 @@ export function DocumentReader({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (document.querySelector(".search-modal")) return;
       if (e.key === "ArrowRight") {
         if (e.shiftKey) onNext?.();
         else if (page < doc.pages.length) onPage(page + 1);
@@ -133,7 +174,13 @@ export function DocumentReader({
   const showText = !inline || !split || pane === "text" || !mobile;
 
   return (
-    <div className={`document-reader ${inline ? "is-inline" : "is-text"}`} role="dialog" aria-modal="true" aria-label={doc.title}>
+    <div
+      ref={readerRef}
+      className={`document-reader ${inline ? "is-inline" : "is-text"}`}
+      role="dialog"
+      aria-modal="true"
+      aria-label={doc.title}
+    >
       <div className="reader-top">
         <button ref={closeRef} type="button" className="icon-btn" aria-label="Close" onClick={onClose}>
           ×

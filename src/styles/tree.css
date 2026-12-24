@@ -199,11 +199,18 @@
   }
 
   .tree-view .context-controls .control-pill:has(select) {
-    transition: opacity var(--motion-fast) var(--ease);
+    visibility: visible;
+    transition:
+      opacity var(--motion-fast) var(--ease),
+      visibility 0s linear 0s;
   }
 
   .tree-view:has(.fan-preview) .context-controls .control-pill:has(select) {
     opacity: 0;
     pointer-events: none;
+    visibility: hidden;
+    transition:
+      opacity var(--motion-fast) var(--ease),
+      visibility 0s linear var(--motion-fast);
   }
 }
