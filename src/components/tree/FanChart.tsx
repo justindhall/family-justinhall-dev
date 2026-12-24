@@ -357,7 +357,7 @@ export function FanChart({
                   if (!id) return;
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    onSelect(id);
+                    activate(slice);
                   }
                 }}
               >

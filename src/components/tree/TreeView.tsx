@@ -81,6 +81,34 @@ export function TreeView({
     return () => ro.disconnect();
   }, []);
 
+  useEffect(() => {
+    const controls = document.querySelector(".tree-view .context-controls");
+    if (!controls) return;
+    const pills = [...controls.querySelectorAll<HTMLElement>(".control-pill")].filter((pill) =>
+      pill.querySelector("select"),
+    );
+    const sync = () => {
+      const previewOpen = Boolean(mobile && previewHost?.querySelector(".fan-preview"));
+      for (const pill of pills) {
+        pill.inert = previewOpen;
+        const active = document.activeElement;
+        if (previewOpen && active instanceof HTMLElement && pill.contains(active)) active.blur();
+      }
+    };
+    sync();
+    if (!previewHost) {
+      return () => {
+        for (const pill of pills) pill.inert = false;
+      };
+    }
+    const observer = new MutationObserver(sync);
+    observer.observe(previewHost, { childList: true, subtree: true });
+    return () => {
+      observer.disconnect();
+      for (const pill of pills) pill.inert = false;
+    };
+  }, [mobile, previewHost]);
+
   const recenter = useCallback(() => {
     setFitting(true);
     setPan({ x: defaultPanX, y: defaultPanY });

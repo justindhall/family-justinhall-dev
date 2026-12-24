@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { personById, placeById } from "../../data";
 import { useDocumentsMeta } from "../../hooks/useDocuments";
 import { useIsMobile } from "../../hooks/useMediaQuery";
@@ -59,6 +59,8 @@ export function DocumentsView({
   const [sheet, setSheet] = useState(false);
   const [visible, setVisible] = useState(PAGE);
   const [draftQ, setDraftQ] = useState(filters.q ?? "");
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const sheetRestoreRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     setDraftQ(filters.q ?? "");
@@ -80,6 +82,49 @@ export function DocumentsView({
   useEffect(() => {
     setVisible(PAGE);
   }, [filters]);
+
+  useLayoutEffect(() => {
+    if (!sheet) return;
+    sheetRestoreRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    sheetRef.current?.querySelector<HTMLElement>('[aria-label="Close"]')?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (!sheetRef.current) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        setSheet(false);
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const focusable = [
+        ...sheetRef.current.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        ),
+      ].filter((el) => !el.hasAttribute("disabled"));
+      if (!focusable.length) return;
+      const first = focusable[0]!;
+      const last = focusable[focusable.length - 1]!;
+      const active = document.activeElement;
+      const inside = active instanceof HTMLElement && sheetRef.current.contains(active);
+      if (!inside) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+        return;
+      }
+      if (e.shiftKey && active === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => {
+      window.removeEventListener("keydown", onKey, true);
+      sheetRestoreRef.current?.focus();
+    };
+  }, [sheet]);
 
   const hits = useMemo(() => {
     if (!docs) return [];
@@ -142,7 +187,7 @@ export function DocumentsView({
           <input
             value={draftQ}
             onChange={(e) => setDraftQ(e.target.value)}
-            placeholder={mobile ? "Search people, places, transcripts" : "Search documents, people, places, transcripts"}
+            placeholder={mobile ? "Search documents, people, transcripts" : "Search documents, people, places, transcripts"}
           />
         </label>
         {mobile ? (
@@ -374,7 +419,7 @@ export function DocumentsView({
       ) : null}
 
       {sheet ? (
-        <div className="filter-sheet" role="dialog" aria-label="Filters">
+        <div className="filter-sheet" role="dialog" aria-modal="true" aria-label="Filters" ref={sheetRef}>
           <div className="filter-sheet-panel">
             <header className="filter-sheet-header">
               <div className="filter-sheet-title-row">

@@ -307,6 +307,62 @@ async function hoverPerson(page, selector, personId) {
   };
 }
 
+async function checkChartSelectAccess(page, label, previewOpen) {
+  await page.waitForTimeout(previewOpen ? 220 : 40);
+  const report = await page.evaluate(() => {
+    const selects = [...document.querySelectorAll(".tree-view .context-controls select")];
+    return selects.map((select) => {
+      const pill = select.closest(".control-pill");
+      const style = pill ? getComputedStyle(pill) : getComputedStyle(select);
+      select.focus();
+      return {
+        label: select.getAttribute("aria-label") || "",
+        visibility: style.visibility,
+        opacity: style.opacity,
+        inert: Boolean(pill instanceof HTMLElement && pill.inert),
+        focused: document.activeElement === select,
+      };
+    });
+  });
+  if (!report.length) {
+    errors.push(`${label}: chart selector controls missing`);
+    return;
+  }
+  if (previewOpen) {
+    if (report.some((item) => item.visibility !== "hidden")) {
+      errors.push(`${label}: hidden chart selects visibility is ${report.map((item) => `${item.label}=${item.visibility}`).join(", ")}`);
+    }
+    if (report.some((item) => item.focused)) {
+      errors.push(`${label}: hidden chart selects still received focus (${report.filter((item) => item.focused).map((item) => item.label).join(", ")})`);
+    }
+    const tabHits = [];
+    await page.evaluate(() => {
+      const active = document.activeElement;
+      if (active instanceof HTMLElement) active.blur();
+    });
+    for (let i = 0; i < 30; i++) {
+      await page.keyboard.press("Tab");
+      const hit = await page.evaluate(() => {
+        const el = document.activeElement;
+        if (!(el instanceof HTMLSelectElement)) return null;
+        if (!el.closest(".tree-view .context-controls")) return null;
+        return el.getAttribute("aria-label") || "select";
+      });
+      if (hit) tabHits.push(hit);
+    }
+    if (tabHits.length) {
+      errors.push(`${label}: Tab reached hidden chart selects (${tabHits.join(", ")})`);
+    }
+  } else {
+    if (report.some((item) => item.visibility === "hidden" || Number(item.opacity) < 0.95)) {
+      errors.push(`${label}: chart selects stayed hidden after preview closed (${report.map((item) => `${item.label} vis=${item.visibility} op=${item.opacity}`).join(", ")})`);
+    }
+    if (report.some((item) => !item.focused || item.inert)) {
+      errors.push(`${label}: chart selects were not focusable after preview closed`);
+    }
+  }
+}
+
 async function checkTooltipInViewport(page, label, tipBox) {
   const viewport = page.viewportSize();
   if (!tipBox || !viewport) {
@@ -922,6 +978,13 @@ async function run() {
 
     await page.goto(base + "#/documents/fs-birth-1882-john-h-hall", { waitUntil: "networkidle" });
     await page.waitForSelector(".document-reader", { timeout: 8000 });
+    const readerTabEscape = [];
+    for (let i = 0; i < 24; i++) {
+      await page.keyboard.press("Tab");
+      const inReader = await page.evaluate(() => Boolean(document.activeElement?.closest(".document-reader")));
+      if (!inReader) readerTabEscape.push(i);
+    }
+    if (readerTabEscape.length) errors.push("Tab left the desktop document reader");
     const directPlaceChip = page.locator(".reader-connected div", { has: page.locator("h3", { hasText: "Places" }) }).locator(".person-chip").first();
     if ((await directPlaceChip.count()) === 0) errors.push("1882 reader missing place chip");
     else {
@@ -1161,7 +1224,19 @@ async function run() {
     if (pedigreePreviewChrome.selectOpacity.some((value) => Number(value) > 0.05)) {
       errors.push(`Mobile pedigree preview left selector pills visible (${pedigreePreviewChrome.selectOpacity.join(", ")})`);
     }
+    await checkChartSelectAccess(page, "Mobile pedigree preview", true);
     await page.screenshot({ path: join(artifacts, "mobile_pedigree_bio_preview.png"), fullPage: false });
+    if (jeanBox) await page.mouse.click(jeanBox.x + jeanBox.width / 2, jeanBox.y + jeanBox.height / 2);
+    await page.waitForSelector(".person-drawer", { timeout: 5000 }).catch(() => {
+      errors.push("Mobile pedigree second tap did not open the drawer");
+    });
+    if (await page.locator(".person-drawer").count()) {
+      await page.locator('.person-drawer [aria-label="Close"]').click();
+    }
+    await page.waitForSelector(".fan-preview", { state: "detached", timeout: 5000 }).catch(() => {
+      errors.push("Mobile pedigree preview stayed open after the drawer closed");
+    });
+    await checkChartSelectAccess(page, "Mobile pedigree preview closed", false);
 
     await page.goto(base + "#/tree?chart=fan&gens=4", { waitUntil: "networkidle" });
     await page.waitForTimeout(800);
@@ -1225,7 +1300,38 @@ async function run() {
     if (fanPreviewChrome.selectOpacity.some((value) => Number(value) > 0.05)) {
       errors.push(`Mobile fan preview left selector pills visible (${fanPreviewChrome.selectOpacity.join(", ")})`);
     }
+    await checkChartSelectAccess(page, "Mobile fan preview", true);
     await page.screenshot({ path: join(artifacts, "mobile_fan_bio_preview.png"), fullPage: false });
+    await page.goto("about:blank");
+    await page.goto(base + "#/tree?chart=fan&gens=4", { waitUntil: "networkidle" });
+    await page.waitForTimeout(700);
+    await page.locator('.fan-chart .fan-slice[data-person-id="jean-ann-hatfield"]').focus();
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(280);
+    if ((await page.locator(".fan-preview").count()) === 0) {
+      errors.push("Mobile fan keyboard Enter did not show the preview pill");
+    }
+    if ((await page.locator(".person-drawer").count()) > 0) {
+      errors.push("Mobile fan keyboard Enter opened the drawer instead of the preview pill");
+    }
+    await checkChartSelectAccess(page, "Mobile fan keyboard preview", true);
+    const jeanSliceBoxAfterPreview = await page.locator('.fan-chart .fan-slice[data-person-id="jean-ann-hatfield"]').boundingBox();
+    if (jeanSliceBoxAfterPreview) {
+      await page.mouse.click(
+        jeanSliceBoxAfterPreview.x + jeanSliceBoxAfterPreview.width / 2,
+        jeanSliceBoxAfterPreview.y + jeanSliceBoxAfterPreview.height / 2,
+      );
+    }
+    await page.waitForSelector(".person-drawer", { timeout: 5000 }).catch(() => {
+      errors.push("Mobile fan second tap did not open the drawer");
+    });
+    if (await page.locator(".person-drawer").count()) {
+      await page.locator('.person-drawer [aria-label="Close"]').click();
+    }
+    await page.waitForSelector(".fan-preview", { state: "detached", timeout: 5000 }).catch(() => {
+      errors.push("Mobile fan preview stayed open after the drawer closed");
+    });
+    await checkChartSelectAccess(page, "Mobile fan preview closed", false);
     await checkNoQuestionUi(page, `${name} tree`);
     await page.screenshot({ path: join(artifacts, "mobile-tree.png"), fullPage: false });
 
@@ -1264,6 +1370,22 @@ async function run() {
 
     await page.goto(base + "#/documents", { waitUntil: "networkidle" });
     await page.waitForSelector(".doc-card", { timeout: 10000 });
+    const mobilePlaceholder = await page.locator(".documents-search input").getAttribute("placeholder");
+    if (!mobilePlaceholder || !/documents/i.test(mobilePlaceholder)) {
+      errors.push(`Mobile documents placeholder is "${mobilePlaceholder ?? ""}"`);
+    }
+    const placeholderFits = await page.locator(".documents-search input").evaluate((el) => {
+      if (!(el instanceof HTMLInputElement) || !el.placeholder) return false;
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return false;
+      const cs = getComputedStyle(el);
+      ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const available = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      return ctx.measureText(el.placeholder).width <= available + 1;
+    });
+    if (!placeholderFits) errors.push(`Mobile documents placeholder does not fit: "${mobilePlaceholder ?? ""}"`);
+    await page.screenshot({ path: join(artifacts, "mobile_documents_search.png"), fullPage: false });
     await page.getByRole("button", { name: /Filters/ }).click();
     await page.waitForSelector(".filter-sheet", { timeout: 5000 });
     const sheetText = await page.locator(".filter-sheet").innerText();
@@ -1307,6 +1429,21 @@ async function run() {
       };
     });
     if (!sticky.ok) errors.push(`Mobile filter sheet sticky header ${JSON.stringify(sticky)}`);
+    await page.keyboard.press("Escape");
+    await page.waitForSelector(".filter-sheet", { state: "detached", timeout: 5000 }).catch(() => {
+      errors.push("Escape did not close the mobile documents filter sheet");
+    });
+    await page.getByRole("button", { name: /Filters/ }).click();
+    await page.waitForSelector(".filter-sheet", { timeout: 5000 });
+    await page.locator('.filter-sheet [aria-label="Close"]').waitFor({ state: "visible" });
+    await page.waitForFunction(() => document.activeElement?.getAttribute("aria-label") === "Close");
+    const filterTabEscape = [];
+    for (let i = 0; i < 24; i++) {
+      await page.keyboard.press("Tab");
+      const inSheet = await page.evaluate(() => Boolean(document.activeElement?.closest(".filter-sheet")));
+      if (!inSheet) filterTabEscape.push(i);
+    }
+    if (filterTabEscape.length) errors.push("Tab left the mobile documents filter sheet");
     await page.locator('.filter-sheet [aria-label="Close"]').click();
 
     await page.goto(base + "#/timeline", { waitUntil: "networkidle" });
