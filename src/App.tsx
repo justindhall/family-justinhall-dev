@@ -265,7 +265,18 @@ export function App() {
             onClosePlace={() => setRouteState((prev) => ({ ...prev, placeId: undefined }), true)}
             onSelectPerson={(id) => openPerson(id)}
             onOpenDocument={(id, placeId) => openDocument(id, `place:${placeId}`)}
-            onSeeAllDocuments={(placeId) => setRouteState({ view: "documents", docs: { place: [placeId] } })}
+            onSeeAllDocuments={(placeId) =>
+              setRouteState({
+                view: "documents",
+                docs: { place: [placeId] },
+                placeId: undefined,
+                personId: undefined,
+                drawerTab: undefined,
+                documentId: undefined,
+                documentFrom: undefined,
+                documentPage: undefined,
+              })
+            }
           />
         ) : null}
         {route.view === "documents" ? (
@@ -298,7 +309,17 @@ export function App() {
           onClose={closeDrawer}
           onSelectPerson={(id) => openPerson(id)}
           onOpenDocument={(id) => openDocument(id, `person:${route.personId}`)}
-          onSeeAllDocuments={() => setRouteState({ view: "documents", docs: { person: [route.personId!] } })}
+          onSeeAllDocuments={() =>
+            setRouteState({
+              view: "documents",
+              docs: { person: [route.personId!] },
+              personId: undefined,
+              drawerTab: undefined,
+              documentId: undefined,
+              documentFrom: undefined,
+              documentPage: undefined,
+            })
+          }
           onShowInTree={(id) => {
             const person = personById.get(id);
             const onTree = nearestAncestorOnTree(id) === id;
@@ -349,7 +370,16 @@ export function App() {
                 : undefined
             }
             onSelectPerson={(id) => openPerson(id)}
-            onSelectPlace={(id) => setRouteState({ view: "places", placeId: id })}
+            onSelectPlace={(id) => {
+              readerReturnRef.current = null;
+              setRouteState({
+                view: "places",
+                placeId: id,
+                documentId: undefined,
+                documentFrom: undefined,
+                documentPage: undefined,
+              });
+            }}
             onToast={showToast}
           />
         </Suspense>
@@ -361,6 +391,7 @@ export function App() {
         open={searchOpen}
         onClose={() => setSearchOpen(false)}
         onSelectPerson={(id) => {
+          readerReturnRef.current = null;
           setRouteState({
             view: "tree",
             personId: id,
@@ -368,22 +399,49 @@ export function App() {
             focus: id,
             chart,
             gens,
+            documentId: undefined,
+            documentFrom: undefined,
+            documentPage: undefined,
           });
         }}
-        onSelectPlace={(id) =>
-          setRouteState({ view: "places", placeId: id, personId: undefined, drawerTab: undefined })
-        }
-        onSelectChapter={(id) =>
+        onSelectPlace={(id) => {
+          readerReturnRef.current = null;
+          setRouteState({
+            view: "places",
+            placeId: id,
+            personId: undefined,
+            drawerTab: undefined,
+            documentId: undefined,
+            documentFrom: undefined,
+            documentPage: undefined,
+          });
+        }}
+        onSelectChapter={(id) => {
+          readerReturnRef.current = null;
           setRouteState({
             view: "summary",
             chapterId: id,
             personId: undefined,
             drawerTab: undefined,
             placeId: undefined,
-          })
-        }
+            documentId: undefined,
+            documentFrom: undefined,
+            documentPage: undefined,
+          });
+        }}
         onSelectDocument={(id) => openDocument(id)}
-        onSeeAllDocuments={(q) => setRouteState({ view: "documents", docs: { q } })}
+        onSeeAllDocuments={(q) => {
+          readerReturnRef.current = null;
+          setRouteState({
+            view: "documents",
+            docs: { q },
+            personId: undefined,
+            drawerTab: undefined,
+            documentId: undefined,
+            documentFrom: undefined,
+            documentPage: undefined,
+          });
+        }}
       />
 
       {toast ? (

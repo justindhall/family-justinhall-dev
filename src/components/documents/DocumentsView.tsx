@@ -142,7 +142,7 @@ export function DocumentsView({
           <input
             value={draftQ}
             onChange={(e) => setDraftQ(e.target.value)}
-            placeholder="Search documents, people, places, transcripts"
+            placeholder={mobile ? "Search people, places, transcripts" : "Search documents, people, places, transcripts"}
           />
         </label>
         {mobile ? (
@@ -391,6 +391,9 @@ export function DocumentsView({
                   <input
                     type="checkbox"
                     checked={b.types.every((t) => filters.type?.includes(t))}
+                    ref={(el) => {
+                      if (el) el.indeterminate = b.types.some((t) => filters.type?.includes(t)) && !b.types.every((t) => filters.type?.includes(t));
+                    }}
                     onChange={() => {
                       const current = new Set(filters.type ?? []);
                       const allOn = b.types.every((t) => current.has(t));
@@ -417,6 +420,66 @@ export function DocumentsView({
                 </label>
               ))}
             </FacetBlock>
+            <FacetBlock title="Surname">
+              {surnames.map((surname) => (
+                <label key={surname} className="filter-row">
+                  <input
+                    type="checkbox"
+                    checked={Boolean(filters.surname?.includes(surname))}
+                    onChange={() => patch({ surname: toggle(filters.surname, surname) })}
+                  />
+                  {surname}
+                </label>
+              ))}
+            </FacetBlock>
+            <FacetBlock title="Place">
+              {places.map((id) => (
+                <label key={id} className="filter-row">
+                  <input
+                    type="checkbox"
+                    checked={Boolean(filters.place?.includes(id))}
+                    onChange={() => patch({ place: toggle(filters.place, id) })}
+                  />
+                  {placeShort(id)}
+                </label>
+              ))}
+            </FacetBlock>
+            <FacetBlock title="Years">
+              {YEAR_PICKS.map((year) => (
+                <label key={year.id} className="filter-row">
+                  <input
+                    type="checkbox"
+                    checked={filters.year === year.id}
+                    onChange={() => patch({ year: filters.year === year.id ? undefined : year.id })}
+                  />
+                  {year.label}
+                </label>
+              ))}
+            </FacetBlock>
+            <FacetBlock title="Person">
+              {people.map((id) => (
+                <label key={id} className="filter-row">
+                  <input
+                    type="checkbox"
+                    checked={Boolean(filters.person?.includes(id))}
+                    onChange={() => patch({ person: toggle(filters.person, id) })}
+                  />
+                  {personById.get(id) ? displayName(personById.get(id)!) : id}
+                </label>
+              ))}
+            </FacetBlock>
+            <FacetBlock title="Archive">
+              {provenances.map((id) => (
+                <label key={id} className="filter-row">
+                  <input
+                    type="checkbox"
+                    checked={Boolean(filters.provenance?.includes(id))}
+                    onChange={() => patch({ provenance: toggle(filters.provenance, id) })}
+                  />
+                  {PROVENANCE_LABELS[id]}
+                </label>
+              ))}
+            </FacetBlock>
             <FacetBlock title="Show only">
               <label className="filter-row">
                 <input
@@ -434,6 +497,26 @@ export function DocumentsView({
                 />
                 Has image
               </label>
+            </FacetBlock>
+            <FacetBlock title="Sort">
+              {(
+                [
+                  ["date-asc", "Oldest first"],
+                  ["date-desc", "Newest first"],
+                  ["title", "Title A–Z"],
+                  ["relevance", "Most relevant"],
+                ] as const
+              ).map(([id, label]) => (
+                <label key={id} className="filter-row">
+                  <input
+                    type="radio"
+                    name="documents-sort"
+                    checked={defaultSort(filters as DocumentFilters) === id}
+                    onChange={() => patch({ sort: id })}
+                  />
+                  {label}
+                </label>
+              ))}
             </FacetBlock>
             <button type="button" className="pill is-dark filter-apply" onClick={() => setSheet(false)}>
               Show {filtered.length} documents
@@ -500,7 +583,17 @@ function FacetSelect({
         {extra}
         {options.map((opt) => (
           <label key={opt.id} className="filter-row">
-            <input type="checkbox" checked={Boolean(values?.includes(opt.id) || values?.some((v) => opt.id.split(",").includes(v)))} onChange={() => onToggle(opt.id)} />
+            <input
+              type="checkbox"
+              checked={opt.id.split(",").every((id) => values?.includes(id))}
+              ref={(el) => {
+                if (!el) return;
+                const ids = opt.id.split(",");
+                const selected = ids.filter((id) => values?.includes(id)).length;
+                el.indeterminate = selected > 0 && selected < ids.length;
+              }}
+              onChange={() => onToggle(opt.id)}
+            />
             {opt.label}
           </label>
         ))}

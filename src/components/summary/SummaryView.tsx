@@ -174,7 +174,7 @@ function ChapterBlock({
                 {docIds[0] ? (
                   <>
                     {" "}
-                    <button type="button" className="text-link" onClick={() => onOpenDocument(docIds[0]!)}>
+                    <button type="button" className="text-link no-print" onClick={() => onOpenDocument(docIds[0]!)}>
                       View document
                     </button>
                   </>

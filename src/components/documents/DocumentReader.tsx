@@ -6,6 +6,7 @@ import { docsAssetUrl, loadTranscript } from "../../lib/documents/load";
 import {
   documentLink,
   documentPlaceLabel,
+  documentRightsNote,
   documentYearLabel,
   hostLabel,
   recordTypeLabel,
@@ -45,13 +46,14 @@ export function DocumentReader({
   const [rotate, setRotate] = useState(0);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [hidePanel, setHidePanel] = useState(false);
-  const [transcript, setTranscript] = useState(doc.transcript?.inline ?? "");
+  const [transcript, setTranscript] = useState<string | null>(doc.transcript?.inline ?? (doc.hasTranscript ? null : ""));
   const closeRef = useRef<HTMLButtonElement>(null);
   const dragRef = useRef<{ x: number; y: number; panX: number; panY: number; moved: boolean } | null>(null);
   const pinchRef = useRef<{ dist: number; zoom: number } | null>(null);
   const current = doc.pages.find((p) => p.n === page) ?? doc.pages[0];
   const inline = doc.displayMode === "inline-image" && Boolean(current?.image);
   const link = documentLink(doc);
+  const rightsNote = documentRightsNote(doc);
 
   useEffect(() => {
     closeRef.current?.focus();
@@ -73,17 +75,23 @@ export function DocumentReader({
       setTranscript("");
       return;
     }
+    let cancelled = false;
+    setTranscript(null);
     loadTranscript(doc.id)
-      .then(setTranscript)
-      .catch(() => setTranscript(""));
+      .then((text) => {
+        if (!cancelled) setTranscript(text);
+      })
+      .catch(() => {
+        if (!cancelled) setTranscript("");
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [doc]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        onClose();
-      } else if (e.key === "ArrowRight") {
+      if (e.key === "ArrowRight") {
         if (e.shiftKey) onNext?.();
         else if (page < doc.pages.length) onPage(page + 1);
       } else if (e.key === "ArrowLeft") {
@@ -98,7 +106,7 @@ export function DocumentReader({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [doc.pages.length, onClose, onNext, onPage, onPrev, page]);
+  }, [doc.pages.length, onNext, onPage, onPrev, page]);
 
   const citation = useMemo(() => {
     const src = sourceById.get(doc.sourceId);
@@ -157,76 +165,91 @@ export function DocumentReader({
 
       <div className={`reader-body ${hidePanel ? "panel-hidden" : ""}`}>
         {showScan ? (
-          <div
-            className="reader-stage"
-            onWheel={(e) => {
-              e.preventDefault();
-              const next = Math.min(4, Math.max(0.25, zoom + (e.deltaY < 0 ? 0.25 : -0.25)));
-              setZoom(next);
-              if (next <= 1) setPan({ x: 0, y: 0 });
-            }}
-            onDoubleClick={(e) => {
-              if ((e.target as HTMLElement).closest(".reader-controls, .page-strip")) return;
-              if (zoom === 1) setZoom(2);
-              else {
-                setZoom(1);
-                setPan({ x: 0, y: 0 });
-              }
-            }}
-            onPointerDown={(e) => {
-              if ((e.target as HTMLElement).closest(".reader-controls, .page-strip")) return;
-              if (e.pointerType === "touch" && e.isPrimary === false) return;
-              (e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId);
-              dragRef.current = { x: e.clientX, y: e.clientY, panX: pan.x, panY: pan.y, moved: false };
-            }}
-            onPointerMove={(e) => {
-              const drag = dragRef.current;
-              if (!drag) return;
-              const dx = e.clientX - drag.x;
-              const dy = e.clientY - drag.y;
-              if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
-              if (zoom > 1) setPan({ x: drag.panX + dx, y: drag.panY + dy });
-            }}
-            onPointerUp={(e) => {
-              const drag = dragRef.current;
-              dragRef.current = null;
-              if (!drag) return;
-              const dx = e.clientX - drag.x;
-              const dy = e.clientY - drag.y;
-              if (zoom <= 1 && Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-                if (dx < 0 && page < doc.pages.length) onPage(page + 1);
-                if (dx > 0 && page > 1) onPage(page - 1);
-              }
-            }}
-            onTouchStart={(e) => {
-              if (e.touches.length === 2) {
-                const a = e.touches[0]!;
-                const b = e.touches[1]!;
-                pinchRef.current = { dist: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), zoom };
-              }
-            }}
-            onTouchMove={(e) => {
-              if (e.touches.length === 2 && pinchRef.current) {
+          <div className="reader-stage">
+            <div
+              className="reader-viewport"
+              onWheel={(e) => {
                 e.preventDefault();
-                const a = e.touches[0]!;
-                const b = e.touches[1]!;
-                const dist = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
-                const next = Math.min(4, Math.max(0.25, pinchRef.current.zoom * (dist / pinchRef.current.dist)));
+                const next = Math.min(4, Math.max(0.25, zoom + (e.deltaY < 0 ? 0.25 : -0.25)));
                 setZoom(next);
-              }
-            }}
-            onTouchEnd={() => {
-              pinchRef.current = null;
-            }}
-          >
-            {current?.image ? (
-              <img
-                className={rotate % 180 === 90 ? "is-sideways" : undefined}
-                src={docsAssetUrl(zoom > 2 && current.zoom ? current.zoom : current.image)}
-                alt={`${doc.title}${current.label ? `, ${current.label}` : `, page ${current.n}`}`}
-                style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom}) rotate(${rotate}deg)` }}
-                draggable={false}
-              />
+                if (next <= 1) setPan({ x: 0, y: 0 });
+              }}
+              onDoubleClick={() => {
+                if (zoom === 1) setZoom(2);
+                else {
+                  setZoom(1);
+                  setPan({ x: 0, y: 0 });
+                }
+              }}
+              onPointerDown={(e) => {
+                if (e.pointerType === "touch" && e.isPrimary === false) return;
+                (e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId);
+                dragRef.current = { x: e.clientX, y: e.clientY, panX: pan.x, panY: pan.y, moved: false };
+              }}
+              onPointerMove={(e) => {
+                const drag = dragRef.current;
+                if (!drag) return;
+                const dx = e.clientX - drag.x;
+                const dy = e.clientY - drag.y;
+                if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+                if (zoom > 1) setPan({ x: drag.panX + dx, y: drag.panY + dy });
+              }}
+              onPointerUp={(e) => {
+                const drag = dragRef.current;
+                dragRef.current = null;
+                if (!drag) return;
+                const dx = e.clientX - drag.x;
+                const dy = e.clientY - drag.y;
+                if (zoom <= 1 && Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                  if (dx < 0 && page < doc.pages.length) onPage(page + 1);
+                  if (dx > 0 && page > 1) onPage(page - 1);
+                }
+              }}
+              onTouchStart={(e) => {
+                if (e.touches.length === 2) {
+                  const a = e.touches[0]!;
+                  const b = e.touches[1]!;
+                  pinchRef.current = { dist: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), zoom };
+                }
+              }}
+              onTouchMove={(e) => {
+                if (e.touches.length === 2 && pinchRef.current) {
+                  e.preventDefault();
+                  const a = e.touches[0]!;
+                  const b = e.touches[1]!;
+                  const dist = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+                  const next = Math.min(4, Math.max(0.25, pinchRef.current.zoom * (dist / pinchRef.current.dist)));
+                  setZoom(next);
+                }
+              }}
+              onTouchEnd={() => {
+                pinchRef.current = null;
+              }}
+            >
+              {current?.image ? (
+                <img
+                  className={rotate % 180 === 90 ? "is-sideways" : undefined}
+                  src={docsAssetUrl(zoom > 2 && current.zoom ? current.zoom : current.image)}
+                  alt={`${doc.title}${current.label ? `, ${current.label}` : `, page ${current.n}`}`}
+                  style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom}) rotate(${rotate}deg)` }}
+                  draggable={false}
+                />
+              ) : null}
+            </div>
+            {doc.pages.length > 1 ? (
+              <div className="page-strip">
+                {doc.pages.map((p) => (
+                  <button
+                    key={p.n}
+                    type="button"
+                    className={p.n === page ? "is-on" : ""}
+                    aria-label={p.label ?? `Page ${p.n}`}
+                    onClick={() => onPage(p.n)}
+                  >
+                    {p.thumb ? <img src={docsAssetUrl(p.thumb)} alt="" /> : p.n}
+                  </button>
+                ))}
+              </div>
             ) : null}
             <div className="reader-controls">
               <button type="button" onClick={() => setZoom((z) => Math.max(0.25, z - 0.25))} aria-label="Zoom out">
@@ -245,7 +268,14 @@ export function DocumentReader({
               >
                 Fit
               </button>
-              <button type="button" onClick={() => setRotate((r) => (r + 90) % 360)}>
+              <button
+                type="button"
+                onClick={() => {
+                  setRotate((r) => (r + 90) % 360);
+                  setZoom(1);
+                  setPan({ x: 0, y: 0 });
+                }}
+              >
                 Rotate
               </button>
               {doc.pages.length > 1 ? (
@@ -254,21 +284,6 @@ export function DocumentReader({
                 </span>
               ) : null}
             </div>
-            {doc.pages.length > 1 ? (
-              <div className="page-strip">
-                {doc.pages.map((p) => (
-                  <button
-                    key={p.n}
-                    type="button"
-                    className={p.n === page ? "is-on" : ""}
-                    aria-label={p.label ?? `Page ${p.n}`}
-                    onClick={() => onPage(p.n)}
-                  >
-                    {p.thumb ? <img src={docsAssetUrl(p.thumb)} alt="" /> : p.n}
-                  </button>
-                ))}
-              </div>
-            ) : null}
           </div>
         ) : null}
 
@@ -292,14 +307,14 @@ export function DocumentReader({
               {documentPlaceLabel(doc) ? ` · ${documentPlaceLabel(doc)}` : ""}
             </p>
             <ProvenanceBadge provenance={doc.provenance} mode={doc.displayMode} />
-            {doc.rightsNote ? <p className="rights-note">{doc.rightsNote}</p> : null}
+            {rightsNote ? <p className="rights-note">{rightsNote}</p> : null}
             {doc.confidence ? <ConfidenceBadge confidence={doc.confidence} /> : null}
             {doc.abstract ? <p className="reader-abstract">{doc.abstract}</p> : null}
             {doc.hasTranscript ? (
               <section>
                 <h3>{doc.transcript?.kind && doc.transcript.kind !== "full" ? `${doc.transcript.kind} transcript` : "Transcript"}</h3>
                 <div className="reader-transcript">
-                  {(transcript || "Loading transcript…").split(/\n{2,}/).map((para, i) => (
+                  {(transcript ?? "Loading transcript…").split(/\n{2,}/).map((para, i) => (
                     <p key={i}>{para}</p>
                   ))}
                 </div>

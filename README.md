@@ -18,7 +18,9 @@ npm run validate          # schema + privacy checks
 node scripts/validate-data.mjs data --docs .docs-media
 node scripts/build-docs-index.mjs
 npm run typecheck
-npm run build             # validate → GEDCOM → typecheck → vite build → dist privacy scan
+npm run build             # validate → GEDCOM → typecheck → vite build (scans stay on docs-media)
+npm run stage-docs        # sha256-verify docs-media and stage dist/docs
+npm run build:pages       # build + stage-docs + dist privacy scan
 npm run preview
 npm run verify            # Playwright against dist/ (desktop 1440×900 + mobile 390×844)
 ```

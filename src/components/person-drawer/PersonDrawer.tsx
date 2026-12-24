@@ -529,7 +529,7 @@ function SourcesTab({
             <div className="source-card-body">
               <span className="source-type">{sourceTypeLabel(s.type)}</span>
               <h3>{s.title}</h3>
-              <p>{[s.publisher, s.date].filter(Boolean).join(" · ") || "Family record"}</p>
+              <p className="source-card-meta">{[s.publisher, s.date].filter(Boolean).join(" · ") || "Family record"}</p>
               {details.map((detail) => (
                 <p key={detail} className="source-detail">
                   {detail}

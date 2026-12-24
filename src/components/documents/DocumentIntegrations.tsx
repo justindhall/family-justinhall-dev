@@ -1,5 +1,5 @@
 import { useDocumentsByRef, useDocumentsMeta } from "../../hooks/useDocuments";
-import { documentYearLabel, recordTypeLabel } from "../../lib/documents/format";
+import { documentPlaceLabel, documentYearLabel, recordTypeLabel } from "../../lib/documents/format";
 import type { ArchiveMeta } from "../../lib/documents/types";
 import { DocumentThumb } from "./DocumentThumb";
 
@@ -60,9 +60,6 @@ export function TimelineDocBadge({
   if (!docs.length) return null;
   return (
     <div className="timeline-docs">
-      <span className="doc-badge" title={`${docs.length} document${docs.length === 1 ? "" : "s"}`}>
-        {docs.length}
-      </span>
       <div className="timeline-doc-thumbs">
         {docs.slice(0, 3).map((doc) => (
           <button key={doc.id} type="button" className="doc-tile" onClick={() => onOpen(doc.id)} aria-label={`Open document: ${doc.title}`}>
@@ -72,6 +69,9 @@ export function TimelineDocBadge({
           </button>
         ))}
       </div>
+      <span className="timeline-doc-count">
+        {docs.length} document{docs.length === 1 ? "" : "s"}
+      </span>
     </div>
   );
 }
@@ -98,7 +98,7 @@ export function PlaceDocuments({
           <li key={doc.id}>
             <button type="button" onClick={() => onOpen(doc.id)}>
               <span className="doc-tile-frame">
-                <DocumentThumb doc={doc} decorative />
+                <DocumentThumb doc={doc} decorative compact />
               </span>
               <span>{doc.title}</span>
             </button>
@@ -124,8 +124,10 @@ export function GazetteDocumentIndex() {
         {docs.map((doc) => (
           <li key={doc.id}>
             {doc.title} · {recordTypeLabel(doc.recordType)} · {documentYearLabel(doc)}
-            {doc.placeIds[0] ? ` · ${doc.placeIds[0]}` : ""}
-            {doc.arkUrl || doc.externalUrl ? ` · ${doc.arkUrl || doc.externalUrl}` : ` · #/documents/${doc.id}`}
+            {documentPlaceLabel(doc) ? ` · ${documentPlaceLabel(doc)}` : ""}
+            {doc.arkUrl || doc.externalUrl
+              ? ` · ${doc.arkUrl || doc.externalUrl}`
+              : ` · https://family.justinhall.dev/#/documents/${doc.id}`}
           </li>
         ))}
       </ol>

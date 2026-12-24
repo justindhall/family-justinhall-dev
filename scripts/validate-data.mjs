@@ -6,6 +6,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
+import { PROVENANCE_DISPLAY_POLICY, resolveDisplayMode } from "./docs-policy.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -584,17 +585,21 @@ const DEFERRED_ARK_IDS = [];
   const PROVENANCE = new Set(["public-domain-nara", "lva-chancery", "familysearch-ark", "state-vital-record", "county-court",
     "newspaper-archive", "fold3", "findagrave", "wikitree", "family-supplied", "other"]);
   const DISPLAY = new Set(["inline-image", "transcript-and-link", "link-only"]);
-  const POLICY = {
-    "public-domain-nara": "inline-image", "lva-chancery": "inline-image", "familysearch-ark": "inline-image",
-    "state-vital-record": "inline-image", "county-court": "inline-image", "newspaper-archive": "transcript-and-link",
-    "fold3": "transcript-and-link", "findagrave": "transcript-and-link", "wikitree": "link-only",
-    "family-supplied": "inline-image", "other": "transcript-and-link",
-  };
+  const policyTs = readFileSync(join(here, "..", "src", "lib", "documents", "policy.ts"), "utf8");
+  if (!policyTs.includes("provenance-display-policy.json")) {
+    err("src/lib/documents/policy.ts", "PROVENANCE_DISPLAY_POLICY must import provenance-display-policy.json");
+  }
+  if (/PROVENANCE_DISPLAY_POLICY[^=]*=\s*\{/.test(policyTs)) {
+    err("src/lib/documents/policy.ts", "PROVENANCE_DISPLAY_POLICY must not redefine the policy map");
+  }
+  for (const tag of PROVENANCE) {
+    if (!DISPLAY.has(PROVENANCE_DISPLAY_POLICY[tag])) err("provenance-display-policy.json", "missing or bad mode for " + tag);
+  }
   const RECORD_TYPES = new Set([...SOURCE_TYPES, "probate", "land-record", "pension", "newspaper", "book-excerpt", "photo"]);
   const PROFILES = new Set(["deceased-historical-record", "living-related"]);
   const DOC_KEYS = ["id", "title", "recordType", "date", "yearStart", "yearEnd", "placeIds", "surnames", "sourceId", "extraSourceIds",
     "personIds", "eventIds", "provenance", "arkUrl", "externalUrl", "rightsNote", "displayModeOverride", "pages", "pdf",
-    "transcript", "abstract", "confidence", "piiCheckProfile", "piiAllow", "curationNote", "featured"];
+    "transcript", "abstract", "confidence", "piiCheckProfile", "piiAllow", "curationNote", "featured", "thumbPage"];
   const PAGE_KEYS = ["n", "label", "image", "thumb", "zoom", "pdf", "width", "height", "transcript"];
   const TR_KEYS = ["kind", "path", "inline", "transcribedBy"];
   const BLOCK_NAME = /ds11|passport|ssn|tax|w2|paystub|betty\.html|omg_/i;
@@ -604,13 +609,7 @@ const DEFERRED_ARK_IDS = [];
     "private employment or resume detail", "private travel detail", "private video file name", "excluded same-name record"]);
 
   function resolveMode(d) {
-    const hasPages = Array.isArray(d.pages) && d.pages.some((p) => p.image || p.thumb);
-    const hasTranscript = d.transcript !== undefined;
-    const linkUrl = d.arkUrl || d.externalUrl;
-    let mode = d.displayModeOverride ?? POLICY[d.provenance] ?? "transcript-and-link";
-    if (mode === "inline-image" && !hasPages) mode = hasTranscript ? "transcript-and-link" : "link-only";
-    if (mode === "transcript-and-link" && !hasTranscript && !linkUrl && !hasPages) mode = "link-only";
-    return mode;
+    return resolveDisplayMode(d);
   }
 
   function scanDocText(text, label, doc) {
@@ -687,6 +686,10 @@ const DEFERRED_ARK_IDS = [];
     if (BLOCK_NAME.test(d.id ?? "")) err(w, "blocked document id");
     if (!isNonEmptyStr(d.title)) err(w, "title required");
     if (!RECORD_TYPES.has(d.recordType)) err(w, "bad recordType " + d.recordType);
+    if (d.thumbPage !== undefined) {
+      if (!Number.isInteger(d.thumbPage) || d.thumbPage < 1) err(w, "thumbPage must be a positive integer");
+      else if (Array.isArray(d.pages) && !d.pages.some((p) => p && p.n === d.thumbPage)) err(w, "thumbPage " + d.thumbPage + " is not a page");
+    }
     if (d.date !== undefined) checkDate(d.date, w + ".date");
     for (const k of ["yearStart", "yearEnd"]) if (d[k] !== undefined && !Number.isInteger(d[k])) err(w, k + " must be an integer");
     if (!Array.isArray(d.placeIds)) err(w, "placeIds must be an array");

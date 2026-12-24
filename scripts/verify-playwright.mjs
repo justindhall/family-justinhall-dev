@@ -558,6 +558,79 @@ async function run() {
     if (badgeOverflow) errors.push("Military badge text overflows the badge box");
     await page.locator('.person-drawer [aria-label="Close"]').click();
 
+    // Documents archive navigation
+    await page.goto(base + "#/", { waitUntil: "networkidle" });
+    await page.keyboard.press("Control+k");
+    await page.waitForSelector(".search-modal input", { timeout: 5000 });
+    await page.fill(".search-modal input", "Hellier");
+    await page.waitForSelector(".search-results button", { timeout: 8000 });
+    await page.locator(".search-results button", { hasText: /Hellier v\. Syck/ }).first().click();
+    await page.waitForSelector(".document-reader", { timeout: 8000 });
+    await page.keyboard.press("Escape");
+    await page.waitForSelector(".document-reader", { state: "detached", timeout: 5000 }).catch(() => {
+      errors.push("Escape from search-opened reader did not close the reader");
+    });
+    const afterSearchEsc = await page.evaluate(() => location.hash);
+    if (/documents\//.test(afterSearchEsc)) errors.push("Escape from search-opened reader stayed on the document: " + afterSearchEsc);
+    if (await page.locator(".document-reader").count()) errors.push("Escape from search-opened reader left the reader open");
+
+    await page.goto(base + "#/person/james-epson-hall", { waitUntil: "networkidle" });
+    await page.waitForSelector(".person-drawer", { timeout: 8000 });
+    await page.waitForSelector(".person-documents .doc-tile", { timeout: 8000 });
+    await page.locator(".person-documents .doc-tile").first().click();
+    await page.waitForSelector(".document-reader", { timeout: 8000 });
+    await page.keyboard.press("Escape");
+    await page.waitForSelector(".person-drawer", { timeout: 5000 }).catch(() => {
+      errors.push("Escape from drawer-opened reader did not restore the person drawer");
+    });
+    const afterDrawerEsc = await page.evaluate(() => location.hash);
+    if (!/person\/james-epson-hall/.test(afterDrawerEsc)) {
+      errors.push("Escape from drawer-opened reader did not restore the person route: " + afterDrawerEsc);
+    }
+
+    await page.goto(base + "#/documents/fs-birth-1882-john-h-hall", { waitUntil: "networkidle" });
+    await page.waitForSelector(".document-reader", { timeout: 8000 });
+    const placeChip = page.locator(".reader-connected div", { has: page.locator("h3", { hasText: "Places" }) }).locator(".person-chip").first();
+    if ((await placeChip.count()) === 0) errors.push("1882 reader missing place chip");
+    else {
+      await placeChip.click();
+      await page.waitForTimeout(300);
+      const placeHash = await page.evaluate(() => location.hash);
+      if (/documents\//.test(placeHash) || !/#\/places\//.test(placeHash)) {
+        errors.push("Reader place link did not navigate to the place route: " + placeHash);
+      }
+      if (await page.locator(".document-reader").count()) errors.push("Reader place link left the reader open");
+      const placeDocs = page.locator(".place-documents");
+      if ((await placeDocs.count()) === 0) errors.push("Places drawer missing Documents from here");
+      else {
+        const placeDocsStyle = await placeDocs.evaluate((el) => {
+          const list = el.querySelector("ul");
+          const heading = el.querySelector("h3");
+          return {
+            pad: getComputedStyle(el).paddingLeft,
+            bullets: list ? getComputedStyle(list).listStyleType : "missing",
+            headingLeft: heading ? heading.getBoundingClientRect().left - el.getBoundingClientRect().left : -1,
+          };
+        });
+        if (placeDocsStyle.pad === "0px") errors.push("Places Documents from here has no horizontal padding");
+        if (placeDocsStyle.bullets !== "none") errors.push("Places Documents from here still shows list bullets");
+      }
+    }
+
+    await page.goto(base + "#/person/james-epson-hall", { waitUntil: "networkidle" });
+    await page.waitForSelector(".person-documents", { timeout: 8000 });
+    const seeAll = page.locator(".person-documents .doc-tile.is-more, .person-documents button", { hasText: /See all/ });
+    if ((await seeAll.count()) === 0) errors.push("Person drawer missing See all documents");
+    else {
+      await seeAll.first().click();
+      await page.waitForSelector(".documents-view", { timeout: 8000 });
+      if (await page.locator(".person-drawer").count()) errors.push("See all documents left the person drawer open");
+      const seeAllHash = await page.evaluate(() => location.hash);
+      if (!/#\/documents/.test(seeAllHash) || /person=/.test(seeAllHash) === false) {
+        errors.push("See all documents did not open the filtered archive: " + seeAllHash);
+      }
+    }
+
     await page.goto(base + "#/summary", { waitUntil: "networkidle" });
     await page.emulateMedia({ media: "print" });
     await page.waitForTimeout(300);
@@ -708,6 +781,16 @@ async function run() {
     }
 
     await checkDrawerHasNoQuestions(page, name, base, "abel-r-chaney");
+
+    await page.goto(base + "#/documents", { waitUntil: "networkidle" });
+    await page.waitForSelector(".doc-card", { timeout: 10000 });
+    await page.getByRole("button", { name: /Filters/ }).click();
+    await page.waitForSelector(".filter-sheet", { timeout: 5000 });
+    const sheetText = await page.locator(".filter-sheet").innerText();
+    for (const label of ["Surname", "Place", "Years", "Person", "Archive", "Sort"]) {
+      if (!sheetText.includes(label)) errors.push(`Mobile filter sheet missing ${label}`);
+    }
+    await page.locator('.filter-sheet [aria-label="Close"]').click();
 
     await page.goto(base + "#/timeline", { waitUntil: "networkidle" });
     await page.waitForTimeout(500);

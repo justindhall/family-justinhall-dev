@@ -33,9 +33,13 @@ export function recordTypeLabel(type: RecordType): string {
 export function placeShort(placeId: string): string {
   const pl = placeById.get(placeId);
   if (!pl) return placeId;
+  if (pl.kind === "state") return pl.name;
   if (pl.kind === "county" && pl.county && pl.state) return `${pl.county.replace(/ County$/i, "")} Co., ${pl.state}`;
-  if (pl.county && pl.state && pl.kind !== "state") {
+  if (pl.county && pl.state) {
     return `${pl.name}, ${pl.state}`;
+  }
+  if (pl.state && (pl.name === pl.state || pl.name.endsWith(`, ${pl.state}`) || pl.name.endsWith(` ${pl.state}`))) {
+    return pl.name;
   }
   return [pl.name, pl.state].filter(Boolean).join(", ");
 }
@@ -53,6 +57,13 @@ export function documentPlaceLabel(doc: ArchiveMeta): string {
 
 export function documentLink(doc: ArchiveMeta): string | undefined {
   return doc.arkUrl || doc.externalUrl;
+}
+
+export function documentRightsNote(doc: ArchiveMeta): string | undefined {
+  if (doc.provenance === "familysearch-ark") {
+    return documentLink(doc) ? "Image from FamilySearch · Open original" : "Image from FamilySearch (ARK link pending)";
+  }
+  return doc.rightsNote;
 }
 
 export function hostLabel(url: string): string {

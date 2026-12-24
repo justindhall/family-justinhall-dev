@@ -273,7 +273,7 @@ export function SearchModal({
                         }}
                       >
                         <span className="search-doc-thumb">
-                          <DocumentThumb doc={hit.doc as ArchiveMeta} decorative />
+                          <DocumentThumb doc={hit.doc as ArchiveMeta} decorative compact />
                         </span>
                         <span className="search-meta">
                           <strong>{hit.doc.title}</strong>

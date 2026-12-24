@@ -17,28 +17,41 @@ async function fetchJson<T>(path: string): Promise<T> {
   return (await res.json()) as T;
 }
 
+function remember<T>(slot: "meta" | "byRef" | "index", load: () => Promise<T>): Promise<T> {
+  const existing = cache[slot] as Promise<T> | undefined;
+  if (existing) return existing;
+  const pending = load().catch((error: unknown) => {
+    if (cache[slot] === pending) cache[slot] = undefined;
+    throw error;
+  });
+  cache[slot] = pending as never;
+  return pending;
+}
+
 export function loadDocumentsMeta(): Promise<ArchiveMeta[]> {
-  cache.meta ??= fetchJson<ArchiveMeta[]>("documents-meta.json");
-  return cache.meta;
+  return remember("meta", () => fetchJson<ArchiveMeta[]>("documents-meta.json"));
 }
 
 export function loadDocumentsByRef(): Promise<DocumentsByRef> {
-  cache.byRef ??= fetchJson<DocumentsByRef>("documents-by-ref.json");
-  return cache.byRef;
+  return remember("byRef", () => fetchJson<DocumentsByRef>("documents-by-ref.json"));
 }
 
 export function loadDocumentsSearchIndex(): Promise<DocumentsSearchIndex> {
-  cache.index ??= fetchJson<DocumentsSearchIndex>("documents-search-index.json");
-  return cache.index;
+  return remember("index", () => fetchJson<DocumentsSearchIndex>("documents-search-index.json"));
 }
 
 export function loadTranscript(id: string): Promise<string> {
   const existing = cache.transcripts.get(id);
   if (existing) return existing;
-  const pending = fetch(docsUrl(`transcripts/${id}.txt`)).then(async (res) => {
-    if (!res.ok) throw new Error(`Could not load transcript ${id}`);
-    return res.text();
-  });
+  const pending = fetch(docsUrl(`transcripts/${id}.txt`))
+    .then(async (res) => {
+      if (!res.ok) throw new Error(`Could not load transcript ${id}`);
+      return res.text();
+    })
+    .catch((error: unknown) => {
+      if (cache.transcripts.get(id) === pending) cache.transcripts.delete(id);
+      throw error;
+    });
   cache.transcripts.set(id, pending);
   return pending;
 }

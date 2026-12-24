@@ -1,19 +1,12 @@
-/** Shared Documents Archive display policy. Keep in sync with src/lib/documents/policy.ts. */
-import { existsSync } from "node:fs";
+/** Shared Documents Archive display policy. Source of truth: src/lib/documents/provenance-display-policy.json */
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-export const PROVENANCE_DISPLAY_POLICY = {
-  "public-domain-nara": "inline-image",
-  "lva-chancery": "inline-image",
-  "familysearch-ark": "inline-image",
-  "state-vital-record": "inline-image",
-  "county-court": "inline-image",
-  "newspaper-archive": "transcript-and-link",
-  fold3: "transcript-and-link",
-  findagrave: "transcript-and-link",
-  wikitree: "link-only",
-  "family-supplied": "inline-image",
-  other: "transcript-and-link",
-};
+const here = dirname(fileURLToPath(import.meta.url));
+export const PROVENANCE_DISPLAY_POLICY = JSON.parse(
+  readFileSync(join(here, "..", "src", "lib", "documents", "provenance-display-policy.json"), "utf8"),
+);
 
 export function resolveDisplayMode(doc) {
   const hasPages = Array.isArray(doc.pages) && doc.pages.some((p) => p.image || p.thumb);

@@ -140,6 +140,7 @@ docs.forEach((doc, docIndex) => {
     rightsNote: doc.rightsNote,
     displayMode,
     pages,
+    thumbPage: doc.thumbPage,
     pdf: inline ? doc.pdf : undefined,
     transcript: doc.transcript
       ? {

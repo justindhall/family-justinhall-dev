@@ -2,16 +2,27 @@ import { docsAssetUrl } from "../../lib/documents/load";
 import { recordTypeLabel } from "../../lib/documents/format";
 import type { ArchiveMeta } from "../../lib/documents/types";
 
+function thumbPage(doc: ArchiveMeta) {
+  if (doc.thumbPage) {
+    const match = doc.pages.find((p) => p.n === doc.thumbPage);
+    if (match) return match;
+  }
+  return doc.pages[0];
+}
+
 export function DocumentThumb({
   doc,
   className,
   decorative = false,
+  compact = false,
 }: {
   doc: ArchiveMeta;
   className?: string;
   decorative?: boolean;
+  compact?: boolean;
 }) {
-  const thumb = doc.displayMode === "inline-image" ? doc.pages[0]?.thumb || doc.pages[0]?.image : undefined;
+  const page = thumbPage(doc);
+  const thumb = doc.displayMode === "inline-image" ? page?.thumb || page?.image : undefined;
   if (thumb) {
     return (
       <img
@@ -20,16 +31,16 @@ export function DocumentThumb({
         alt={decorative ? "" : doc.title}
         loading="lazy"
         decoding="async"
-        width={doc.pages[0]?.width}
-        height={doc.pages[0]?.height}
+        width={page?.width}
+        height={page?.height}
       />
     );
   }
-  if (doc.displayMode === "link-only") {
+  if (compact || doc.displayMode === "link-only") {
     return (
       <div className={`doc-folio is-link ${className ?? ""}`} aria-hidden={decorative}>
         <span className="doc-folio-icon" />
-        <span>Link only</span>
+        {compact ? null : <span>Link only</span>}
       </div>
     );
   }

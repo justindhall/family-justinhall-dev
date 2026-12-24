@@ -32,7 +32,10 @@ export function useDocumentsMeta(enabled: boolean): {
     docs,
     byId: new Map((docs ?? []).map((d) => [d.id, d])),
     error,
-    reload: () => setTick((n) => n + 1),
+    reload: () => {
+      setDocs(null);
+      setTick((n) => n + 1);
+    },
   };
 }
 

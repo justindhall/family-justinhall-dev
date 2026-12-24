@@ -340,6 +340,10 @@
   color: var(--ink-2);
 }
 
+.source-card-meta {
+  white-space: nowrap;
+}
+
 .sources-note,
 .empty-notes {
   color: var(--ink-2);

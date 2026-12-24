@@ -2,9 +2,12 @@
 /** Verify every docs-media manifest entry against bytes and sha256. */
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { docsMediaDir } from "./docs-policy.mjs";
 
-const mediaDir = resolve(process.argv[2] ?? process.env.DOCS_MEDIA_DIR ?? ".docs-media");
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const mediaDir = resolve(process.argv[2] ?? process.env.DOCS_MEDIA_DIR ?? docsMediaDir(root) ?? ".docs-media");
 const manifestPath = join(mediaDir, "manifest.json");
 if (!existsSync(manifestPath)) {
   console.error("manifest.json missing in " + mediaDir);

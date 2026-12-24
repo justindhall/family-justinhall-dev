@@ -27,6 +27,7 @@ export interface ArchiveMeta {
   rightsNote?: string;
   displayMode: DisplayMode;
   pages: DocumentPage[];
+  thumbPage?: number;
   pdf?: string;
   transcript?: DocumentTranscript;
   abstract?: string;

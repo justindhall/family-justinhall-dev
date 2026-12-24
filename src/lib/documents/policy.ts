@@ -1,18 +1,7 @@
 import type { DisplayMode, Provenance } from "../../types";
+import policyJson from "./provenance-display-policy.json";
 
-export const PROVENANCE_DISPLAY_POLICY: Record<Provenance, DisplayMode> = {
-  "public-domain-nara": "inline-image",
-  "lva-chancery": "inline-image",
-  "familysearch-ark": "inline-image",
-  "state-vital-record": "inline-image",
-  "county-court": "inline-image",
-  "newspaper-archive": "transcript-and-link",
-  fold3: "transcript-and-link",
-  findagrave: "transcript-and-link",
-  wikitree: "link-only",
-  "family-supplied": "inline-image",
-  other: "transcript-and-link",
-};
+export const PROVENANCE_DISPLAY_POLICY = policyJson as Record<Provenance, DisplayMode>;
 
 export interface DisplayInput {
   provenance: Provenance;
