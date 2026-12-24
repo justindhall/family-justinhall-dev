@@ -376,13 +376,15 @@ export function DocumentsView({
       {sheet ? (
         <div className="filter-sheet" role="dialog" aria-label="Filters">
           <div className="filter-sheet-panel">
-            <header>
-              <h2>Filters</h2>
+            <header className="filter-sheet-header">
+              <div className="filter-sheet-title-row">
+                <h2>Filters</h2>
+                <button type="button" className="icon-btn" aria-label="Close" onClick={() => setSheet(false)}>
+                  ×
+                </button>
+              </div>
               <button type="button" className="text-link" onClick={clearAll}>
                 Clear all
-              </button>
-              <button type="button" className="icon-btn" aria-label="Close" onClick={() => setSheet(false)}>
-                ×
               </button>
             </header>
             <FacetBlock title="Record type">

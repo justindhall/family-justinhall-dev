@@ -20,6 +20,10 @@ if (!existsSync(join(dist, "index.html"))) {
   console.error("dist/ missing — run npm run build first");
   process.exit(1);
 }
+if (!existsSync(join(dist, "docs", "documents-meta.json"))) {
+  console.error("dist/docs missing — run npm run build:pages first (npm run build stays media-free)");
+  process.exit(1);
+}
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -444,6 +448,17 @@ async function run() {
     const tl = await page.locator(".timeline-view").innerText();
     if (!/Jonathan H\.\s*Chaney|Union/i.test(tl)) errors.push("Timeline missing Union Chaney");
     if (!/Noah Wilson Brown|Confederate/i.test(tl)) errors.push("Timeline missing Confederate Brown");
+    const allEvents = page.getByRole("button", { name: "All Events" });
+    if (await allEvents.count()) await allEvents.click();
+    await page.waitForSelector(".timeline-doc-thumbs img", { timeout: 8000 }).catch(() => {
+      errors.push("Timeline document thumbnails missing");
+    });
+    const timelineThumbs = await page.locator(".timeline-doc-thumbs img").evaluateAll((imgs) =>
+      imgs.map((img) => (img instanceof HTMLImageElement ? img.getAttribute("src") || "" : "")),
+    );
+    if (!timelineThumbs.some((src) => src.includes("lva-197-1817-015/p02"))) {
+      errors.push("Timeline 1817 chancery thumb did not use thumbPage 2: " + timelineThumbs.join(", "));
+    }
     await checkPage(page, `${name} timeline`);
     await checkNoQuestionUi(page, `${name} timeline`);
     await page.screenshot({ path: join(artifacts, "desktop-timeline.png"), fullPage: false });
@@ -588,12 +603,55 @@ async function run() {
       errors.push("Escape from drawer-opened reader did not restore the person route: " + afterDrawerEsc);
     }
 
+    await page.goto(base + "#/person/james-epson-hall/sources", { waitUntil: "networkidle" });
+    await page.waitForSelector(".source-card", { timeout: 8000 });
+    const inspect1882 = page
+      .locator(".source-card", { hasText: /birth register \(1882\)|John H\. Hall, born May 15, 1882/i })
+      .getByRole("button", { name: /Inspect document/ })
+      .first();
+    if ((await inspect1882.count()) === 0) errors.push("James Epson Hall Sources tab missing Inspect document for the 1882 birth register");
+    else {
+      await inspect1882.click();
+      await page.waitForSelector(".document-reader", { timeout: 8000 });
+      const placeChip = page.locator(".reader-connected div", { has: page.locator("h3", { hasText: "Places" }) }).locator(".person-chip", { hasText: /Buchanan County/ }).first();
+      if ((await placeChip.count()) === 0) errors.push("1882 reader missing Buchanan County place chip");
+      else {
+        await placeChip.click();
+        await page.waitForTimeout(300);
+        const placeHash = await page.evaluate(() => location.hash);
+        if (placeHash !== "#/places/buchanan-county-va") {
+          errors.push("Reader place link from the person drawer did not open #/places/buchanan-county-va: " + placeHash);
+        }
+        if (await page.locator(".person-drawer").count()) errors.push("Reader place link left the person drawer open");
+        if (await page.locator(".document-reader").count()) errors.push("Reader place link left the reader open");
+      }
+    }
+    if (await page.locator(".places-view, .leaflet-container").count()) {
+      const placeDocs = page.locator(".place-documents");
+      if ((await placeDocs.count()) === 0) errors.push("Places drawer missing Documents from here");
+      else {
+        const placeDocsStyle = await placeDocs.evaluate((el) => {
+          const list = el.querySelector("ul");
+          const heading = el.querySelector("h3");
+          return {
+            pad: getComputedStyle(el).paddingLeft,
+            bullets: list ? getComputedStyle(list).listStyleType : "missing",
+            headingLeft: heading ? heading.getBoundingClientRect().left - el.getBoundingClientRect().left : -1,
+          };
+        });
+        if (placeDocsStyle.pad === "0px") errors.push("Places Documents from here has no horizontal padding");
+        if (placeDocsStyle.bullets !== "none") errors.push("Places Documents from here still shows list bullets");
+      }
+    } else {
+      errors.push("Reader place link did not open the Places view");
+    }
+
     await page.goto(base + "#/documents/fs-birth-1882-john-h-hall", { waitUntil: "networkidle" });
     await page.waitForSelector(".document-reader", { timeout: 8000 });
-    const placeChip = page.locator(".reader-connected div", { has: page.locator("h3", { hasText: "Places" }) }).locator(".person-chip").first();
-    if ((await placeChip.count()) === 0) errors.push("1882 reader missing place chip");
+    const directPlaceChip = page.locator(".reader-connected div", { has: page.locator("h3", { hasText: "Places" }) }).locator(".person-chip").first();
+    if ((await directPlaceChip.count()) === 0) errors.push("1882 reader missing place chip");
     else {
-      await placeChip.click();
+      await directPlaceChip.click();
       await page.waitForTimeout(300);
       const placeHash = await page.evaluate(() => location.hash);
       if (/documents\//.test(placeHash) || !/#\/places\//.test(placeHash)) {
@@ -617,6 +675,27 @@ async function run() {
       }
     }
 
+    await page.goto(base + "#/person/james-epson-hall/sources", { waitUntil: "networkidle" });
+    await page.waitForSelector(".source-card-meta", { timeout: 8000 });
+    const marriageMeta = page.locator(".source-card", { hasText: /MARRIAGE RECORD|marriage record/i }).locator(".source-card-meta").first();
+    if ((await marriageMeta.count()) === 0) errors.push("Drawer missing marriage record meta");
+    else {
+      const metaBox = await marriageMeta.evaluate((el) => {
+        const card = el.closest(".source-card");
+        const date = el.querySelector(".source-card-date");
+        const cardBox = card?.getBoundingClientRect();
+        const metaRect = el.getBoundingClientRect();
+        return {
+          overflow: cardBox ? metaRect.right - cardBox.right : 99,
+          dateNowrap: date ? getComputedStyle(date).whiteSpace : "missing",
+          wrap: getComputedStyle(el).flexWrap,
+        };
+      });
+      if (metaBox.overflow > 1) errors.push(`Marriage record meta overflows the card by ${metaBox.overflow}px`);
+      if (metaBox.dateNowrap !== "nowrap") errors.push(`Marriage record date white-space is ${metaBox.dateNowrap}`);
+      if (metaBox.wrap !== "wrap") errors.push(`Marriage record meta flex-wrap is ${metaBox.wrap}`);
+    }
+
     await page.goto(base + "#/person/james-epson-hall", { waitUntil: "networkidle" });
     await page.waitForSelector(".person-documents", { timeout: 8000 });
     const seeAll = page.locator(".person-documents .doc-tile.is-more, .person-documents button", { hasText: /See all/ });
@@ -629,9 +708,21 @@ async function run() {
       if (!/#\/documents/.test(seeAllHash) || /person=/.test(seeAllHash) === false) {
         errors.push("See all documents did not open the filtered archive: " + seeAllHash);
       }
+      await page.waitForSelector(".doc-card", { timeout: 8000 });
+      const seeAllText = await page.locator(".documents-view").innerText();
+      if (/VA · Virginia/.test(seeAllText)) errors.push("See all documents still repeats Virginia after a VA county");
     }
 
     await page.goto(base + "#/summary", { waitUntil: "networkidle" });
+    await page.waitForSelector(".gazette-doc-index", { timeout: 8000, state: "attached" });
+    const gazetteIndex = await page.locator(".gazette-doc-index").innerText();
+    if (/VA · Virginia/.test(gazetteIndex)) errors.push("Gazette document index still repeats Virginia after a VA county");
+    if (!/Buchanan Co\., VA · Big Rock, VA · Kentucky/.test(gazetteIndex)) {
+      errors.push("Gazette document index dropped Kentucky on the Chaney v. Chaney row");
+    }
+    if (!/Monroe County, TN: A\. R\. Chaney household · Census · 1850 · https/.test(gazetteIndex)) {
+      errors.push("Gazette document index added a place label to the Monroe County TN census");
+    }
     await page.emulateMedia({ media: "print" });
     await page.waitForTimeout(300);
     const printCss = await page.evaluate(() => {
@@ -790,6 +881,43 @@ async function run() {
     for (const label of ["Surname", "Place", "Years", "Person", "Archive", "Sort"]) {
       if (!sheetText.includes(label)) errors.push(`Mobile filter sheet missing ${label}`);
     }
+    const headerLayout = await page.locator(".filter-sheet-header").evaluate((header) => {
+      const title = header.querySelector("h2");
+      const close = header.querySelector('[aria-label="Close"]');
+      const clear = [...header.querySelectorAll("button")].find((btn) => btn.textContent?.trim() === "Clear all");
+      if (!(title instanceof HTMLElement) || !(close instanceof HTMLElement) || !(clear instanceof HTMLElement)) {
+        return { ok: false, reason: "missing header controls" };
+      }
+      const titleBox = title.getBoundingClientRect();
+      const closeBox = close.getBoundingClientRect();
+      const clearBox = clear.getBoundingClientRect();
+      const sameRow = titleBox.bottom > closeBox.top && titleBox.top < closeBox.bottom && closeBox.left > titleBox.right;
+      const clearBelow = clearBox.top >= titleBox.bottom - 2 && clearBox.left <= titleBox.left + 8;
+      const overlap = !(clearBox.right <= closeBox.left || clearBox.left >= closeBox.right || clearBox.bottom <= closeBox.top || clearBox.top >= closeBox.bottom);
+      return { ok: sameRow && clearBelow && !overlap, sameRow, clearBelow, overlap };
+    });
+    if (!headerLayout.ok) errors.push(`Mobile filter sheet header layout ${JSON.stringify(headerLayout)}`);
+    await page.locator(".filter-sheet-panel").evaluate((el) => {
+      const place = [...el.querySelectorAll("h3")].find((h) => h.textContent === "Place");
+      if (place) place.scrollIntoView({ block: "start" });
+    });
+    await page.waitForTimeout(100);
+    const sticky = await page.locator(".filter-sheet").evaluate((sheet) => {
+      const header = sheet.querySelector(".filter-sheet-header");
+      const place = [...sheet.querySelectorAll("h3")].find((h) => h.textContent === "Place");
+      if (!(header instanceof HTMLElement) || !(place instanceof HTMLElement)) return { ok: false };
+      const headerBox = header.getBoundingClientRect();
+      const placeBox = place.getBoundingClientRect();
+      const panel = sheet.querySelector(".filter-sheet-panel");
+      const panelBox = panel instanceof HTMLElement ? panel.getBoundingClientRect() : null;
+      return {
+        ok: headerBox.top >= (panelBox?.top ?? 0) - 1 && placeBox.top >= headerBox.bottom - 1,
+        headerTop: headerBox.top,
+        placeTop: placeBox.top,
+        headerBottom: headerBox.bottom,
+      };
+    });
+    if (!sticky.ok) errors.push(`Mobile filter sheet sticky header ${JSON.stringify(sticky)}`);
     await page.locator('.filter-sheet [aria-label="Close"]').click();
 
     await page.goto(base + "#/timeline", { waitUntil: "networkidle" });

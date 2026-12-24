@@ -52,7 +52,25 @@ export function documentYearLabel(doc: ArchiveMeta): string {
 }
 
 export function documentPlaceLabel(doc: ArchiveMeta): string {
-  return doc.placeIds.map(placeShort).filter(Boolean).join(" · ");
+  const entries = doc.placeIds
+    .map((id) => {
+      const pl = placeById.get(id);
+      return { pl, label: placeShort(id) };
+    })
+    .filter((entry) => entry.label);
+  const coveredStates = new Set<string>();
+  for (const entry of entries) {
+    if (entry.pl && entry.pl.kind !== "state" && entry.pl.state) {
+      coveredStates.add(entry.pl.state.toUpperCase());
+    }
+  }
+  return entries
+    .filter((entry) => {
+      if (!entry.pl || entry.pl.kind !== "state" || !entry.pl.state) return true;
+      return !coveredStates.has(entry.pl.state.toUpperCase());
+    })
+    .map((entry) => entry.label)
+    .join(" · ");
 }
 
 export function documentLink(doc: ArchiveMeta): string | undefined {

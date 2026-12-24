@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { eventById, personById, placeById, sourceById } from "../../data";
 import { useIsMobile } from "../../hooks/useMediaQuery";
 import { formatDate } from "../../lib/dates";
@@ -55,6 +55,12 @@ export function DocumentReader({
   const link = documentLink(doc);
   const rightsNote = documentRightsNote(doc);
 
+  const rotatePage = useCallback(() => {
+    setRotate((r) => (r + 90) % 360);
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
+  }, []);
+
   useEffect(() => {
     closeRef.current?.focus();
     setZoom(1);
@@ -102,11 +108,11 @@ export function DocumentReader({
       else if (e.key === "0") {
         setZoom(1);
         setPan({ x: 0, y: 0 });
-      } else if (e.key === "r" || e.key === "R") setRotate((r) => (r + 90) % 360);
+      } else if (e.key === "r" || e.key === "R") rotatePage();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [doc.pages.length, onNext, onPage, onPrev, page]);
+  }, [doc.pages.length, onNext, onPage, onPrev, page, rotatePage]);
 
   const citation = useMemo(() => {
     const src = sourceById.get(doc.sourceId);
@@ -268,14 +274,7 @@ export function DocumentReader({
               >
                 Fit
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setRotate((r) => (r + 90) % 360);
-                  setZoom(1);
-                  setPan({ x: 0, y: 0 });
-                }}
-              >
+              <button type="button" onClick={rotatePage}>
                 Rotate
               </button>
               {doc.pages.length > 1 ? (

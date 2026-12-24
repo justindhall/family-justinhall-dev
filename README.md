@@ -18,11 +18,11 @@ npm run validate          # schema + privacy checks
 node scripts/validate-data.mjs data --docs .docs-media
 node scripts/build-docs-index.mjs
 npm run typecheck
-npm run build             # validate → GEDCOM → typecheck → vite build (scans stay on docs-media)
-npm run stage-docs        # sha256-verify docs-media and stage dist/docs
-npm run build:pages       # build + stage-docs + dist privacy scan
-npm run preview
-npm run verify            # Playwright against dist/ (desktop 1440×900 + mobile 390×844)
+npm run build             # media-free: validate → GEDCOM → typecheck → vite build (no scans required)
+npm run stage-docs        # sha256-verify docs-media and stage indexes + scans into dist/docs
+npm run build:pages       # npm run build + stage-docs + dist privacy scan (needed for preview/verify)
+npm run preview           # serve dist/; run build:pages first so Documents Archive files exist
+npm run verify            # Playwright against dist/ after build:pages (desktop 1440×900 + mobile 390×844)
 ```
 
 ## Privacy

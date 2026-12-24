@@ -375,6 +375,8 @@ export function App() {
               setRouteState({
                 view: "places",
                 placeId: id,
+                personId: undefined,
+                drawerTab: undefined,
                 documentId: undefined,
                 documentFrom: undefined,
                 documentPage: undefined,
