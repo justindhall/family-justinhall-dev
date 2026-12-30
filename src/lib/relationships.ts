@@ -299,13 +299,16 @@ export function getFamilyGroups(personId: string): FamilyGroups {
   const parents: FamilyRow[] = [];
   const parentIds = person.parentIds ?? [];
   const ordered = orderedParents(person);
+  const parentLink =
+    unions.flatMap((u) => u.children ?? []).find((c) => c.personId === personId)?.confidence ??
+    person.linkConfidence;
   for (let i = 0; i < 2; i++) {
     const p = ordered[i];
     if (p) {
       parents.push({
         person: p,
         label: p.sex === "female" ? "Mother" : p.sex === "male" ? "Father" : "Parent",
-        confidence: person.linkConfidence,
+        confidence: parentLink,
       });
     } else if (parentIds.length < 2 || i < Math.max(2, parentIds.length)) {
       if (parentIds.length === 1 && i === 1) {
