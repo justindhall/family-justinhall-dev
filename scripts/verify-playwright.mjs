@@ -32,6 +32,8 @@ const MIME = {
   ".json": "application/json",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
   ".webp": "image/webp",
   ".pdf": "application/pdf",
   ".txt": "text/plain; charset=utf-8",

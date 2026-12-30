@@ -895,24 +895,93 @@
     "type": "marriage",
     "children": [
       {
+        "personId": "fannie-may-syck",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 8"
+          }
+        ]
+      },
+      {
+        "personId": "halsie-syck",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 8"
+          },
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 10"
+          }
+        ]
+      },
+      {
         "personId": "bobby-syck",
-        "confidence": "probable"
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "fs-census-1920-syck"
+          },
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 8"
+          }
+        ]
       },
       {
         "personId": "richard-syck-iii",
-        "confidence": "probable"
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "fs-census-1920-syck"
+          },
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 8"
+          }
+        ]
       },
       {
         "personId": "wesley-syck",
-        "confidence": "probable"
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "fs-census-1920-syck"
+          },
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 8"
+          }
+        ]
       },
       {
         "personId": "forest-syck",
-        "confidence": "probable"
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "fs-census-1920-syck"
+          },
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 8"
+          }
+        ]
       },
       {
         "personId": "cathy-syck",
-        "confidence": "probable"
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "fs-census-1920-syck"
+          },
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 8"
+          }
+        ]
       },
       {
         "personId": "orpha-syck",
@@ -937,6 +1006,11 @@
       },
       {
         "sourceId": "fs-marriage-1895-richard-syck-maggie-ramsey"
+      },
+      {
+        "sourceId": "syck-genealogy-family-book",
+        "locator": "p. 7",
+        "note": "The book gives June 3, 1895. The March 1895 register is kept."
       }
     ],
     "start": {
@@ -947,7 +1021,8 @@
           "sourceId": "fs-marriage-1895-richard-syck-maggie-ramsey"
         }
       ]
-    }
+    },
+    "disputed": true
   },
   {
     "id": "u-richard-sr-sarah-syck",
@@ -2742,6 +2817,85 @@
     "citations": [
       {
         "sourceId": "fs-census-1880-miles-elswick-buchanan-va"
+      }
+    ]
+  },
+  {
+    "id": "u-jacob-syck-sr-sarah-sword",
+    "partnerIds": [
+      "jacob-syck-sr",
+      "sarah-sword"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "1809",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 1"
+        }
+      ]
+    },
+    "children": [
+      {
+        "personId": "jacob-syck-jr",
+        "relation": "biological",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 1"
+          },
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 2"
+          }
+        ]
+      }
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "syck-genealogy-family-book",
+        "locator": "p. 1"
+      }
+    ]
+  },
+  {
+    "id": "u-jacob-syck-jr-mary-polly-ratliff",
+    "partnerIds": [
+      "jacob-syck-jr",
+      "mary-polly-ratliff"
+    ],
+    "type": "marriage",
+    "start": {
+      "date": "1832-10-17",
+      "placeId": "pike-county-ky",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 2"
+        }
+      ]
+    },
+    "children": [
+      {
+        "personId": "richard-syck-sr",
+        "relation": "biological",
+        "confidence": "probable",
+        "citations": [
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 2"
+          }
+        ]
+      }
+    ],
+    "confidence": "probable",
+    "citations": [
+      {
+        "sourceId": "syck-genealogy-family-book",
+        "locator": "p. 2"
       }
     ]
   }

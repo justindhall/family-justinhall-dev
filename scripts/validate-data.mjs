@@ -155,8 +155,14 @@ function checkKeys(o, allowed, where) {
 
 // ---------- media URL rules ----------
 const PRIVATE_HOSTS = ["drive.google.com", "docs.google.com", "mail.google.com", "photos.google.com", "dropbox.com", "icloud.com", "onedrive.live.com", "1drv.ms", "sharepoint.com"];
+const STATIC_MEDIA_RE = /^\.\/media\/[a-z0-9][a-z0-9._/-]*\.(?:jpg|jpeg|png|webp)$/i;
 function checkMediaUrl(url, where) {
   if (!isNonEmptyStr(url)) { err(where, "media url missing"); return; }
+  if (STATIC_MEDIA_RE.test(url) && !url.includes("..")) {
+    const asset = join(dataDir, "..", "public", url.slice(2));
+    if (!existsSync(asset)) err(where, "static media file missing: " + url);
+    return;
+  }
   if (/^(file:|\/|[A-Za-z]:\\)/.test(url)) { err(where, "media url must not be a local path"); return; }
   let u;
   try { u = new URL(url); } catch { err(where, "media url is not a valid absolute URL"); return; }

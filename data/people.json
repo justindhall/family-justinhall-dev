@@ -756,12 +756,13 @@
     "sex": "female",
     "living": false,
     "birth": {
-      "date": {
-        "year": 1911,
-        "qualifier": "about"
-      },
+      "date": "1911-06-10",
       "placeId": "kentucky",
       "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 8"
+        },
         {
           "sourceId": "fs-tree-orpha-syck"
         },
@@ -772,11 +773,12 @@
       "confidence": "probable"
     },
     "death": {
-      "date": {
-        "year": 1975,
-        "qualifier": "about"
-      },
+      "date": "1975-06-29",
       "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 8"
+        },
         {
           "sourceId": "usertree-earl-orpha"
         },
@@ -809,6 +811,15 @@
           },
           {
             "sourceId": "fs-marriage-1929-chaney-syck"
+          }
+        ]
+      },
+      {
+        "text": "The family book gives her birth as June 10, 1911, and her death as June 29, 1975. Earlier research recorded the same days, so the previous approximate years are replaced.",
+        "citations": [
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 8"
           }
         ]
       }
@@ -1239,6 +1250,18 @@
             "sourceId": "fs-census-1880-richard-syck-pike-ky"
           }
         ]
+      },
+      {
+        "text": "The family book and the 1895 marriage record describe him as a timberman and farmer. The book also says he and Maggie are buried at Potter Cemetery, Yeager.",
+        "citations": [
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 7"
+          },
+          {
+            "sourceId": "fs-marriage-1895-richard-syck-maggie-ramsey"
+          }
+        ]
       }
     ],
     "openQuestionIds": [
@@ -1266,7 +1289,20 @@
       ]
     },
     "occupation": [
-      "Retired lumberman"
+      "Retired lumberman",
+      "Timberman",
+      "Farmer"
+    ],
+    "media": [
+      {
+        "id": "photo-richard-hutchcraft-family-1910",
+        "kind": "photo",
+        "title": "The Richard Hutchcraft Syck family, about 1910",
+        "url": "./media/syck-genealogy/07-p08-richard-hutchcraft-family-1910.jpg",
+        "caption": "The Richard Hutchcraft Syck family around 1910. Left to right: James Wesley Syck, Richard Hutchcraft Syck, Joseph Forrest Syck, Fannie May Syck, Richard Hutchcraft Syck, Jr., Barbara Gladys Syck, and Margaret Ramsey Syck holding Clytie Syck. From Syck Genealogy, page 8.",
+        "date": "1910",
+        "sourceId": "syck-genealogy-family-book"
+      }
     ]
   },
   {
@@ -1282,16 +1318,18 @@
     "sex": "female",
     "living": false,
     "birth": {
-      "date": {
-        "year": 1875,
-        "qualifier": "about"
-      },
-      "placeId": "kentucky",
+      "date": "1874-11-28",
+      "placeId": "pike-county-ky",
       "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 7"
+        },
         {
           "sourceId": "fs-census-1920-syck"
         }
-      ]
+      ],
+      "confidence": "probable"
     },
     "death": {
       "date": "1941-10-12",
@@ -1314,6 +1352,39 @@
       "story-syck-court"
     ],
     "notes": [
+      {
+        "text": "Death date is disputed. The site keeps October 12, 1941, from the Kentucky death certificate. The family book gives October 11, 1941. The certificate is preferred until the day is checked against the certificate image.",
+        "citations": [
+          {
+            "sourceId": "fs-death-1941-margaret-ramsey-syck"
+          },
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 7"
+          }
+        ]
+      },
+      {
+        "text": "The family book gives her birth as November 28, 1874, and names her parents as James Ramsey and Emaline Austin. Those parents are already linked on this site as James Wesley Ramsey and Emeline Austin. The book also says she was buried at Potter Cemetery, Yeager.",
+        "citations": [
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 7"
+          }
+        ]
+      },
+      {
+        "text": "Marriage date is disputed. The Pike County bond and register record the marriage on March 6, 1895, and that date is kept. The family book gives June 3, 1895.",
+        "citations": [
+          {
+            "sourceId": "fs-marriage-1895-richard-syck-maggie-ramsey"
+          },
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 7"
+          }
+        ]
+      },
       {
         "text": "Listed as Margrette in the 1920 census and as Maggie Syck in the 1929 marriage record and the 1910 court opinion.",
         "citations": [
@@ -1349,6 +1420,27 @@
             "sourceId": "wikitree-polly-636"
           }
         ]
+      }
+    ],
+    "burial": {
+      "placeId": "potter-cemetery-yeager-ky",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 7"
+        }
+      ]
+    },
+    "disputed": true,
+    "media": [
+      {
+        "id": "photo-maggie-and-children-1901",
+        "kind": "photo",
+        "title": "Margaret Ramsey Syck and children, 1901",
+        "url": "./media/syck-genealogy/06-p08-maggie-and-children-1901.jpg",
+        "caption": "Margaret Ramsey Syck with Fannie May Syck on the left and Barbara Gladys Syck on the right, summer 1901. From Syck Genealogy, page 8.",
+        "date": "1901",
+        "sourceId": "syck-genealogy-family-book"
       }
     ]
   },
@@ -2242,18 +2334,38 @@
     },
     "notes": [
       {
-        "text": "Died in 1891 per the court opinion; WikiTree says 1894. He and his wife owned a large farm across the river from Pikeville.",
+        "text": "Death year is disputed. Syck v. Hellier (1910) and Hellier v. Syck (1912) say Richard Syck died in 1891, and that year is kept. WikiTree says 1894. The family book says May 7, 1892, aged 58. The court opinions are closer to the event and concern his estate, so 1891 remains the published year.",
         "citations": [
           {
             "sourceId": "court-syck-v-hellier-1910"
           },
           {
+            "sourceId": "court-hellier-v-syck-1912"
+          },
+          {
             "sourceId": "wikitree-syck-3"
+          },
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 2"
+          },
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 5"
           }
         ]
       },
       {
-        "text": "Primary September 8, 1859 Pike County, KY marriage record to Sarah A. Gannon and the 1880 Forks of Sandy River, Pike County census verify the couple; no primary record yet proves Richard Syck Sr.'s exact father (keep Jacob Jesse Syck Sr. unlinked/Possible).",
+        "text": "The family book and earlier research name his parents as Jacob Syck, Jr. and Mary Polly Ratliff. No primary record seen for this site proves that parentage, so the link is probable.",
+        "citations": [
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 2"
+          }
+        ]
+      },
+      {
+        "text": "Primary September 8, 1859 Pike County, KY marriage record to Sarah A. Gannon and the 1880 Forks of Sandy River, Pike County census verify the couple.",
         "citations": [
           {
             "sourceId": "fs-marriage-1859-richard-syck-gannon"
@@ -2276,6 +2388,15 @@
             "sourceId": "court-waller-v-syck-1912"
           }
         ]
+      },
+      {
+        "text": "The family book lists his occupation as farmer and says his pastime was wrestling. It also says he and Sarah Ann Gannon are buried at Dils Cemetery.",
+        "citations": [
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 5"
+          }
+        ]
       }
     ],
     "openQuestionIds": [
@@ -2283,6 +2404,50 @@
     ],
     "storyIds": [
       "story-syck-court"
+    ],
+    "parentIds": [
+      "jacob-syck-jr",
+      "mary-polly-ratliff"
+    ],
+    "disputed": true,
+    "occupation": [
+      "Farmer"
+    ],
+    "burial": {
+      "placeId": "dils-cemetery-pike-ky",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 5"
+        }
+      ]
+    },
+    "media": [
+      {
+        "id": "photo-richard-syck",
+        "kind": "photo",
+        "title": "Richard Syck",
+        "url": "./media/syck-genealogy/02-p05-richard-syck.jpg",
+        "caption": "Richard Syck, 1833-1891, per the 1910 and 1912 court opinions. The family book prints 1833-1892. From Syck Genealogy, page 5.",
+        "sourceId": "syck-genealogy-family-book"
+      },
+      {
+        "id": "photo-richard-syck-family-1881",
+        "kind": "photo",
+        "title": "The Richard Syck family, about 1881",
+        "url": "./media/syck-genealogy/04-p06-richard-syck-family-1881.jpg",
+        "caption": "The Richard Syck family around 1881. Front: Sarah Ann Gannon Syck, Daniel Oscar Syck, and Richard Syck. Back: Mary Polly Syck, William Barnabus Syck, Orpha Syck, and Richard Hutchcraft Syck. From Syck Genealogy, page 6.",
+        "date": "1881",
+        "sourceId": "syck-genealogy-family-book"
+      },
+      {
+        "id": "photo-richard-syck-family-later",
+        "kind": "photo",
+        "title": "The Richard Syck family in later years",
+        "url": "./media/syck-genealogy/05-p07-richard-syck-family-later.jpg",
+        "caption": "The Richard Syck family in later years. Left to right: Daniel Oscar Syck, Pocahontas Robinson Justice Syck, William Barnabus Syck, Elizabeth Call Syck, Margaret Ramsey Syck, Richard Hutchcraft Syck, Mary Polly Syck Williams, and Orpha Syck Ratliff. Glare partly hides the second person from the left. From Syck Genealogy, page 7.",
+        "sourceId": "syck-genealogy-family-book"
+      }
     ]
   },
   {
@@ -2322,6 +2487,21 @@
     "generation": 5,
     "notes": [
       {
+        "text": "Dates are disputed. The site keeps the existing birth year 1837 and death year 1930. The family book gives January 5, 1835, and May 26, 1928. The 1859 marriage record gives her age as 22, which fits 1837 better than 1835. Neither death year is replaced without a death record or gravestone.",
+        "citations": [
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 5"
+          },
+          {
+            "sourceId": "fs-marriage-1859-richard-syck-gannon"
+          },
+          {
+            "sourceId": "wikitree-syck-3"
+          }
+        ]
+      },
+      {
         "text": "Survived her husband as his widow, Sallie A. Syck.",
         "citations": [
           {
@@ -2358,6 +2538,27 @@
     ],
     "storyIds": [
       "story-syck-court"
+    ],
+    "disputed": true,
+    "burial": {
+      "placeId": "dils-cemetery-pike-ky",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 5"
+        }
+      ]
+    },
+    "media": [
+      {
+        "id": "photo-sarah-and-daniel-1877",
+        "kind": "photo",
+        "title": "Sarah Ann Gannon Syck and Daniel Oscar Syck, 1877",
+        "url": "./media/syck-genealogy/03-p05-sarah-and-daniel-1877.jpg",
+        "caption": "Sarah Ann Gannon Syck with her son Daniel Oscar Syck in 1877. From Syck Genealogy, page 5.",
+        "date": "1877",
+        "sourceId": "syck-genealogy-family-book"
+      }
     ]
   },
   {
@@ -4356,7 +4557,18 @@
           "sourceId": "fs-death-1957-oscar-syck"
         }
       ]
-    }
+    },
+    "media": [
+      {
+        "id": "photo-sarah-and-daniel-1877",
+        "kind": "photo",
+        "title": "Sarah Ann Gannon Syck and Daniel Oscar Syck, 1877",
+        "url": "./media/syck-genealogy/03-p05-sarah-and-daniel-1877.jpg",
+        "caption": "Sarah Ann Gannon Syck with her son Daniel Oscar Syck in 1877. From Syck Genealogy, page 5.",
+        "date": "1877",
+        "sourceId": "syck-genealogy-family-book"
+      }
+    ]
   },
   {
     "id": "polly-syck",
@@ -4419,6 +4631,19 @@
     "lineage": "chaney",
     "notes": [
       {
+        "text": "Death year is disputed. The site keeps 1930. The family book gives 1932, aged 66. Neither year is replaced without a death record.",
+        "citations": [
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 5"
+          },
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 6"
+          }
+        ]
+      },
+      {
         "citations": [
           {
             "sourceId": "court-syck-v-hellier-1910"
@@ -4426,7 +4651,8 @@
         ],
         "text": "Named as a child of Richard Syck in the 1910 court opinion."
       }
-    ]
+    ],
+    "disputed": true
   },
   {
     "id": "orpha-syck-ratliff",
@@ -4461,6 +4687,22 @@
     "lineage": "chaney",
     "notes": [
       {
+        "text": "Birth date is disputed. The site keeps September 8, 1860. The family book gives September 5, 1860. The death date February 10, 1938, from the death record is kept. This Orpha is the aunt of Orpha Brownie Syck, born 1911, and is not the same person as Orpha Williams Gannon.",
+        "citations": [
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 5"
+          },
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 6"
+          },
+          {
+            "sourceId": "fs-death-1938-orpha-syck-ratliff"
+          }
+        ]
+      },
+      {
         "text": "Married Richard H. Ratliff in 1885. A generation older than Orpha (Syck) Chaney, she is very likely her aunt, which fits the shared name.",
         "citations": [
           {
@@ -4471,21 +4713,35 @@
           }
         ]
       }
-    ]
+    ],
+    "disputed": true
   },
   {
     "id": "bobby-syck",
     "names": {
-      "given": "Bobby",
-      "surname": "Syck"
+      "given": "Barbara",
+      "surname": "Syck",
+      "middle": "Gladys",
+      "nickname": "Bobbie",
+      "marriedSurnames": [
+        "Johnson"
+      ]
     },
     "sex": "female",
     "living": false,
     "birth": {
-      "date": {
-        "year": 1901,
-        "qualifier": "about"
-      }
+      "date": "1900-10-08",
+      "placeId": "pike-county-ky",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 8"
+        },
+        {
+          "sourceId": "fs-census-1920-syck"
+        }
+      ],
+      "confidence": "probable"
     },
     "parentIds": [
       "richard-h-syck",
@@ -4495,28 +4751,61 @@
     "lineage": "chaney",
     "notes": [
       {
-        "text": "Listed as Bobby (female), age 19, in the 1920 census.",
+        "text": "The 1920 census lists her as Bobby, female. The family book identifies her as Barbara Gladys Syck, called Bobbie, born October 8, 1900, and died April 6, 1981. The book says she married Jennings Bryan Johnson.",
         "citations": [
           {
             "sourceId": "fs-census-1920-syck"
+          },
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 8"
+          },
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 10"
           }
         ]
       }
-    ]
+    ],
+    "death": {
+      "date": "1981-04-06",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 8"
+        },
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 10"
+        }
+      ],
+      "confidence": "probable"
+    }
   },
   {
     "id": "richard-syck-iii",
     "names": {
       "given": "Richard",
-      "surname": "Syck"
+      "surname": "Syck",
+      "middle": "Hutchcraft",
+      "nickname": "Dick",
+      "suffix": "Jr."
     },
     "sex": "male",
     "living": false,
     "birth": {
-      "date": {
-        "year": 1903,
-        "qualifier": "about"
-      }
+      "date": "1902-11-25",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 8",
+          "note": "The book gives October 25, 1902."
+        },
+        {
+          "sourceId": "fs-census-1920-syck"
+        }
+      ],
+      "confidence": "probable"
     },
     "parentIds": [
       "richard-h-syck",
@@ -4526,8 +4815,94 @@
     "lineage": "chaney",
     "notes": [
       {
-        "text": "Listed as Richard, age 17, in 1920; possibly Richard Hutchcraft \"Dick\" Syck III (1902–1979), which is inference.",
+        "text": "Birth date is disputed. Earlier research recorded November 25, 1902, and that date is kept as the alternative. The family book gives October 25, 1902. Both accounts give his death as April 15, 1979. The 1920 census lists him as Richard, age 17.",
         "citations": [
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 8"
+          },
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 10"
+          },
+          {
+            "sourceId": "fs-census-1920-syck"
+          }
+        ]
+      },
+      {
+        "text": "The family book says he began compiling the Syck family history, drew rural scenes, and played the banjo.",
+        "citations": [
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 10"
+          }
+        ]
+      }
+    ],
+    "death": {
+      "date": "1979-04-15",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 8"
+        },
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 10"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "disputed": true
+  },
+  {
+    "id": "wesley-syck",
+    "names": {
+      "given": "James",
+      "surname": "Syck",
+      "middle": "Wesley",
+      "nickname": "Wes"
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1905-07-31",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 8"
+        },
+        {
+          "sourceId": "fs-census-1920-syck"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "parentIds": [
+      "richard-h-syck",
+      "margrette-syck"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "death": {
+      "date": "1970-12-05",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 8"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "notes": [
+      {
+        "text": "The family book identifies the 1920 census child Wesley as James Wesley Syck, called Wes, born July 31, 1905, and died December 5, 1970.",
+        "citations": [
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 8"
+          },
           {
             "sourceId": "fs-census-1920-syck"
           }
@@ -4536,67 +4911,114 @@
     ]
   },
   {
-    "id": "wesley-syck",
-    "names": {
-      "given": "Wesley",
-      "surname": "Syck"
-    },
-    "sex": "male",
-    "living": false,
-    "birth": {
-      "date": {
-        "year": 1906,
-        "qualifier": "about"
-      }
-    },
-    "parentIds": [
-      "richard-h-syck",
-      "margrette-syck"
-    ],
-    "linkConfidence": "probable",
-    "lineage": "chaney"
-  },
-  {
     "id": "forest-syck",
     "names": {
-      "given": "Forest",
-      "surname": "Syck"
+      "given": "Joseph",
+      "surname": "Syck",
+      "middle": "Forrest",
+      "nickname": "Forest"
     },
     "sex": "male",
     "living": false,
     "birth": {
-      "date": {
-        "year": 1908,
-        "qualifier": "about"
-      }
+      "date": "1907-01-22",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 8"
+        },
+        {
+          "sourceId": "fs-census-1920-syck"
+        }
+      ],
+      "confidence": "probable"
     },
     "parentIds": [
       "richard-h-syck",
       "margrette-syck"
     ],
     "linkConfidence": "probable",
-    "lineage": "chaney"
+    "lineage": "chaney",
+    "death": {
+      "date": "1968-07-30",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 8"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "notes": [
+      {
+        "text": "The family book identifies the 1920 census child Forest as Joseph Forrest Syck, born January 22, 1907, and died July 30, 1968.",
+        "citations": [
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 8"
+          },
+          {
+            "sourceId": "fs-census-1920-syck"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "cathy-syck",
     "names": {
-      "given": "Cathy",
-      "surname": "Syck"
+      "given": "Clytie",
+      "surname": "Syck",
+      "nickname": "Cathy",
+      "marriedSurnames": [
+        "Utley"
+      ]
     },
     "sex": "female",
     "living": false,
     "birth": {
-      "date": {
-        "year": 1910,
-        "qualifier": "about"
-      }
+      "date": "1909-05-01",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 8"
+        },
+        {
+          "sourceId": "fs-census-1920-syck"
+        }
+      ],
+      "confidence": "probable"
     },
     "parentIds": [
       "richard-h-syck",
       "margrette-syck"
     ],
     "linkConfidence": "probable",
-    "lineage": "chaney"
+    "lineage": "chaney",
+    "death": {
+      "date": "2003-08-27",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 8"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "notes": [
+      {
+        "text": "The 1920 census lists her as Cathy, about 1910. The family book probably identifies her as Clytie Syck, born May 1, 1909, and died August 27, 2003. Cathy is kept as the census name.",
+        "citations": [
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 8"
+          },
+          {
+            "sourceId": "fs-census-1920-syck"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "betty-elby-sparks",
@@ -9092,6 +9514,18 @@
     ],
     "notes": [
       {
+        "text": "Birth date is disputed. His 1832 pension statement gives February 1, 1758, and that date is kept. The family book says he was born in Ireland in 1796. That year is not published as fact. A man born in 1796 could not be the grandfather of Sarah Ann Gannon, born in the 1830s.",
+        "citations": [
+          {
+            "sourceId": "revwar-s32259-william-gannon"
+          },
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 5"
+          }
+        ]
+      },
+      {
         "text": "Revolutionary War pensioner S32259. In his sworn 1832 application in Edgar County, IL, he said he was born in Ireland on February 1, 1758, came from Ireland to Salisbury District, NC, and fought at Camden, Cowan's Ford, Guilford Courthouse, Hobkirk's Hill and Eutaw Springs. He later lived in Rockingham County, NC, Floyd (later Pike) County, KY, and from 1826 Edgar County, IL.",
         "citations": [
           {
@@ -9102,7 +9536,8 @@
       {
         "text": "Probable father of Daniel Gannon (1794-1877), from compiled accounts. A Find a Grave claim that he was born in Belfast to named parents is not supported by his own pension statement."
       }
-    ]
+    ],
+    "disputed": true
   },
   {
     "id": "elizabeth-trammel",
@@ -9212,6 +9647,357 @@
           },
           {
             "sourceId": "lva-grant-1780-simeon-justice-harping-creek"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jacob-syck-sr",
+    "names": {
+      "given": "Jacob",
+      "surname": "Syck",
+      "suffix": "Sr."
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1775,
+        "qualifier": "about"
+      },
+      "placeId": "swords-creek-russell-va",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 1",
+          "note": "The book gives 1776 at Swords Creek, Russell County, Virginia."
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": {
+        "year": 1840,
+        "qualifier": "after",
+        "endYear": 1850
+      },
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 1"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 7,
+    "notes": [
+      {
+        "text": "Earlier research placed his birth about 1775. The family book says he was born in 1776 at Swords Creek, Russell County, Virginia. The 1776 year is kept as an attributed alternative, not as a verified date. The book and earlier research agree that he died between 1840 and 1850.",
+        "citations": [
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sarah-sword",
+    "names": {
+      "given": "Sarah",
+      "surname": "Sword",
+      "marriedSurnames": [
+        "Syck"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": {
+        "year": 1770,
+        "qualifier": "about"
+      },
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 1",
+          "note": "The book gives 1776. Earlier research gives about 1770, which is kept."
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": "1832-09-13",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 1"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "linkConfidence": "probable",
+    "disputed": true,
+    "lineage": "chaney",
+    "generation": 7,
+    "notes": [
+      {
+        "text": "Birth year is disputed. Earlier research gives about 1770, and that year is kept. The family book gives 1776. The book also says she married Jacob Syck in 1809 and died September 13, 1832. Earlier research records an earlier marriage and a later divorce; those facts are not overwritten here.",
+        "citations": [
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jacob-syck-jr",
+    "names": {
+      "given": "Jacob",
+      "surname": "Syck",
+      "suffix": "Jr."
+    },
+    "sex": "male",
+    "living": false,
+    "birth": {
+      "date": "1811",
+      "placeId": "virginia",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 2"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": "1894-07",
+      "placeId": "pike-county-ky",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 2"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "burial": {
+      "placeId": "dils-cemetery-pike-ky",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 2"
+        }
+      ]
+    },
+    "parentIds": [
+      "jacob-syck-sr",
+      "sarah-sword"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 6,
+    "notes": [
+      {
+        "text": "The family book says he married Mary Polly Ratliff on October 17, 1832, in Pike County, Kentucky, and that he was buried at Dils Cemetery. These facts rest on the book and earlier research, not on a primary record seen for this site.",
+        "citations": [
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 2"
+          }
+        ]
+      }
+    ],
+    "media": [
+      {
+        "id": "photo-jacob-syck-jr",
+        "kind": "photo",
+        "title": "Jacob Syck, Jr.",
+        "url": "./media/syck-genealogy/01-p03-jacob-syck-jr.jpg",
+        "caption": "Jacob Syck, Jr., 1811-1894. From Syck Genealogy, page 3.",
+        "sourceId": "syck-genealogy-family-book"
+      }
+    ]
+  },
+  {
+    "id": "mary-polly-ratliff",
+    "names": {
+      "given": "Mary Polly",
+      "surname": "Ratliff",
+      "marriedSurnames": [
+        "Syck"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1805",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 2"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": "1865",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 2"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "burial": {
+      "placeId": "dils-cemetery-pike-ky",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 2"
+        }
+      ]
+    },
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 6,
+    "notes": [
+      {
+        "text": "The family book names her as the wife of Jacob Syck, Jr., born in 1805, and says she died in 1865. The parent link to Richard Syck is probable.",
+        "citations": [
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fannie-may-syck",
+    "names": {
+      "given": "Fannie May",
+      "surname": "Syck",
+      "marriedSurnames": [
+        "Call"
+      ]
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1896-05-25",
+      "placeId": "pike-county-ky",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 8"
+        },
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 9"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": "1997-05-16",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 8"
+        },
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 9"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "parentIds": [
+      "richard-h-syck",
+      "margrette-syck"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 3,
+    "notes": [
+      {
+        "text": "Named in the family book as the eldest daughter of Richard Hutchcraft Syck and Margaret Ramsey. The 1961 death certificate of Richard H. Syck names the informant as daughter Fannie Call.",
+        "citations": [
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 8"
+          },
+          {
+            "sourceId": "fs-death-1961-richard-h-syck"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "halsie-syck",
+    "names": {
+      "given": "Halsie",
+      "surname": "Syck",
+      "nickname": "Halsey"
+    },
+    "sex": "female",
+    "living": false,
+    "birth": {
+      "date": "1898-04-29",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 8"
+        },
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 10"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "death": {
+      "date": "1900-09-16",
+      "placeId": "pike-county-ky",
+      "citations": [
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 8"
+        },
+        {
+          "sourceId": "syck-genealogy-family-book",
+          "locator": "p. 10"
+        }
+      ],
+      "confidence": "probable"
+    },
+    "parentIds": [
+      "richard-h-syck",
+      "margrette-syck"
+    ],
+    "linkConfidence": "probable",
+    "lineage": "chaney",
+    "generation": 3,
+    "notes": [
+      {
+        "text": "The family book records Halsie Syck, born April 29, 1898, and died September 16, 1900, at Shelby, Kentucky. Earlier research recorded a child born in 1898 under the form Halsey.",
+        "citations": [
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 8"
+          },
+          {
+            "sourceId": "syck-genealogy-family-book",
+            "locator": "p. 10"
           }
         ]
       }

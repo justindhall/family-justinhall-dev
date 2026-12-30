@@ -95,13 +95,17 @@
   {
     "id": "story-syck-court",
     "title": "The Syck generations and Syck v. Hellier",
-    "body": "A 1910 Kentucky Court of Appeals opinion records that Richard Syck of Pike County died in 1891, leaving his widow Sallie A. Syck and five children, including Richard Syck, Jr., and a later deed names \"Richard Syck and Maggie Syck, his wife\".[@court-syck-v-hellier-1910] Primary vital records now verify that link: Richard H. Syck's 1961 Kentucky death certificate names his mother as Sally Ann Gannon, corroborated by three siblings' death certificates, his parents' 1859 Pike County marriage, and the 1880 Pike County census.[@fs-death-1961-richard-h-syck][@fs-death-1938-orpha-syck-ratliff][@fs-marriage-1859-richard-syck-gannon][@fs-census-1880-richard-syck-pike-ky] Two later appeals, *Hellier v. Syck* (1912), which names Polly Williams's husband as James Williams, and *Waller v. Syck* (1912), about the public road on Chloe Creek, also involve the family.[@court-hellier-v-syck-1912][@court-waller-v-syck-1912]",
+    "body": "A 1910 Kentucky Court of Appeals opinion records that Richard Syck of Pike County died in 1891, leaving his widow Sallie A. Syck and five children, including Richard Syck, Jr., and a later deed names \"Richard Syck and Maggie Syck, his wife\".[@court-syck-v-hellier-1910] Primary vital records now verify that link: Richard H. Syck's 1961 Kentucky death certificate names his mother as Sally Ann Gannon, corroborated by three siblings' death certificates, his parents' 1859 Pike County marriage, and the 1880 Pike County census.[@fs-death-1961-richard-h-syck][@fs-death-1938-orpha-syck-ratliff][@fs-marriage-1859-richard-syck-gannon][@fs-census-1880-richard-syck-pike-ky] Two later appeals, *Hellier v. Syck* (1912), which names Polly Williams's husband as James Williams, and *Waller v. Syck* (1912), about the public road on Chloe Creek, also involve the family.[@court-hellier-v-syck-1912][@court-waller-v-syck-1912] A family-compiled Syck genealogy names Richard Syck's parents as Jacob Syck, Jr. and Mary Polly Ratliff, and names Jacob Jr.'s parents as Jacob Syck Sr. and Sarah Sword. Those parent links are probable.[@syck-genealogy-family-book]",
     "personIds": [
       "richard-syck-sr",
       "sarah-ann-gannon",
       "richard-h-syck",
       "margrette-syck",
-      "orpha-syck"
+      "orpha-syck",
+      "jacob-syck-jr",
+      "mary-polly-ratliff",
+      "jacob-syck-sr",
+      "sarah-sword"
     ],
     "placeIds": [
       "pike-county-ky"
@@ -128,6 +132,9 @@
       },
       {
         "sourceId": "court-waller-v-syck-1912"
+      },
+      {
+        "sourceId": "syck-genealogy-family-book"
       }
     ]
   },

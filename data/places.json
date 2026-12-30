@@ -827,5 +827,26 @@
     "lat": 37.0942,
     "lng": -81.8058,
     "historicalNote": "Cemetery in Richlands, Tazewell County, VA; burial place of Alexander Hamilton Sparks (June 4, 1953)."
+  },
+  {
+    "id": "swords-creek-russell-va",
+    "name": "Swords Creek",
+    "county": "Russell County",
+    "state": "VA",
+    "country": "USA",
+    "kind": "town",
+    "lat": 36.862,
+    "lng": -82.247
+  },
+  {
+    "id": "dils-cemetery-pike-ky",
+    "name": "Dils Cemetery",
+    "county": "Pike County",
+    "state": "KY",
+    "country": "USA",
+    "kind": "cemetery",
+    "lat": 37.448,
+    "lng": -82.545,
+    "historicalNote": "Cemetery on Lower Chloe Creek near Pikeville, KY. The family book places several Syck burials here."
   }
 ]
