@@ -326,6 +326,7 @@ function StoryTab({
                 <figcaption>
                   {m.title}
                   {m.date ? ` · ${formatDate(m.date, { living: person.living })}` : ""}
+                  {m.caption ? <span className="media-caption">{m.caption}</span> : null}
                 </figcaption>
               </figure>
             ))}

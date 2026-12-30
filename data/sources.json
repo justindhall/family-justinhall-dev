@@ -2499,5 +2499,18 @@
     "publisher": "Genealogy.com",
     "visibility": "public",
     "notes": "Compiled family research posted by a descendant of Josiah D. Lankford. Names James Lankford (born about 1810, Stokes County, NC; married 1829), son of Wesley Lankford, and his wife Ruey (born about 1809) as the parents of William, Josiah D., James, Betsey J. and Andrew. Unsourced in the post; treat as a lead."
+  },
+  {
+    "id": "syck-genealogy-family-book",
+    "title": "Syck Genealogy, undated family-compiled history of the Syck family of Pike County, Kentucky",
+    "type": "family-source",
+    "publisher": "Family-compiled",
+    "date": "undated",
+    "visibility": "public",
+    "informant": {
+      "name": "Justin Hall",
+      "date": "2026-12"
+    },
+    "notes": "Secondary, family-compiled source. Apparently based on research begun by Richard (Dick) Hutchcraft Syck, Jr. (1902-1979). Cite by book page. Facts supported only by the book are probable, not verified. When a primary record disagrees, the primary record is kept and the book date is noted as disputed."
   }
 ]
